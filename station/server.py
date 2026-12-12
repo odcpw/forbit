@@ -1,5 +1,6 @@
 """Private observatory. Only the same-origin focus action changes scheduling."""
 
+import fresh
 import observatory
 import metrics
 import reserve
@@ -79,7 +80,7 @@ def detail(c, id):
 
 @lru_cache(1)
 def services(window):
-    names = ["buffer", "survey", "stack", "calibrate", "evidence"]
+    names = ["buffer", "survey", "stack", "calibrate", "evidence", "alerts", "tica", "tiles"]
     try:
         reply = subprocess.run(
             ["systemctl", "--user", "is-active", *["forbit-" + name for name in names]],
@@ -389,6 +390,10 @@ class Handler(BaseHTTPRequestHandler):
                                 active=source["active"] if online else 0,
                                 updated=source["utc"],
                             )
+                    elif path == "/api/fresh":
+                        out = fresh.recent(c)
+                    elif path == "/api/tile":
+                        out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
                         out = metrics.summary()
                     elif path == "/api/partial":

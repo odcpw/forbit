@@ -117,12 +117,16 @@ def verify(key):
     ids.update(p.stem for p in RUNS.glob(key + "*.json"))
     paths = [
         p
-        for category in ("references", "watch")
+        for category in ("references", "watch", "tiles")
         for p in (DATA / category).glob(key + "*.json")
         if len(p.stem) == 64
     ]
     require(len(ids) + len(paths) == 1, "Run missing or ambiguous")
     if paths:
+        if paths[0].parent.name == "tiles":
+            import tiles
+
+            return tiles.verify(c, paths[0].stem)
         if paths[0].parent.name == "references":
             import reference
 

@@ -1,0 +1,73 @@
+"""Read models for the fresh observations page. No alert enters discovery counts."""
+
+import json
+import time
+
+from common import DATA, fb, utc
+
+
+def recent(c):
+    now = time.time()
+    feeds = {}
+    for item in c.execute("SELECT * FROM fresh_status"):
+        entry = dict(item)
+        entry["detail"] = json.loads(entry["detail"] or "{}")
+        feeds[item["feed"]] = entry
+    alerts = []
+    for feed in ("ZTF", "Rubin"):
+        summary = c.execute(
+            """SELECT count(*) as total,max(observed) as observed,
+           sum(observed>=?) as day,sum(companion is not null) as linked,
+           sum(check_doc is not null) as checked_count,
+           sum(json_array_length(check_doc,'$.matches')>0) as matches
+           FROM fresh_alerts WHERE feed=?""",
+            (utc(now - 86400), feed),
+        ).fetchone()
+        feeds.setdefault(feed, {}).update(summary)
+        for order in (
+            "observed desc,score desc",
+            "companion is not null desc, check_doc is not null desc,observed desc",
+        ):
+            for r in c.execute(
+                f"""SELECT * FROM fresh_alerts WHERE feed=?
+                ORDER BY {order} LIMIT 16""",
+                (feed,),
+            ):
+                doc = dict(r)
+                if doc["id"] in {a["id"] for a in alerts}:
+                    continue
+                doc["check_doc"] = json.loads(doc["check_doc"] or "null")
+                doc["companion"] = json.loads(doc["companion"] or "null")
+                doc["raw"] = json.loads(doc["raw"])
+                alerts.append(doc)
+    strip = c.execute("""select count(*) as total,max(observed) as observed,
+        sum(targets>0) as usable,max(fetched) as last_download,max(modified) as modified,
+        (select count(*) from photometry) as measured from strips""").fetchone()
+    feeds.setdefault("TICA", {}).update(strip)
+    tiles = []
+    for r in c.execute("""SELECT s.sector,s.cam,s.ccd,max(s.observed) as observed,count(*) as fetched,
+           count(p.digest) as measured,max(s.targets) as peaks,min(s.observed) as start,
+           json_extract(ref.sky,'$[0][0]') as ra,json_extract(ref.sky,'$[0][1]') as dec
+           FROM strips s LEFT JOIN photometry p USING(digest) LEFT JOIN tile_ref ref USING(sector,cam,ccd)
+           WHERE s.sector=(select max(sector) from strips) GROUP BY s.sector,s.cam,s.ccd ORDER BY measured desc"""):
+        item = dict(r)
+        prev = c.execute(
+            """select digest,stamp,frames,doc from tile_runs where sector=? and cam=? and ccd=?
+        order by stamp desc limit 1""",
+            tuple(r)[:3],
+        ).fetchone()
+        if prev:
+            item["run"] = dict(
+                digest=prev[0], stamp=prev[1], frames=prev[2], **json.loads(prev[3])
+            )
+        tiles.append(item)
+    return dict(stamp=utc(), feeds=feeds, tiles=tiles, alerts=alerts)
+
+
+def report(c, digest):
+    if not c.execute("SELECT 1 FROM tile_runs WHERE digest=?", (digest,)).fetchone():
+        raise KeyError("Missing TICA screen")
+    doc = fb.read(DATA / "tiles" / (digest + ".json"))
+    if fb.identity(doc) != digest:
+        raise ValueError("Damaged TICA screen")
+    return doc
