@@ -347,7 +347,7 @@ def fading(r, refs):
     raw = fetch(refs, star + "/lc?format=csv&exclude_quality=1559&rows=all", 86400)
     obs = science.table(
         b"\n".join(line for line in raw.splitlines() if not line.startswith(b"#")),
-        "bjd mag mag_err quality detected band",
+        "bjd mag mag_err quality detected band limit",
     )
     external, dropout = science.dropout(obs)
     evidence["dropout"] = dropout

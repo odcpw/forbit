@@ -264,6 +264,10 @@ def summary(c):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] != "accept":
-        sys.exit("Run lab_review.py accept result.json")
-    accept(connect(), Path(sys.argv[2]))
+    if len(sys.argv) == 2 and sys.argv[1] == "init":
+        with connect() as c:
+            init(c)
+    elif len(sys.argv) == 3 and sys.argv[1] == "accept":
+        accept(connect(), Path(sys.argv[2]))
+    else:
+        sys.exit("Run lab_review.py init | lab_review.py accept result.json")

@@ -42,8 +42,15 @@ function Feed({ lane, data, icon: Icon, onClick, active }) {
         {fmt(f.examined)} <small>{lane === "TESS" ? "targets" : "rows"}</small>
       </strong>
       <span className={problem ? "lab-warn" : ""}>
-        {fmt(f.pending)} queued{" "}
-        {problem && " · " + (f.retry ? f.retry + " deferred" : "archive error")}
+        {fmt(f.pending)} queued
+        {problem &&
+          " · " +
+            [
+              f.failure ? "archive error" : "",
+              f.retry ? f.retry + " deferred" : "",
+            ]
+              .filter(Boolean)
+              .join(", ")}
       </span>
     </button>
   );
@@ -52,23 +59,27 @@ function Feed({ lane, data, icon: Icon, onClick, active }) {
 function Evidence({ item, map }) {
   const [report, setReport] = useState(null);
   const [failed, setFailed] = useState(false);
-  const url = "/api/review?id=" + item.digest;
+  const [attempt, setAttempt] = useState(0);
+  const url = "/api/review?id=" + encodeURIComponent(item.digest);
   useEffect(() => {
     const ctrl = new AbortController();
+    setReport(null);
+    setFailed(false);
     get(url, ctrl.signal)
       .then(setReport)
       .catch(() => {
         if (!ctrl.signal.aborted) setFailed(true);
       });
     return () => ctrl.abort();
-  }, [url]);
+  }, [url, attempt]);
   if (!report)
     return (
-      <p role="status">
-        {failed
-          ? "Packet unavailable. Refresh the queue."
-          : "Loading evidence…"}
-      </p>
+      <div className="panel" role="status">
+        <p>{failed ? "Packet unavailable." : "Loading evidence…"}</p>
+        {failed && (
+          <button onClick={() => setAttempt((n) => n + 1)}>Retry</button>
+        )}
+      </div>
     );
   const { evidence: e, review } = report;
   const row = e.row || e.lead || e.track || e;
@@ -147,10 +158,20 @@ function Evidence({ item, map }) {
       )}
       {e.cutout && (
         <p>
-          {fmt(e.cutout.unused)} unused cadences ·{" "}
-          {e.cutout.windows?.length || 0} sampled events
-          {e.cutout.depth_ppm &&
-            " · " + e.cutout.depth_ppm.map(fmt).join(" / ") + " ppm"}
+          {e.cutout.unused != null ? (
+            <>
+              {fmt(e.cutout.unused)} unused cadences ·{" "}
+              {e.cutout.windows?.length || 0} sampled events
+              {e.cutout.depth_ppm &&
+                " · " + e.cutout.depth_ppm.map(fmt).join(" / ") + " ppm"}
+            </>
+          ) : (
+            <>
+              {e.cutout.status}
+              {e.cutout.clean != null &&
+                " · " + fmt(e.cutout.clean) + " clean cadences"}
+            </>
+          )}
         </p>
       )}
       {e.prior?.vsx?.length > 0 && (
@@ -221,31 +242,36 @@ function Evidence({ item, map }) {
         {item.task && (
           <a
             download={"orbit-" + item.target + ".zip"}
-            href={"/api/volunteer?id=" + item.digest}
+            href={"/api/volunteer?id=" + encodeURIComponent(item.digest)}
           >
             <Users size={16} /> Volunteer kit
           </a>
         )}
-        {row.ra != null && row.dec != null && (
-          <button
-            onClick={() =>
-              map({
-                id: "lab-" + item.digest,
-                ra: +row.ra,
-                dec: +row.dec,
-                name: item.target,
-                source: report.program,
-                status: item.summary,
-                review: 0,
-                pending: true,
-                fresh: true,
-                lab: true,
-              })
-            }
-          >
-            <Telescope size={16} /> Sky map
-          </button>
-        )}
+        {row.ra !== "" &&
+          row.dec !== "" &&
+          row.ra != null &&
+          row.dec != null &&
+          Number.isFinite(+row.ra) &&
+          Number.isFinite(+row.dec) && (
+            <button
+              onClick={() =>
+                map({
+                  id: "lab-" + item.digest,
+                  ra: +row.ra,
+                  dec: +row.dec,
+                  name: item.target,
+                  source: report.program.toLowerCase(),
+                  status: item.summary,
+                  review: 0,
+                  pending: true,
+                  fresh: true,
+                  lab: true,
+                })
+              }
+            >
+              <Telescope size={16} /> Sky map
+            </button>
+          )}
       </div>
       <details>
         <summary>Measurements and provenance</summary>
@@ -308,7 +334,7 @@ export default function Lab({ tick, map }) {
         received
       </p>
       {(err || stale) && (
-        <div className="alert">
+        <div className="alert" role="alert">
           {err
             ? "Update failed. Showing the last snapshot."
             : "Evidence refresh delayed."}{" "}
@@ -334,7 +360,7 @@ export default function Lab({ tick, map }) {
       </div>
       <div className="lab-line">
         <h2>Evidence queue</h2>
-        <span>Queue refresh {stamp(data.last_review)} UTC</span>
+        <span>Queue refresh {stamp(data.last_review) || "pending"} UTC</span>
       </div>
       <div className="lab-tabs">
         {Object.keys(lanes).map((k) => (
@@ -388,7 +414,11 @@ export default function Lab({ tick, map }) {
                 </p>
                 {data.pending.map((v) => (
                   <div key={v.target} className="lab-pending">
-                    <span>{v.target}</span> {(+v.period).toFixed(2)} d ·{" "}
+                    <span>{v.target}</span>{" "}
+                    {v.period != null &&
+                      v.period !== "" &&
+                      Number.isFinite(+v.period) &&
+                      (+v.period).toFixed(2) + " d · "}
                     {v.attempts ? "Retry pending" : "Queued"}
                   </div>
                 ))}

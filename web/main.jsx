@@ -886,6 +886,7 @@ function App() {
                           alerts: "Live alerts",
                           tiles: "TESS photometry",
                           tica: "TESS images",
+                          lab: "Discovery lab",
                           watch: "Discovery Watch",
                           survey: "Coverage index",
                           buffer: "Download reserve",
@@ -898,7 +899,7 @@ function App() {
                           ztf: "ZTF",
                           vet: "Follow-up",
                           orbits: "Orbit fitting",
-                        }[k]
+                        }[k] || k
                       }
                     </b>
                     <span>{v.live ? v.state : "Offline"}</span>

@@ -81,7 +81,17 @@ def detail(c, id):
 
 @lru_cache(1)
 def services(window):
-    names = ["buffer", "survey", "stack", "calibrate", "evidence", "alerts", "tica", "tiles"]
+    names = [
+        "buffer",
+        "survey",
+        "stack",
+        "calibrate",
+        "evidence",
+        "alerts",
+        "tica",
+        "tiles",
+        "lab",
+    ]
     try:
         reply = subprocess.run(
             ["systemctl", "--user", "is-active", *["forbit-" + name for name in names]],
@@ -464,7 +474,11 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send_error(404)
                 if isinstance(out, bytes):
                     data = out
-                    mime = "application/zip" if path == "/api/volunteer" else "application/octet-stream"
+                    mime = (
+                        "application/zip"
+                        if path == "/api/volunteer"
+                        else "application/octet-stream"
+                    )
                 else:
                     data = json.dumps(
                         out, allow_nan=False, separators=(",", ":")
@@ -480,6 +494,11 @@ class Handler(BaseHTTPRequestHandler):
                 mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
             self.send_response(200)
             self.send_header("Content-Type", mime)
+            if path == "/api/volunteer":
+                self.send_header(
+                    "Content-Disposition",
+                    f'attachment; filename="orbit-{q["id"][:12]}.zip"',
+                )
             self.send_header(
                 "Cache-Control",
                 "public,max-age=86400"
@@ -505,5 +524,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    from common import connect
+
+    with closing(connect()) as c, c:
+        lab_review.init(c)
     threading.Thread(target=sample, daemon=True).start()
     ThreadingHTTPServer(("100.81.187.69", 8147), Handler).serve_forever()
