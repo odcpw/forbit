@@ -36,7 +36,7 @@ def init(c):
     """)
 
 
-def query(feed):
+def query(feed, page=1):
     if feed == "ZTF":
         today = int(Time.now().utc.mjd)
         return ZTF + urlencode(
@@ -48,7 +48,7 @@ def query(feed):
                 "order_by": "lastmjd",
                 "order_mode": "DESC",
                 "page_size": 250,
-                "page": 1,
+                "page": page,
             },
             doseq=True,
         )
@@ -167,8 +167,8 @@ def link(c, feed, new):
         )
 
 
-def poll(c, feed):
-    url = query(feed)
+def sample(c, feed, page=1):
+    url = query(feed, page)
     payload, _ = request(url)
     rows = list(unpack(feed, json.loads(payload)))
     new = set()
@@ -183,7 +183,39 @@ def poll(c, feed):
             if q.rowcount and r[6]:
                 new.add(r[1])
     link(c, feed, new)
-    return dict(sample=len(rows), new_priority=len(new), url=url)
+    return dict(
+        sample=len(rows),
+        new_priority=len(new),
+        url=url,
+        oldest=min((r[4] for r in rows), default=None),
+    )
+
+
+def poll(c, feed):
+    result = sample(c, feed)
+    # Always check the head first. During quiet intervals look farther back
+    # for earlier positions on the same night. Pages can overlap as data arrive.
+    if feed == "ZTF" and result["sample"] == 250 and not result["new_priority"]:
+        lane = "alerts-ztf-" + utc()[:10]
+        row = c.execute("select pos from cursor where lane=?", (lane,)).fetchone()
+        page = row[0] if row else 2
+        if page <= 96:
+            try:
+                previous = sample(c, feed, page)
+                result["backfill"] = previous
+                done = previous["sample"] < 250 or previous["oldest"] < utc(
+                    time.time() - 86400
+                )
+                with c:
+                    c.execute(
+                        "insert or replace into cursor values(?,?)",
+                        (lane, 97 if done else page + 1),
+                    )
+            except (OSError, ValueError, KeyError) as e:
+                # A failed historical page must not suppress the live poll.
+                result["deferred"] = str(e)[:120]
+                print("Earlier ZTF page deferred", page, e)
+    return result
 
 
 def check(c):
@@ -273,7 +305,7 @@ def main():
         # unreviewed broker rows after a month.
         with c:
             c.execute(
-                "delete from fresh_alerts where observed<? and check_doc is null and companion is null",
+                "delete from fresh_alerts where received<? and check_doc is null and companion is null",
                 (utc(time.time() - 30 * 86400),),
             )
         time.sleep(3600)

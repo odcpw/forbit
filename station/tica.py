@@ -41,6 +41,8 @@ def setup(c):
       digest TEXT, observed TEXT,modified TEXT, fetched TEXT, targets INTEGER,
       reason TEXT, PRIMARY KEY(sector,cam,ccd,cadence));
     CREATE INDEX IF NOT EXISTS strip_age ON strips(fetched);
+    CREATE TABLE IF NOT EXISTS photometry(
+      digest TEXT PRIMARY KEY, tjd REAL, flux BLOB);
     CREATE TABLE IF NOT EXISTS tile_runs(
       digest TEXT PRIMARY KEY,sector INTEGER,cam INTEGER,ccd INTEGER,
       stamp TEXT,observed TEXT,frames INTEGER,stars INTEGER,doc TEXT);
@@ -138,7 +140,7 @@ def peaks(a):
 
 
 def fetch(job):
-    sector, cam, ccd, n, url = job
+    _, cam, ccd, n, url = job
     data, modified = request(url, SIZE)
     h, a = decode(data, cam, ccd, n)
     observed = utc(Time(h["MIDTJD"] + h["TJD_ZERO"], format="jd", scale="tdb").utc.unix)
@@ -179,17 +181,33 @@ def cache_trim(c):
     files = {p.name: p for p in CACHE.iterdir() if len(p.name) == 64}
     if len(files) * SIZE <= LIMIT:
         return
-    # Retain the most recent *observations*, independent of download order.
+    # Never evict a sample before the photometry worker consumes it.
     excess = len(files) - LIMIT // SIZE
-    for (digest,) in c.execute("SELECT digest FROM strips ORDER BY observed DESC"):
-        files.pop(digest, None)
-        if len(files) <= excess:
-            break
-    for path in files.values():
-        path.unlink(missing_ok=True)
+    for (digest,) in c.execute(
+        "SELECT digest FROM strips JOIN photometry USING(digest) ORDER BY observed"
+    ):
+        if digest in files:
+            files[digest].unlink(missing_ok=True)
+            excess -= 1
+            if not excess:
+                return
+    raise OSError("Pixel cache full, waiting for photometry")
+
+
+def schedule(queues, yields):
+    # First sample all detectors over the full baseline. Spend the next
+    # passes filling gaps at 40 and 20 minutes in order of measured yield.
+    order_by_yield = sorted(queues, key=lambda k: -yields.get(k, 0))
+    for step in (36, 12, 6):
+        for key in order_by_yield:
+            jobs = [job for job in queues[key] if job[3] % step == 0]
+            if jobs:
+                queues[key] = [job for job in queues[key] if job[3] % step]
+                yield key, jobs
 
 
 def collect(c, pool):
+    cache_trim(c)
     sectors = directories()
     sector = sectors[0]
     start = time.monotonic()
@@ -261,8 +279,7 @@ def collect(c, pool):
             (sector,),
         )
     }
-    for key in sorted(queues, key=lambda k: -yields.get(k, 0)):
-        jobs = queues[key]
+    for key, jobs in schedule(queues, yields):
         while jobs and time.monotonic() - start < POLL and budget > 0:
             if shutil.disk_usage(ROOT).free < 120 * 2**30:
                 raise OSError("Disk reserve")
@@ -274,9 +291,17 @@ def collect(c, pool):
                     phase="Sampling",
                     cam=key[0],
                     ccd=key[1],
-                    pending=sum(map(len, queues.values())),
+                    pending=len(jobs) + sum(map(len, queues.values())),
                 ),
             )
+            if budget <= 32:
+                # Always leave room to probe the next delivery.
+                status(
+                    c,
+                    "TICA",
+                    dict(sector=sector, phase="Reserving bandwidth for new exposures"),
+                )
+                return
             batch(jobs[:3])
             del jobs[:3]
             if len(seen) % 30 < 3:

@@ -23,7 +23,7 @@ const vec = (a, b) =>
 const newView = (row) => ({
   a: row.ra,
   b: row.dec,
-  fov: row.source === "ztf" ? 0.61 : 15,
+  fov: row.fresh ? 2 : row.source === "ztf" ? 0.61 : 15,
 });
 const mint = "#68f6d5",
   gold = "#ffc477";
@@ -133,6 +133,8 @@ function draw(canvas, view, sky, sel, hit) {
     dot(ra, dec, 0.48 + (6.3 - mag) ** 1.6 * 0.13, "#dfefffdd");
   for (const [ra, dec, z] of sky.field?.stars || [])
     dot(ra, dec, clamp(Math.log10(z) * 1.04, 0.65, 3.3), "#deefffdd");
+  if (!sky.layer.active && sel.tile)
+    for (const [ra, dec] of sky.tile || []) dot(ra, dec, 1.4, "#77dfef");
   if (!sky.layer.active && fov < 2 && sel.source === "kepler") {
     for (const [ra, dec, g, k] of sky.nearby || []) {
       dot(ra, dec, clamp((20 - g) * 0.53, 0.68, 4), "#d6eaffea");
@@ -258,8 +260,11 @@ export default function Atlas({ initial, onRun, tick }) {
     Promise.all([
       get("/api/sky?id=" + sel.id, abort.signal),
       sel.pending ? null : get("/api/run?id=" + sel.id, abort.signal),
+      sel.tile ? get("/api/tile?id=" + sel.tile, abort.signal) : null,
     ])
-      .then(([data, r]) => {
+      .then(([data, r, tile]) => {
+        if (sel.fresh) data.points.unshift(sel);
+        if (tile) data.tile = tile.sky;
         setSky(data);
         setReport(r);
         setError(false);
@@ -456,7 +461,8 @@ export default function Atlas({ initial, onRun, tick }) {
         </div>
         <h2>{track?.name || sel.name}</h2>
         <div className="mono muted">
-          {sel.source === "ztf" ? sel.name : "Kepler"} · {sel.status}
+          {sel.fresh ? sel.source : sel.source === "ztf" ? sel.name : "Kepler"}{" "}
+          · {sel.status}
         </div>
         <div className="pair">
           <button
@@ -540,6 +546,17 @@ export default function Atlas({ initial, onRun, tick }) {
         )}
         {error ? (
           <p role="alert">Sky data unavailable. Retrying…</p>
+        ) : sel.fresh ? (
+          <>
+            <p>
+              {stamp(sel.observed)} UTC · Recorded sky position.{" "}
+              {sel.tile &&
+                "Cyan points show stellar positions in the sampled TESS strip."}
+            </p>
+            <a href="#fresh" className="wide">
+              Fresh sky <ArrowUpRight size={17} />
+            </a>
+          </>
         ) : sel.pending ? (
           <p>
             Catalogue position. Open the star profile for its processing

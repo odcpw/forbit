@@ -51,15 +51,24 @@ def recent(c):
            FROM strips s LEFT JOIN photometry p USING(digest) LEFT JOIN tile_ref ref USING(sector,cam,ccd)
            WHERE s.sector=(select max(sector) from strips) GROUP BY s.sector,s.cam,s.ccd ORDER BY measured desc"""):
         item = dict(r)
-        prev = c.execute(
+        runs = c.execute(
             """select digest,stamp,frames,doc from tile_runs where sector=? and cam=? and ccd=?
-        order by stamp desc limit 1""",
+        order by stamp desc limit 2""",
             tuple(r)[:3],
-        ).fetchone()
-        if prev:
+        ).fetchall()
+        if runs:
+            prev = runs[0]
             item["run"] = dict(
                 digest=prev[0], stamp=prev[1], frames=prev[2], **json.loads(prev[3])
             )
+            earlier = json.loads(runs[1][3])["leads"] if len(runs) > 1 else []
+            last = {l["index"]: l["period"] for l in earlier}
+            for lead in item["run"]["leads"]:
+                lead["previous"] = last.get(lead["index"])
+            if len(runs) > 1:
+                item["run"]["prior"] = dict(
+                    digest=runs[1][0], frames=runs[1][2], leads=len(earlier)
+                )
         tiles.append(item)
     return dict(stamp=utc(), feeds=feeds, tiles=tiles, alerts=alerts)
 

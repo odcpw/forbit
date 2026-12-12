@@ -19,10 +19,18 @@ import "./style.css";
 import Planet from "./Planet";
 import Atlas from "./Atlas";
 import Stars from "./Stars";
+import Fresh from "./Fresh";
 import { fmt, stamp, get, Stamp } from "./shared";
 
-const pages = ["Observatory", "Sky map", "Search log", "Follow-up", "Stars"];
-const names = ["home", "map", "log", "follow", "stars"];
+const pages = [
+  "Observatory",
+  "Sky map",
+  "Search log",
+  "Follow-up",
+  "Stars",
+  "Fresh sky",
+];
+const names = ["home", "map", "log", "follow", "stars", "fresh"];
 const pretty = (s) => (s === "kepler" ? "Kepler" : "ZTF");
 function Clock({ utc }) {
   const [now, setNow] = useState(Date.now());
@@ -747,7 +755,10 @@ function App() {
               href={"#" + names[i]}
               aria-current={page === i ? "page" : undefined}
             >
-              {x}
+              <span className="longName">{x}</span>
+              <span className="shortName">
+                {["Home", "Map", "Log", "Review", "Stars", "Fresh sky"][i]}
+              </span>
               {i === 4 && data.notice > seen && (
                 <i className="unread" title="New archive updates" />
               )}
@@ -803,6 +814,8 @@ function App() {
             <SearchLog home {...props} />
           </main>
         </>
+      ) : page === 5 ? (
+        <Fresh tick={tick} map={map} />
       ) : page === 4 ? (
         <Stars
           tick={tick}
@@ -866,6 +879,9 @@ function App() {
                     <b>
                       {
                         {
+                          alerts: "Live alerts",
+                          tiles: "TESS photometry",
+                          tica: "TESS images",
                           watch: "Discovery Watch",
                           survey: "Coverage index",
                           buffer: "Download reserve",

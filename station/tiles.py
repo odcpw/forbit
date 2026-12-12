@@ -13,7 +13,7 @@ from astropy.timeseries import BoxLeastSquares
 from astropy.wcs import WCS
 from common import DATA, HERE, ROOT, connect, fb, sha, utc, write_json
 from scipy.ndimage import median_filter
-from tica import CACHE, decode, peaks, setup, status
+from tica import CACHE, SIZE, decode, peaks, request, setup, status
 
 REPORTS = DATA / "tiles"
 
@@ -25,8 +25,7 @@ def init(c):
     CREATE TABLE IF NOT EXISTS tile_ref(
       sector INTEGER,cam INTEGER,ccd INTEGER,digest TEXT,sky TEXT,
       PRIMARY KEY(sector,cam,ccd));
-    CREATE TABLE IF NOT EXISTS photometry(
-      digest TEXT PRIMARY KEY, tjd REAL, flux BLOB);
+
     """)
 
 
@@ -34,13 +33,12 @@ def measure(c, row):
     key = tuple(row)[:3]
     digest = row["digest"]
     path = CACHE / digest
-    if not path.exists():
-        return
-    raw = path.read_bytes()
+    # A lost range may be fetched again only if its recorded hash agrees.
+    raw = path.read_bytes() if path.exists() else request(row["url"], SIZE)[0]
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("Damaged TICA strip")
     h, image = decode(raw, *key[1:], row["cadence"])
-    w = WCS(h)
+    w = WCS(h, fix=False)
     ref = c.execute(
         "select sky from tile_ref where sector=? and cam=? and ccd=?", key
     ).fetchone()
@@ -82,8 +80,11 @@ def normalized(f):
     f = np.where((f > 0) & np.isfinite(f), f, np.nan)
     # Divide out camera-wide variations using the ensemble before detrending.
     with np.errstate(invalid="ignore", divide="ignore"):
-        f = f / np.nanmedian(f, axis=0)
-        return f / np.nanmedian(f, axis=1)[:, None, :]
+        mask = np.isfinite(f).any(axis=(0, 2))
+        f[:, mask] /= np.nanmedian(f[:, mask], axis=0)
+        usable = np.isfinite(f).any(axis=(1, 2))
+        f[usable] /= np.nanmedian(f[usable], axis=1)[:, None, :]
+        return f
 
 
 def vet(t, y, noise, periods):
@@ -206,6 +207,13 @@ def analyze(c, key, rows):
         source=sources(),
         seconds=round(time.monotonic() - start, 3),
     )
+    versions = DATA / "versions" / fb.identity(doc["source"])
+    versions.mkdir(exist_ok=True, parents=True)
+    for name, value in doc["source"].items():
+        if not (versions / name).exists():
+            shutil.copyfile(HERE / name, versions / name)
+        if sha(versions / name) != value:
+            raise ValueError("TICA source changed")
     digest = fb.identity(doc)
     write_json(REPORTS / (digest + ".json"), doc)
     summary = dict(
@@ -248,9 +256,14 @@ def verify(c, digest):
     if (
         digest != fb.identity(doc)
         or doc["versions"] != fb.versions()
-        or doc["source"] != sources()
+        or any(
+            sha(DATA / "versions" / fb.identity(doc["source"]) / name) != value
+            for name, value in doc["source"].items()
+        )
     ):
         raise ValueError("TICA report, software or dependencies changed")
+    if doc["source"] != sources():
+        print("Comparing archived measurements with current code")
     t, a, checksum = inputs(c, [r["digest"] for r in doc["inputs"]])
     if checksum != doc["flux_sha256"] or search(t, a, doc["sky"]) != doc["result"]:
         raise ValueError("Photometry or screen changed")
@@ -260,8 +273,7 @@ def verify(c, digest):
 def process(c):
     rows = c.execute(
         """select s.* from strips s left join photometry p using(digest)
-        where targets>0 and p.digest is null and fetched>? order by fetched limit 256""",
-        (utc(time.time() - 86400),),
+        where targets>0 and p.digest is null order by fetched limit 256""",
     ).fetchall()
     for row in rows:
         measure(c, row)
@@ -288,7 +300,6 @@ def process(c):
         ).fetchall()
         analyze(c, key, rows)
         break
-    return len(rows)
 
 
 def main():

@@ -368,6 +368,17 @@ def process(c, k, force=False):
     added = set(sectors) - set(past["available"] if past else [])
     high = bool(row["urgent"] >= 10 or force)
     # Recrawl inexpensive metadata for the wider list. Analyze changed sectors and focused targets.
+    latest = (
+        c.execute("select max(sector) from strips").fetchone()[0]
+        if c.execute(
+            "select 1 from sqlite_master where type='table' and name='strips'"
+        ).fetchone()
+        else None
+    )
+    # A sector can grow in place during successive downlinks. The list of
+    # sector numbers alone cannot tell us whether the cutout is complete.
+    growing = {n for n in sectors if latest and latest - 1 <= n <= latest}
+    interval = (6 if growing else 24) * 3600 if high else 30 * 86400
     deep = high or (past and added)
     oldcuts = [a["sector"] for a in past["result"]["sectors"]] if past else []
     info = (
@@ -378,13 +389,14 @@ def process(c, k, force=False):
     if (
         past
         and not added
+        and not (high and growing)
         and (not high or (set(sectors) <= set(oldcuts) and info == past["info"]))
         and not force
     ):
         with c:
             c.execute(
                 "update watchlist set last=?,next=?,attempts=0,error=null where kic=?",
-                (utc(), time.time() + (7 if high else 30) * 86400, k),
+                (utc(), time.time() + interval, k),
             )
         return
     inputs = {"manifest": item}
@@ -398,7 +410,7 @@ def process(c, k, force=False):
             if shutil.disk_usage(ROOT).free < 120 * 2**30:
                 raise OSError("Disk reserve")
             url = BASE + f"astrocut?{coords}&x=9&y=9&units=px&sector={n}"
-            inputs[f"cut{n:04d}"] = get(url, "zip")
+            inputs[f"cut{n:04d}"] = get(url, "zip", refresh=n in growing)
     result = evaluate(info, fb.files(inputs))
     doc = dict(
         created=utc(),
@@ -436,7 +448,7 @@ def process(c, k, force=False):
         )
         c.execute(
             "update watchlist set last=?,next=?,attempts=0,error=null where kic=?",
-            (utc(), time.time() + (7 if high else 30) * 86400, k),
+            (utc(), time.time() + interval, k),
         )
         if result.get("tess_dips"):
             notify(
@@ -529,6 +541,9 @@ def main():
             time.sleep(5)
 
     threading.Thread(target=beat, daemon=True).start()
+    with c:
+        c.execute("""update watchlist set next=min(next,unixepoch(last)+86400)
+          where urgent>=10 and last is not null and attempts=0""")
     # Cheap sector inventory continues while the deep worker is busy downloading pixels.
     threading.Thread(target=inventory, daemon=True).start()
     last = 0
