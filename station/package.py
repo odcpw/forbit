@@ -66,62 +66,87 @@ def package(key):
     if not src.exists():
         fb.replay(path, True)
     out = src.with_name(path.stem[:12] + "-review.zip")
-    tmp = out.with_suffix(".partial")
-    shutil.copyfile(src, tmp)
-    with zipfile.ZipFile(
-        tmp, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=2
-    ) as z:
-        if "runs/" + path.name not in z.namelist():
-            raise ValueError("Wrong export")
-        z.writestr("REVIEW.md", GUIDE)
-        z.writestr("review.py", REPLAY)
-        for name in ("follow.py", "common.py"):
-            z.write(HERE / name, "station/" + name)
-        c = connect()
-        for row in c.execute("SELECT digest FROM checks WHERE id=?", (path.stem,)):
-            file = DATA / (row[0] + ".json")
-            rec = fb.read(file)
-            z.write(file, "checks/" + file.name)
-            for raw in fb.files(
-                {k: v for k, v in rec["inputs"].items() if k != "gpu"}
-            ).values():
-                if "raw/" + raw.name not in z.namelist():
-                    z.write(raw, "raw/" + raw.name)
-            directory = DATA / "versions" / fb.identity(rec["source"])
-            for name, digest in rec["source"].items():
-                file = directory / name
-                if sha(file) != digest:
-                    raise ValueError("Archived source mismatch")
-                if str(file.relative_to(DATA)) not in z.namelist():
-                    z.write(file, str(file.relative_to(DATA)))
-        if "kic" in doc["params"]:
-            visit = c.execute(
-                "SELECT digest FROM visits WHERE kic=?", (str(doc["params"]["kic"]),)
-            ).fetchone()
-            if visit:
-                file = DATA / "watch" / (visit[0] + ".json")
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(
+        dir=out.parent, prefix=".review-", suffix=".zip", delete=False
+    ) as tf:
+        tmp = Path(tf.name)
+    try:
+        shutil.copyfile(src, tmp)
+        with zipfile.ZipFile(
+            tmp, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=2
+        ) as z:
+            names = set(z.namelist())
+            if "runs/" + path.name not in names:
+                raise ValueError("Wrong export")
+            z.writestr("REVIEW.md", GUIDE)
+            z.writestr("review.py", REPLAY)
+            for name in ("follow.py", "common.py"):
+                arc = "station/" + name
+                if arc not in names:
+                    z.write(HERE / name, arc)
+                    names.add(arc)
+            c = connect()
+            for row in c.execute("SELECT digest FROM checks WHERE id=?", (path.stem,)):
+                file = DATA / (row[0] + ".json")
                 rec = fb.read(file)
-                if rec["info"].get("run") == path.stem:
-                    z.write(file, "watch/" + file.name)
-                    for name in ("programs.py", "monitor.py", "science.py"):
-                        z.write(HERE / name, "station/" + name)
-                    for raw in fb.files(rec["inputs"]).values():
-                        if "raw/" + raw.name not in z.namelist():
-                            z.write(raw, "raw/" + raw.name)
-                    directory = DATA / "versions" / fb.identity(rec["source"])
-                    for name, digest in rec["source"].items():
-                        srcfile = directory / name
-                        if sha(srcfile) != digest:
-                            raise ValueError("Visit source mismatch")
-                        z.write(srcfile, str(srcfile.relative_to(DATA)))
-        if "screen" in doc["params"]:
-            val = c.execute(
-                "SELECT doc FROM screens WHERE id=?", (doc["params"]["screen"],)
-            ).fetchone()[0]
-            if fb.identity(json.loads(val)) != doc["params"]["screen"]:
-                raise ValueError("Changed screen")
-            z.writestr("first-pass.json", val)
-    tmp.replace(out)
+                z.write(file, "checks/" + file.name)
+                for raw in fb.files(
+                    {k: v for k, v in rec["inputs"].items() if k != "gpu"}
+                ).values():
+                    arc = "raw/" + raw.name
+                    if arc not in names:
+                        z.write(raw, arc)
+                        names.add(arc)
+                directory = DATA / "versions" / fb.identity(rec["source"])
+                for name, digest in rec["source"].items():
+                    file = directory / name
+                    if sha(file) != digest:
+                        raise ValueError("Archived source mismatch")
+                    arc = str(file.relative_to(DATA))
+                    if arc not in names:
+                        z.write(file, arc)
+                        names.add(arc)
+            if "kic" in doc["params"]:
+                visit = c.execute(
+                    "SELECT digest FROM visits WHERE kic=?",
+                    (str(doc["params"]["kic"]),),
+                ).fetchone()
+                if visit:
+                    file = DATA / "watch" / (visit[0] + ".json")
+                    rec = fb.read(file)
+                    if rec["info"].get("run") == path.stem:
+                        z.write(file, "watch/" + file.name)
+                        for name in ("programs.py", "monitor.py", "science.py"):
+                            arc = "station/" + name
+                            if arc not in names:
+                                z.write(HERE / name, arc)
+                                names.add(arc)
+                        for raw in fb.files(rec["inputs"]).values():
+                            arc = "raw/" + raw.name
+                            if arc not in names:
+                                z.write(raw, arc)
+                                names.add(arc)
+                        directory = DATA / "versions" / fb.identity(rec["source"])
+                        for name, digest in rec["source"].items():
+                            srcfile = directory / name
+                            if sha(srcfile) != digest:
+                                raise ValueError("Visit source mismatch")
+                            arc = str(srcfile.relative_to(DATA))
+                            if arc not in names:
+                                z.write(srcfile, arc)
+                                names.add(arc)
+            if "screen" in doc["params"]:
+                val = c.execute(
+                    "SELECT doc FROM screens WHERE id=?", (doc["params"]["screen"],)
+                ).fetchone()[0]
+                if fb.identity(json.loads(val)) != doc["params"]["screen"]:
+                    raise ValueError("Changed screen")
+                z.writestr("first-pass.json", val)
+        tmp.replace(out)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(out, sha(out))
 
 

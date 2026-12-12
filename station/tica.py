@@ -178,7 +178,21 @@ def order(files):
 
 
 def cache_trim(c):
+    now = time.time()
+    for p in list(CACHE.iterdir()):
+        if p.name.endswith(".part"):
+            try:
+                if now - p.stat().st_mtime > 3600:
+                    p.unlink(missing_ok=True)
+            except OSError:
+                pass
     files = {p.name: p for p in CACHE.iterdir() if len(p.name) == 64}
+    if len(files) * SIZE <= LIMIT:
+        return
+    known = {r[0] for r in c.execute("SELECT digest FROM strips")}
+    for digest in list(files):
+        if digest not in known:
+            files.pop(digest).unlink(missing_ok=True)
     if len(files) * SIZE <= LIMIT:
         return
     # Never evict a sample before the photometry worker consumes it.

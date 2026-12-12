@@ -508,7 +508,7 @@ def orbits(c, key):
         import hashlib
 
         digest = hashlib.sha256(raw).hexdigest()
-        (RAW / digest).write_bytes(raw)
+        atomic_write(RAW / digest, raw)
         inputs["reference"] = dict(sha256=digest, url=MPC, query=payload)
         links.append(dict(track=0, other="MPC 85008", index=0))
     result = orbit_analysis(doc, links, fb.files(inputs))

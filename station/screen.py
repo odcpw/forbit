@@ -349,14 +349,7 @@ def snapshot():
             "reserve.py",
         )
     ] + fb.SOURCES
-    source = {p.name: sha(p) for p in files}
-    dest = DATA / "versions" / fb.identity(source)
-    dest.mkdir(parents=True, exist_ok=True)
-    for path in files:
-        if not (dest / path.name).exists():
-            (dest / path.name).write_bytes(path.read_bytes())
-        if sha(dest / path.name) != source[path.name]:
-            raise ValueError("Changed source")
+    source = archive_sources(files)
     return dict(
         source=source,
         versions=fb.versions(),
@@ -385,15 +378,19 @@ def finish(c, k, raw, elapsed, version, pending):
         profile["extended"] = r["extended"]
     if approved or profile.get("flag") or profile.get("extended"):
         p = CACHE / (id + ".fits")
-        p.write_bytes(raw[: r["bytes"]])
+        atomic_write(p, raw[: r["bytes"]])
     with c:
+        prev_screen = c.execute("SELECT id FROM screens WHERE kic=?", (k,)).fetchone()
         programs.profile(c, k, profile, id, doc["created"], group)
         c.execute(
             "insert or replace into program_runs values(?,?,?,?,?)",
             (k, group, doc["created"], r.get("seconds", 0), id),
         )
         c.execute(
-            "INSERT OR IGNORE INTO screens VALUES(?,?,?,?,?,?,?,?,?)",
+            """INSERT INTO screens VALUES(?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(kic) DO UPDATE SET id=excluded.id, stamp=excluded.stamp,
+            trials=excluded.trials, seconds=excluded.seconds, fetch=excluded.fetch,
+            promoted=excluded.promoted, audit=excluded.audit, doc=excluded.doc""",
             (
                 id,
                 k,
@@ -406,6 +403,8 @@ def finish(c, k, raw, elapsed, version, pending):
                 json.dumps(doc, allow_nan=False),
             ),
         )
+        if prev_screen and prev_screen[0] != id:
+            c.execute("DELETE FROM records WHERE id=?", (prev_screen[0],))
         c.execute(
             "INSERT OR IGNORE INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
             (
@@ -458,7 +457,10 @@ def main():
 
     def beat():
         while True:
-            write_json(DATA / "kepler.json", dict(state, utc=utc()))
+            try:
+                write_json(DATA / "kepler.json", dict(state, utc=utc()))
+            except OSError:
+                pass
             time.sleep(3)
 
     threading.Thread(target=beat, daemon=True).start()

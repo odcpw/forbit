@@ -117,7 +117,10 @@ def _fold(train, p, fixed=False):
         seconds = time.perf_counter() - start
     finally:
         for buf in buffers:
-            ok(cu.cuMemFree_v2(buf))
+            try:
+                cu.cuMemFree_v2(buf)
+            except Exception:
+                pass
     if not np.isfinite(scores).all() or scores.max() <= 0:
         raise ArithmeticError("Invalid CUDA spectrum")
     if fixed:

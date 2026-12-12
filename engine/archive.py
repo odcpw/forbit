@@ -1,11 +1,14 @@
 """Content-addressed local telescope archive. Live downloads only happen here."""
 
+import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 import time
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -13,10 +16,9 @@ from urllib.request import Request, urlopen
 from astropy.io import fits
 
 ROOT = Path(
-    os.environ.get(
-        "FORBIT_HOME",
-        Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "forbit",
-    )
+    os.environ.get("FORBIT_HOME")
+    or Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local/share"))
+    / "forbit"
 ).resolve()
 RAW, URLS, RUNS = [ROOT / d for d in ("raw", "urls", "runs")]
 for d in RAW, URLS, RUNS:
@@ -53,8 +55,18 @@ def utc(stamp=None):
 def write_json(path, value):
     data = json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n"
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w") as f:
-        f.write(data)
-    os.replace(f.name, path)
+        tmp = f.name
+        try:
+            f.write(data)
+        except Exception:
+            os.unlink(tmp)
+            raise
+    try:
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
 
 
 def pointer(url):
@@ -81,6 +93,24 @@ def validate(path, kind):
                 or not f.readline()
             ):
                 raise ValueError("empty or invalid catalogue")
+    elif kind == "zip":
+        with zipfile.ZipFile(path) as z:
+            if not z.namelist():
+                raise ValueError("empty zip archive")
+    elif kind in ("table", "text"):
+        head = path.read_bytes()[:200].lstrip().lower()
+        if not head or head.startswith((b"<!doctype", b"<html")):
+            raise ValueError(f"invalid {kind} response")
+    elif kind == "kepler_tpf":
+        head = path.read_bytes()[:8]
+        if len(head) < 6:
+            raise ValueError("empty TPF file")
+        if head[:2] == b"\x1f\x8b":
+            with gzip.open(path, "rb") as gz:
+                if not gz.read(6).startswith(b"SIMPLE"):
+                    raise ValueError("invalid gzipped TPF")
+        elif not head.startswith(b"SIMPLE"):
+            raise ValueError("invalid TPF")
 
 
 def ingest(path, url, kind):
@@ -103,8 +133,11 @@ def get(url, kind="fits", refresh=False):
     record = pointer(url)
     if record.is_file() and not refresh:
         item = json.loads(record.read_text())
-        path = RAW / item["sha256"]
-        if item["url"] != url or not path.is_file() or sha(path) != item["sha256"]:
+        digest = item.get("sha256", "")
+        if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+            raise ValueError(f"Invalid cached digest for {url}. Retry with --refresh.")
+        path = RAW / digest
+        if item["url"] != url or not path.is_file() or sha(path) != digest:
             raise ValueError(
                 f"Cache failed SHA-256 check for {url}. Retry with --refresh."
             )

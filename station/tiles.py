@@ -11,7 +11,7 @@ import zlib
 import numpy as np
 from astropy.timeseries import BoxLeastSquares
 from astropy.wcs import WCS
-from common import DATA, HERE, ROOT, connect, fb, sha, utc, write_json
+from common import DATA, HERE, ROOT, archive_sources, connect, fb, sha, utc, write_json
 from scipy.ndimage import median_filter
 from tica import CACHE, SIZE, decode, peaks, request, setup, status
 
@@ -207,13 +207,7 @@ def analyze(c, key, rows):
         source=sources(),
         seconds=round(time.monotonic() - start, 3),
     )
-    versions = DATA / "versions" / fb.identity(doc["source"])
-    versions.mkdir(exist_ok=True, parents=True)
-    for name, value in doc["source"].items():
-        if not (versions / name).exists():
-            shutil.copyfile(HERE / name, versions / name)
-        if sha(versions / name) != value:
-            raise ValueError("TICA source changed")
+    archive_sources([HERE / name for name in doc["source"]])
     digest = fb.identity(doc)
     write_json(REPORTS / (digest + ".json"), doc)
     summary = dict(
@@ -270,17 +264,32 @@ def verify(c, digest):
     print("Verified saved TICA photometry and GPU/CPU search", digest)
 
 
+_strip_retry = {}
+_group_retry = {}
+
+
 def process(c):
+    now = time.time()
     rows = c.execute(
         """select s.* from strips s left join photometry p using(digest)
         where targets>0 and p.digest is null order by fetched limit 256""",
     ).fetchall()
     for row in rows:
-        measure(c, row)
+        digest = row["digest"]
+        if _strip_retry.get(digest, 0) > now:
+            continue
+        try:
+            measure(c, row)
+            _strip_retry.pop(digest, None)
+        except Exception:
+            traceback.print_exc()
+            _strip_retry[digest] = time.time() + 3600
     for group in c.execute("""select sector,cam,ccd,count(*) as n,max(observed) as latest,max(fetched) as changed
             from strips join photometry using(digest) where sector=(select max(sector) from strips)
             group by sector,cam,ccd having n>=56 and max(tjd)-min(tjd)>3 order by latest desc,n desc""").fetchall():
         key = tuple(group)[:3]
+        if _group_retry.get(key, 0) > now:
+            continue
         prev = c.execute(
             "select frames,observed from tile_runs where sector=? and cam=? and ccd=? order by stamp desc limit 1",
             key,
@@ -298,8 +307,13 @@ def process(c):
             where sector=? and cam=? and ccd=? order by tjd""",
             key,
         ).fetchall()
-        analyze(c, key, rows)
-        break
+        try:
+            analyze(c, key, rows)
+            _group_retry.pop(key, None)
+            break
+        except Exception:
+            traceback.print_exc()
+            _group_retry[key] = time.time() + 1800
 
 
 def main():

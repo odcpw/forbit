@@ -243,15 +243,7 @@ def evaluate(info, paths):
 def source():
     names = ["science.py", "monitor.py", "evidence.py"]
     files = [HERE / n for n in names] + fb.SOURCES
-    versions = {p.name: sha(p) for p in files}
-    dest = DATA / "versions" / fb.identity(versions)
-    dest.mkdir(exist_ok=True, parents=True)
-    for p in files:
-        if not (dest / p.name).exists():
-            shutil.copyfile(p, dest / p.name)
-        if sha(dest / p.name) != versions[p.name]:
-            raise ValueError("Source changed")
-    return versions
+    return archive_sources(files)
 
 
 def verify(digest):
@@ -425,15 +417,19 @@ def process(c, k, force=False):
     write_json(REPORTS / (digest + ".json"), doc)
     target = next((r for r in result["tests"] if r["method"] == "target"), {})
     with c:
-        # A user may have focused this star while the inventory query was in flight.
-        if (
-            not high
-            and c.execute("select urgent from watchlist where kic=?", (k,)).fetchone()[
-                0
-            ]
-            != initial_priority
-        ):
-            return
+        # Acquire write lock first so a concurrent focus() cannot be buried.
+        if not high:
+            changed = c.execute(
+                "update watchlist set last=?,next=?,attempts=0,error=null where kic=? and urgent=?",
+                (utc(), time.time() + interval, k, initial_priority),
+            ).rowcount
+            if not changed:
+                return
+        else:
+            c.execute(
+                "update watchlist set last=?,next=?,attempts=0,error=null where kic=?",
+                (utc(), time.time() + interval, k),
+            )
         c.execute(
             "insert or replace into visits values(?,?,?,?,?,?,?)",
             (
@@ -445,10 +441,6 @@ def process(c, k, force=False):
                 target.get("snr"),
                 json.dumps(result.get("fit")),
             ),
-        )
-        c.execute(
-            "update watchlist set last=?,next=?,attempts=0,error=null where kic=?",
-            (utc(), time.time() + interval, k),
         )
         if result.get("tess_dips"):
             notify(
@@ -537,7 +529,10 @@ def main():
 
     def beat():
         while True:
-            write_json(DATA / "watch.json", dict(state, utc=utc()))
+            try:
+                write_json(DATA / "watch.json", dict(state, utc=utc()))
+            except OSError:
+                pass
             time.sleep(5)
 
     threading.Thread(target=beat, daemon=True).start()

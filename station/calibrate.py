@@ -5,7 +5,7 @@ from importlib.metadata import version
 import numpy as np
 import batman
 from astropy.io import fits
-from common import DATA, HERE, ROOT, connect, fb, utc, sha, get, write_json
+from common import DATA, HERE, ROOT, atomic_write, connect, fb, utc, sha, get, write_json
 import screen, reserve, transit
 from archive import KOI, TCE
 
@@ -238,13 +238,14 @@ def main(c):
     dest = DATA / "versions" / fb.identity(meta)
     dest.mkdir(parents=True, exist_ok=True)
     if not (dest / "calibrate.py").exists():
-        shutil.copyfile(HERE / "calibrate.py", dest / "calibrate.py")
+        atomic_write(dest / "calibrate.py", (HERE / "calibrate.py").read_bytes())
     write_json(dest / "manifest.json", meta)
     from concurrent.futures import ThreadPoolExecutor, Future, wait, FIRST_COMPLETED
 
     pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="control")
-    pending = set()
+    pending = {}
     done = {r[0] for r in c.execute("select kic from trials")}
+    failed_until = {}
     while True:
         # Only the main thread holds a CUDA context or writes SQLite. A bounded
         # set of slower independent CPU searches can run while it screens.
@@ -252,13 +253,21 @@ def main(c):
             wait(pending, return_when=FIRST_COMPLETED)
         for task in tuple(pending):
             if task.done():
-                pending.remove(task)
+                tk = pending.pop(task)
                 try:
                     publish(c, task.result(), meta)
+                    done.add(tk)
+                    failed_until.pop(tk, None)
                 except Exception:
                     traceback.print_exc()
+                    failed_until[tk] = time.time() + 1800
+        now = time.time()
+        busy = done | set(pending.values())
         items = reserve.inventory()
-        item = next((i for i in items if i.kic not in done), None)
+        item = next(
+            (i for i in items if i.kic not in busy and failed_until.get(i.kic, 0) <= now),
+            None,
+        )
         if not item or shutil.disk_usage(ROOT).free < 120 * 2**30:
             time.sleep(15)
             continue
@@ -284,14 +293,14 @@ def main(c):
         try:
             result = run(raw, star, seed, kind, pool)
             if isinstance(result, Future):
-                pending.add(result)
+                pending[result] = k
             else:
                 publish(c, result, meta)
-            done.add(k)
+                done.add(k)
         except Exception:
             traceback.print_exc()
             time.sleep(20)
-            done.add(k)
+            failed_until[k] = time.time() + 1800
         # Cede the CUDA lock between sweeps, cap wall duty and yield on storage pressure.
         time.sleep(max(0.25, 0.45 * (time.monotonic() - start)))
 

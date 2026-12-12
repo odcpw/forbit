@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from astropy.time import Time
 from astropy.io import fits
 import numpy as np
-from common import DATA, HERE, RAW, fb, sha, connect, get, utc, write_json
+from common import DATA, HERE, RAW, archive_sources, fb, sha, connect, get, utc, write_json
 import transit, science, observatory
 
 
@@ -81,16 +81,7 @@ def register(c, info, curve):
         versions=fb.versions(),
         policy="Post-registration exposures only. Target PSF. At least two events, expected S/N >=5 for misses. Approximate geocentric UTC, no visibility cut.",
     )
-    from shutil import copyfile
-
-    directory = DATA / "versions" / fb.identity(doc["source"])
-    directory.mkdir(parents=True, exist_ok=True)
-    for filename, digest in doc["source"].items():
-        saved = directory / filename
-        if not saved.exists():
-            copyfile(HERE / filename, saved)
-        if sha(saved) != digest:
-            raise ValueError("Plan source mismatch")
+    archive_sources([HERE / filename for filename in doc["source"]])
     digest = fb.identity(doc)
     write_json(DATA / (digest + ".json"), doc)
     with c:
@@ -412,23 +403,38 @@ def ingest(c, plan_id, path, instrument):
 
 
 def main(c):
+    import fcntl
+
+    lock = (DATA / "evidence.lock").open("a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    tic_retry = {}
     while True:
         for fn in (stats, archive):
             try:
                 fn(c)
             except Exception:
                 traceback.print_exc()
+        now = time.time()
+        ran = 0
         for (
             k,
             a,
             b,
         ) in c.execute("""select distinct e.kic,s.ra,s.dec from statistics e join stars s using(kic)
-    where e.kic not in (select kic from enrich) limit 5""").fetchall():
+    where e.kic not in (select kic from enrich) limit 40""").fetchall():
+            if tic_retry.get(k, (0, 0))[0] > now:
+                continue
             try:
                 tic(c, k, a, b)
+                tic_retry.pop(k, None)
             except Exception:
                 traceback.print_exc()
+                attempts = tic_retry.get(k, (0, 0))[1] + 1
+                tic_retry[k] = (time.time() + min(86400, 600 * 2 ** min(attempts, 7)), attempts)
+            ran += 1
             time.sleep(3)
+            if ran >= 5:
+                break
         time.sleep(180)
 
 

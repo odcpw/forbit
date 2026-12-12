@@ -1,19 +1,132 @@
 """The queue persists compact first-pass records. Full evidence stays content-addressed."""
 
+import gzip
 import json
+import os
+import re
+import shutil
 import sqlite3
 import sys
+import tempfile
 import time
+import zipfile
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "engine"))
+import archive as _archive
 import forbit as fb
-from archive import RAW, ROOT, RUNS, get, sha, utc, write_json
+from archive import RAW, ROOT, RUNS, sha, utc, write_json
 
 DATA = ROOT / "station"
 DATA.mkdir(exist_ok=True)
 DB = DATA / "index.db"
+
+
+def atomic_write(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        tmp = f.name
+        try:
+            f.write(data)
+        except Exception:
+            os.unlink(tmp)
+            raise
+    try:
+        os.replace(tmp, path)
+    except Exception:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def archive_sources(files):
+    sources = {p.name: sha(p) for p in files}
+    dest = DATA / "versions" / fb.identity(sources)
+    dest.mkdir(parents=True, exist_ok=True)
+    for path in files:
+        target = dest / path.name
+        if not target.exists():
+            atomic_write(target, path.read_bytes())
+        if sha(target) != sources[path.name]:
+            raise ValueError("changed source " + path.name)
+    return sources
+
+
+def _validate_extra(path, kind):
+    if kind == "zip":
+        with zipfile.ZipFile(path) as z:
+            if not z.namelist():
+                raise ValueError("empty zip archive")
+    elif kind in ("table", "text"):
+        head = path.read_bytes()[:200].lstrip().lower()
+        if not head or head.startswith((b"<!doctype", b"<html")):
+            raise ValueError(f"invalid {kind} response")
+    elif kind == "kepler_tpf":
+        head = path.read_bytes()[:8]
+        if len(head) < 6:
+            raise ValueError("empty TPF file")
+        if head[:2] == b"\x1f\x8b":
+            with gzip.open(path, "rb") as gz:
+                if not gz.read(6).startswith(b"SIMPLE"):
+                    raise ValueError("invalid gzipped TPF")
+        elif not head.startswith(b"SIMPLE"):
+            raise ValueError("invalid TPF")
+
+
+def get(url, kind="fits", refresh=False):
+    if kind in ("fits", "json", "csv"):
+        return _archive.get(url, kind, refresh=refresh)
+    record = _archive.pointer(url)
+    if record.is_file() and not refresh:
+        try:
+            item = json.loads(record.read_text())
+            digest = item.get("sha256", "")
+            path = RAW / digest
+            if (
+                isinstance(digest, str)
+                and re.fullmatch(r"[a-f0-9]{64}", digest)
+                and item.get("url") == url
+                and path.is_file()
+                and sha(path) == digest
+            ):
+                _validate_extra(path, kind)
+                return item
+        except (OSError, ValueError, zipfile.BadZipFile):
+            pass
+    for attempt in range(3):
+        if shutil.disk_usage(ROOT).free < 2 * 1024**3:
+            raise OSError("Less than 2 GiB free. Download paused.")
+        with tempfile.NamedTemporaryFile(dir=RAW, delete=False) as temp:
+            path = Path(temp.name)
+        try:
+            with (
+                urlopen(
+                    Request(
+                        url,
+                        headers={"User-Agent": "fOrbit/0.1 (local astronomy research)"},
+                    ),
+                    timeout=180,
+                ) as reply,
+                path.open("wb") as f,
+            ):
+                while chunk := reply.read(256 * 1024):
+                    if f.tell() + len(chunk) > 128 * 1024**2:
+                        raise ValueError("Object over 128 MiB")
+                    f.write(chunk)
+                size = reply.headers.get("Content-Length")
+                if size and f.tell() != int(size):
+                    raise OSError("Incomplete download")
+            _validate_extra(path, kind)
+            return _archive.ingest(path, url, kind)
+        except (OSError, ValueError, zipfile.BadZipFile):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+        finally:
+            path.unlink(missing_ok=True)
 
 
 def connect():
@@ -154,14 +267,7 @@ def store(c, id, kind, summary, inputs=None):
     files = [HERE / "common.py", HERE / ("gpu.py" if kind == "gpu" else "follow.py")]
     if kind == "gpu":
         files.append(HERE / "fold.cu")
-    sources = {p.name: sha(p) for p in files}
-    dest = DATA / "versions" / fb.identity(sources)
-    dest.mkdir(parents=True, exist_ok=True)
-    for path in files:
-        if not (dest / path.name).exists():
-            (dest / path.name).write_bytes(path.read_bytes())
-        if sha(dest / path.name) != sources[path.name]:
-            raise ValueError("changed source")
+    sources = archive_sources(files)
     record = dict(
         run=id,
         kind=kind,

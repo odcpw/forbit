@@ -250,12 +250,14 @@ def build(c, refresh):
             0
         ] < 0.99 * len(stars):
             raise ValueError("source identity mismatch")
-        from shutil import copyfile
+        from common import atomic_write, fb
 
         path = Path(__file__)
         source_dir = DATA / "versions" / sha(path)
         source_dir.mkdir(exist_ok=True, parents=True)
-        copyfile(path, source_dir / "survey.py")
+        target = source_dir / "survey.py"
+        if not target.exists():
+            atomic_write(target, path.read_bytes())
         meta = dict(
             inputs=files,
             reports=refs,
@@ -267,7 +269,6 @@ def build(c, refresh):
             stamp=utc(),
             hours=[float(x.replace("p", ".")) for x in HOURS],
         )
-        from common import fb
 
         version = fb.identity(meta)
         write_json(DATA / (version + ".json"), meta)
@@ -282,10 +283,14 @@ def build(c, refresh):
 
 
 if __name__ == "__main__":
+    import fcntl
+
     c = connect()
     init(c)
     if "init" in sys.argv:
         sys.exit()
+    lock = (DATA / "survey.lock").open("a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     if "once" in sys.argv:
         build(c, False)
         sys.exit()

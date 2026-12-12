@@ -153,9 +153,12 @@ def run(c, lane, key, p):
         if p["date"] not in nights:
             return
         inputs = {"metadata": meta}
-        for i, url in enumerate(motion.images(data, p)):
+        imgs = motion.images(data, p)
+        if not imgs:
+            raise ValueError("No ZTF exposures")
+        for i, url in enumerate(imgs):
             inputs[f"image{i}"] = get(url)
-        h = fits.getheader(RAW / inputs[f"image{(i) // 2}"]["sha256"])
+        h = fits.getheader(RAW / inputs[f"image{(len(imgs) - 1) // 2}"]["sha256"])
         inputs["jpl"] = get(motion.jpl(p, motion.midtime(h)), "json")
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
@@ -173,7 +176,10 @@ def worker(lane):
 
     def beat():
         while True:
-            write_json(DATA / (lane + ".json"), dict(state, utc=utc()))
+            try:
+                write_json(DATA / (lane + ".json"), dict(state, utc=utc()))
+            except OSError:
+                pass
             time.sleep(5)
 
     threading.Thread(target=beat, daemon=True).start()
@@ -241,13 +247,12 @@ def worker(lane):
                     c.execute(
                         "insert into cursor values('field_attempts',1) on conflict(lane) do update set pos=pos+1"
                     )
-            if lane == "ztf" and job["rank"] <= 20:
-                with c:
+            run(c, lane, key, p)
+            with c:
+                if lane == "ztf" and job["rank"] <= 20:
                     c.execute(
                         "insert into cursor values('fields',1) on conflict(lane) do update set pos=pos+1"
                     )
-            run(c, lane, key, p)
-            with c:
                 c.execute(
                     "UPDATE jobs SET finished=?,error=NULL WHERE lane=? AND key=?",
                     (time.time(), lane, key),
