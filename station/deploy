@@ -1,0 +1,29 @@
+#!/bin/bash
+# Refresh only this existing station. The science archive stays on its host.
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")/.."
+export RCH_CARGO_WRAPPER_BYPASS=1
+(cd web && /usr/bin/npm ci && /usr/bin/npm run build)
+host=3090
+remote=.local/opt/forbit
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'test "$(hostname -s)" = 3090 && test -s .local/share/forbit/selection/source.fits &&
+    cd .local/opt/forbit && test -x .venv/bin/python && test -f cuda/nvidia/cuda_nvrtc/lib/libnvrtc.so.12 && test -d fnp/fnp_python'
+rsync -a --exclude __pycache__ station verify "$host:$remote/"
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'bash -se' <<'REMOTE'
+cd .local/opt/forbit
+if ! test -x .science/bin/python; then uv venv --python .venv/bin/python .science; fi
+uv pip install --python .science/bin/python -r station/science.lock
+.science/bin/python station/survey.py init
+install -m 644 station/forbit*.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+.venv/bin/python station/worker.py sync
+.venv/bin/python station/programs.py
+services=(forbit-survey forbit-stack forbit-calibrate forbit-evidence forbit-watch forbit-buffer forbit-screen forbit@confirm forbit@gpu forbit@ztf forbit@orbits forbit@vet forbit-web)
+systemctl --user enable "${services[@]}"
+systemctl --user restart "${services[@]}"
+systemctl --user is-active "${services[@]}"
+REMOTE
+rsync -a web/dist/assets/ "$host:$remote/web/dist/assets/"
+rsync -a --exclude assets --exclude index.html web/dist/ "$host:$remote/web/dist/"
+rsync -a web/dist/index.html "$host:$remote/web/dist/"
+curl -fsS --retry-connrefused --retry 4 -m 8 http://100.81.187.69:8147/api/state | jq -e .stats

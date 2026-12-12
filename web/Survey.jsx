@@ -1,0 +1,513 @@
+import React from "react";
+import { ArrowUpRight, ChevronDown, Download } from "lucide-react";
+import { fmt, stamp } from "./shared";
+const labels = {
+  outside: "Outside DR25",
+  gap: "Short-duration gaps",
+  comparison: "Comparison stars",
+  partial: "Incomplete search",
+  complete: "All durations finished",
+  unknown: "Unknown search",
+  hidden: "Planet hosts",
+  red: "Red dwarfs",
+  long: "Long or irregular",
+  ztf: "ZTF fields",
+  deep: "General survey",
+  planet: "Transit recovered",
+  inverse: "Inverted flux",
+  scramble: "Shifted quarters",
+  block: "Resampled blocks",
+  binary: "Eclipsing binary",
+  blend: "Blended eclipse",
+};
+const ratio = (m) => (m?.n ? fmt(m.passed) + " / " + fmt(m.n) : "—");
+const ci = (m, multiple = 100) =>
+  m?.interval
+    ?.map((v) =>
+      (v * multiple).toLocaleString("en-US", { maximumFractionDigits: 1 }),
+    )
+    .join(" – ") || "—";
+const color = {
+  outside: "#65aafa",
+  partial: "#b996ff",
+  complete: "#60d9aa",
+  unknown: "#8396a7",
+};
+export function Survey({ data: d, change, Table }) {
+  if (!d) return null;
+  const g = d.groups,
+    noise = d.noise,
+    m = d.motion;
+  const tests = Object.values(d.tests);
+  const bounds = ["1.2–10", "10–60", "60–200"];
+  return (
+    <section className="surveyBox panel">
+      <div className="surveyBar">
+        <div>
+          <h2>Search coverage</h2>
+          <p>{fmt(d.catalog.stars)} targets · Kepler DR25</p>
+        </div>
+        <div className="distrib">
+          <div aria-hidden>
+            {Object.keys(color).map((k) => (
+              <i
+                key={k}
+                style={{
+                  width: (100 * d.counts[k]) / d.catalog.stars + "%",
+                  background: color[k],
+                }}
+              />
+            ))}
+          </div>
+          <div>
+            {Object.entries(color).map(([k, c]) => (
+              <span key={k}>
+                <i style={{ background: c }} />
+                {labels[k]} <b>{fmt(d.counts[k])}</b>
+              </span>
+            ))}
+          </div>
+        </div>
+        <a href="#map/coverage">
+          Explore sky <ArrowUpRight size={15} />
+        </a>
+      </div>
+      <details>
+        <summary>
+          Discovery queue &amp; accuracy <ChevronDown size={16} />
+        </summary>
+        <div className="sAnalysis">
+          <div>
+            <h3>Target selection</h3>
+            <Table
+              headers={[
+                "Cohort",
+                "Eligible",
+                "Dispatched",
+                "Scanned",
+                "Last hour",
+              ]}
+              rows={["outside", "gap", "comparison"].map((k) => [
+                <button className="accent" onClick={() => change(k)}>
+                  {labels[k]} ↗
+                </button>,
+                ...["size", "assigned", "done", "last_hour"].map((v) =>
+                  fmt(g[k]?.[v]),
+                ),
+              ])}
+            />
+            <p>
+              Clean cohorts require 12+ quarters, G ≤ 16, crowding ≥ 0.85, PSF
+              fraction ≥ 0.6 and no match within 60″ in five catalogs and the
+              local list of public reports. Scans include earlier runs.
+            </p>
+            <div className="ticketGrid">
+              {Object.entries(d.allocation).map(([k, v]) => (
+                <span key={k}>
+                  {labels[k]} <b>{v}%</b>
+                </span>
+              ))}
+            </div>
+            <p>
+              Target shares apply to new assignments. One in ten gap or outside
+              slots samples comparable stars. Archive speeds differ and
+              unavailable groups are backfilled.
+            </p>
+            <h3>Independent follow-up</h3>
+            <p>
+              {fmt(d.plans)} stars with frozen predictions ·{" "}
+              {fmt(d.outcomes["Repeated at predicted times"])} repeated ·{" "}
+              {fmt(d.outcomes["Sensitive miss"])} sensitive misses. Only
+              observations made after registration count.
+            </p>
+            <h3>Slow motion · ZTF</h3>
+            <p>
+              {fmt(m.fields)} field runs · {fmt(m.tracks)} tracks for inspection
+              · {fmt(m.links)} possible links across nights. Recovered{" "}
+              {ratio(m.control)} artificial moving sources with a peak of six
+              times the pixel noise in registered images. This measures one
+              brightness.
+            </p>
+            {m.deferred > 0 && (
+              <p>
+                {fmt(m.deferred)} archive jobs deferred for retry. Incomplete
+                observations stay out of the totals above.
+              </p>
+            )}
+            {m.partial?.length > 0 && (
+              <details>
+                <summary>
+                  Partial fields · {m.partial.length} <ChevronDown size={16} />
+                </summary>
+                <Table
+                  headers={["Night · RA · Dec · width", "Frames", "Peaks"]}
+                  rows={m.partial.map((r) => [
+                    <a
+                      href={"/api/partial?id=" + r.digest}
+                      className="accent"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {r.key} ↗
+                    </a>,
+                    r.frames + " / " + r.requested,
+                    r.tracks,
+                  ])}
+                />
+              </details>
+            )}
+          </div>
+          <div>
+            <h3>Blind recovery on real light curves</h3>
+            <Table
+              headers={["Earth radii", ...bounds.map((v) => v + " d")]}
+              rows={Object.entries(d.bins).map(([r, bin]) => [
+                Number(r),
+                ...bounds.map((v) => ratio(bin[v])),
+              ])}
+            />
+            <p>
+              Recovered / injected at the correct period, including the screen’s
+              holdout checks. Missing stellar measurements use an assumed star.
+              Dashes mark empty cells. Rates pool the original and deterministic
+              grids. The data export separates both versions.
+            </p>
+            <Table
+              headers={["Challenge", "Screen", "95% interval", "CPU review¹"]}
+              rows={[
+                "planet",
+                "inverse",
+                "scramble",
+                "block",
+                "binary",
+                "blend",
+              ].map((k) => [
+                labels[k],
+                ratio(d.trials[k]),
+                ci(d.trials[k]) + (d.trials[k]?.n ? "%" : ""),
+                ratio(d.cpu[k]),
+              ])}
+            />
+            <p>
+              For controls, fewer passes are better. Wilson intervals assume
+              independent stars. ¹ CPU results cover selected short-period
+              survivors only.
+            </p>
+            {d.nasa && (
+              <>
+                <h3>NASA injection stress test</h3>
+                <Table
+                  headers={[
+                    "Group",
+                    "Screen passes",
+                    "Right period",
+                    "Missing",
+                  ]}
+                  rows={d.nasa.tests.map((x) => [
+                    ["On target", "Off target", "Binary"][x.group - 1],
+                    x.passes + " / " + x.n,
+                    x.matched,
+                    x.missing,
+                  ])}
+                />
+                <p>
+                  Bright injections, four quarters and a separate reduction. A
+                  pass on a contaminant flags a risk.{" "}
+                  <a
+                    href="/api/challenge"
+                    className="accent"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Inspect the sample ↗
+                  </a>
+                </p>
+              </>
+            )}
+            <h3>False alarms</h3>
+            <p>
+              {noise.n
+                ? ratio(noise) +
+                  " noise controls passed. The 95% interval spans " +
+                  ci(noise, 100000) +
+                  " per 100,000."
+                : "Waiting for noise controls."}{" "}
+              Blends and eclipses are separate challenges.
+            </p>
+            <p>
+              {fmt(d.review)} CPU review flags among {fmt(d.scanned)} searched
+              stars ({d.review_per_million ?? "—"} per million).{" "}
+              {tests.filter((t) => t.adjusted <= 0.05).length} of {tests.length}{" "}
+              eligible screen leads pass the exploratory 5% multiple-testing
+              threshold. These estimates cannot establish a planet.
+            </p>
+          </div>
+        </div>
+        <small>
+          Survey snapshot {stamp(d.catalog.stamp)} UTC · Latest challenge{" "}
+          {stamp(d.latest_trial) || "pending"} ·{" "}
+          <a
+            className="accent"
+            href="/api/survey"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Inspect source hashes and counts ↗
+          </a>
+        </small>
+      </details>
+    </section>
+  );
+}
+export function Coverage({ s, Table }) {
+  const v = s.coverage;
+  if (!v) return <p>Coverage has not been indexed for this star.</p>;
+  const d = v.details,
+    e = v.evidence,
+    t = v.near?.tic?.[0],
+    a = v.adjustment;
+  const sources = [
+    [
+      "NASA ADS",
+      "https://ui.adsabs.harvard.edu/search/q=" +
+        encodeURIComponent('full:"KIC ' + s.kic + '"'),
+    ],
+    [
+      "SIMBAD",
+      "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=" +
+        encodeURIComponent(s.ra + " " + (s.dec >= 0 ? "+" : "") + s.dec) +
+        "&Radius=60&Radius.unit=arcsec",
+    ],
+    [
+      "VizieR",
+      "https://vizier.cds.unistra.fr/viz-bin/VizieR?-c=" +
+        encodeURIComponent(s.ra + " " + s.dec) +
+        "&-c.rs=60",
+    ],
+    [
+      "ExoFOP",
+      "https://exofop.ipac.caltech.edu/tess/target.php?id=" +
+        encodeURIComponent(t?.tic || "KIC " + s.kic),
+    ],
+    [
+      "DR25 definitions",
+      "https://exoplanetarchive.ipac.caltech.edu/docs/API_keplerstellar_columns.html",
+    ],
+  ];
+  return (
+    <div className="prior">
+      <h3>
+        {labels[v.dr]} · {labels[v.bucket]}
+      </h3>
+      <p>
+        {v.gaia || "Gaia ID unavailable"}
+        {t ? " · nearest TIC " + t.tic + " at " + t.arcsec + "″" : ""} ·
+        snapshot {v.stamp.slice(0, 10)}
+      </p>
+      <h3>Kepler quarters · KBONUS</h3>
+      <div className="quarters">
+        {[...(v.quarters || "")].map((x, i) => (
+          <span
+            key={i}
+            title={x === "1" ? "PSF data available" : "No PSF data"}
+            className={x === "1" ? "has" : ""}
+          >
+            {i}
+          </span>
+        ))}
+      </div>
+      <p>
+        {d.days
+          ? d.days.toFixed(1) +
+            " days in DR25 · " +
+            (d.duty == null
+              ? "Duty unknown"
+              : (d.duty * 100).toFixed(1) + "% duty cycle")
+          : "No DR25 baseline recorded."}{" "}
+        {s.visit
+          ? "TESS sectors " + (s.visit.sectors.join(", ") || "none listed")
+          : "TESS coverage pending."}
+      </p>
+      {d.codes && (
+        <details>
+          <summary>
+            DR25 search by transit duration <ChevronDown size={15} />
+          </summary>
+          <Table
+            headers={["Duration", "Processing", "MES threshold", "CDPP · ppm"]}
+            rows={v.hours.map((h, i) => [
+              h + " h",
+              { 0: "Completed", 1: "Cut short", 2: "Unattempted" }[
+                d.codes[i]
+              ] || "Unknown",
+              d.threshold[i]?.toFixed(2) ?? "—",
+              d.cdpp[i]?.toFixed(1) ?? "—",
+            ])}
+          />
+        </details>
+      )}
+      <h3>Our search</h3>
+      <p>
+        {v.searched?.trials
+          ? fmt(v.searched.trials) +
+            " period trials · 0.7–" +
+            (v.searched.extended ? 300 : 60) +
+            " d" +
+            (v.searched.masked ? " · masked repeat" : "") +
+            " · " +
+            stamp(v.searched.stamp) +
+            " UTC"
+          : s.run?.status || "No recorded search yet."}
+      </p>
+      <p>
+        Short-period refits test 1.2, 1.92, 2.64, 3.6, 5.04 and 6.96 hours.
+        Longer-period refits use 2.4 to 14.4 hours. A completed grid can still
+        miss a transit.
+      </p>
+      <h3>Signal matches · 60″ or same KIC</h3>
+      {v.links.length ? (
+        <Table
+          headers={["Catalog", "Object", "Distance", "Period · d", "Ratio"]}
+          rows={v.links.map((r) => [
+            r.source.toUpperCase(),
+            r.url ? (
+              <a
+                href={r.url}
+                className="accent"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {r.label} ↗
+              </a>
+            ) : (
+              r.label
+            ),
+            r.arcsec == null ? "Same KIC" : r.arcsec + "″",
+            r.period?.toFixed(5) || "—",
+            r.ratio?.toPrecision(3) || "—",
+          ])}
+        />
+      ) : (
+        <p>
+          No overlap in KOI, TCE, TOI, confirmed planet and published Kepler
+          binary lists. Other searches may have covered this target.
+        </p>
+      )}
+      {e?.log_bayes && (
+        <>
+          <h3>Robustness · {e.period.toFixed(6)} d</h3>
+          <p>
+            {fmt(e.n)} transits across {e.quarters} quarters. Minimum S/N after
+            omitting any event {e.delete_one_min_snr}. Quarter bootstrap 95%
+            depth interval {e.quarter_interval.join(" – ")} ppm. Sign-flip tail{" "}
+            {e.sign_tail.toPrecision(3)}.
+          </p>
+          <Table
+            headers={[
+              "Prior width · ppm",
+              "Dip vs flat",
+              "Dip vs alternating",
+              "Secondary vs flat",
+            ]}
+            rows={e.log_bayes.map((r) => [
+              r.prior_ppm,
+              r.constant_vs_flat,
+              r.constant_vs_alternating,
+              r.secondary_vs_flat,
+            ])}
+          />
+          <p>
+            Natural log Bayes factors for fixed times and Gaussian event errors.
+            Positive favors the first model. Selection, blends and correlated
+            noise limit their interpretation.
+          </p>
+        </>
+      )}
+      <p>
+        {a
+          ? "Screen control tail " +
+            a.tail.toPrecision(3) +
+            " · adjusted " +
+            a.adjusted.toPrecision(3) +
+            " across searched stars. Missing comparison families receive a tail of 1."
+          : "No eligible periodic screen test for a multiplicity adjustment."}
+      </p>
+      {v.centroids && (
+        <p>
+          Across {v.centroids.n} covered pixel checks the median offset was{" "}
+          {v.centroids.median}″. {v.centroids.outside} exceeded 4″, with a
+          maximum of {v.centroids.maximum}″.
+        </p>
+      )}
+      {v.review && (
+        <div className="hold">
+          <h3>{v.review.status}</h3>
+          <ul>
+            {v.review.blockers.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p>
+            Screening cautions only. Review pixel offsets above 4″ and secondary
+            features before drawing conclusions.
+          </p>
+        </div>
+      )}
+      <h3>Check prior reports</h3>
+      <div className="references">
+        {sources.map(([label, url]) => (
+          <a key={label} href={url} rel="noreferrer" target="_blank">
+            {label} ↗
+          </a>
+        ))}
+      </div>
+      <p>
+        Review nearby sources, aliases and publications before reporting
+        anything new.
+      </p>
+    </div>
+  );
+}
+export function Forecast({ s, Table }) {
+  const p = s.coverage?.plan;
+  if (!p) return null;
+  return (
+    <div className="prior">
+      <h3>Registered prediction</h3>
+      <p>
+        Frozen {stamp(p.created)} UTC ·{" "}
+        {p.outcome?.status || "Awaiting observations"}
+      </p>
+      <p>
+        Formal timing error uses the fitted epoch and period covariance plus
+        measured scatter. The half-window includes half a transit, three timing
+        errors and an extra hour for baseline. Local visibility still needs
+        checking.
+      </p>
+      <Table
+        headers={["Midpoint · UTC", "Timing σ", "Half-window"]}
+        rows={p.windows
+          .slice(0, 5)
+          .map((w) => [
+            w.time.replace("T", " "),
+            w.sigma_min == null ? "—" : w.sigma_min + " min",
+            w.half_window_min == null ? "—" : w.half_window_min + " min",
+          ])}
+      />
+      <a
+        className="accent"
+        download={"KIC-" + s.kic + "-plan.json"}
+        href={"/api/plan?id=" + p.id}
+      >
+        <Download size={15} /> Download observation plan
+      </a>
+      <code className="sDigest">{p.id}</code>
+      {p.external.map((r) => (
+        <p key={r.input}>
+          {r.instrument} · {r.points} measurements · {r.kind} ·{" "}
+          {r.post_registration ? "After registration" : "Historical"}
+        </p>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit observatory / %i
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -u station/worker.py %i
+Restart=always
+RestartSec=25s
+Nice=8
+MemoryMax=6G
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

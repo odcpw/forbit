@@ -1,0 +1,78 @@
+# fOrbit
+
+Search archived light curves for repeating dips, or search a night of sky images for moving sources. Use the Omarchy **fOrbit** launcher or run `forbit`. Start with **h** for asteroids or **n** for stars. The terminal works on demand against its own local archive. The [3090 observatory](http://100.81.187.69:8147/) runs continuously against a separate archive. See the [station notes](station/README.md) for the GPU search, verification and operating limits. Nothing uploads results, registers a team, proposes names or submits observations.
+
+## What to look at first
+
+Press **/** and enter `5689121` to see a previously reported signal. The dots compare the first part of the data with later measurements at the predicted times. One unit on the horizontal axis represents the fitted transit duration. **2** shows the individual opportunities. **3** shows the source, data quality and replay information. **Esc** clears a filter. Try `85008` for an asteroid and use **← →** to switch tracks. The stamps follow each source and rescale brightness separately. Compare the coordinates to judge movement.
+
+| Key | Action |
+|---|---|
+| **h** | Choose the next suitable night from a 60-day ZTF search near RA 170.34°, Dec +5.07°, starting 2021-01-26. |
+| **f** | Search a specific ZTF field. Enter a UTC date and two decimal degrees, e.g. `2021-03-05 170.39 5.08`. |
+| **n** or **s** | Take the next five unseen KIC numbers from the M-star list or enter one KIC number. Unseen means absent from this local archive. |
+| **↑ ↓** or **k j** | Choose a record. The list moves out of view on narrow terminals. |
+| **1 2 3**, **PgUp PgDn**, **g G** | Choose a view, scroll it, or jump to its first or last page. |
+| **m** | Cycle through follow-up, reviewed and unmarked. Filter on `follow up` to revisit marked runs. |
+| **v** or **e** | Verify offline or verify and export a ZIP. The export includes raw inputs, analysis source, pinned dependencies and the full report. |
+| **b** or **c** | Run reference searches or modified-data controls. |
+| **Ctrl+K**, **?**, **Ctrl+T** | Search actions, read the keys, or switch palette. |
+| **r**, **x**, **q** | Reload results, stop a job, or quit. Completed reports survive interruption. |
+
+## The first search
+
+On 12 December 2026 in Zurich, the local run recovered both Kepler signals described in [OpenAI's account of the Codex and Astra searches](https://openai.com/index/searching-for-distant-planets-with-astra/). These stars were chosen because of that report. The period search received no expected period. A positive window means its mean in-transit flux was lower than its local baseline. Individual windows need not be significant.
+
+| Record | Early fit | Later positive windows | Interpretation |
+|---|---:|---:|---|
+| KIC 11446443 | 2.470613 d | 96 / 96 | Known planet [TrES-2 b](https://exoplanetarchive.ipac.caltech.edu/overview/KIC%2011446443). NASA KOI K00001.01 and DR25 match. |
+| KIC 5689121 | 13.769534 d | 23 / 23 | Previously reported. Later mean depth 1,795 ± 145 ppm. |
+| KIC 6691030 | 4.771990 d | 80 / 88 | Previously reported. Later mean depth 2,789 ± 276 ppm. |
+| KIC 9970756 | 0.787188 d | 114 / 152 | A sine wave fits better in both windows. The trough lasts 28% of a cycle. Set aside. |
+
+Of 30 additional stars, 20 lacked enough usable samples and 10 failed screening. The initial search passed KIC 9970756 before the sine and duration checks were added. The original engine and reports remain in `pilot-v1/`. The current 30-star sample informed those checks, so it cannot be used to estimate the false-positive rate. The injected 3.617-day box in KIC 6099813 was recovered at 3.616992 days. An inverted copy failed the screen. Two controls cannot measure survey completeness.
+
+Four real [Zwicky Transient Facility images](https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html) on 2021-03-05 yielded five tracks. All matched [JPL's two-pass Small-Body Identification service](https://ssd-api.jpl.nasa.gov/doc/sb_ident.html) for Palomar station I41. The measured offsets at the comparison epoch ranged from 0.262 to 0.671 arcsec. Four frames on 2021-02-24 produced no qualifying tracks. Short gaps, filters, image edges, weather, limiting magnitude, speed and crowding affect recovery. Neither result says the field is exhausted.
+
+## Running larger searches
+
+```sh
+forbit list
+forbit next 25
+forbit scan 5689121 6691030
+forbit hunt --start 2021-01-26 --ra 170.34 --dec 5.07 --size 0.36
+forbit field 2021-03-05 170.39 5.08 --size 0.44
+forbit show 0a0b72d624c9
+forbit verify 0a0b72d624c9
+forbit export 0a0b72d624c9
+```
+
+The last three examples use a run ID from the installed archive. Supply the ID printed by your own run on another machine. Start with small batches. A light curve can exceed 10 MB and a field downloads up to eight cutouts plus metadata. The cache is retained. New requests pause below 2 GiB free space. Avoid simultaneous batches on the same list. A failed batch prints failed IDs and retains completed results. Repeating `next` skips completed observed KICs, including insufficient coverage. Use `scan` to repeat a target. **h** stops when the example field has no more suitable nights. Use `hunt` with another start date or field to continue. Prefer moderately crowded ecliptic fields around opposition with good cadence.
+
+Every search uses the first cached snapshot of each URL until you pass `--refresh`. Refresh relevant catalogs and inspect the latest literature before claiming novelty. Archived reports keep references to the original bytes. A timeout or inaccessible catalog is an incomplete search. Repeating the command can reuse completed downloads.
+
+## Standards for a lead
+
+**Stars.** [Martínez-Palomera and collaborators' KBONUS-BKG](https://archive.stsci.edu/hlsp/kbonus-bkg) includes background sources extracted from Kepler target pixels. This version searches KIC-tagged light curves only. It filters quality and flattening flags and extreme errors, normalizes by quarter and runs [Astropy BoxLeastSquares](https://docs.astropy.org/en/stable/api/astropy.timeseries.BoxLeastSquares.html) over 80,000 periods between 0.7 and 25 days in quarters 0–11. It refines the strongest peak, freezes period, epoch and duration, and measures later quarters separately with local sidebands. BKJD means BJD on the TDB scale minus 2,454,833 days. Ppm are parts per million of baseline flux.
+
+The estimated errors use the larger of event scatter and a propagated cadence noise floor. Correlated noise and trying many periods preclude interpreting S/N as discovery probability. Positive sine-minus-box log likelihood favors a smooth variation. The review rules also consider depth stability, alternating eclipses, a secondary dip or brightening, duty cycle, event counts and sign consistency. The final ranking uses the later data, which are therefore no longer untouched validation data. The same pipeline produced both parts of the photometry. Multiple systems, longer periods, very deep eclipses and Gaia-only sources can be missed.
+
+[The NASA KOI and DR25 tables](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html) are checked at the target and within 60 arcsec for common period ratios. A match is a warning. An empty match list leaves the literature, other catalogs and most contamination checks open. For a survivor, inspect per-quarter shapes, compare alternate aperture extraction, mask known events, check the [Kepler binary catalog](https://keplerebs.villanova.edu/) and nearby Gaia stars, and locate the dimming in difference images from the original target pixel file. Check whether the claimed star actually faded. Seek an independent reduction, a second instrument if feasible and professional analysis before proposing planetary status. [NASA's vetting overview](https://exoplanetarchive.ipac.caltech.edu/docs/PurposeOfKOITable.html) explains the common failure modes.
+
+**Moving sources.** The image search finds peaks above a robust background threshold, measures centroids, applies the FITS sky-coordinate solution, filters stationary sources and fits straight tracks at 8–150 arcsec/hour. It requires at least three separated detections over at least half an hour. JPL matching uses a single reference epoch with 5 arcsec position and 6 arcsec/hour rate tolerances. Blends, uncertain ephemerides, duplicate tracks and spurious alignments remain possible. This search is poorly suited to distant slow bodies or very fast nearby objects.
+
+For an unmatched track, blink the original field at fixed sky coordinates. Check image artifacts, exposure midpoints, star residuals against Gaia and repeat the measurements independently. Requery JPL and [SkyBoT](https://ssp.imcce.fr/webservices/skybot/api/conesearch/) at each epoch. Check earlier reports and obtain another night before attempting an orbit. Establish data rights, credit and observer details with the survey or a collaborating observatory. Follow [Minor Planet Center guidance](https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/) on astrometry and ADES. Use the ZIP for independent review and prepare any subsequent MPC submission separately.
+
+## Naming
+
+For a family dedication, pursue an ordinary main-belt asteroid through a program that establishes individual credit. The [IAU working group's rules](https://www.wgsbn-iau.org/documentation/NamesAndCitations.pdf) allow a named discoverer to propose a child's name. The ten-year proposal window starts at numbering. The discoverer's own surname is excluded, names are limited to 16 characters, and the committee decides. Some classes have special themes. A survey may receive the credit. A public-archive detection carries no automatic personal entitlement. Keep children's details private until there is a real proposal and you understand what would be published.
+
+The [International Astronomical Search Collaboration](https://iasc.cosmosearch.org/Home/Registration/1000) offers a structured route with Pan-STARRS images. It calls for a team of at least two, access to Windows, Astrometrica and reporting via the campaign. Confirm individual credit and naming arrangements before enrolling. Its data and workflow are separate from fOrbit. Exoplanets ordinarily receive host-based designations. The [2019 NameExoWorlds campaign](https://nameexoworlds.iau.org/2019naming-rules) excluded living people.
+
+## Reproducibility and installation
+
+The Rust interface uses [Doodlestein's FrankenSuite](https://github.com/Dicklesworthstone/Dicklesworthstone#the-frankensuite), specifically FrankenTUI 0.7 and FrankenSQLite 0.4.10 for review marks. The adjacent `f-suite-ui` crate supplies shared desktop controls. Astropy, NumPy and SciPy perform the measurements locally. No model or API key is needed. The project requires Rust nightly, uv and the sibling UI crate. Run `./install.sh` after moving or changing the checkout. The installed binary locates the worker and virtual environment in this directory.
+
+Data live under `~/.local/share/forbit` by default. Set `FORBIT_HOME` for an isolated archive. The reports in `runs/` include source URLs, access times, settings, hashes, dependency versions and event measurements. Input files in `raw/` are named by SHA-256. The review database is separate from the immutable scientific record. The screen reads saved values. Verification explicitly checks the report and input hashes, recomputes without network access and compares the full result. Hashes cannot establish authorship, priority or the nature of a source. For changed code, use the matching ZIP or the saved source in `engines/` with the recorded Python environment. Review the code before executing a shared bundle.
+
+Data credits include [KBONUS-BKG, DOI 10.17909/7jbr-w430](https://doi.org/10.17909/7jbr-w430) under CC BY 4.0, NASA's Exoplanet Archive, ZTF/IPAC/IRSA and NASA/JPL. Check each provider's publication acknowledgments before sharing results.

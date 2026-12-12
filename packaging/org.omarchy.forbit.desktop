@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=fOrbit
+GenericName=Planet and asteroid search
+Comment=Search Kepler light curves and ZTF images, inspect signals and replay evidence
+Exec=omarchy launch tui --app-id=org.omarchy.forbit --title=fOrbit forbit
+Terminal=false
+Icon=org.omarchy.forbit
+StartupWMClass=org.omarchy.forbit
+Categories=Science;Astronomy;
+Keywords=Kepler;exoplanet;asteroid;ZTF;astronomy;
