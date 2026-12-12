@@ -73,43 +73,48 @@ def unpack(feed, rows):
         [r[key] for r in rows], format="mjd", scale="utc" if feed == "ZTF" else "tai"
     ).utc.unix
     for r, t in zip(rows, epochs):
-        if not math.isfinite(t) or t > time.time() + 60:
-            raise ValueError("Invalid broker epoch")
-        if feed == "ZTF":
-            if r["class"] != "asteroid" or r["ndet"] != 1:
-                raise ValueError("ZTF filters not honored")
-            ra, dec, id = r["meanra"], r["meandec"], r["oid"]
-            quality = float(r["probability"])
-            score = quality if quality >= 0.85 and not r.get("stellar") else 0
-        else:
-            ra, dec, id = r["r:ra"], r["r:dec"], str(r["r:diaSourceId"])
-            quality = float(r.get("r:reliability") or 0)
-            score = (
-                quality
-                if quality >= 0.8
-                and (r.get("r:snr") or 0) >= 7
-                and (r.get("r:trailLength") or 0) >= 2
-                and r.get("r:ssObjectId") == 0
-                and not any(
-                    r.get("r:" + k)
-                    for k in [
-                        "trail_flag",
-                        "isDipole",
-                        "isNegative",
-                        "timeWithdrawnMjdTai",
-                    ]
+        try:
+            if not math.isfinite(t) or t < 1e9 or t > time.time() + 60:
+                continue
+            if feed == "ZTF":
+                if r["class"] != "asteroid" or r["ndet"] != 1:
+                    raise ValueError("ZTF filters not honored")
+                ra, dec, id = r["meanra"], r["meandec"], r["oid"]
+                quality = float(r["probability"])
+                score = quality if quality >= 0.85 and not r.get("stellar") else 0
+            else:
+                ra, dec, id = r["r:ra"], r["r:dec"], str(r["r:diaSourceId"])
+                quality = float(r.get("r:reliability") or 0)
+                score = (
+                    quality
+                    if quality >= 0.8
+                    and (r.get("r:snr") or 0) >= 7
+                    and (r.get("r:trailLength") or 0) >= 2
+                    and r.get("r:ssObjectId") in (0, None, "")
+                    and not any(
+                        r.get("r:" + k)
+                        for k in [
+                            "trail_flag",
+                            "isDipole",
+                            "isNegative",
+                            "timeWithdrawnMjdTai",
+                        ]
+                    )
+                    else 0
                 )
-                else 0
-            )
-        if not (
-            0 <= ra < 360
-            and -90 <= dec <= 90
-            and 0 <= quality <= 1
-            and re.fullmatch(r"[A-Za-z0-9]+", id)
-        ):
-            raise ValueError("Invalid alert")
-        raw = json.dumps(r, sort_keys=True, allow_nan=False, separators=(",", ":"))
-        yield (feed, id, ra, dec, utc(t), utc(), score, quality, raw)
+            if not (
+                0 <= ra < 360
+                and -90 <= dec <= 90
+                and 0 <= quality <= 1
+                and re.fullmatch(r"[A-Za-z0-9]+", id)
+            ):
+                continue
+            raw = json.dumps(r, sort_keys=True, allow_nan=False, separators=(",", ":"))
+            yield (feed, id, ra, dec, utc(t), utc(), score, quality, raw)
+        except (KeyError, TypeError, ValueError) as exc:
+            if "not honored" in str(exc):
+                raise
+            continue
 
 
 def link(c, feed, new):

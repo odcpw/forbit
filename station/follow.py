@@ -111,7 +111,9 @@ def pixel(r, raw):
 
 def tess(r, raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        name = next(n for n in z.namelist() if n.endswith(".fits"))
+        name = next((n for n in z.namelist() if n.endswith(".fits")), None)
+        if name is None:
+            raise ValueError("empty cutout archive")
         if z.getinfo(name).file_size > 60 * 2**20:
             raise ValueError("oversized sector")
         with fits.open(io.BytesIO(z.read(name))) as h:
@@ -227,7 +229,9 @@ def compute(doc, kind, paths, inputs):
             if k not in (int(r["original_target"]), r["kic"]):
                 raise ValueError("unrelated star")
             result = pixel(dict(r, original_target=k), path.read_bytes())
-            results.append(dict(result, kic=k) if k != r["original_target"] else result)
+            results.append(
+                dict(result, kic=k) if k != int(r["original_target"]) else result
+            )
         # Prefer on-detector coverage and the largest number of usable events,
         # never the offset, when choosing the image to display.
         primary = max(results, key=lambda x: (x["covered"], x["events"]))
@@ -402,12 +406,13 @@ def fit(rows, sites):
         dist = np.linalg.norm(r)
         h = np.cross(r, v)
         e = np.linalg.norm(np.cross(v, h) / mu - r / dist)
-        sma = 1 / (2 / dist - v @ v / mu)
+        denom = 2 / dist - v @ v / mu
+        sma = round(float(1 / denom), 5) if abs(denom) > 1e-12 else None
         rms = np.sqrt(np.sum(sol.fun**2) / len(rows))
         trials.append(
             dict(
                 rms=round(float(rms), 4),
-                au=round(float(sma), 5),
+                au=sma,
                 ecc=round(float(e), 5),
                 state=sol.x.tolist(),
                 converged=bool(sol.success),

@@ -215,6 +215,23 @@ def stats(c):
         d = fb.read(fb.resolve(r["id"]))
         with fits.open(fb.files(d["inputs"])["curve"]) as h:
             a = transit.series(h[1].data, "observed")
+        if "screen" in d["params"]:
+            srow = c.execute(
+                "SELECT doc FROM screens WHERE id=?", (d["params"]["screen"],)
+            ).fetchone()
+            if srow:
+                sdoc = json.loads(srow[0])
+                if fb.identity(sdoc) == d["params"]["screen"]:
+                    sres = sdoc["result"]
+                    if sres.get("planets"):
+                        a, _ = science.subtract(a, sres["planets"])
+                    if sres.get("path") == "Masked" and sres.get("primary"):
+                        p0 = sres["primary"]
+                        per, dur, ep = p0["period"], p0["hours"] / 24, p0["epoch"]
+                        out = abs((a[0] - ep + per / 2) % per - per / 2) > min(
+                            0.68 * dur, 0.12 * per
+                        )
+                        a = a[:, out | (a[4] > transit.PARAMS["last_training_quarter"])]
         fit = d["result"]
         if not r["review"]:
             b = json.loads(r["summary"])["best"]

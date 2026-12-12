@@ -18,7 +18,9 @@ REPORTS.mkdir(exist_ok=True)
 
 def extract(path, info):
     with zipfile.ZipFile(path) as z:
-        name = next(n for n in z.namelist() if n.endswith(".fits"))
+        name = next((n for n in z.namelist() if n.endswith(".fits")), None)
+        if name is None:
+            raise ValueError("empty cutout archive")
         if z.getinfo(name).file_size > 100 * 2**20:
             raise ValueError("oversized cutout")
         with fits.open(io.BytesIO(z.read(name))) as h:
@@ -62,7 +64,8 @@ def extract(path, info):
     raw = im[good]
     t = t[good]
     values = raw[:, keep] @ np.linalg.pinv(np.stack(cols, axis=-1)[keep]).T
-    ap = np.nansum(raw[:, aperture], axis=1) - aperture.sum() * np.nanmedian(
+    ap_pixels = raw[:, aperture]
+    ap = np.nansum(ap_pixels, axis=1) - np.isfinite(ap_pixels).sum(axis=1) * np.nanmedian(
         raw[:, outer], axis=1
     )
     curves = {}

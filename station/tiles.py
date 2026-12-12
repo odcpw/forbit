@@ -68,7 +68,12 @@ def measure(c, row):
         )
         for col, aperture in enumerate((1.5, 2.25)):
             weight = np.clip(aperture + 0.5 - radius, 0, 1)
-            flux[good, col] = np.sum((samples - sky_level[:, None]) * weight, axis=1)
+            active = weight > 0
+            vals = np.where(active, (samples - sky_level[:, None]) * weight, 0.0)
+            valid = np.all(np.isfinite(samples) | ~active, axis=1) & np.isfinite(
+                sky_level
+            )
+            flux[good, col] = np.where(valid, np.sum(vals, axis=1), np.nan)
     with c:
         c.execute(
             "insert or ignore into photometry values(?,?,?)",

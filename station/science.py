@@ -204,9 +204,10 @@ def isolated(a, known=()):
                 if z < 7:
                     continue
                 aperture = np.r_[s[L[j] : A[j]], s[D[j] : R[j]]]
+                in_sap = s[B[j] : C[j]]
                 sap_sign = (
-                    bool(np.median(aperture) > np.median(s[B[j] : C[j]]))
-                    if np.isfinite(aperture).all()
+                    bool(np.median(aperture) > np.median(in_sap))
+                    if np.isfinite(aperture).all() and len(in_sap) and np.isfinite(in_sap).all()
                     else None
                 )
                 cand.append(

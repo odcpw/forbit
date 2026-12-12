@@ -130,12 +130,16 @@ def detections(path, params):
         raise ValueError("Unusable star count in frame")
     x, y, snr = np.array(xy).T
     ra, dec = wcs.pixel_to_world_values(x, y)
-    east = (
-        ((ra - params["ra"] + 180) % 360 - 180)
-        * 3600
-        * np.cos(np.radians(params["dec"]))
-    )
-    north = (dec - params["dec"]) * 3600
+    # Gnomonic (TAN) tangent-plane projection around the field center.
+    a0, d0 = np.radians(params["ra"]), np.radians(params["dec"])
+    a, d = np.radians(ra), np.radians(dec)
+    da = a - a0
+    sin_d, cos_d = np.sin(d), np.cos(d)
+    sin_d0, cos_d0 = np.sin(d0), np.cos(d0)
+    denom = sin_d0 * sin_d + cos_d0 * cos_d * np.cos(da)
+    scale = 206264.80624709636 / denom
+    east = cos_d * np.sin(da) * scale
+    north = (cos_d0 * sin_d - sin_d0 * cos_d * np.cos(da)) * scale
     return {
         "jd": jd,
         "band": h["FILTER"],
@@ -188,7 +192,7 @@ def analyze(paths, params):
         pts = f["points"]
         mask = np.ones(len(pts), bool)
         for other, tree in zip(hours, trees):
-            if abs(t - other) > 0.25:
+            if abs(t - other) >= 0.25 - 1e-6:
                 mask &= tree.query(pts[:, :2])[0] > SETTINGS["stationary_arcsec"]
         moving.append(pts[mask])
     trees = [cKDTree(p[:, :2]) for p in moving]
@@ -239,6 +243,7 @@ def analyze(paths, params):
                         "rate_delta": round(float(dv), 3),
                     }
                 )
+        candidates.sort(key=lambda c: (c["arcsec"], c["rate_delta"]))
         obs = []
         for k, m in hits:
             _, _, ra, dec, x, y, snr = moving[k][m]

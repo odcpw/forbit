@@ -53,9 +53,11 @@ def series(data, mode):
             continue
         dy = np.maximum(e / np.median(e), 0.5) * scatter
         # Keep deep eclipses for vetting while clipping upward spikes.
-        use = (f < 1 + 6 * scatter) & (f > 1 - max(0.03, 10 * scatter))
         if mode == "inverted":
+            use = np.abs(f - 1) < 6 * scatter
             f = 2 - f
+        else:
+            use = (f < 1 + 6 * scatter) & (f > 1 - max(0.03, 10 * scatter))
         if mode == "injected":
             f[np.abs((t - 132.45 + 3.617 / 2) % 3.617 - 3.617 / 2) < 0.055] -= 0.005
         parts.append(np.column_stack([t, f, dy, s, np.full(len(t), q)])[use])
@@ -81,7 +83,7 @@ def search(t, f, dy):
         [0.05, 0.065, 0.08, 0.095, 0.11, 0.13, 0.16, 0.19, 0.22],
         oversample=10,
     )
-    i = np.argmax(scan.power)
+    i = np.nanargmax(scan.power)
     period, duration, epoch, snr = [
         float(x[i])
         for x in (scan.period, scan.duration, scan.transit_time, scan.depth_snr)
@@ -134,12 +136,13 @@ def events(arr, p, d, epoch):
 
 
 def estimate(rows):
-    if len(rows) < 2:
-        return {"n": len(rows), "depth": None, "error": None, "snr": None}
-    y = np.array([x["depth_ppm"] for x in rows])
+    valid = [x for x in rows if x.get("depth_ppm") is not None]
+    if len(valid) < 2:
+        return {"n": len(valid), "depth": None, "error": None, "snr": None}
+    y = np.array([x["depth_ppm"] for x in valid], dtype=float)
     # A floor from propagated cadence noise, or the measured event scatter if larger.
     se = max(
-        np.std(y, ddof=1), np.sqrt(np.mean([x["error_ppm"] ** 2 for x in rows])), 1e-5
+        np.std(y, ddof=1), np.sqrt(np.mean([x["error_ppm"] ** 2 for x in valid])), 1e-5
     ) / np.sqrt(len(y))
     return {
         "n": len(y),
@@ -166,7 +169,8 @@ def nearby(paths, kic, ra, dec, p):
     for source in ("koi", "tce"):
         rows, pos = catalog(paths[source])
         dist = 3600 * np.hypot(
-            (pos[:, 0] - ra) * np.cos(np.radians(dec)), pos[:, 1] - dec
+            ((pos[:, 0] - ra + 180) % 360 - 180) * np.cos(np.radians(dec)),
+            pos[:, 1] - dec,
         )
         for i in np.flatnonzero((dist < 60) | (pos[:, 2] == kic)):
             r = rows[i]
@@ -257,13 +261,19 @@ def analyze(paths, params):
     # variability is a better fit. Evaluate both windows at the frozen period.
     def harmonic(window):
         stats = BoxLeastSquares(*window[:3]).compute_stats(p, d, e)
-        return round(float(stats["harmonic_delta_log_likelihood"]), 3)
+        val = float(stats["harmonic_delta_log_likelihood"])
+        return round(val, 3) if np.isfinite(val) else None
 
     early_harmonic, late_harmonic = harmonic(train), harmonic(hold)
     flagged = []
     if d / p > PARAMS["max_duty"]:
         flagged.append("Broad dip over 15% of cycle")
-    if early_harmonic > 0 and late_harmonic > 0:
+    if (
+        early_harmonic is not None
+        and late_harmonic is not None
+        and early_harmonic > 0
+        and late_harmonic > 0
+    ):
         flagged.append("Sine wave fits both windows better")
     if (secondary["snr"] or 0) < -5:
         flagged.append("Half-cycle brightening")
@@ -282,8 +292,8 @@ def analyze(paths, params):
     if (te["depth"] or 0) > 30000:
         flagged.append("Deep eclipse")
     if (
-        te["depth"]
-        and tr["depth"]
+        te["depth"] is not None
+        and tr["depth"] is not None
         and abs(tr["depth"] - te["depth"]) > 4 * np.hypot(tr["error"], te["error"])
     ):
         flagged.append("Depth varies between windows")

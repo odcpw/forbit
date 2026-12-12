@@ -105,7 +105,7 @@ def gtls_search(train):
         peaks = []
         s = s.copy()
         for _ in range(6):
-            best = float(p[np.argmax(s)])
+            best = float(p[np.nanargmax(s)])
             peaks.append(best)
             s[abs(p - best) < 0.003 * best] = -np.inf
         return peaks, time.perf_counter() - start, len(p)

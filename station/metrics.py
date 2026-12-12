@@ -113,8 +113,11 @@ def multiplicity(c, n):
         if value <= 0:
             continue
         tails = []
+        null_counts = []
+        grid_ver = r.get("grid") or "cubic-frequency-v2"
         for kind in ("inverse", "block", "scramble"):
-            data = nulls.get((g, kind, r.get("grid")), [])
+            data = nulls.get((g, kind, grid_ver), [])
+            null_counts.append(len(data))
             tails.append((1 + len(data) - bisect_left(data, value)) / (1 + len(data)))
         periods = [
             v["period"]
@@ -124,15 +127,15 @@ def multiplicity(c, n):
             and not v["flags"]
             and measure({**v, "extended": None}) == value
         ]
-        tests.append((max(tails), k, value, periods))
+        tests.append((max(tails), k, value, periods, min(null_counts)))
     tests.sort()
     harmonic = float(np.sum(1.0 / np.arange(1, n + 1)))
     q = 1.0
     out = {}
     for i in range(len(tests) - 1, -1, -1):
-        p, k, value, periods = tests[i]
+        p, k, value, periods, null_n = tests[i]
         q = min(q, p * n * harmonic / (i + 1))
-        out[k] = dict(tail=p, adjusted=q, score=value, periods=periods)
+        out[k] = dict(tail=p, adjusted=q, score=value, periods=periods, null_n=null_n)
     return out
 
 
@@ -180,7 +183,9 @@ def tally(period):
         ) in c.execute("""select kind,count(*),sum(passed),sum(recovered),max(stamp),count(json_extract(doc,'$.cpu.status')),sum(json_extract(doc,'$.cpu.status')='Needs review') from trials
    where json_extract(doc,'$.trials')>0 and json_extract(doc,'$.params.skipped') is null group by kind"""):
             stamp = max(stamp or "", last)
-            trials[kind] = brief(total, recovered if kind == "planet" else passed)
+            trials[kind] = brief(
+                total, (recovered or 0) if kind == "planet" else (passed or 0)
+            )
             cpu[kind] = brief(checks, kept or 0)
         for rr, pp, count, hits in c.execute(
             """select json_extract(doc,'$.params.radius') r,case when json_extract(doc,'$.params.period')<10 then '1.2–10' when json_extract(doc,'$.params.period')<60 then '10–60' else '60–200' end d,count(*),sum(recovered) from trials where kind='planet' and recovered is not null and json_extract(doc,'$.trials')>0 group by 1,2 order by 1,2"""
