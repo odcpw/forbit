@@ -6,6 +6,30 @@ The site binds to 100.81.187.69 on the tailnet. Anyone permitted to reach that p
 
 The illustrated planet and sky on the home page are artwork. The map uses Three.js camera projections of sky directions, with [bright-star data](https://github.com/ofrohn/d3-celestial) under the [bundled terms](../web/public/stars-license.txt), [KBONUS-BKG](https://archive.stsci.edu/hlsp/kbonus-bkg) catalogue positions and measurements from the first ZTF exposure in the selected field. Track markers use UTC exposure midpoints. The chart is angular and combines different observation dates. It does not give present-day ephemerides, stellar distances or photos of planets. For performance the map lists the latest 20,000 reports plus the selected record and two reference fields. Search older observations in the log. The two dashboard plots are explicitly labeled reference data.
 
+## Discovery lab
+
+[Lab](http://100.81.187.69:8147/#lab) shows private evidence packets and a rolling 24-hour activity summary. Kepler counts require a nonzero period search. Alert counts use arrival time, which can be much later than observation. Other counters show rows returned by prefiltered catalogue queries or distinct sector, detector and peak combinations for TESS. The same star can enter multiple surveys.
+
+The low-priority `forbit-lab` worker schedules independent queues in the station database. New catalogue pages are spaced at least five minutes apart. Each page contributes at most three orbital fits or six photometry targets. The archive stores input hashes and the lab retains page boundaries, selection counts, code snapshots and evidence packets. The 120 GiB station reserve applies. Archive failures back off and remain visible. A completed screen is only a reason to inspect the measurements.
+
+* **Dark companions.** Starting with [Gaia DR4](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) orbital solutions, screen for a faint secondary, blending, scan-angle and annual aliases. Subtract the tentative parallax bias. The adverse mass estimate lowers the angular axis by three standard errors, raises parallax and period by three standard errors and uses the lower primary mass estimate. It assumes a dark companion and ignores covariance. It has no calibrated confidence level. Fit individual transits with a 0.03 mas noise floor, test 12,000 circular frequencies from 10 to 6,000 days, then refine competing eccentric fits. The visit deletion diagnostic freezes both models. Missing epoch data, rival fits or poor residuals prevent a clean review.
+* **Infrared.** Sample [AllWISE and NEOWISE](https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_3.html) fields. The first contains ELG-1 for recovery. Subsequent fields follow a sky spiral. Require photometric quality, a red W2−W3 color and an isolated match after projecting Gaia positions to 2010.5. W2 history can reveal variability. Independent W3 images and a photosphere model remain essential.
+* **Fading stars.** Screen Gaia variability summaries, verify DR4 identifiers and inspect Gaia bands and [ASAS-SN Sky Patrol](https://asassn-v3.ifa.hawaii.edu/docs/citation.html) light curves. Group visits by day. A disappearance flag requires a stable baseline on at least 30 nights and at least four subsequent nights with limiting magnitudes a magnitude deeper than baseline spanning 14 days. This selection misses stars absent from the input catalogues. Inspect pixels, seasonal gaps and blends. Credit the specific survey releases in any subsequent work.
+* **Transit and motion checks.** Freeze the first TICA screen for each detector peak. Remove its cadences before detrending both [TESSCut](https://mast.stsci.edu/tesscut/) apertures. Repeated depths trigger a 90″ [SIMBAD](https://simbad.cds.unistra.fr/) and [VSX](https://www.aavso.org/vsx/) neighborhood check, plus period and harmonic refits in up to two earlier sectors. Refits are exploratory. A catalogue neighbor may be unrelated. Kepler packets inherit the statistical and pixel checks. Motion packets retain sky matches and night links. Fields without common usable sky are recorded as exclusions.
+* **Benchmarks.** The [ELG register](https://github.com/pharaouk/elg-discoveries/tree/e7979cab7d6e7055d04fdad2d736f58349cc0229) preserves the authors’ dispositions separately from 12 implemented checks. Eight use ESA Gaia/DPAC measurements from the ELG bundles and [Pinho’s epoch cache](https://github.com/rpinho/gaia-dr4-dark-companion-scorecard/tree/787228fe7e596a6f2914fa4a9a364c538fcace7c), two replay [Skydex photometry](https://github.com/macrogrants/skydex/tree/cc63203f9abc15be12977732317c7da14f573b58) against conservative stellar fluxes and two check catalogue limitations alone. These development examples cannot measure unbiased accuracy. The remaining 38 have registry entries only.
+
+### Volunteer pilot and review
+
+Choose an orbit in **Reference checks** and download **Volunteer kit**. Share only the intended public-data kit. The recipient can inspect the code and run one finite CPU job offline with Python 3.11+, NumPy and SciPy. Return only `result.json`. On the station, validate a returned file from the installation directory with
+
+```bash
+.venv/bin/python station/lab_review.py accept /path/to/result.json
+```
+
+The station repeats the calculation against its original task. Exact agreement at the stored precision counts once per task. A discrepancy needs manual investigation, including possible differences across numerical libraries. This pilot measures reproducibility and adds no net compute capacity. It opens no public listening port and accepts no executable uploads.
+
+**Evidence** downloads the measurements, references, software hashes, unresolved checks and proposed review route. A private reviewer still needs to check literature, survey rights and identity before choosing any recipient. The [ExoFOP guidance](https://exofop.ipac.caltech.edu/tess/candidate_help.php), [MPC reporting rules](https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/) and VSX are class-specific references. The service cannot send or submit anything.
+
 ## Fresh sky
 
 [Fresh sky](http://100.81.187.69:8147/#fresh) displays observation age separately from collection time and service health. All three new workers run independently of the historical queues. The newest public data can already have been searched. No absence of a match establishes novelty.
@@ -75,7 +99,7 @@ For a promising signal, obtain an independent reduction, check neighboring sourc
 The code lives under `~/.local/opt/forbit` and all station data under `~/.local/share/forbit`. Preserve the whole directory, especially the SQLite queue and compact records in `station/index.db`, the WAL, archived code, source catalogue, URLs and content-addressed inputs. Failed work is deferred with increasing delay. Completed records survive service restarts. Large downloads pause near 180 GiB total archive use or 120 GiB free space. Streaming first passes use the free-space guard. Inspect the log if a worker is paused, repeatedly deferred or waiting on the archive. The historical evidence archive is preserved. Fresh sky has separate pixel and alert retention as described above. These continuous searches consume substantial bandwidth and power. The historical source and survey lists are finite.
 
 ```bash
-systemctl --user status forbit-{watch,buffer,screen,survey,calibrate,stack,evidence,tica,tiles,alerts} forbit@{confirm,gpu,ztf,orbits,vet} forbit-web
+systemctl --user status forbit-{watch,buffer,screen,survey,calibrate,stack,evidence,tica,tiles,alerts,lab} forbit@{confirm,gpu,ztf,orbits,vet} forbit-web
 journalctl --user -u forbit-buffer -u forbit-screen -n 25
 # To pause GPU work and later resume it
 systemctl --user stop forbit-screen forbit@gpu forbit-calibrate forbit-stack forbit-tiles

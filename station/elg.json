@@ -1,0 +1,252 @@
+{
+  "ELG-1": {
+    "folder": "ELG-1_GaiaDR4_1382999264817481088",
+    "author_status": "retained",
+    "source_id": "1382999264817481088",
+    "url": "https://raw.githubusercontent.com/macrogrants/skydex/cc63203f9abc15be12977732317c7da14f573b58/findings/followups/elg-1-j155337/code/dyson-atlas-wise-photometry/photometry.csv",
+    "sha256": "dc9d26145c86aa11522b7cbaefa9c914df48a3683c73a14096221d113b50cf07"
+  },
+  "ELG-2": {
+    "folder": "ELG-2_SDSS_J141627+355511",
+    "author_status": "withdrawn"
+  },
+  "ELG-3": {
+    "folder": "ELG-3_SDSS_J115942+674249",
+    "author_status": "withdrawn"
+  },
+  "ELG-4": {
+    "folder": "ELG-4_GaiaDR4_1227155036451758208",
+    "author_status": "retained",
+    "source_id": "1227155036451758208"
+  },
+  "ELG-5": {
+    "folder": "ELG-5_GaiaDR4_1692783985883621376",
+    "author_status": "revised",
+    "source_id": "1692783985883621376",
+    "url": "https://raw.githubusercontent.com/macrogrants/skydex/cc63203f9abc15be12977732317c7da14f573b58/findings/followups/elg-5-j120432/code/dyson-atlas-wise-photometry/photometry.csv",
+    "sha256": "ee207a19d5f7f43b5d2b79474dccf612d6912284120877dc12203e87b56dde16"
+  },
+  "ELG-6": {
+    "folder": "ELG-6_GaiaDR4_2244790053399892608",
+    "author_status": "withdrawn",
+    "source_id": "2244790053399892608",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_2244790053399892608.csv",
+    "sha256": "f2237e9a2466e7d32f3a1089a12d707c7a905ff7153735335b293317d507aa3f"
+  },
+  "ELG-7": {
+    "folder": "ELG-7_GaiaDR4_5400670862165771008",
+    "author_status": "revised",
+    "source_id": "5400670862165771008",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_5400670862165771008.csv",
+    "sha256": "0591a73c97ea46e6600ece012eb2ad4e9d648af960fe78c335658055abd607d7"
+  },
+  "ELG-8": {
+    "folder": "ELG-8_GaiaDR4_5382685703794320768",
+    "author_status": "revised",
+    "source_id": "5382685703794320768",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_5382685703794320768.csv",
+    "sha256": "7037ac98744076553972cb38d36c2238b2004c38c9e4623afcef97906da83baf"
+  },
+  "ELG-9": {
+    "folder": "ELG-9_GaiaDR4_3715719801411960320",
+    "author_status": "revised",
+    "source_id": "3715719801411960320",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_3715719801411960320.csv",
+    "sha256": "a3f9df51b7e2c265b60b6f1f087d0250bca2c6579e34803031d19dd9d90923e6"
+  },
+  "ELG-10": {
+    "folder": "ELG-10_DESI_J165842+310400",
+    "author_status": "withdrawn"
+  },
+  "ELG-11": {
+    "folder": "ELG-11_TIC198083655_GaiaDR4_1121130435856384512",
+    "author_status": "retained",
+    "source_id": "1121130435856384512"
+  },
+  "ELG-12": {
+    "folder": "ELG-12_DESI_J082037+020805",
+    "author_status": "withdrawn"
+  },
+  "ELG-13": {
+    "folder": "ELG-13_GaiaDR4_5008051168444580608",
+    "author_status": "retained",
+    "source_id": "5008051168444580608"
+  },
+  "ELG-14": {
+    "folder": "ELG-14_DESI_J021903+121118",
+    "author_status": "withdrawn"
+  },
+  "ELG-15": {
+    "folder": "ELG-15_GaiaDR4_2925474440614717312",
+    "author_status": "revised",
+    "source_id": "2925474440614717312"
+  },
+  "ELG-16": {
+    "folder": "ELG-16_GaiaDR4_2834349940557361152",
+    "author_status": "withdrawn",
+    "source_id": "2834349940557361152"
+  },
+  "ELG-17": {
+    "folder": "ELG-17_GaiaDR4_6739963161094198528",
+    "author_status": "revised",
+    "source_id": "6739963161094198528"
+  },
+  "ELG-18": {
+    "folder": "ELG-18_DESI_J085741+691048",
+    "author_status": "revised"
+  },
+  "ELG-19": {
+    "folder": "ELG-19_GaiaDR4_5678992473885604096",
+    "author_status": "revised",
+    "source_id": "5678992473885604096"
+  },
+  "ELG-20": {
+    "folder": "ELG-20_GaiaDR4_6523504127999377024",
+    "author_status": "revised",
+    "source_id": "6523504127999377024"
+  },
+  "ELG-21": {
+    "folder": "ELG-21_GaiaDR4_2136089207143596160",
+    "author_status": "retained",
+    "source_id": "2136089207143596160",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_2136089207143596160.csv",
+    "sha256": "d092351f5c1559074c5d1184b475a0616dd27754946949625c16085d9832b29b"
+  },
+  "ELG-22": {
+    "folder": "ELG-22_GaiaDR4_2106526225689672576",
+    "author_status": "retained",
+    "source_id": "2106526225689672576",
+    "url": "https://raw.githubusercontent.com/rpinho/gaia-dr4-dark-companion-scorecard/787228fe7e596a6f2914fa4a9a364c538fcace7c/data/epoch_cache/astro_2106526225689672576.csv",
+    "sha256": "b7bbaf2053c0a5dc8a547b5f0053f964d2546e687b8f86e32ae1a89dfe622ae6"
+  },
+  "ELG-23": {
+    "folder": "ELG-23_GaiaDR4_1300098832567037568",
+    "author_status": "revised",
+    "source_id": "1300098832567037568",
+    "url": "https://raw.githubusercontent.com/pharaouk/elg-discoveries/e7979cab7d6e7055d04fdad2d736f58349cc0229/ELG-23_GaiaDR4_1300098832567037568/data/elg-23-j164930_bundle.json",
+    "sha256": "c24383f76e620a39f1fc1dc0d3aaaba507fec8d101a3da8b9903ee3573ff484c"
+  },
+  "ELG-24": {
+    "folder": "ELG-24_GaiaDR4_1523197786317099008",
+    "author_status": "retained",
+    "source_id": "1523197786317099008",
+    "url": "https://raw.githubusercontent.com/pharaouk/elg-discoveries/e7979cab7d6e7055d04fdad2d736f58349cc0229/ELG-24_GaiaDR4_1523197786317099008/data/elg-24-j130950_bundle.json",
+    "sha256": "59de84553280bb6122739dbf4a7a1913c8f7bab5073b0892ca8321ebe14facce"
+  },
+  "ELG-25": {
+    "folder": "ELG-25_26_Nearby_25pc_JerkColour_Companions",
+    "author_status": "reclassified"
+  },
+  "ELG-26": {
+    "folder": "ELG-25_26_Nearby_25pc_JerkColour_Companions",
+    "author_status": "withdrawn"
+  },
+  "ELG-27": {
+    "folder": "ELG-27_GaiaDR4_4757064961993784576",
+    "author_status": "withdrawn",
+    "source_id": "4757064961993784576",
+    "url": "https://raw.githubusercontent.com/pharaouk/elg-discoveries/e7979cab7d6e7055d04fdad2d736f58349cc0229/ELG-27_GaiaDR4_4757064961993784576/data/elg-27-j053005_bundle.json",
+    "sha256": "cde427ed780351fc57da9db1ed84055c8bee617574b40e3fb354511b2e9a11bd"
+  },
+  "ELG-28": {
+    "folder": "ELG-28_EC21292-5934_GaiaDR4_6458289756891994240",
+    "author_status": "revised",
+    "source_id": "6458289756891994240"
+  },
+  "ELG-29": {
+    "folder": "ELG-29_GaiaDR4_5486406346493956096",
+    "author_status": "withdrawn",
+    "source_id": "5486406346493956096",
+    "url": "https://raw.githubusercontent.com/pharaouk/elg-discoveries/e7979cab7d6e7055d04fdad2d736f58349cc0229/ELG-29_GaiaDR4_5486406346493956096/data/elg-29-j073317_bundle.json",
+    "sha256": "f0e864f3e7995d026199c7ae2c35489a36742557a1ce35c7f58ffca87a146fbc"
+  },
+  "ELG-30": {
+    "folder": "ELG-30_31_Wide_Heavy_NS_Binaries",
+    "author_status": "revised"
+  },
+  "ELG-31": {
+    "folder": "ELG-30_31_Wide_Heavy_NS_Binaries",
+    "author_status": "revised"
+  },
+  "ELG-32": {
+    "folder": "ELG-32_GaiaDR4_6480059498710590208",
+    "author_status": "reclassified",
+    "source_id": "6480059498710590208"
+  },
+  "ELG-33": {
+    "folder": "ELG-33_GaiaDR4_4480561186576873856",
+    "author_status": "revised",
+    "source_id": "4480561186576873856"
+  },
+  "ELG-34": {
+    "folder": "ELG-34_35_Hot_Subdwarf_NS_Binaries",
+    "author_status": "revised"
+  },
+  "ELG-35": {
+    "folder": "ELG-34_35_Hot_Subdwarf_NS_Binaries",
+    "author_status": "revised"
+  },
+  "ELG-36": {
+    "folder": "ELG-36_GaiaDR4_1107730515848486016",
+    "author_status": "retained",
+    "source_id": "1107730515848486016"
+  },
+  "ELG-37": {
+    "folder": "ELG-37_GaiaDR4_1485978179549964288",
+    "author_status": "retained",
+    "source_id": "1485978179549964288"
+  },
+  "ELG-38": {
+    "folder": "ELG-38_GaiaDR4_1144725646149849600",
+    "author_status": "reclassified",
+    "source_id": "1144725646149849600"
+  },
+  "ELG-39": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-40": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-41": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-42": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-43": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-44": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-45": {
+    "folder": "ELG-39_to_45_GaiaDR4_MatchedZ_Quasar_Pairs",
+    "author_status": "retained"
+  },
+  "ELG-46": {
+    "folder": "ELG-46_to_50_Roman_PID1020_Extragalactic",
+    "author_status": "reclassified"
+  },
+  "ELG-47": {
+    "folder": "ELG-46_to_50_Roman_PID1020_Extragalactic",
+    "author_status": "reclassified"
+  },
+  "ELG-48": {
+    "folder": "ELG-46_to_50_Roman_PID1020_Extragalactic",
+    "author_status": "reclassified"
+  },
+  "ELG-49": {
+    "folder": "ELG-46_to_50_Roman_PID1020_Extragalactic",
+    "author_status": "retained"
+  },
+  "ELG-50": {
+    "folder": "ELG-46_to_50_Roman_PID1020_Extragalactic",
+    "author_status": "reclassified"
+  }
+}

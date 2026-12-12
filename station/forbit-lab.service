@@ -1,0 +1,19 @@
+[Unit]
+Description=fOrbit independent checks and anomaly searches
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -u station/lab.py
+Restart=always
+RestartSec=25s
+Nice=13
+CPUQuota=150%
+MemoryMax=3G
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

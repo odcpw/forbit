@@ -513,7 +513,7 @@ export default function Atlas({ initial, onRun, tick }) {
                   "″ square · " +
                   sky.stack.tracks.length +
                   " retained tracks"
-                : "Insufficient displacement"}
+                : sky.stack.status}
             </p>
             <small>
               Violet border marks the stack. Single-exposure limits{" "}
@@ -549,12 +549,15 @@ export default function Atlas({ initial, onRun, tick }) {
         ) : sel.fresh ? (
           <>
             <p>
-              {stamp(sel.observed)} UTC · Recorded sky position.{" "}
+              {sel.lab
+                ? "Position from the evidence packet."
+                : stamp(sel.observed) + " UTC · Recorded sky position."}{" "}
               {sel.tile &&
                 "Cyan points show stellar positions in the sampled TESS strip."}
             </p>
-            <a href="#fresh" className="wide">
-              Fresh sky <ArrowUpRight size={17} />
+            <a href={sel.lab ? "#lab" : "#fresh"} className="wide">
+              {sel.lab ? "Discovery lab" : "Fresh sky"}{" "}
+              <ArrowUpRight size={17} />
             </a>
           </>
         ) : sel.pending ? (

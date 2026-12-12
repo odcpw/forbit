@@ -18,7 +18,7 @@ install -m 644 station/forbit*.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 .venv/bin/python station/worker.py sync
 .venv/bin/python station/programs.py
-services=(forbit-survey forbit-stack forbit-calibrate forbit-evidence forbit-watch forbit-buffer forbit-screen forbit@confirm forbit@gpu forbit@ztf forbit@orbits forbit@vet forbit-alerts forbit-tica forbit-tiles forbit-web)
+services=(forbit-survey forbit-stack forbit-calibrate forbit-evidence forbit-watch forbit-buffer forbit-screen forbit@confirm forbit@gpu forbit@ztf forbit@orbits forbit@vet forbit-alerts forbit-tica forbit-tiles forbit-lab forbit-web)
 systemctl --user enable "${services[@]}"
 systemctl --user restart "${services[@]}"
 systemctl --user is-active "${services[@]}"

@@ -20,6 +20,7 @@ import Planet from "./Planet";
 import Atlas from "./Atlas";
 import Stars from "./Stars";
 import Fresh from "./Fresh";
+import Lab from "./Lab";
 import { fmt, stamp, get, Stamp } from "./shared";
 
 const pages = [
@@ -29,8 +30,9 @@ const pages = [
   "Follow-up",
   "Stars",
   "Fresh sky",
+  "Lab",
 ];
-const names = ["home", "map", "log", "follow", "stars", "fresh"];
+const names = ["home", "map", "log", "follow", "stars", "fresh", "lab"];
 const pretty = (s) => (s === "kepler" ? "Kepler" : "ZTF");
 function Clock({ utc }) {
   const [now, setNow] = useState(Date.now());
@@ -757,7 +759,7 @@ function App() {
             >
               <span className="longName">{x}</span>
               <span className="shortName">
-                {["Home", "Map", "Log", "Review", "Stars", "Fresh sky"][i]}
+                {["Home", "Map", "Log", "Review", "Stars", "Fresh", "Lab"][i]}
               </span>
               {i === 4 && data.notice > seen && (
                 <i className="unread" title="New archive updates" />
@@ -814,6 +816,8 @@ function App() {
             <SearchLog home {...props} />
           </main>
         </>
+      ) : page === 6 ? (
+        <Lab tick={tick} map={map} />
       ) : page === 5 ? (
         <Fresh tick={tick} map={map} />
       ) : page === 4 ? (

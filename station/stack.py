@@ -60,17 +60,23 @@ def read_frames(paths, p):
     return np.array(images), meta
 
 
+class UnusableSky(ValueError):
+    """A deterministic lack of common pixels or measurable sky noise."""
+
+
 def filter_scene(cube):
     valid = np.isfinite(cube).all(axis=0)
     im = np.nan_to_num(cube)
     static = np.median(im, axis=0)
     masked = maximum_filter((abs(static) > 7) | ~valid, size=9)
+    if masked.all():
+        raise UnusableSky("No unmasked common sky")
     sub = []
     for a in im:
         z = gaussian_filter(np.clip(a - static, -15, 15), 1.2)
         sd = 1.4826 * np.median(abs(z[~masked]))
         if not sd > 0:
-            raise ValueError("No usable sky")
+            raise UnusableSky("No measurable sky noise")
         sub.append(np.where(masked, -100.0, z / sd))
     return np.asarray(sub, dtype="f"), masked
 
@@ -161,7 +167,16 @@ def analyze(doc):
         return dict(result, status="Insufficient displacement")
     shifts = np.rint(rates[:, None, :] * hours[None, :, None]).astype("i")
     offsets = np.ascontiguousarray(shifts[:, :, 0] + WIDTH * shifts[:, :, 1], dtype="i")
-    im, mask = filter_scene(cube)
+    try:
+        im, mask = filter_scene(cube)
+    except UnusableSky as exc:
+        # Immutable inputs. Save the exclusion, never count it as a null search.
+        return dict(
+            result,
+            status=str(exc),
+            velocities=0,
+            common_pixels=int(np.isfinite(cube).all(axis=0).sum()),
+        )
     result["masked"] = round(float(mask.mean()), 5)
     score, idx = search(im, offsets, margin)
     yy, xx = np.where((score >= 8) & (score == maximum_filter(score, 11)))
@@ -237,7 +252,10 @@ def analyze(doc):
             -((u + dx - hours[q] * a) ** 2 + (v + dy - hours[q] * b) ** 2)
             / (2 * 1.2**2)
         )
-    test, _ = filter_scene(cube)
+    try:
+        test, _ = filter_scene(cube)
+    except UnusableSky as exc:
+        return dict(result, control_excluded=str(exc))
     z, which = search(test, offsets, margin)
     view = z[y - 2 : y + 3, x - 2 : x + 3]
     by, bx = np.unravel_index(view.argmax(), view.shape)
