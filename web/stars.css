@@ -905,3 +905,16 @@
   line-height: 1.7;
   font-size: 14px;
 }
+
+.surveyResults .sTable table {
+  table-layout: fixed;
+  white-space: normal;
+}
+.surveyResults .sTable tr > * {
+  padding-inline: 3px;
+  overflow-wrap: anywhere;
+}
+.surveyResults .sTable small {
+  font-size: 12px;
+  margin: 1px 0 0;
+}

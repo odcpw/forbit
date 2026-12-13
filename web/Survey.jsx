@@ -35,6 +35,33 @@ const color = {
   complete: "#60d9aa",
   unknown: "#8396a7",
 };
+function PanelResults({ rates, Table }) {
+  const cases = {
+    CONFIRMED: "Confirmed",
+    PLANET: "Injected planet",
+    "FALSE POSITIVE": "False positive",
+    EB: "Eclipsing binary",
+    BINARY: "Injected binary",
+    BLOCK: "Block noise",
+    COMPARISON: "Comparison",
+  };
+  const cells = (kind, detector) => {
+    const r = rates.find((item) => item.kind === kind && item.detector === detector);
+    if (!r) return "—";
+    return <>
+      {fmt(r.hits)} / {fmt(r.n)}
+      <small>{r.interval95.map((v) => Math.round(100*v)).join("–")}%</small>
+    </>;
+  };
+  return <div className="surveyResults">
+    <Table headers={["Case", "Station", "BLS"]}
+      rows={Object.entries(cases).filter(([key]) => rates.some((row) => row.kind === key))
+        .map(([key, title]) => [title, cells(key, "station_detector"), cells(key, "baseline")])} />
+    <p>Counts show correct-period recoveries for planets and passes for other cases.
+      Each range is a 95% Wilson interval. BLS is the reference box search.</p>
+  </div>;
+}
+
 export function Survey({ data: d, change, Table }) {
   if (!d) return null;
   const g = d.groups,
@@ -222,7 +249,7 @@ export function Survey({ data: d, change, Table }) {
                   {d.panel.state} · {fmt(d.panel.completed)} of{" "}
                   {fmt(Object.values(d.panel.counts).reduce((a,b) => a+b, 0) - d.panel.reserved)} hosts
                   {" · "}{fmt(d.panel.failures)} deferred · {fmt(d.panel.reserved)} held in reserve.
-                  Updated {stamp(d.panel.stamp)}.
+                  Updated {stamp(d.panel.stamp)} UTC.
                 </p>
                 <p>
                   The roster includes {fmt(d.panel.counts.CONFIRMED)} confirmed planet hosts,{" "}
@@ -232,14 +259,10 @@ export function Survey({ data: d, change, Table }) {
                   from this comparison.
                 </p>
                 {d.panel.rates.length > 0 && (
-                  <Table headers={["Case", "Detector", "Outcome", "Count", "95% interval"]}
-                    rows={d.panel.rates.map((row) => [
-                      row.kind, row.detector === "baseline" ? "BLS" : "Station", row.metric,
-                      fmt(row.hits) + " / " + fmt(row.n), ci(row) + "%"
-                    ])} />
+                  <PanelResults rates={d.panel.rates} Table={Table} />
                 )}
                 <p>
-                  Recovery requires the correct period. Passes on comparison stars need
+                  Passes on comparison stars need
                   investigation. Simulated cases share hosts and are reported separately.
                 </p>
               </>
@@ -519,16 +542,18 @@ export function Coverage({ s, Table }) {
       {v.resampling && (v.resampling.signals || [v.resampling]).map((signal) => (
         <React.Fragment key={signal.branch || "original"}>
           <h3>GPU noise checks · {signal.period.toFixed(6)} d</h3>
-          <Table headers={["Noise model", "Draws", "As strong", "Injected ≥ 5σ"]}
-            rows={[["quarter_shift","Quarter shifts"], ["moving_block","48-cadence blocks"]].map(([key,title]) => {
+          <div className="surveyResults">
+          <Table headers={["Noise model", "As strong", "Injected ≥ 5σ"]}
+            rows={[["quarter_shift","Quarter shifts"], ["moving_block","48 samples"]].map(([key,title]) => {
               const row = signal.result[key];
-              return [title, fmt(row.n), fmt(row.exceedances), fmt(row.injected_above_5)]
+              return [title, fmt(row.exceedances), fmt(row.injected_above_5)]
             })} />
+          </div>
           <p>
-            Each trial uses the selected transit times. “As strong” counts trials whose
+            Each model uses {fmt(signal.result.quarter_shift.n)} trials at the selected transit times. “As strong” counts trials whose
             lower split score matched or exceeded the observed minimum. Paired box
             injections use {fmt(Math.round(signal.injection_ppm))} ppm and must reach
-            5σ in both splits. These checks cannot establish a survey-wide false alarm
+            a nominal 5σ in both splits. These checks cannot establish a survey-wide false alarm
             rate or independently confirm a planet.
           </p>
         </React.Fragment>
