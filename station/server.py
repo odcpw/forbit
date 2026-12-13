@@ -422,7 +422,7 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/tile":
                         out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
-                        out = metrics.summary()
+                        out = dict(metrics.summary(), null_search=readfile("null-search/status") or None)
                     elif path == "/api/partial":
                         if not c.execute(
                             "select 1 from partial_stacks where digest=?", (q["id"],)

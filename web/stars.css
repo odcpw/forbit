@@ -918,3 +918,20 @@
   font-size: 12px;
   margin: 1px 0 0;
 }
+
+.controlMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+  padding: 14px 0;
+  gap: 14px;
+  font-size: 13px;
+  color: #a9bfce;
+}
+.controlMetrics strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: #64f5d3;
+}

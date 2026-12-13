@@ -35,6 +35,58 @@ const color = {
   complete: "#60d9aa",
   unknown: "#8396a7",
 };
+function SearchControls({ run, Table }) {
+  const rate = run.session_seconds > 0
+    ? Math.round(run.session_controls * 3600 / run.session_seconds)
+    : 0;
+  const pct = (x) => x == null ? "—" : (100 * x).toFixed(2) + "%";
+  return (
+    <>
+      <h3>CUDA period-search controls</h3>
+      <p>
+        {run.state} · {stamp(run.stamp)} UTC
+      </p>
+      <div className="controlMetrics">
+        <div><strong>{fmt(run.controls)}</strong>Noise searches</div>
+        <div><strong>{fmt(run.hosts)}</strong>Source stars</div>
+        <div><strong>{fmt(run.refits)}</strong>CPU rechecks</div>
+        <div><strong>{rate ? fmt(rate) : "—"}</strong>Searches/h this run</div>
+      </div>
+      <p>
+        Each simulation searches 0.7–60 and 60–300 days. The CPU checks the
+        strongest trials and a preselected sample. {fmt(run.random_hits)} of{" "}
+        {fmt(run.random_audits)} random checks passed the signal cuts before
+        catalogue review. {fmt(run.skipped)} skipped · {fmt(run.deferred)} deferred.
+      </p>
+      <details>
+        <summary>Extreme-value model · {fmt(run.held)} held-out stars</summary>
+        <p>
+          For each cohort, noise model and period range, compare a generalized
+          Pareto prediction with the fraction of held-out peaks above the training
+          sample’s 99th percentile. Hosts stay together across trials.
+        </p>
+        {!run.model_checks.length ? (
+          <p>Waiting for a cohort with 100 training stars and 40 held-out stars.</p>
+        ) : (
+          <div className="surveyResults">
+            <Table headers={["Sample", "Predicted", "Held out"]}
+              rows={run.model_checks.map((test) => [
+                <>{labels[test.cohort] || test.cohort} · {test.family}
+                  <small>{test.period_days.join("–")} d</small></>,
+                pct(test.prediction),
+                <>{pct(test.observed)}<small>{test.state}</small></>
+              ])} />
+          </div>
+        )}
+        <p>
+          Intervals resample stars. These exploratory models cannot change
+          discovery status, approval or specialist outreach.
+        </p>
+      </details>
+    </>
+  );
+}
+
 function PanelResults({ rates, Table }) {
   const cases = {
     CONFIRMED: "Confirmed",
@@ -242,6 +294,7 @@ export function Survey({ data: d, change, Table }) {
                 </p>
               </>
             )}
+            {d.null_search && <SearchControls run={d.null_search} Table={Table} />}
             {d.panel && (
               <>
                 <h3>Kepler evaluation panel</h3>
