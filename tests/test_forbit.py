@@ -543,6 +543,7 @@ class TestLabReviewAndMetrics(unittest.TestCase):
             CREATE TABLE trials(kic TEXT, kind TEXT, score REAL, doc TEXT);
             CREATE TABLE screens(id TEXT, kic TEXT, trials INT, promoted INT, audit INT, doc TEXT);
             CREATE TABLE coverage(kic TEXT, bucket TEXT);
+            CREATE TABLE dispatch(kic TEXT PRIMARY KEY, bucket TEXT);
             CREATE TABLE profiles(kic TEXT, payload TEXT);
         """)
             for idx, k in enumerate(("inverse", "block", "scramble")):
@@ -569,6 +570,9 @@ class TestLabReviewAndMetrics(unittest.TestCase):
                 "INSERT INTO screens VALUES('abc','123',100,1,0,?)",
                 (json.dumps(screen_doc),),
             )
+            # A later catalogue refresh must not change the null population.
+            c.execute("INSERT INTO dispatch VALUES('123','outside')")
+            c.execute("UPDATE coverage SET bucket='outside2'")
             res = metrics.multiplicity(c, 10)
             self.assertIn("123", res)
             self.assertEqual(res["123"]["null_n"], 10)
