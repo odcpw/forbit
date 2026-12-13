@@ -297,7 +297,9 @@ def tally(period):
         if c.execute("select 1 from sqlite_master where name='diagnostics'").fetchone():
             diagnostics = dict(c.execute("""select count(d.digest) as done,count(d.error) as errors,
               count(*) as eligible from screens s left join diagnostics d on d.screen=s.id
-              where s.promoted=1 and s.audit=0 and s.trials>0""").fetchone())
+              where s.trials>0 and ((s.promoted and not s.audit) or exists(
+                 select 1 from profiles p where p.kic=s.kic
+                 and json_extract(payload,'$.extended') is not null))""").fetchone())
         return dict(
             panel=json.loads(panel.read_text()) if panel.exists() else None,
             transfers=transfers, diagnostics=diagnostics,

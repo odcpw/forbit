@@ -516,23 +516,23 @@ export function Coverage({ s, Table }) {
             " across searched stars. Missing comparison families receive a tail of 1."
           : "No eligible periodic screen test for a multiplicity adjustment."}
       </p>
-      {v.resampling && (
-        <>
-          <h3>GPU noise checks · {v.resampling.period.toFixed(6)} d</h3>
+      {v.resampling && (v.resampling.signals || [v.resampling]).map((signal) => (
+        <React.Fragment key={signal.branch || "original"}>
+          <h3>GPU noise checks · {signal.period.toFixed(6)} d</h3>
           <Table headers={["Noise model", "Draws", "As strong", "Injected ≥ 5σ"]}
             rows={[["quarter_shift","Quarter shifts"], ["moving_block","48-cadence blocks"]].map(([key,title]) => {
-              const row = v.resampling.result[key];
+              const row = signal.result[key];
               return [title, fmt(row.n), fmt(row.exceedances), fmt(row.injected_above_5)]
             })} />
           <p>
             Each trial uses the selected transit times. “As strong” counts trials whose
-            weaker season score matched or exceeded the observed minimum. Paired box
-            injections use {fmt(Math.round(v.resampling.injection_ppm))} ppm and must reach
+            lower split score matched or exceeded the observed minimum. Paired box
+            injections use {fmt(Math.round(signal.injection_ppm))} ppm and must reach
             5σ in both splits. These checks cannot establish a survey-wide false alarm
             rate or independently confirm a planet.
           </p>
-        </>
-      )}
+        </React.Fragment>
+      ))}
       {v.centroids && (
         <p>
           Across {v.centroids.n} covered pixel checks the median offset was{" "}

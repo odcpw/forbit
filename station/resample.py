@@ -99,15 +99,26 @@ def analyze(doc, path, source):
     a, _, _, _ = screen.unpack(str(r["kic"]), raw)
     if r.get("planets"):
         a, _ = science.subtract(a, r["planets"])
-    if r.get("path") == "Masked":
-        a = gpu.conditioned(a, r["primary"])
     seed = int(r["sha256"][:8], 16)
-    result = summarize(draw(template(a, r), seed))
-    return dict(kic=str(r["kic"]), curve=r["sha256"], source=source,
-                period=r["period"], epoch=r["epoch"], hours=r["hours"],
-                injection_ppm=r["training"]["depth"], seed=seed, versions=fb.versions(),
-                interpretation="Fixed ephemeris only. Not a survey p-value or independent confirmation.",
-                result=result)
+    def check(event, series, name):
+        result = summarize(draw(template(series, event), seed))
+        return dict(branch=name, period=event["period"], epoch=event["epoch"],
+                    hours=event["hours"], injection_ppm=event["training"]["depth"],
+                    result=result)
+
+    checks = []
+    if not r["flags"]:
+        path_name = r.get("path", "Direct")
+        data = gpu.conditioned(a, r["primary"]) if path_name == "Masked" else a
+        checks.append(check(r, data, path_name))
+    if r.get("extended") and not r["extended"]["flags"]:
+        # Extended candidates were fitted on the unmasked curve.
+        checks.append(check(r["extended"], a, "Long period"))
+    if not checks:
+        raise ValueError("No eligible periodic signal")
+    return dict(kic=str(r["kic"]), curve=r["sha256"], source=source, seed=seed,
+                versions=fb.versions(), signals=checks,
+                interpretation="Fixed ephemeris only. Not a survey p-value or independent confirmation.")
 
 
 def main():
@@ -137,6 +148,8 @@ def main():
         return
     if len(sys.argv) != 1:
         raise SystemExit("Usage: resample.py [verify DIGEST]")
+    lock = (FOLDER / "worker.lock").open("a")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     c = connect()
     c.execute("""create table if not exists diagnostics(
               screen text primary key, version text, stamp text, digest text, error text, due real)""")
@@ -146,7 +159,9 @@ def main():
             time.sleep(120)
             continue
         row = c.execute("""select s.id,s.doc from screens s left join diagnostics d
-            on s.id=d.screen where s.promoted=1 and s.audit=0 and s.trials>0
+            on s.id=d.screen where s.trials>0
+            and ((s.promoted and not s.audit) or exists(select 1 from profiles p
+              where p.kic=s.kic and json_extract(payload,'$.extended') is not null))
             and (d.screen is null or d.version!=? or (d.error is not null and d.due<=?))
             order by exists(select 1 from statistics t join records r using(id)
               where t.kic=s.kic and r.review=1) desc, s.stamp desc limit 1""",
@@ -171,7 +186,7 @@ def main():
         with c:
             c.execute("insert or replace into diagnostics values(?,?,?,?,?,?)",
                       (key, version, utc(), digest, error, time.time()+3600))
-        time.sleep(1 if not error else 5)
+        time.sleep(.25 if not error else 5)
 
 
 if __name__ == "__main__":
