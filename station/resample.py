@@ -15,7 +15,7 @@ import transit
 
 FOLDER = DATA / "resampling"
 TRIALS = 65536
-BATCH = 1024
+BATCH = 4096
 
 
 def template(a, r):
@@ -49,27 +49,69 @@ def template(a, r):
             np.ascontiguousarray(pos, dtype=np.int32))
 
 
-def draw(arrays, seed, trials=TRIALS):
+def residual_donors(a, event, z, seed):
+    """Replace predicted event windows only in the donor pool, within quarter."""
+    t, q = a[0], a[4]
+    p, epoch = event["period"], event["epoch"]
+    guard = .75 * event["hours"] / 24 + .5 * .0204336
+    masked = np.abs((t - epoch + p/2) % p - p/2) <= guard
+    rng = np.random.default_rng(seed ^ 0x3EF17)
+    corrected = z.copy()
+    for quarter in np.unique(q):
+        idx = np.flatnonzero(q == quarter)
+        gaps = np.diff(t[idx]) > .04
+        bad = masked[idx]
+        if not bad.any():
+            continue
+        # Fill missing runs with intact, unmasked blocks. Never cross a gap,
+        # a quarter boundary or the split. Always read original donors.
+        breaks = np.flatnonzero(gaps | (bad[1:] != bad[:-1])) + 1
+        runs = np.split(idx, breaks)
+        clean = [r for r in runs if not masked[r[0]]]
+        if not clean:
+            raise ValueError("No off-event donors")
+        longest = min(48, max(map(len, clean)))
+        choices = {}
+        for run in runs:
+            if not masked[run[0]]:
+                continue
+            for start in range(0, len(run), longest):
+                chunk = run[start:start+longest]
+                n = len(chunk)
+                if n not in choices:
+                    choices[n] = np.concatenate([r[:len(r)-n+1] for r in clean if len(r) >= n])
+                j = rng.choice(choices[n])
+                corrected[chunk] = z[j:j+n]
+    return corrected, int(masked.sum())
+
+
+def draw_pair(arrays, corrected, seed, trials=TRIALS, streams=2):
     import cupy as cp
     kernel = cp.RawKernel((HERE / "resample.cu").read_text(), "resample")
     kernel.compile()
-    args = tuple(cp.asarray(a) for a in arrays)
-    out = cp.empty((BATCH, 4), dtype=cp.float64)
-    scores = np.empty((2*trials+1, 4))
+    original, *shared = [cp.asarray(a) for a in arrays]
+    series = (original, cp.asarray(corrected))
+    work = [cp.cuda.Stream(non_blocking=True) for _ in range(streams)]
+    out = cp.empty((2, BATCH, 4), dtype=cp.float64)
+    scores = np.empty((2, 2*trials+1, 4))
+    cp.cuda.get_current_stream().synchronize()
     with (DATA / "cuda.lock").open("a") as lock:
-        for first in range(0, len(scores), BATCH):
-            n = min(BATCH, len(scores) - first)
-            # Never queue a long run ahead of live work. Release between launches.
+        for first in range(0, scores.shape[1], BATCH):
+            n = min(BATCH, scores.shape[1]-first)
             while True:
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                     break
                 except BlockingIOError:
-                    time.sleep(.1)
+                    time.sleep(.02)
             try:
-                kernel((n,), (256,), (*args, np.int32(len(arrays[1])), np.uint32(seed),
-                                       np.int32(first), np.int32(trials), out))
-                scores[first:first+n] = out[:n].get()
+                for i, z in enumerate(series):
+                    kernel((n,), (256,), (z, *shared, np.int32(len(arrays[1])),
+                           np.uint32(seed), np.int32(first), np.int32(trials), out[i]),
+                           stream=work[i % streams])
+                for stream in work:
+                    stream.synchronize()
+                scores[:,first:first+n] = out[:,:n].get()
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
             time.sleep(.005)
@@ -78,15 +120,18 @@ def draw(arrays, seed, trials=TRIALS):
     return scores
 
 
-def summarize(scores):
+def summarize(scores, residual):
     n = (len(scores)-1)//2
     result = dict(observed=scores[0,:2].tolist(), inverted=(-scores[0,:2]).tolist(),
-                  draws_sha256=hashlib.sha256(scores.astype("<f8").tobytes()).hexdigest())
-    for name, rows in zip(("quarter_shift", "moving_block"), np.split(scores[1:], 2)):
+                  draws_sha256=hashlib.sha256(scores.astype("<f8").tobytes()).hexdigest(),
+                  residual_sha256=hashlib.sha256(residual.astype("<f8").tobytes()).hexdigest())
+    for name, rows, clean in zip(("quarter_shift", "moving_block"),
+                                 np.split(scores[1:], 2), np.split(residual[1:], 2)):
         hits = int((rows[:,:2].min(axis=1) >= min(result["observed"])).sum())
         result[name] = dict(n=n, exceedances=hits, conditional_tail=(hits+1)/(n+1),
-                            noise_above_5=int((rows[:,:2].min(axis=1) >= 5).sum()),
-                            injected_above_5=int((rows[:,2:].min(axis=1) >= 5).sum()))
+                            retained_above_5=int((rows[:,:2].min(axis=1) >= 5).sum()),
+                            residual_above_5=int((clean[:,:2].min(axis=1) >= 5).sum()),
+                            residual_injected_above_5=int((clean[:,2:].min(axis=1) >= 5).sum()))
     return result
 
 
@@ -101,7 +146,10 @@ def analyze(doc, path, source):
         a, _ = science.subtract(a, r["planets"])
     seed = int(r["sha256"][:8], 16)
     def check(event, series, name):
-        result = summarize(draw(template(series, event), seed))
+        arrays = template(series, event)
+        residual, replaced = residual_donors(series, event, arrays[0], seed)
+        result = summarize(*draw_pair(arrays, residual, seed))
+        result["replaced"] = replaced
         return dict(branch=name, period=event["period"], epoch=event["epoch"],
                     hours=event["hours"], injection_ppm=event["training"]["depth"],
                     result=result)

@@ -246,6 +246,12 @@ export function Survey({ data: d, change, Table }) {
               <>
                 <h3>Kepler evaluation panel</h3>
                 <p>
+                  1.2–7 days · Standard Kepler long-cadence light curves (LLC).
+                  Each host uses two quarters from Q9–Q11 and two from Q12–Q14.
+                  These rates cover this detector comparison only. Long-period
+                  recovery and full KBONUS-BKG survey completeness remain separate.
+                </p>
+                <p>
                   {d.panel.state} · {fmt(d.panel.completed)} of{" "}
                   {fmt(Object.values(d.panel.counts).reduce((a,b) => a+b, 0) - d.panel.reserved)} hosts
                   {" · "}{fmt(d.panel.failures)} deferred · {fmt(d.panel.reserved)} held in reserve.
@@ -543,18 +549,33 @@ export function Coverage({ s, Table }) {
         <React.Fragment key={signal.branch || "original"}>
           <h3>GPU noise checks · {signal.period.toFixed(6)} d</h3>
           <div className="surveyResults">
-          <Table headers={["Noise model", "As strong", "Injected ≥ 5σ"]}
-            rows={[["quarter_shift","Quarter shifts"], ["moving_block","48 samples"]].map(([key,title]) => {
-              const row = signal.result[key];
-              return [title, fmt(row.exceedances), fmt(row.injected_above_5)]
-            })} />
+            <Table headers={["Model", "As strong", "Injected ≥ 5σ"]}
+              rows={[["quarter_shift","Quarter shifts"], ["moving_block","48 samples"]].map(([key,title]) => {
+                const row = signal.result[key];
+                return [title, fmt(row.exceedances), fmt(row.residual_injected_above_5 ?? row.injected_above_5)]
+              })} />
+            {signal.result.replaced != null && (
+              <>
+                <h3>Effect of retaining the signal</h3>
+                <Table headers={["Both splits ≥ 5σ", "Retained", "Masked"]}
+                  rows={[["quarter_shift","Quarter shifts"], ["moving_block","48 samples"]].map(([key,title]) => {
+                    const row = signal.result[key];
+                    return [title, fmt(row.retained_above_5), fmt(row.residual_above_5)]
+                  })} />
+                <p>
+                  The masked series replaces {fmt(signal.result.replaced)} samples around
+                  this signal with off-event blocks from the same quarter. Other signals
+                  and systematics can remain. Injections use this masked series.
+                </p>
+              </>
+            )}
           </div>
           <p>
-            Each model uses {fmt(signal.result.quarter_shift.n)} trials at the selected transit times. “As strong” counts trials whose
-            lower split score matched or exceeded the observed minimum. Paired box
-            injections use {fmt(Math.round(signal.injection_ppm))} ppm and must reach
-            a nominal 5σ in both splits. These checks cannot establish a survey-wide false alarm
-            rate or independently confirm a planet.
+            {fmt(signal.result.quarter_shift.n)} trials per model at the selected transit times.
+            “As strong” counts retained-signal trials whose lower split score reached
+            the observed minimum. Box injections use {fmt(Math.round(signal.injection_ppm))} ppm
+            and must reach a nominal 5σ in both splits. This cannot establish a survey-wide
+            false alarm rate or independently confirm a planet.
           </p>
         </React.Fragment>
       ))}
