@@ -39,6 +39,43 @@ def forced_profile(image, r, dx, dy, invvar, counts, scale):
     return float(coeff[0]) if rank == 4 else None
 
 
+def centroid(dx, dy, values, width):
+    """Fit a free Gaussian only for registration. Reject unresolved or clipped fits."""
+    span = np.ptp(values)
+    if not span > 0:
+        return None, "flat"
+    z = (values - np.median(values)) / span
+
+    def residual(p):
+        sky, amp, x, y, sigma = p
+        return sky + amp * np.exp(-((dx - x) ** 2 + (dy - y) ** 2) / (2 * sigma**2)) - z
+
+    # A displaced neighbor can trap a fit initialized at the catalogue position.
+    peak = np.argmax(z)
+    starts = [(0.0, 0.0), (np.clip(dx[peak], -2.9, 2.9), np.clip(dy[peak], -2.9, 2.9))]
+    fits = [
+        least_squares(
+            residual,
+            [0, 1, x, y, width],
+            x_scale="jac",
+            max_nfev=160,
+            bounds=([-np.inf, 0, -3, -3, 0.6], [np.inf, np.inf, 3, 3, 3]),
+        )
+        for x, y in starts
+    ]
+    best = min(fits, key=lambda fit: fit.cost)
+    if not best.success:
+        return None, "unconverged"
+    if np.any(best.active_mask) or np.linalg.matrix_rank(best.jac) < 5:
+        return None, "unconstrained"
+    if any(
+        f.cost <= 1.01 * best.cost and np.linalg.norm(f.x[2:4] - best.x[2:4]) > 0.5
+        for f in fits
+    ):
+        return None, "ambiguous"
+    return best.x[2:], "fitted"
+
+
 def measure(image, hdr, row, band, support=None):
     wcs = WCS(hdr, naxis=2)
     x, y = wcs.world_to_pixel_values(number(row, "ra"), number(row, "dec"))
@@ -95,33 +132,27 @@ def measure(image, hdr, row, band, support=None):
     mask = r < radius + 1
     dx, dy, z = xx[mask] - x, yy[mask] - y, image[mask]
 
-    def resid(p):
-        return (
-            p[0]
-            + p[1] * np.exp(-((dx - p[2]) ** 2 + (dy - p[3]) ** 2) / (2 * p[4] ** 2))
-            - z
-        )
-
-    fit = least_squares(
-        resid,
-        [np.median(z), np.ptp(z), 0.0, 0.0, 1.7 if band == 4 else 1.0],
-        bounds=([-np.inf, 0, -3, -3, 0.6], [np.inf, np.inf, 3, 3, 3]),
-    )
-    if not fit.success:
-        raise ValueError("Centroid did not converge")
+    fit, status = centroid(dx, dy, z, 1.7 if band == 4 else 1.0)
     factor = ZERO[band + 2] * 1e3 * 10 ** (-0.4 * hdr["MAGZP"])
-    ra, dec = wcs.pixel_to_world_values(x + fit.x[2], y + fit.x[3])
     result = dict(
-        centroid=dict(ra=float(ra), dec=float(dec)),
+        centroid_status=status,
+        centroid=None,
+        offset_arcsec=None,
+        fwhm_arcsec=None,
         flux_mjy=float((source - center) * factor),
         sigma_mjy=float(error * factor),
         sky_snr=round(float((source - center) / error), 2),
         sky_count=len(checks),
-        offset_arcsec=round(float(np.hypot(*fit.x[2:4]) * scale.mean()), 3),
-        fwhm_arcsec=round(float(fit.x[4] * 2.355 * scale.mean()), 2),
         radius_pixels=radius,
         wide_mjy=round(aperture(r, radius + 1) * factor, 4),
     )
+    if fit is not None:
+        ra, dec = wcs.pixel_to_world_values(x + fit[0], y + fit[1])
+        result.update(
+            centroid=dict(ra=float(ra), dec=float(dec)),
+            offset_arcsec=round(float(np.hypot(*fit[:2]) * scale.mean()), 3),
+            fwhm_arcsec=round(float(fit[2] * 2.355 * scale.mean()), 2),
+        )
     if band in (1, 3):
         # Display-only linear pixel values. Never feed the thumbnail into a fit.
         ix, iy = round(float(x)), round(float(y))
@@ -129,8 +160,8 @@ def measure(image, hdr, row, band, support=None):
             pixels=image[iy - 8 : iy + 9, ix - 8 : ix + 9].tolist(),
             x=float(x - ix + 8),
             y=float(y - iy + 8),
-            centroid_x=float(x - ix + 8 + fit.x[2]),
-            centroid_y=float(y - iy + 8 + fit.x[3]),
+            centroid_x=float(x - ix + 8 + fit[0]) if fit is not None else None,
+            centroid_y=float(y - iy + 8 + fit[1]) if fit is not None else None,
         )
     if support is not None:
         value = forced_profile(image, r, xx - x, yy - y, *support, scale.mean())
@@ -312,8 +343,12 @@ def analyze(row, lab, refs):
     registration = []
     for tile in tiles:
         w1, w = tile["W1"], tile["W3"]
+        for name, image in tile.items():
+            if image["centroid"] is None:
+                holds.append(f"{name} centroid {image['centroid_status']}")
         if (
-            w["sky_snr"] < 7
+            w["centroid"] is None
+            or w["sky_snr"] < 7
             or w["offset_arcsec"] > 1.5
             or not 4.5 <= w["fwhm_arcsec"] <= 9
         ):
@@ -324,19 +359,26 @@ def analyze(row, lab, refs):
             holds.append("W3 flux depends on aperture")
         if tile["W4"]["sky_snr"] < 5:
             holds.append("No secure W4 corroboration")
-        offset = (
-            SkyCoord(**w1["centroid"], unit="deg")
-            .separation(SkyCoord(**w["centroid"], unit="deg"))
-            .arcsec
-        )
+        offset = None
+        if w1["centroid"] and w["centroid"]:
+            offset = (
+                SkyCoord(**w1["centroid"], unit="deg")
+                .separation(SkyCoord(**w["centroid"], unit="deg"))
+                .arcsec
+            )
         diagnostic = dict(
             file=w["file"],
-            relative_arcsec=round(float(offset), 3),
+            relative_arcsec=round(float(offset), 3) if offset is not None else None,
             aperture_mjy=w["flux_mjy"],
             profile=w.get("profile"),
         )
         registration.append(diagnostic)
-        if offset > 1.5 or w1["sky_snr"] < 7 or w1["offset_arcsec"] > 1.5:
+        if (
+            offset is None
+            or offset > 1.5
+            or w1["sky_snr"] < 7
+            or w1["offset_arcsec"] > 1.5
+        ):
             holds.append("W1 and W3 positions require a blend check")
         profile = w.get("profile")
         if not profile:

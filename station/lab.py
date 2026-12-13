@@ -16,6 +16,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import anomalies as science
+import gaia_epochs
 import metrics
 import shortlist
 import orbit_worker
@@ -45,7 +46,7 @@ WHERE v.source_id>{cursor} AND v.num_selected_g_fov>=40 AND v.median_mag_g_fov<1
 AND v.max_mag_g_fov-v.median_mag_g_fov>0.6 AND v.mad_mag_g_fov<0.10 ORDER BY v.source_id"""
 
 
-def fetch(refs, url, ttl=None):
+def fetch(refs, url, ttl=None, *, validate=None):
     cached = pointer(url)
     if cached.is_file() and (ttl is None or time.time() - cached.stat().st_mtime < ttl):
         record = get(url, "text")
@@ -77,6 +78,8 @@ def fetch(refs, url, ttl=None):
                 header = response.read(150).lstrip().lower()
             if header.startswith((b"<!doctype", b"<html", b"<?xml")):
                 raise ValueError("Archive returned an error page")
+            if validate:
+                validate(path.read_bytes())
             record = ingest(path, url, "text")
         finally:
             path.unlink(missing_ok=True)
@@ -258,42 +261,48 @@ def orbital(data, r):
     )
 
 
-def companion(r, refs, attempts=0):
-    params = dict(
-        RETRIEVAL_TYPE="EPOCH_ASTROMETRY", ID="Gaia DR4 " + r["source_id"], FORMAT="csv"
+def companion(r, refs):
+    source = int(r["source_id"])
+    url = "https://gea.esac.esa.int/data-server/data?" + urlencode(
+        dict(
+            RETRIEVAL_TYPE="EPOCH_ASTROMETRY",
+            ID=source,
+            RELEASE="Gaia DR4",
+            DATA_STRUCTURE="DATAMODEL_GAIA",
+            FORMAT="CSV",
+        )
     )
-    try:
-        data = fetch(
-            refs, "https://gea.esac.esa.int/data-server/data?" + urlencode(params)
-        )
-    except (OSError, ValueError) as primary:
-        if attempts < 1 or (isinstance(primary, HTTPError) and primary.code == 429):
-            raise
-        # Mirror availability varies. Only accept raw astrometry for exactly this ID.
-        query = """SELECT TOP 601 source_id,transit_id,obs_time_tcb,obs_time_bary_corr,scan_pos_angle,
-             parallax_factor_al,centroid_pos_al,centroid_pos_error_al,used_by_agis_al
-             FROM gaiadr4.epoch_astrometry WHERE source_id=""" + str(
-            int(r["source_id"])
-        )
+    # Only one worker runs this lane. Share an outage cooldown across sources.
+    cooldown = DATA / "lab" / "datalink.cooldown"
+    problem = "cooldown"
+    data = None
+    if (
+        pointer(url).exists()
+        or not cooldown.exists()
+        or time.time() - cooldown.stat().st_mtime > 3600
+    ):
         try:
-            data = fetch(
-                refs,
-                "https://gaia.aip.de/tap/sync?"
-                + urlencode(
-                    dict(
-                        REQUEST="doQuery",
-                        LANG="ADQL",
-                        FORMAT="csv",
-                        QUERY=" ".join(query.split()),
-                    )
-                ),
-            )
-            rows = science.table(data, "source_id transit_id")
-            if not rows or len(rows) > 600:
-                raise ValueError("No complete visit series")
-        except (OSError, ValueError) as secondary:
-            raise ValueError(f"ESA {primary} / AIP {secondary}") from secondary
+            data = fetch(refs, url, validate=lambda raw: science.work_unit(raw, r))
+        except (OSError, ValueError) as exc:
+            if isinstance(exc, HTTPError) and exc.code == 429:
+                raise
+            problem = str(exc)
+            if not isinstance(exc, HTTPError) or exc.code >= 500:
+                cooldown.touch()
+    if data is None:
+        try:
+            data, version = gaia_epochs.golden(source, refs, fetch)
+        except HTTPError:
+            raise
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"DR4 Golden Sample {exc} / DataLink {problem}") from exc
+        origin = dict(
+            provider="ESA DR4 Golden Sample", transits=len(data), pyarrow=version
+        )
+    else:
+        origin = dict(provider="ESA DR4 DataLink")
     state, label, evidence, unit = orbital(data, r)
+    evidence["epochs"] = origin
     evidence["prior"] = prior(refs, r)
     return state, label, evidence, unit
 
@@ -595,7 +604,7 @@ def process(c, lane, record):
     elif lane == "Controls":
         result = control(key, item, refs)
     elif lane == "Companions":
-        result = companion(item["row"], refs, record["attempts"])
+        result = companion(item["row"], refs)
     else:
         result = {"Infrared": infrared, "Fading": fading}[lane](item["row"], refs)
     state, label, evidence, unit = result

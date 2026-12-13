@@ -30,6 +30,8 @@ import anomalies
 import archive
 import common
 import expert
+import gaia_epochs
+import infrared
 import investigate
 import replication
 import resample
@@ -242,6 +244,21 @@ class TestMotionEngine(unittest.TestCase):
 
 
 class TestAnomaliesAndOrbitWorker(unittest.TestCase):
+    def test_dr4_projected_visits_have_exact_ids_and_unique_transits(self):
+        sid = 197853032906423296
+        target = dict(source_id=str(sid), period="100")
+        index = b"./data/region=0111/sector_001/EpochAstrometryGoldenSample_0111_001_001.parquet 1000\n"
+        self.assertEqual(gaia_epochs.region_files(index, sid)[0][1], 1000)
+        row = dict(source_id=sid, transit_id=123, obs_time_tcb=[236682000000000000]*10,
+                   obs_time_bary_corr=86400000000, parallax_factor_al=.25,
+                   scan_pos_angle=[45.]*10, centroid_pos_al=[100.] + [2.]*9,
+                   centroid_pos_error_al=[.1]*10, used_by_agis_al=[False] + [True]*9)
+        visit, = anomalies.work_unit([row], target)["visits"]
+        np.testing.assert_allclose(visit[:4], [.001, 45., .25, 2.])
+        for bad in ([row, row], [dict(row, source_id=sid+1)], [dict(row, obs_time_tcb=[0])]):
+            with self.assertRaises(ValueError):
+                anomalies.work_unit(bad, target)
+
     def test_mass_function_inversion(self):
         # Known M1 = 1.0 Msun, M2 = 1.0 Msun, P = 365.25 d, plx = 10 mas
         # f(M) = 1^3 / (1+1)^2 = 0.25 => (a/plx)^3 = 0.25 => a = 10 * 0.25^(1/3)
@@ -323,6 +340,16 @@ class TestAnomaliesAndOrbitWorker(unittest.TestCase):
 
 
 class TestTransitCheckAndPhotometry(unittest.TestCase):
+    def test_free_centroid_rejects_neighbor_at_fit_boundary(self):
+        y, x = np.mgrid[-4:5, -4:5].reshape(2, -1)
+        for offset in (0.5, 3.8):
+            image = 1e7 + 1e5 * np.exp(-((x-offset)**2 + y**2) / 2)
+            fit, _ = infrared.centroid(x, y, image, 1.)
+            if offset < 3:
+                np.testing.assert_allclose(fit, (offset, 0., 1.), atol=1e-5)
+            else:
+                self.assertIsNone(fit)
+
     def test_transit_check_recovers_unused_cadence_dip(self):
         n = 600
         t_spacecraft = 3000.0 + np.arange(n) * 0.02

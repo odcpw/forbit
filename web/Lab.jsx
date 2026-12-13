@@ -237,6 +237,7 @@ function ModelFits({ job }) {
 
 function Cutout({ band, image }) {
   const { pixels, x, y, centroid_x, centroid_y } = image;
+  const fitted = Number.isFinite(centroid_x) && Number.isFinite(centroid_y);
   const levels = pixels.flat().sort((a, b) => a - b);
   const n = pixels.length;
   const sky = levels[Math.floor(levels.length / 2)];
@@ -251,7 +252,8 @@ function Cutout({ band, image }) {
         viewBox={`0 0 ${n} ${n}`}
         role="img"
         aria-label={
-          band + " unWISE cutout with catalogue position and fitted center"
+          band + " unWISE cutout with catalogue position" +
+          (fitted ? " and fitted center" : ", no reliable fit")
         }
       >
         <g shapeRendering="crispEdges">
@@ -276,15 +278,18 @@ function Cutout({ band, image }) {
           strokeWidth={0.11}
           fill="none"
         />
-        <path
-          transform={`translate(${centroid_x + 0.5} ${n - centroid_y - 0.5})`}
-          d="M-1 0H1 M0 -1V1"
-          stroke="#ffc16b"
-          strokeWidth={0.18}
-        />
+        {fitted && (
+          <path
+            transform={`translate(${centroid_x + 0.5} ${n - centroid_y - 0.5})`}
+            d="M-1 0H1 M0 -1V1"
+            stroke="#ffc16b"
+            strokeWidth={0.18}
+          />
+        )}
       </svg>
       <figcaption>
         {band} · {band === "W1" ? "3.4" : "12"} µm
+        {!fitted && " · No reliable center"}
       </figcaption>
     </figure>
   );
@@ -292,6 +297,7 @@ function Cutout({ band, image }) {
 
 function Imaging({ job }) {
   const { bands, sed, assumptions, registration } = job.result;
+  const angle = (value) => Number.isFinite(value) ? value.toFixed(2) + "″" : "Unavailable";
   return (
     <section className="lab-pre">
       <b>unWISE image check</b>
@@ -303,7 +309,7 @@ function Imaging({ job }) {
             ))}
           </div>
           <small>
-            Ring at catalogue position · Cross at fitted center · 2.75″ per
+            Ring at catalogue position · Cross when a center is fitted · 2.75″ per
             pixel. Each image has its own brightness scale.
             <br />
             <a href="https://unwise.me/" target="_blank" rel="noreferrer">
@@ -321,8 +327,8 @@ function Imaging({ job }) {
         </div>
         <div>
           <small>W3 offset</small>
-          <strong>{bands.W3.offset_arcsec.toFixed(2)}″</strong>
-          <span>Image centroid</span>
+          <strong>{angle(bands.W3.offset_arcsec)}</strong>
+          <span>Image centroid {bands.W3.centroid_status}</span>
         </div>
         <div>
           <small>W4 signal</small>
@@ -333,7 +339,7 @@ function Imaging({ job }) {
       {registration && (
         <div className="lab-model">
           <p>
-            W1 to W3 separation · {registration[0].relative_arcsec}″ on the
+            W1 to W3 separation · {angle(registration[0].relative_arcsec)} on the
             displayed tile. Review above 1.5″.
           </p>
           <details>
@@ -343,7 +349,7 @@ function Imaging({ job }) {
             </summary>
             {registration.map((tile) => (
               <p key={tile.file}>
-                {tile.file.split("-")[1]} · {tile.relative_arcsec}″ separation ·
+                {tile.file.split("-")[1]} · separation {angle(tile.relative_arcsec)} ·
                 aperture {tile.aperture_mjy.toFixed(3)} mJy
                 {tile.profile ? (
                   <>
@@ -665,6 +671,7 @@ function Evidence({ item, map, checks }) {
             </div>
           </div>
           <p>
+            {e.epochs && <>{e.epochs.provider} · {e.epochs.transits && <>{e.epochs.transits} transits · </>}</>}
             {fit.grid.toLocaleString("en-US")} trial frequencies ·{" "}
             {fmt(fit.span_days)} days observed. The comparison depends on the
             assumed errors and the periods searched.
@@ -1055,6 +1062,7 @@ export default function Lab({ tick, map }) {
                       Number.isFinite(+v.period) &&
                       (+v.period).toFixed(2) + " d · "}
                     {v.attempts ? "Retry pending" : "Queued"}
+                    {v.failure && <small> · {v.failure}</small>}
                   </div>
                 ))}
               </>

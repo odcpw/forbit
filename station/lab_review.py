@@ -82,6 +82,7 @@ def source_hashes():
             "lab.py",
             "lab_review.py",
             "anomalies.py",
+            "gaia_epochs.py",
             "orbit_worker.py",
             "transit_check.py",
             "metrics.py",

@@ -84,7 +84,7 @@ def assess(r):
 def work_unit(data, r):
     sid = r["source_id"]
     groups = defaultdict(list)
-    if data.lstrip().startswith(b"{"):
+    if isinstance(data, bytes) and data.lstrip().startswith(b"{"):
         raw = json.loads(data)
         if str(raw["gaia_dr4"]["source_id"]) != sid:
             raise ValueError("Wrong bundle")
@@ -101,12 +101,29 @@ def work_unit(data, r):
         ):
             groups[key].append(values)
     else:
-        for row in table(data, "source_id transit_id used_by_agis_al"):
-            if row["source_id"] != sid:
+        rows = (
+            table(data, "source_id transit_id used_by_agis_al")
+            if isinstance(data, bytes)
+            else data
+        )
+        if not 1 <= len(rows) <= 600:
+            raise ValueError("No complete DR4 visit series")
+        seen = set()
+        for row in rows:
+            if str(row["source_id"]) != sid:
                 raise ValueError("Wrong epoch source")
+            transit = int(row["transit_id"])
+            if transit in seen:
+                raise ValueError("Duplicate DR4 transit")
+            seen.add(transit)
 
             def seq(key, row=row):
-                return row[key].strip("(){}[]").split(",")
+                v = row[key]
+                if isinstance(v, str):
+                    return v.strip("(){}[]").split(",")
+                if len(v) != 10:
+                    raise ValueError("Incomplete DR4 CCD array")
+                return v
 
             for keep, t, angle, pos, err in zip(
                 *(
@@ -121,17 +138,21 @@ def work_unit(data, r):
                 ),
                 strict=True,
             ):
-                if keep.strip().lower() in ("true", "t", "1") and float(err) > 0:
-                    groups[row["transit_id"]].append(
-                        [
-                            (float(t) + float(row["obs_time_bary_corr"])) / 8.64e13
-                            - 2739.375,
-                            float(angle),
-                            float(row["parallax_factor_al"]),
-                            float(pos),
-                            float(err),
-                        ]
-                    )
+                flag = str(keep).strip().lower()
+                if flag in ("false", "f", "0"):
+                    continue
+                if flag not in ("true", "t", "1") or not float(err) > 0:
+                    raise ValueError("Invalid DR4 CCD flag or weight")
+                groups[transit].append(
+                    [
+                        (float(t) + float(row["obs_time_bary_corr"])) / 8.64e13
+                        - 2739.375,
+                        float(angle),
+                        float(row["parallax_factor_al"]),
+                        float(pos),
+                        float(err),
+                    ]
+                )
     visits = []
     for group in groups.values():
         d = np.asarray(group, dtype=float)

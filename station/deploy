@@ -13,6 +13,7 @@ ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'bash -se' <<'REMOTE'
 cd .local/opt/forbit
 if ! test -x .science/bin/python; then uv venv --python .venv/bin/python .science; fi
 uv pip install --python .science/bin/python -r station/science.lock
+uv pip install --python .venv/bin/python pyarrow==26.0.1
 .science/bin/python station/survey.py init
 install -m 644 station/forbit*.service ~/.config/systemd/user/
 systemctl --user daemon-reload
