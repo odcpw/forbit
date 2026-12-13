@@ -5,6 +5,7 @@ import figure
 import lab_review
 import observatory
 import metrics
+import triples
 import reserve
 import mimetypes
 import re
@@ -39,7 +40,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 from datetime import datetime
 from contextlib import closing
-from common import DATA, DB, HERE, ROOT, fb, json, sqlite3, time, utc, write_json
+from common import DATA, DB, HERE, ROOT, fb, json, sqlite3, time, utc, write_json, sha
 
 PUBLIC = HERE.parent / "web/dist"
 LANES = ["kepler", "ztf", "gpu", "confirm", "vet", "orbits", "watch"]
@@ -62,7 +63,20 @@ def timing_summary():
     trial = fb.read(DATA / "timing-trial" / (digest + ".json"))
     if trial["protocol"]["panel"] != pointer["panel"]:
         raise ValueError("Wrong timing panel")
-    return dict(pointer, hosts=trial["hosts"], pairs=trial["pairs"], ppm=trial["protocol"]["ppm"])
+    out = dict(pointer, hosts=trial["hosts"], pairs=trial["pairs"], ppm=trial["protocol"]["ppm"])
+    done = readfile("blind-timing/status")
+    if done:
+        key = done["digest"]
+        if not re.fullmatch("[a-f0-9]{64}", key):
+            raise ValueError("Invalid holdout identifier")
+        report = fb.read(DATA / "blind-timing" / (key + ".json"))
+        if report["protocol"]["development_digest"] == digest:
+            out["blind"] = dict(report["result"], digest=key, stamp=done["stamp"])
+            replay = readfile("timing-trial/replay")
+            if replay.get("seal") == key:
+                out["download"] = replay["sha256"]
+                out["ranking"] = replay["ranking"]
+    return out
 
 
 def report(id):
@@ -421,6 +435,12 @@ class Handler(BaseHTTPRequestHandler):
                             )
                     elif path == "/api/benchmark":
                         out = lab_review.benchmark_kit()
+                    elif path == "/api/recovery-kit":
+                        bundle = DATA / "timing-trial" / "replay.zip"
+                        digest = (timing_summary() or {}).get("download")
+                        if not digest or not bundle.is_file() or sha(bundle) != digest:
+                            return self.send_error(404)
+                        out = bundle.read_bytes()
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
                     elif path == "/api/figure":
@@ -428,6 +448,9 @@ class Handler(BaseHTTPRequestHandler):
                         out = figure.png(q["id"])
                     elif path == "/api/review":
                         out = lab_review.packet(c, q["id"])
+                    elif path == "/api/triple":
+                        doc = lab_review.packet(c, q["id"])
+                        out = triples.supplement(q["id"], doc) or {}
                     elif path == "/api/volunteer":
                         out = lab_review.kit(c, q["id"])
                     elif path == "/api/fresh":
@@ -508,7 +531,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path in ("/api/volunteer", "/api/benchmark")
+                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit")
                             else "application/octet-stream"
                         )
                     )
@@ -527,6 +550,8 @@ class Handler(BaseHTTPRequestHandler):
                 mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
             self.send_response(200)
             self.send_header("Content-Type", mime)
+            if path == "/api/recovery-kit":
+                self.send_header("Content-Disposition", 'attachment; filename="forbit-replay.zip"')
             if path == "/api/benchmark":
                 self.send_header(
                     "Content-Disposition",

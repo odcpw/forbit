@@ -614,6 +614,58 @@ function Prefilter({ evidence, digest }) {
   );
 }
 
+function TripleCheck({ digest }) {
+  const url = "/api/triple?id=" + encodeURIComponent(digest);
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    get(url, ctrl.signal).then(setResult).catch(() => {
+      if (!ctrl.signal.aborted) setResult({ failed: true });
+    });
+    return () => ctrl.abort();
+  }, [url]);
+  if (!result) return null;
+  if (result.failed) return <p>Triple catalogue check unavailable. Prior work remains unchecked.</p>;
+  const { catalogue: c, timing } = result;
+  if (!c) return null;
+  const counts = ["primary", "secondary"].map(kind => timing?.windows
+    .filter(w => w.kind === kind && w.aperture === 1.5)
+    .reduce((sum, w) => sum + w.events.length, 0));
+  return (
+    <section className="lab-model">
+      <b>Previously reported triple candidate · TIC {c.tic}</b>
+      <p><a href={"https://doi.org/" + c.doi} className="link" target="_blank" rel="noreferrer">
+        A. W. Doos · 10 Dec 2026, with erratum</a> lists this Gaia source at {c.inner} d and {c.outer} d.
+        {" "}{c.etv ? "Check the published eclipse timings." : "The catalogue gives no eclipse-timing verdict for this row."}
+        {" "}No discovery priority claimed.</p>
+      {timing && <>
+        <p>{timing.status} We timed {counts[0]} primary and {counts[1]} secondary eclipses in
+          sectors {[...new Set(timing.windows.map(w => w.sector))].join(", ")}.
+          The giant’s estimated radius is {timing.radius_solar.toFixed(1)} R☉.
+          A separate inner pair could orbit at {timing.models.map(m => m.inner_axis_solar.toFixed(1)).join(" or ")} R☉.</p>
+        <details>
+          <summary>Can Gaia predict the eclipse times?</summary>
+          <p>Leave one TESS sector out at a time. Fit a constant period and compare with the predicted
+            light travel delay from the Gaia spectroscopic orbit. The table shows prediction error in seconds
+            (RMS). Lower is better.</p>
+          {timing.models.map(m => <React.Fragment key={m.mode}>
+            <p>{m.mode} mass assumption · giant {m.giant.toFixed(2)} M☉ · pair {m.pair.toFixed(2)} M☉</p>
+            <table><thead><tr><th>Eclipse</th><th>Radius (px)</th><th>Linear</th><th>+ delay</th></tr></thead>
+              <tbody>{m.tests.map(t => <tr key={t.kind+t.aperture}>
+                <th>{t.kind}</th><td>{t.aperture}</td>
+                <td>{Math.round(t.linear.held_out_rms)}</td><td>{Math.round(t.predicted.held_out_rms)}</td>
+              </tr>)}</tbody>
+            </table>
+          </React.Fragment>)}
+          <p>The two apertures share pixels. Four observing windows provide limited leverage on the outer orbit.
+            Dynamical perturbations and orbit errors remain unmodeled.</p>
+          <a className="link" href={url} download="triple-timing.json">Download eclipse times and model residuals ↓</a>
+        </details>
+      </>}
+    </section>
+  );
+}
+
 function CompanionField({ report }) {
   const { field, velocity, tess } = report;
   const xp = field.xp[0];
@@ -818,6 +870,7 @@ function Evidence({ item, map, checks }) {
           </p>
         </>
       )}
+      {report.program === "Companions" && <TripleCheck key={item.digest} digest={item.digest} />}
       {e.deep && <CompanionChecks evidence={e} />}
       {point && (
         <div className="lab-fit">

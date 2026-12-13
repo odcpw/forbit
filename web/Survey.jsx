@@ -155,6 +155,54 @@ function PanelResults({ rates, Table }) {
   </div>;
 }
 
+const recoveryGroups = {
+  CONFIRMED: "Known planets", CONFIRMED_UNSEEN: "Previously unscreened planets",
+  PLANET: "Injected planets", BINARY: "Injected binaries", BLOCK: "Noise",
+  EB: "Eclipsing binaries", COMPARISON: "Comparison", "FALSE POSITIVE": "False positives",
+};
+
+function Holdout({ timing, Table }) {
+  const { blind, ranking, download } = timing;
+  if (!blind) return null;
+  const misses = ranking?.wrong_period;
+  return <>
+    <details>
+      <summary>One-use timing test · {blind.hosts} scored · {blind.passed ? "gate passed" : "change held"}</summary>
+      <p>All {blind.reserved} reserved hosts accounted for. {blind.reserved - blind.hosts} excluded for coverage.
+        {" "}{blind.prior} had ordinary survey screens before the experiment.
+        The unscreened subset is part of the confirmed group.</p>
+      <div className="surveyResults">
+        <Table headers={["Group","Cases","50 ppm","200 ppm","Added","Lost","Paired p"]}
+          rows={Object.entries(blind.pairs).map(([kind,v]) => [
+            recoveryGroups[kind],v.n,v.original,v.wider,v.gained,v.lost,v.p?.toPrecision(3) ?? "—"
+          ])}/>
+      </div>
+      <p>The wider correction had to improve recovery in both confirmed groups at one-sided
+        p ≤ 0.05, preserve injection recovery and avoid extra passes in every negative group.
+        The exact test counts stars where the two methods disagree.</p>
+      {blind.pairs.CONFIRMED_UNSEEN.n < 5 && <p>Too few unscreened confirmed hosts.
+        At least five gains and no losses would be needed even in the best case.</p>}
+      {!blind.passed && <p><b>Keep 50 ppm.</b> {blind.reasons.map(r => r.replace("CONFIRMED_UNSEEN", "Unscreened group")
+        .replace("CONFIRMED", "Confirmed group")).join(" · ")}</p>}
+      <p>These hosts are now open for reproduction. A new method needs fresh validation stars.</p>
+      {download && <a href="/api/recovery-kit" download>Download CPU replay · code, manifest and decisions ↓</a>}
+    </details>
+    {ranking && <details>
+      <summary>Period selection · development only</summary>
+      <p>Six GPU periods plus a short-period CPU proposal, ranked with a Student’s t model on early
+        eclipses. Both methods use the 50 ppm limit. Extra passes in the negative groups count against the change.</p>
+      <div className="surveyResults">
+        <Table headers={["Group","Cases","Original","Trial","Added","Lost"]}
+          rows={Object.entries(ranking.groups).map(([kind,v]) => [
+            recoveryGroups[kind],v.n,v.original,v.challenger,v.gained,v.lost
+          ])}/>
+      </div>
+      <p>Of {misses.n} wrong-period misses, {misses.unavailable} had no proposal within 0.05% of the correct period.
+        The trial found {misses.period_recovered} within the stricter recovery tolerance. Only {misses.passed} passed vetting.</p>
+    </details>}
+  </>;
+}
+
 export function Survey({ data: d, change, Table }) {
   if (!d) return null;
   const g = d.groups,
@@ -351,7 +399,7 @@ export function Survey({ data: d, change, Table }) {
                   {d.panel.state} · {fmt(d.panel.completed)} scored out of{" "}
                   {fmt(Object.values(d.panel.counts).reduce((a,b) => a+b, 0) - d.panel.reserved)} hosts
                   {" · "}{fmt(d.panel.excluded ?? 0)} excluded for coverage
-                  {" · "}{fmt(d.panel.failures)} awaiting retry · {fmt(d.panel.reserved)} held in reserve.
+                  {" · "}{fmt(d.panel.failures)} awaiting retry · {fmt(d.panel.reserved)} assigned to the timing holdout.
                   Updated {stamp(d.panel.stamp)} UTC.
                 </p>
                 {d.panel.excluded > 0 && (
@@ -383,14 +431,13 @@ export function Survey({ data: d, change, Table }) {
                 )}
                 {d.timing?.panel === d.panel.version && d.timing && (
                   <details>
-                    <summary>Timing experiment · {d.timing.hosts} paired stars</summary>
+                    <summary>Timing experiment · {d.timing.hosts} development stars</summary>
                     <p>Same initial fit and vetting, two limits on the timing correction. Every original
-                      measurement had to reproduce before inclusion. The reserve stayed sealed.</p>
+                      measurement had to reproduce before inclusion. This stage excluded the holdout.</p>
                     <div className="surveyResults">
                       <Table headers={["Group","Cases",...d.timing.ppm.map(n=>n+" ppm"),"Added","Lost"]}
                         rows={Object.entries(d.timing.pairs).map(([kind,v])=>[
-                          ({PLANET:"Injected planets",BINARY:"Injected binaries",BLOCK:"Noise",EB:"Eclipsing binaries",
-                           CONFIRMED:"Known planets",COMPARISON:"Comparison", "FALSE POSITIVE":"False positives"})[kind] || kind,
+                          recoveryGroups[kind] || kind,
                           v.n,v.original,v.wider,v.gained,v.lost])}/>
                     </div>
                     <p>For planets, counts measure recovery at the expected period. For other groups they count
@@ -398,6 +445,7 @@ export function Survey({ data: d, change, Table }) {
                       do not change the live detector.</p>
                   </details>
                 )}
+                {d.timing?.panel === d.panel.version && d.timing && <Holdout timing={d.timing} Table={Table} />}
                 {d.calibration?.panel_version === d.panel.version && (
                   <details>
                     <summary>Missed planets · {d.calibration.panel.CONFIRMED.missed} confirmed hosts</summary>
