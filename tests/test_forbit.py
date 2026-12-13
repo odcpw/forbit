@@ -37,6 +37,7 @@ import shortlist
 import morphology
 import lab_review
 import metrics
+import models
 import motion
 import orbit_worker
 import transit
@@ -401,10 +402,35 @@ class TestLabReviewAndMetrics(unittest.TestCase):
         self.assertLess(v["offset"], 0.001)
         host = dict(v["j2000"], otype="PM*")
         self.assertFalse(shortlist.simbad_flags([host], v))
+        self.assertFalse(shortlist.simbad_flags([dict(host, otype=" Low-Mass* ")], v))
+        self.assertTrue(shortlist.simbad_flags([dict(host, ra=0.0003)], v))
+        self.assertTrue(shortlist.simbad_flags([dict(host, ra=host["ra"] + 360)], v))
         self.assertTrue(shortlist.simbad_flags([dict(host, otype="IR")], v))
         self.assertTrue(shortlist.simbad_flags([host, dict(host, otype="EB*")], v))
         with self.assertRaises(ValueError):
             shortlist.gaia_match(dict(g, pmra="nan"), dict(ra=0.0, dec=0.0))
+
+    def test_model_depth_uses_relative_noise_not_aperture_counts(self):
+        t = np.arange(0, 10, 0.02)
+        inside = abs((t % 2) - 1) < 0.05
+        data = np.array(
+            [
+                t,
+                1 - inside * 0.01,
+                np.full_like(t, 3000),
+                np.full_like(t, 0.001),
+                np.ones_like(t),
+            ]
+        )
+        fit = dict(epoch=1, period=2, hours=2.4)
+        depth = models.training_depth(data, fit)
+        self.assertGreater(depth["snr"], 10)
+        data[2] *= 6
+        self.assertEqual(models.training_depth(data, fit), depth)
+        data[3] *= 2
+        self.assertAlmostEqual(
+            models.training_depth(data, fit)["error"], 2 * depth["error"], delta=0.002
+        )
 
     def test_replication_lock_excludes_reuse_and_phase_tuning(self):
         c = sqlite3.connect(":memory:")

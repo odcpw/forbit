@@ -1,24 +1,45 @@
 """Forced photometry on unWISE AllWISE coadds. Same exposures, independent reduction."""
 
+import gzip
 import io
 import math
 import tarfile
 from urllib.parse import urlencode
 
+import numpy as np
+from anomalies import number
+from astropy.coordinates import SkyCoord
 from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.wcs.utils import proj_plane_pixel_scales
-import numpy as np
 from scipy.optimize import least_squares
-
-from anomalies import number
 
 # Vega zero points in Jy, 2MASS and WISE explanatory supplements.
 ZERO = np.array([1594.0, 1024.0, 666.7, 309.540, 171.787, 31.674, 8.363])
 WAVE = np.array([1.235, 1.662, 2.159, 3.4, 4.6, 12.0, 22.0])
 
 
-def measure(image, hdr, row, band):
+def forced_profile(image, r, dx, dy, invvar, counts, scale):
+    """Fixed W3 location and width, independent of the fitted image centroid."""
+    use = r <= 5
+    weight = invvar[use]
+    if (
+        not np.all(np.isfinite(weight) & (weight > 0))
+        or not np.all(np.isfinite(counts[use]) & (counts[use] >= 2))
+        or not np.all(np.isfinite(image[use]))
+    ):
+        return None
+    # Fit a normalized 6.5-arcsec Gaussian and a local tilted sky together.
+    psf = np.exp(-0.5 * (r[use] * scale * 2.355 / 6.5) ** 2)
+    design = np.column_stack((psf / psf.sum(), np.ones(len(psf)), dx[use], dy[use]))
+    root = np.sqrt(weight)
+    coeff, _, rank, _ = np.linalg.lstsq(
+        design * root[:, None], image[use] * root, rcond=None
+    )
+    return float(coeff[0]) if rank == 4 else None
+
+
+def measure(image, hdr, row, band, support=None):
     wcs = WCS(hdr, naxis=2)
     x, y = wcs.world_to_pixel_values(number(row, "ra"), number(row, "dec"))
     scale = proj_plane_pixel_scales(wcs) * 3600
@@ -46,6 +67,7 @@ def measure(image, hdr, row, band):
 
     source = aperture(r, radius)
     checks = []
+    profiles = []
     for i in range(-3, 4):
         for j in range(-3, 4):
             if np.hypot(i, j) < 2:
@@ -53,9 +75,16 @@ def measure(image, hdr, row, band):
             cx, cy = x + 10 * i, y + 10 * j
             if min(cx, cy, image.shape[1] - 1 - cx, image.shape[0] - 1 - cy) < 13:
                 continue
-            random = aperture(np.hypot(xx - cx, yy - cy), radius)
+            distance = np.hypot(xx - cx, yy - cy)
+            random = aperture(distance, radius)
             if np.isfinite(random):
                 checks.append(random)
+            if support is not None:
+                v = forced_profile(
+                    image, distance, xx - cx, yy - cy, *support, scale.mean()
+                )
+                if v is not None:
+                    profiles.append(v)
     if len(checks) < 20:
         raise ValueError("Insufficient sky apertures")
     center = np.median(checks)
@@ -81,7 +110,9 @@ def measure(image, hdr, row, band):
     if not fit.success:
         raise ValueError("Centroid did not converge")
     factor = ZERO[band + 2] * 1e3 * 10 ** (-0.4 * hdr["MAGZP"])
-    return dict(
+    ra, dec = wcs.pixel_to_world_values(x + fit.x[2], y + fit.x[3])
+    result = dict(
+        centroid=dict(ra=float(ra), dec=float(dec)),
         flux_mjy=float((source - center) * factor),
         sigma_mjy=float(error * factor),
         sky_snr=round(float((source - center) / error), 2),
@@ -91,28 +122,82 @@ def measure(image, hdr, row, band):
         radius_pixels=radius,
         wide_mjy=round(aperture(r, radius + 1) * factor, 4),
     )
+    if band in (1, 3):
+        # Display-only linear pixel values. Never feed the thumbnail into a fit.
+        ix, iy = round(float(x)), round(float(y))
+        result["stamp"] = dict(
+            pixels=image[iy - 8 : iy + 9, ix - 8 : ix + 9].tolist(),
+            x=float(x - ix + 8),
+            y=float(y - iy + 8),
+            centroid_x=float(x - ix + 8 + fit.x[2]),
+            centroid_y=float(y - iy + 8 + fit.x[3]),
+        )
+    if support is not None:
+        value = forced_profile(image, r, xx - x, yy - y, *support, scale.mean())
+        if value is not None and len(profiles) >= 20:
+            center = np.median(profiles)
+            scatter = 1.4826 * np.median(np.abs(profiles - center))
+            if scatter > 0:
+                result["profile"] = dict(
+                    flux_mjy=float((value - center) * factor),
+                    sigma_mjy=float(scatter * factor),
+                    sky_count=len(profiles),
+                    min_exposures=int(support[1][r <= 5].min()),
+                )
+    return result
 
 
 def extract(data, row):
-    out = {}
+    tiles = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
-        for m in tar:
+        members = {m.name: m for m in tar}
+
+        def plane(name):
+            m = members[name]
+            if not m.isfile() or m.size > 1024**2:
+                raise ValueError("Invalid FITS member")
+            raw = tar.extractfile(m).read()
+            if name.endswith(".gz"):
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:
+                    raw = z.read(1024**2 + 1)
+            if len(raw) > 1024**2:
+                raise ValueError("Oversize FITS plane")
+            with fits.open(io.BytesIO(raw)) as hd:
+                return hd[0].data.astype(float), hd[0].header
+
+        for name in sorted(members):
             for b in range(1, 5):
-                if not m.name.endswith(f"-w{b}-img-m.fits"):
+                suffix = f"-w{b}-img-m.fits"
+                if not name.endswith(suffix):
                     continue
-                if not m.isfile() or m.size > 1024**2:
-                    raise ValueError("Invalid FITS member")
-                with fits.open(io.BytesIO(tar.extractfile(m).read())) as hd:
-                    try:
-                        result = measure(hd[0].data.astype(float), hd[0].header, row, b)
-                    except ValueError as exc:
-                        if "outside cutout" in str(exc):
-                            continue
-                        raise
-                    out.setdefault(f"W{b}", dict(result, file=m.name))
-    if len(out) != 4:
-        raise ValueError("Missing unWISE band")
-    return out
+                tile = name.removesuffix(suffix)
+                image, hdr = plane(name)
+                support = []
+                if b == 3:
+                    for kind in ("invvar", "n"):
+                        aux = f"{tile}-w3-{kind}-m.fits.gz"
+                        if aux not in members:
+                            break
+                        array, other = plane(aux)
+                        if array.shape != image.shape or not WCS(hdr).wcs.compare(
+                            WCS(other).wcs
+                        ):
+                            raise ValueError("Misaligned W3 coverage")
+                        support.append(array)
+                try:
+                    result = measure(
+                        image, hdr, row, b, support if len(support) == 2 else None
+                    )
+                except ValueError as exc:
+                    if "outside cutout" in str(exc):
+                        continue
+                    raise
+                tiles.setdefault(tile, {})[f"W{b}"] = dict(result, file=name)
+    # Never mix bands across tiles or select the most significant excess.
+    complete = [v for v in tiles.values() if len(v) == 4]
+    if not complete:
+        raise ValueError("Missing complete unWISE tile")
+    return complete
 
 
 def sed(star, bands):
@@ -130,17 +215,34 @@ def sed(star, bands):
         return WAVE**-3 / np.expm1(14387.77 / (WAVE * temp))
 
     # Only JHKs and W1/W2 constrain the stellar continuum. Profile over temperature.
-    def star_model(temp):
-        m = planck(temp)
-        w = sigma[:5] ** -2
-        return m * ((w * m[:5]) @ flux[:5]) / ((w * m[:5]) @ m[:5])
+    temperatures = np.arange(2200, 10001, 25)
+    spectra = planck(temperatures[:, None])
 
-    def loss(m):
-        return float(np.sum(((m[:5] - flux[:5]) / sigma[:5]) ** 2))
+    def continuum(keep):
+        m = spectra[:, keep]
+        w = sigma[keep] ** -2
+        norm = (m**2) @ w
+        scale = (m @ (w * flux[keep])) / norm
+        loss = np.sum(w * (m * scale[:, None] - flux[keep]) ** 2, axis=1)
+        i = loss.argmin()
+        # Profile both temperature and amplitude inside a fixed Δχ² envelope.
+        room = loss[i] + 4 - loss
+        valid = room >= 0
+        upper = spectra[valid, 5] * (scale[valid] + np.sqrt(room[valid] / norm[valid]))
+        return (
+            float(loss[i]),
+            int(temperatures[i]),
+            spectra[i] * scale[i],
+            float(max(upper)),
+        )
 
-    grid = [(loss(star_model(t)), t, star_model(t)) for t in range(2200, 10001, 25)]
-    chi, t, stellar = min(grid, key=lambda v: v[0])
-    upper = max(m[5] for c, _, m in grid if c <= chi + 4)
+    anchors = np.arange(5)
+    chi, t, stellar, upper = continuum(anchors)
+    omit = {
+        name: continuum(np.delete(anchors, i))[3]
+        for i, name in enumerate(("J", "H", "Ks", "W1", "W2"))
+    }
+    conservative = max(upper, *omit.values())
 
     # A greybody-free blackbody component is descriptive only, even for a large improvement.
     def component(temp):
@@ -158,6 +260,9 @@ def sed(star, bands):
         flux_mjy=flux.tolist(),
         sigma_mjy=sigma.tolist(),
         photosphere_mjy=stellar.tolist(),
+        upper_w3_mjy=upper,
+        omitted_anchor_upper_mjy=omit,
+        robust_margin_sigma=round(float((flux[5] - conservative) / sigma[5]), 2),
         w3_margin_sigma=round(float((flux[5] - upper) / sigma[5]), 2),
         dust_grid_k=fit[1] if fit[2] > 0 else None,
         dust_w3_mjy=fit[2],
@@ -169,7 +274,8 @@ def analyze(row, lab, refs):
     url = "https://unwise.me/cutout_fits?" + urlencode(
         dict(version="allwise", ra=row["ra"], dec=row["dec"], size=91, bands=1234)
     )
-    bands = extract(lab.fetch(refs, url), row)
+    tiles = extract(lab.fetch(refs, url), row)
+    bands = tiles[0]
     stars = lab.tap(
         refs,
         lab.IRSA,
@@ -183,6 +289,7 @@ def analyze(row, lab, refs):
     if (
         len(stars) != 1
         or stars[0]["cc_flg"] != "000"
+        or len(stars[0]["ph_qual"]) != 3
         or any(s not in "ABC" for s in stars[0]["ph_qual"])
     ):
         holds.append("No unique clean 2MASS anchor")
@@ -200,22 +307,59 @@ def analyze(row, lab, refs):
             or fit["temperature_k"] in (2200, 10000)
         ):
             holds.append("Photosphere fit or W3 excess inconclusive")
-    w3 = bands["W3"]
-    if (
-        w3["sky_snr"] < 7
-        or w3["offset_arcsec"] > 1.5
-        or not 4.5 <= w3["fwhm_arcsec"] <= 9
-    ):
-        holds.append("W3 image weak, displaced or extended")
-    if abs(w3["wide_mjy"] - w3["flux_mjy"]) > max(
-        3 * w3["sigma_mjy"], 0.2 * abs(w3["flux_mjy"])
-    ):
-        holds.append("W3 flux depends on aperture")
-    if bands["W4"]["sky_snr"] < 5:
-        holds.append("No secure W4 corroboration")
+        elif fit["robust_margin_sigma"] < 5:
+            holds.append("W3 excess depends on a single continuum band")
+    registration = []
+    for tile in tiles:
+        w1, w = tile["W1"], tile["W3"]
+        if (
+            w["sky_snr"] < 7
+            or w["offset_arcsec"] > 1.5
+            or not 4.5 <= w["fwhm_arcsec"] <= 9
+        ):
+            holds.append("W3 image weak, displaced or extended")
+        if abs(w["wide_mjy"] - w["flux_mjy"]) > max(
+            3 * w["sigma_mjy"], 0.2 * abs(w["flux_mjy"])
+        ):
+            holds.append("W3 flux depends on aperture")
+        if tile["W4"]["sky_snr"] < 5:
+            holds.append("No secure W4 corroboration")
+        offset = (
+            SkyCoord(**w1["centroid"], unit="deg")
+            .separation(SkyCoord(**w["centroid"], unit="deg"))
+            .arcsec
+        )
+        diagnostic = dict(
+            file=w["file"],
+            relative_arcsec=round(float(offset), 3),
+            aperture_mjy=w["flux_mjy"],
+            profile=w.get("profile"),
+        )
+        registration.append(diagnostic)
+        if offset > 1.5 or w1["sky_snr"] < 7 or w1["offset_arcsec"] > 1.5:
+            holds.append("W1 and W3 positions require a blend check")
+        profile = w.get("profile")
+        if not profile:
+            holds.append("Insufficient W3 coverage or sky controls")
+            continue
+        if abs(profile["flux_mjy"] - w["flux_mjy"]) > max(
+            3 * math.hypot(profile["sigma_mjy"], w["sigma_mjy"]),
+            0.2 * abs(w["flux_mjy"]),
+        ):
+            holds.append("W3 profile and aperture disagree")
+        if fit:
+            limit = max(fit["upper_w3_mjy"], *fit["omitted_anchor_upper_mjy"].values())
+            diagnostic["profile_margin_sigma"] = round(
+                (profile["flux_mjy"] - limit)
+                / math.hypot(profile["sigma_mjy"], 0.10 * profile["flux_mjy"]),
+                2,
+            )
+            if diagnostic["profile_margin_sigma"] < 5:
+                holds.append("W3 excess not secure in the fixed profile")
     return dict(
         bands=bands,
         sed=fit,
-        holds=holds,
-        assumptions="Same WISE exposures. Forced aperture flux, empirical sky noise, 10% SED floor. Approximate blackbodies, no extinction or bandpass correction. Independent imaging still required.",
+        registration=registration,
+        holds=list(dict.fromkeys(holds)),
+        assumptions="Overlapping tiles and both flux estimates reuse WISE exposures. The fixed Gaussian and approximate blackbodies use empirical sky noise and a 10% SED floor. No extinction or bandpass correction. Independent imaging is still required.",
     )

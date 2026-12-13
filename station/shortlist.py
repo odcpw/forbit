@@ -25,9 +25,9 @@ def identity(t):
 
 
 def gaia_match(row, target):
-    from astropy.coordinates import SkyCoord
-    from astropy import units as u
     from anomalies import number
+    from astropy import units as u
+    from astropy.coordinates import SkyCoord
 
     ra, dec, epoch, pmra, pmdec, ruwe = [
         number(row, k) for k in ("ra", "dec", "ref_epoch", "pmra", "pmdec", "ruwe")
@@ -64,25 +64,52 @@ def gaia_match(row, target):
     )
 
 
-def simbad_flags(rows, gaia):
-    # SIMBAD main types are not certificates of single-star status.
-    if len(rows) >= 25 or len(rows) > 1:
-        return True
+def simbad_check(rows, gaia):
+    """Use the same propagated center for the query, match and operator links."""
+    from astropy.coordinates import angular_separation
+
+    if rows is None or not gaia:
+        return dict(hold=True, reason="Waiting for SIMBAD and Gaia")
+    if len(rows) > 1:
+        return dict(hold=True, reason="Multiple SIMBAD counterparts")
     if not rows:
-        return False
-    r = rows[0]
-    if r.get("otype") not in {"*", "PM*", "HighPM*", "Low-Mass*", "LM*", "low-mass*"}:
-        return True
-    if not gaia:
-        return True
+        return dict(hold=False, reason="No SIMBAD match in the search cone")
+    row = rows[0]
+    label = str(row.get("otype") or "").strip()
     try:
         j = gaia["j2000"]
-        dx = math.remainder(float(r["ra"]) - j["ra"], 360) * math.cos(
-            math.radians(j["dec"])
+        positions = [(float(r["ra"]), float(r["dec"])) for r in (row, j)]
+        if any(not (0 <= ra < 360 and -90 <= dec <= 90) for ra, dec in positions):
+            raise ValueError("Invalid coordinates")
+        offset = (
+            math.degrees(
+                angular_separation(
+                    *(math.radians(x) for pair in positions for x in pair)
+                )
+            )
+            * 3600
         )
-        return not math.hypot(dx, float(r["dec"]) - j["dec"]) * 3600 < 2
     except (KeyError, TypeError, ValueError):
-        return True
+        return dict(hold=True, reason="Missing or invalid J2000 position")
+    # Never infer singleness from a main type. No fuzzy or prefix matching.
+    normal = label in {"*", "PM*", "HighPM*", "LM*", "Low-Mass*", "low-mass*"}
+    if not offset < 2:
+        reason = "SIMBAD counterpart outside 2″ at J2000"
+    elif not normal:
+        reason = "Inspect SIMBAD object type"
+    else:
+        reason = "Positional match with a stellar label"
+    return dict(
+        hold=not (normal and offset < 2),
+        reason=reason,
+        offset_arcsec=round(offset, 5),
+        otype=label,
+        main_id=row.get("main_id"),
+    )
+
+
+def simbad_flags(rows, gaia):
+    return simbad_check(rows, gaia)["hold"]
 
 
 def init(c):
@@ -95,7 +122,8 @@ def targets(c):
        select distinct s.kic,a.gaia,r.ra,r.dec,e.doc from statistics s
        join records r using(id) join coverage a using(kic)
        left join enrich e on e.kic=s.kic where r.review=1 and r.source='kepler'
-       order by s.kic""").fetchall():
+       order by case when a.bucket in ('outside2','gap2') then 0 else 1 end,
+                s.kic""").fetchall():
         ids = [
             row["tic"]
             for row in (json.loads(near)["tic"] if near else [])
@@ -185,6 +213,12 @@ def refresh(c, lab):
                         raise ValueError("Waiting for Gaia position")
                     position = dict(t, **gaia["j2000"])
                 value = query(name, position, refs, lab)
+                if name == "Gaia" and value["j2000"] != records.get(name, {}).get(
+                    "value", {}
+                ).get("j2000"):
+                    # Dependent cones must be centered on this same Gaia solution.
+                    for survey in ("SIMBAD", "VSX"):
+                        records.pop(survey, None)
                 expires = (
                     datetime.fromisoformat(refs[-1]["accessed"]).timestamp() + WEEK
                 )
@@ -222,9 +256,10 @@ def lookup(c, t):
     return {k: v for k, v in records.items() if v["expires"] > time.time()}
 
 
-def links(t):
+def links(t, gaia=None):
     k = t["kic"]
-    coord = f"{t['ra']:.7f} {t['dec']:+.7f}"
+    position = gaia["j2000"] if gaia else t
+    coord = f"{position['ra']:.8f} {position['dec']:+.8f}"
     names = [f"KIC {k}", t["gaia"], *("TIC " + v for v in t["tic"])]
     ids = " OR ".join(f'"{s}"' for s in names if s)
     return {
@@ -270,9 +305,10 @@ def assess(c, star, quarters):
         holds.append("Community TOI on the same TIC")
     if values.get("VSX"):
         holds.append("VSX variable within 60″. Check contamination")
-    sim = values.get("SIMBAD", [])
-    if simbad_flags(sim, values.get("Gaia")):
-        holds.append("Inspect SIMBAD classifications or crowded field")
+    gaia = values.get("Gaia")
+    sim = simbad_check(values["SIMBAD"], gaia) if "SIMBAD" in values else None
+    if sim and sim["hold"]:
+        holds.append(sim["reason"])
     offsets = [
         {"quarter": q["quarter"], "offset": q["offset"]}
         for q in quarters
@@ -319,7 +355,8 @@ def assess(c, star, quarters):
     return dict(
         target=target,
         records=records,
-        searches=links(target),
+        searches=links(target, gaia),
+        simbad=sim,
         shape=shape,
         offsets=offsets,
         history=history,
