@@ -1,0 +1,20 @@
+[Unit]
+Description=fOrbit frozen Kepler evaluation panel
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=CUPY_GPU_MEMORY_LIMIT=850000000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/panel.py
+Restart=on-failure
+RemainAfterExit=yes
+RestartSec=25s
+Nice=19
+CPUQuota=55%
+MemoryMax=6G
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -93,6 +93,8 @@ def services(window):
         "tiles",
         "lab",
         "investigate",
+        "resample",
+        "panel",
     ]
     try:
         reply = subprocess.run(
