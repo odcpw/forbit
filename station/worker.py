@@ -153,7 +153,7 @@ def run(c, lane, key, p):
         if p["date"] not in nights:
             return
         inputs = {"metadata": meta}
-        imgs = motion.images(data, p)
+        imgs = list(motion.images(data, p))
         if not imgs:
             raise ValueError("No ZTF exposures")
         for i, url in enumerate(imgs):

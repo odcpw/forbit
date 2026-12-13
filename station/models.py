@@ -119,7 +119,7 @@ def compare(a, fit, host, kind):
     else:
         bounds = ([0.10, 0, 0.001, 0.01], [1.0, 0.995, 1.0, 1.0])
         seeds = [
-            [r, b, min(0.95, (k / r) ** 2), bright]
+            [r, b, np.clip((k / r) ** 2, bounds[0][2], 0.95), bright]
             for r, b, bright in (
                 (0.21, 0.3, 0.04),
                 (0.42, 0.76, 0.2),
@@ -201,11 +201,16 @@ def analyze(run, target, gaia, lab, refs):
     if (fit["depth"]["depth"] or 0) <= 0:
         raise ValueError("No early dip")
     alternatives = []
+    holds = []
     for host in stellar(target, gaia, lab, refs):
         results = {}
         models = {}
-        for kind in MODELS:
-            results[kind], models[kind] = compare(a, fit, host, kind)
+        try:
+            for kind in MODELS:
+                results[kind], models[kind] = compare(a, fit, host, kind)
+        except (ValueError, FloatingPointError) as exc:
+            holds.append(f"{host['source']} model comparison inconclusive ({exc})")
+            continue
         planet = results["planet"]
         alt = max((results[k] for k in MODELS[1:]), key=lambda v: v["late_gain"])
         delta = round(planet["late_gain"] - alt["late_gain"], 2)
@@ -221,8 +226,7 @@ def analyze(run, target, gaia, lab, refs):
                 injection=sensitivity(a, fit, models, int(target["kic"])),
             )
         )
-    holds = []
-    if not alternatives:
+    if not alternatives and not holds:
         holds.append("No matched stellar mass and radius")
     if any(
         v["late_margin"] < 25

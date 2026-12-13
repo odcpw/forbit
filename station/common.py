@@ -55,11 +55,25 @@ def archive_sources(files):
     return sources
 
 
-def _validate_extra(path, kind):
+def _validate_extra(path, kind, url=""):
     if kind == "zip":
         with zipfile.ZipFile(path) as z:
             if not z.namelist():
                 raise ValueError("empty zip archive")
+    elif kind == "text" and (
+        listing := re.fullmatch(
+            r"https://archive\.stsci\.edu/missions/kepler/target_pixel_files/[0-9]{4}/([0-9]{9})/",
+            url,
+        )
+    ):
+        # MAST serves target-pixel directories as HTML. Require a matching
+        # file link, keeping generic HTML error pages out of the text cache.
+        if not re.search(
+            r'href="kplr' + listing[1] + r'-[0-9]+_lpd-targ\.fits\.gz"',
+            path.read_text(),
+        ):
+            raise ValueError("Missing Kepler target-pixel links")
+        return "kepler_directory"
     elif kind in ("table", "text"):
         head = path.read_bytes()[:200].lstrip().lower()
         if not head or head.startswith((b"<!doctype", b"<html")):
@@ -74,6 +88,7 @@ def _validate_extra(path, kind):
                     raise ValueError("invalid gzipped TPF")
         elif not head.startswith(b"SIMPLE"):
             raise ValueError("invalid TPF")
+    return kind
 
 
 def get(url, kind="fits", refresh=False):
@@ -92,7 +107,7 @@ def get(url, kind="fits", refresh=False):
                 and path.is_file()
                 and sha(path) == digest
             ):
-                _validate_extra(path, kind)
+                _validate_extra(path, kind, url)
                 return item
         except (OSError, ValueError, zipfile.BadZipFile):
             pass
@@ -119,8 +134,8 @@ def get(url, kind="fits", refresh=False):
                 size = reply.headers.get("Content-Length")
                 if size and f.tell() != int(size):
                     raise OSError("Incomplete download")
-            _validate_extra(path, kind)
-            return _archive.ingest(path, url, kind)
+            validated_kind = _validate_extra(path, kind, url)
+            return _archive.ingest(path, url, validated_kind)
         except (OSError, ValueError, zipfile.BadZipFile):
             if attempt == 2:
                 raise

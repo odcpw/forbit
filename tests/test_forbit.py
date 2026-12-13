@@ -94,6 +94,14 @@ class TestArchiveValidation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 common._validate_extra(p, "text")
 
+            listing="https://archive.stsci.edu/missions/kepler/target_pixel_files/0073/007362940/"
+            with self.assertRaises(ValueError):
+                common._validate_extra(p, "text", listing)
+            p.write_text('<html><a href="kplr007362940-2009166043257_lpd-targ.fits.gz">file</a></html>')
+            common._validate_extra(p, "text", listing)
+            with self.assertRaises(ValueError):
+                common._validate_extra(p, "text", listing.replace("2940", "2941"))
+
             bad_zip = Path(d) / "empty.zip"
             with zipfile.ZipFile(bad_zip, "w"):
                 pass

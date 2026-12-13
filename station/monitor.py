@@ -547,6 +547,9 @@ def main():
     last = 0
     while True:
         with c:
+            # Acquire the writer before opening the read cursor. A concurrent
+            # commit otherwise prevents SQLite upgrading this WAL snapshot.
+            c.execute("begin immediate")
             for x in c.execute("""SELECT r.name,r.id FROM records r LEFT JOIN alternates t ON t.id=r.id
              WHERE r.source='kepler' AND (r.review=1 OR t.id IS NOT NULL)"""):
                 k = x["name"].split()[1]
