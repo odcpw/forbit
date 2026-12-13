@@ -496,6 +496,9 @@ def station_review(c):
             gates = ["Evidence belongs to a different run"]
         evidence = dict(
             blockers=gates,
+            vetting=detail.get("vetting")
+            if detail.get("evidence", {}).get("run") == r["id"]
+            else None,
             adjustment=detail.get("adjustment"),
             centroids=detail.get("centroids"),
             run=r["id"],

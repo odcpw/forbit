@@ -6,7 +6,7 @@ import numpy as np
 import batman
 from astropy.io import fits
 from common import DATA, HERE, ROOT, atomic_write, connect, fb, utc, sha, get, write_json
-import screen, reserve, transit
+import screen, reserve, transit, vetting
 from archive import KOI, TCE
 
 KINDS = (
@@ -203,7 +203,14 @@ def confirm(item, table):
         dict(files, curve=buf), dict(kic=int(item["star"]["kic"]), mode="observed")
     )
     item["cpu"] = {k: rr.get(k) for k in ("status", "flags", "period", "score")}
+    if rr["status"] == "Needs review":
+        # Keep the blind CPU decision and the extra review gate separate.
+        item["vetting"] = vetting.assess(a, rr["period"], rr["hours"], rr["epoch"])
+        item["vetting"]["source"] = VET_SOURCE
     return item
+
+
+VET_SOURCE = sha(HERE / "vetting.py")
 
 
 def publish(c, result, meta):
@@ -233,12 +240,17 @@ def main(c):
     meta = dict(
         **screen.snapshot(),
         script=sha(HERE / "calibrate.py"),
+        vetting=VET_SOURCE,
         batman=version("batman-package"),
     )
     dest = DATA / "versions" / fb.identity(meta)
     dest.mkdir(parents=True, exist_ok=True)
     if not (dest / "calibrate.py").exists():
         atomic_write(dest / "calibrate.py", (HERE / "calibrate.py").read_bytes())
+    if not (dest / "vetting.py").exists():
+        atomic_write(dest / "vetting.py", (HERE / "vetting.py").read_bytes())
+    if sha(dest / "vetting.py") != VET_SOURCE:
+        raise ValueError("Vetting source changed")
     write_json(dest / "manifest.json", meta)
     from concurrent.futures import ThreadPoolExecutor, Future, wait, FIRST_COMPLETED
 
@@ -320,6 +332,10 @@ def replay(c, k):
         or meta["versions"] != fb.versions()
     ):
         raise ValueError("Use archived version")
+    if "vetting" in meta and (
+        meta["vetting"] != VET_SOURCE or sha(dest / "vetting.py") != VET_SOURCE
+    ):
+        raise ValueError("Use archived vetting source")
     raw = screen.fetch(k)[0]
     if hashlib.sha256(raw[: r["bytes"]]).hexdigest() != r["sha256"]:
         raise ValueError("Different observation")
@@ -335,6 +351,8 @@ def replay(c, k):
     for key in ("params", "passed", "recovered", "cpu"):
         if fresh[key] != r[key]:
             raise ValueError("Changed " + key)
+    if "vetting" in meta and fresh.get("vetting") != r.get("vetting"):
+        raise ValueError("Changed vetting")
     print("Reproduced", k, r["kind"], r["passed"], r["recovered"])
 
 

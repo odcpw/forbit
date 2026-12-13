@@ -5,8 +5,28 @@ from bisect import bisect_left
 from contextlib import closing
 from functools import lru_cache
 import numpy as np
-from common import DB, DATA, fb, utc
+from astropy.io import fits
+from common import DB, DATA, HERE, fb, sha, utc
+import vetting
 from programs import ALLOCATION
+
+
+VET_SOURCE = sha(HERE / "vetting.py")
+
+
+@lru_cache(maxsize=128)
+def check_curve(run, kic, period, hours, epoch):
+    report = fb.read(fb.resolve(run))
+    curve = report["inputs"]["curve"]
+    path = fb.files({"curve": curve})["curve"]
+    with fits.open(path) as hd:
+        if (
+            hd[0].header["KEPLERID"] != int(kic)
+            or hd[0].header["HLSPID"] != "KBONUS-BKG"
+        ):
+            raise ValueError("Wrong target for binary checks")
+        result = vetting.assess(hd[1].data, period, hours, epoch)
+    return dict(result, source=VET_SOURCE, curve=curve["sha256"], run=run)
 
 
 def current(c):
@@ -191,6 +211,18 @@ def tally(period):
             """select json_extract(doc,'$.params.radius') r,case when json_extract(doc,'$.params.period')<10 then '1.2–10' when json_extract(doc,'$.params.period')<60 then '10–60' else '60–200' end d,count(*),sum(recovered) from trials where kind='planet' and recovered is not null and json_extract(doc,'$.trials')>0 group by 1,2 order by 1,2"""
         ):
             bins.setdefault(str(rr), {})[pp] = brief(count, hits)
+        # Restrict this downstream denominator to recovered injections at
+        # their own period. Old, untested rows must never count as passes.
+        reviewed = {}
+        for kind, state, count in c.execute(
+            """select kind,json_extract(doc,'$.vetting.state'),count(*) from trials
+               where json_extract(doc,'$.vetting.source')=?
+                 and json_extract(doc,'$.cpu.status')='Needs review'
+                 and abs(json_extract(doc,'$.cpu.period') / json_extract(doc,'$.params.period') - 1)<0.0002
+               group by 1,2""",
+            (VET_SOURCE,),
+        ):
+            reviewed.setdefault(kind, {})[state] = count
         neg = [v for k, v in trials.items() if k in ("block", "scramble", "inverse")]
         noise = brief(sum(v["n"] for v in neg), sum(v["passed"] for v in neg))
         nf, valid, hits, tracks, links, stackstamp = c.execute(
@@ -233,6 +265,7 @@ def tally(period):
             noise=noise,
             trials=trials,
             cpu=cpu,
+            vetting=dict(source=VET_SOURCE, counts=reviewed),
             bins=bins,
             latest_trial=stamp,
             protocols=[
@@ -269,6 +302,15 @@ def summary():
         return tally(int(time.time() / 90))
 
 
+def same_signal(event, prediction):
+    """A repeat of another signal on the same star cannot validate this one."""
+    p = event.get("period")
+    if not p or abs(prediction["period"] / p - 1) >= 0.0002:
+        return False
+    offset = math.remainder(prediction["epoch"] - event["epoch"], p)
+    return abs(offset) <= event["hours"] / 48
+
+
 def info(c, star):
     k = star["kic"]
     row = c.execute("select * from coverage where kic=?", (k,)).fetchone()
@@ -299,6 +341,7 @@ def info(c, star):
             id=plan[0],
             created=doc["created"],
             windows=doc["windows"],
+            fit=doc["fit"],
             outcome=json.loads(out[0]) if out else None,
             external=[
                 json.loads(r[0])
@@ -333,7 +376,15 @@ def info(c, star):
                 )
     ev = v.get("evidence", {})
     if ev.get("run"):
-        blockers = []
+        try:
+            v["vetting"] = check_curve(
+                ev["run"], k, ev["period"], ev["hours"], ev["epoch"]
+            )
+        except (KeyError, TypeError, ValueError, OSError):
+            v["vetting"] = dict(
+                state="incomplete", blockers=["Binary and blend checks unavailable"]
+            )
+        blockers = list(v["vetting"]["blockers"])
         if any(x.get("ratio") or x.get("same") for x in v["links"]):
             blockers.append("Same target or period harmonic in a catalog")
         if not v.get("near"):
@@ -389,8 +440,10 @@ def info(c, star):
             "status"
         ) != "Repeated at predicted times":
             blockers.append("Independent prediction not reproduced yet")
+        elif not same_signal(ev, v["plan"]["fit"]):
+            blockers.append("Prediction belongs to a different transit ephemeris")
         v["review"] = dict(
             blockers=blockers,
-            status="Hold for evidence" if blockers else "Independent expert review",
+            status="Hold for evidence" if blockers else "Ready for internal review",
         )
     return v

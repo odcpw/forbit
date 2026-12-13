@@ -216,6 +216,45 @@ function Evidence({ item, map }) {
           color alone cannot establish an excess.
         </p>
       )}
+      {e.vetting && (
+        <>
+          <h3>Binary and blend checks</h3>
+          <p>
+            {
+              {
+                clear:
+                  "No repeated warning in these checks. Other evidence still matters.",
+                flagged: "A warning repeated across both observing windows.",
+                incomplete: "Insufficient data to complete both checks.",
+              }[e.vetting.state]
+            }
+          </p>
+          {e.vetting.secondary?.phase != null && (
+            <p>
+              Second dip tested at phase {e.vetting.secondary.phase.toFixed(3)}.
+              Early and late signal-to-noise ratios were{" "}
+              {e.vetting.secondary.early?.snr ?? "—"} and{" "}
+              {e.vetting.secondary.late?.snr ?? "—"}.
+            </p>
+          )}
+          {e.vetting.apertures && (
+            <div className="lab-fit">
+              {["early", "late"].map((window) => {
+                const v = e.vetting.apertures[window];
+                return (
+                  <div key={window}>
+                    <small>
+                      {window === "early" ? "Early" : "Late"} · depth in ppm
+                    </small>
+                    <strong>{v ? fmt(v.psf_ppm) : "—"} PSF</strong>
+                    <span>{v ? fmt(v.sap_ppm) : "—"} wide aperture</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
       <h3>Review route</h3>
       <div>
         {review.channel}{" "}

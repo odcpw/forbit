@@ -194,6 +194,29 @@ export function Survey({ data: d, change, Table }) {
               independent stars. ¹ CPU results cover selected short-period
               survivors only.
             </p>
+            {d.vetting && (
+              <>
+                <h3>Binary and blend checks</h3>
+                <Table
+                  headers={["Injection", "No flag", "Flagged", "Incomplete"]}
+                  rows={["planet", "binary", "blend"].map((k) => {
+                    const row = d.vetting.counts[k];
+                    return [
+                      k === "planet" ? "Planet" : labels[k],
+                      ...["clear", "flagged", "incomplete"].map((state) =>
+                        row ? fmt(row[state] || 0) : "—",
+                      ),
+                    ];
+                  })}
+                />
+                <p>
+                  New simulations that passed CPU review at the injected period.
+                  A repeated second dip or a deeper signal in the wide aperture
+                  puts the case on hold. Missing coverage also pauses review. A
+                  dash means no eligible trials yet.
+                </p>
+              </>
+            )}
             {d.nasa && (
               <>
                 <h3>NASA injection stress test</h3>

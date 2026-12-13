@@ -78,6 +78,7 @@ def source_hashes():
             "orbit_worker.py",
             "transit_check.py",
             "metrics.py",
+            "vetting.py",
             "elg.json",
         )
     }
