@@ -85,6 +85,106 @@ def retry(c, k, attempts, exc):
         )
 
 
+TRIAL = DATA / "download-trial.json"
+REQUEST = DATA / "download-trial.request"
+
+
+class DownloadTrial:
+    """One opt-in crossover using normal survey assignments, never duplicate reads."""
+    order = (8, 10, 12, 12, 10, 8)
+
+    def __init__(self, default):
+        self.default = default
+        self.limit = default
+        self.live = REQUEST.exists()
+        self.start = None
+        self.pending = []
+        self.windows = []
+        if self.live:
+            REQUEST.unlink()
+            self.limit = self.order[0]
+            self.save("warming")
+        elif TRIAL.exists():
+            import json
+            old = json.loads(TRIAL.read_text())
+            # A restart invalidates an interrupted measurement.
+            if old["state"] in ("warming", "measuring"):
+                write_json(TRIAL, dict(old, state="interrupted"))
+            elif old["state"] == "validated":
+                self.limit = old["accepted"] if old["accepted"] in self.order else default
+            elif old["state"] == "awaiting screens":
+                self.windows = old["windows"]
+
+    def save(self, state):
+        write_json(TRIAL, dict(state=state, stamp=utc(), windows=self.windows,
+                               limit=self.limit, accepted=self.default if self.live else self.limit))
+
+    def abort(self):
+        if self.live or self.limit > self.default or self.windows:
+            self.live = False
+            self.limit = self.default
+            self.save("stopped on error")
+            self.windows = []
+
+    def observe(self, k, elapsed, parallel, c):
+        if not self.live:
+            if self.windows and time.monotonic() >= getattr(self, "next_check", 0):
+                self.next_check = time.monotonic() + 60
+                self.validate(c)
+            return
+        if parallel != self.limit:
+            return
+        now = time.monotonic()
+        if self.start is None:
+            self.start = now
+            self.pending = []
+            self.warm = True
+        if self.warm:
+            # Flush old requests and allow the new connections to reach steady state.
+            if now - self.start >= 35 and elapsed <= now - self.start:
+                self.start = now
+                self.warm = False
+                self.save("measuring")
+            return
+        if elapsed > now - self.start + 35:
+            self.abort()
+            return
+        self.pending.append((k, elapsed))
+        duration = now - self.start
+        if len(self.pending) < 20 or duration < 75:
+            return
+        self.windows.append(dict(slots=self.limit, seconds=duration, end=utc(),
+                                 samples=self.pending))
+        self.start = None
+        self.live = len(self.windows) < len(self.order)
+        self.limit = self.order[len(self.windows)] if self.live else self.default
+        self.save("warming" if self.live else "awaiting screens")
+
+    def validate(self, c):
+        # Only genuine completed searches count. Wait out the full rolling buffer.
+        rates = {s: [] for s in self.order}
+        tails = {s: [] for s in self.order}
+        for window in self.windows:
+            samples = window["samples"]
+            records = [c.execute("select trials from screens where kic=?", (k,)).fetchone()
+                       for k, _ in samples]
+            if not all(records):
+                return
+            usable = sum(r[0] > 0 for r in records)
+            window["usable_per_hour"] = 3600 * usable / window["seconds"]
+            rates[window["slots"]].append(window["usable_per_hour"])
+            latency = sorted(t for _, t in samples)
+            tails[window["slots"]].append(latency[int(.95 * (len(latency)-1))])
+        # Require repeatable gains in both directions and bounded tail latency.
+        for size in (10, 12):
+            if (all(x > 1.10*y for x, y in zip(rates[size], rates[8]))
+                    and max(tails[size]) <= 1.30*max(tails[8])
+                    and sum(rates[size]) > 1.05*sum(rates[self.limit])):
+                self.limit = size
+        self.save("validated")
+        self.windows = []
+
+
 def produce():
     import screen
 
@@ -99,8 +199,10 @@ def produce():
     parallel = 4
     healthy = done = 0
     cooldown = 0
-    with ThreadPoolExecutor(screen.PARALLEL) as pool:
+    trial = DownloadTrial(screen.PARALLEL)
+    with ThreadPoolExecutor(max(trial.order)) as pool:
         while True:
+            parallel = min(parallel, trial.limit)
             items = inventory()
             size = sum(i.size for i in items)
             free = shutil.disk_usage(ROOT).free
@@ -159,10 +261,11 @@ def produce():
                     _, _, _, n = screen.unpack(k, raw)
                     publish(k, raw[:n], elapsed)
                     done += 1
+                    trial.observe(k, elapsed, parallel, c)
                     healthy += 1
                     if (
                         healthy >= 4
-                        and parallel < screen.PARALLEL
+                        and parallel < trial.limit
                         and time.time() >= cooldown
                     ):
                         parallel += 1
@@ -171,6 +274,7 @@ def produce():
                     traceback.print_exc()
                     (DIRECTORY / (k + ".part")).unlink(missing_ok=True)
                     healthy = 0
+                    trial.abort()
                     if getattr(exc, "code", 0) in (429, 503):
                         parallel = max(1, parallel // 2)
                         delay = exc.headers.get("Retry-After", "")
@@ -185,4 +289,9 @@ def produce():
 
 
 if __name__ == "__main__":
-    produce()
+    import sys
+    if sys.argv[1:] == ["trial"]:
+        REQUEST.touch(exist_ok=False)
+        print("Restart forbit-buffer to start a single measured sweep.")
+    else:
+        produce()
