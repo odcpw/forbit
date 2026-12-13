@@ -118,6 +118,13 @@ export function Survey({ data: d, change, Table }) {
               slots samples comparable stars. Archive speeds differ and
               unavailable groups are backfilled.
             </p>
+            {d.transfers && (
+              <p>
+                Kepler download trial · {d.transfers.state} ·{" "}
+                {d.transfers.windows.length} complete windows ·{" "}
+                {d.transfers.accepted} approved slots. Errors trigger backoff.
+              </p>
+            )}
             <h3>Independent follow-up</h3>
             <p>
               {fmt(d.plans)} stars with frozen predictions ·{" "}
@@ -198,6 +205,45 @@ export function Survey({ data: d, change, Table }) {
               independent stars. ¹ CPU results cover selected short-period
               survivors only.
             </p>
+            {d.diagnostics && (
+              <>
+                <h3>GPU checks on shortlisted signals</h3>
+                <p>
+                  {fmt(d.diagnostics.done)} of {fmt(d.diagnostics.eligible)} reports complete
+                  {" · "}{fmt(d.diagnostics.errors)} awaiting retry.
+                  Open a star to inspect its fixed-period noise and injection trials.
+                </p>
+              </>
+            )}
+            {d.panel && (
+              <>
+                <h3>Kepler evaluation panel</h3>
+                <p>
+                  {d.panel.state} · {fmt(d.panel.completed)} of{" "}
+                  {fmt(Object.values(d.panel.counts).reduce((a,b) => a+b, 0) - d.panel.reserved)} hosts
+                  {" · "}{fmt(d.panel.failures)} deferred · {fmt(d.panel.reserved)} held in reserve.
+                  Updated {stamp(d.panel.stamp)}.
+                </p>
+                <p>
+                  The roster includes {fmt(d.panel.counts.CONFIRMED)} confirmed planet hosts,{" "}
+                  {fmt(d.panel.counts["FALSE POSITIVE"])} false positives, {fmt(d.panel.counts.EB)} eclipsing
+                  binaries and {fmt(d.panel.counts.COMPARISON)} matched comparison stars.{" "}
+                  {fmt(d.panel.overlap)} had earlier survey screens. Reserved stars are excluded
+                  from this comparison.
+                </p>
+                {d.panel.rates.length > 0 && (
+                  <Table headers={["Case", "Detector", "Outcome", "Count", "95% interval"]}
+                    rows={d.panel.rates.map((row) => [
+                      row.kind, row.detector === "baseline" ? "BLS" : "Station", row.metric,
+                      fmt(row.hits) + " / " + fmt(row.n), ci(row) + "%"
+                    ])} />
+                )}
+                <p>
+                  Recovery requires the correct period. Passes on comparison stars need
+                  investigation. Simulated cases share hosts and are reported separately.
+                </p>
+              </>
+            )}
             {d.vetting && (
               <>
                 <h3>Binary and blend checks</h3>
@@ -470,6 +516,23 @@ export function Coverage({ s, Table }) {
             " across searched stars. Missing comparison families receive a tail of 1."
           : "No eligible periodic screen test for a multiplicity adjustment."}
       </p>
+      {v.resampling && (
+        <>
+          <h3>GPU noise checks · {v.resampling.period.toFixed(6)} d</h3>
+          <Table headers={["Noise model", "Draws", "As strong", "Injected ≥ 5σ"]}
+            rows={[["quarter_shift","Quarter shifts"], ["moving_block","48-cadence blocks"]].map(([key,title]) => {
+              const row = v.resampling.result[key];
+              return [title, fmt(row.n), fmt(row.exceedances), fmt(row.injected_above_5)]
+            })} />
+          <p>
+            Each trial uses the selected transit times. “As strong” counts trials whose
+            weaker season score matched or exceeded the observed minimum. Paired box
+            injections use {fmt(Math.round(v.resampling.injection_ppm))} ppm and must reach
+            5σ in both splits. These checks cannot establish a survey-wide false alarm
+            rate or independently confirm a planet.
+          </p>
+        </>
+      )}
       {v.centroids && (
         <p>
           Across {v.centroids.n} covered pixel checks the median offset was{" "}

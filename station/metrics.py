@@ -285,7 +285,22 @@ def tally(period):
                         missing=len(subset) - len(results),
                     )
                 )
+        panel = DATA / "panel/status.json"
+        trial = DATA / "download-trial.json"
+        transfers = None
+        if trial.exists():
+            result = json.loads(trial.read_text())
+            transfers = {field: result[field] for field in ("state", "accepted", "limit", "stamp")}
+            transfers["windows"] = [dict(slots=w["slots"], samples=len(w["samples"]),
+                usable_per_hour=w.get("usable_per_hour")) for w in result["windows"]]
+        diagnostics = None
+        if c.execute("select 1 from sqlite_master where name='diagnostics'").fetchone():
+            diagnostics = dict(c.execute("""select count(d.digest) as done,count(d.error) as errors,
+              count(*) as eligible from screens s left join diagnostics d on d.screen=s.id
+              where s.promoted=1 and s.audit=0 and s.trials>0""").fetchone())
         return dict(
+            panel=json.loads(panel.read_text()) if panel.exists() else None,
+            transfers=transfers, diagnostics=diagnostics,
             nasa=nasa,
             stamp=utc(),
             catalog=meta,
@@ -365,7 +380,16 @@ def info(c, star):
         ).fetchone()
         if r:
             v[name] = json.loads(r[0])
-    v["adjustment"] = summary()["tests"].get(k)
+    survey = summary()
+    v["adjustment"] = survey["tests"].get(k)
+    if survey.get("diagnostics"):
+        diag = c.execute("""select d.digest,s.id from screens s join diagnostics d on d.screen=s.id
+              where s.kic=? and d.error is null""", (k,)).fetchone()
+        if diag:
+            report = fb.read(DATA / "resampling" / (diag[0] + ".json"))
+            if report["screen"] != diag[1] or report["kic"] != str(k):
+                raise ValueError("Mismatched conditional diagnostic")
+            v["resampling"] = dict(digest=diag[0], **report)
     plan = c.execute(
         "select id from predictions where kic=? order by stamp desc limit 1", (k,)
     ).fetchone()
