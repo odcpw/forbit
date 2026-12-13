@@ -268,7 +268,7 @@ fn motion(a: &Desk, v: &V, out: &mut Lines, w: usize) {
                 let value = (stamp[row * 2 + 3][col].as_u64().unwrap_or(0)
                     + stamp[row * 2 + 4][col].as_u64().unwrap_or(0))
                     / 2;
-                line.push(symbols[value as usize / 32]);
+                line.push(symbols[(value as usize / 32).min(symbols.len() - 1)]);
             }
             line.push(' ');
         }
@@ -283,7 +283,10 @@ fn motion(a: &Desk, v: &V, out: &mut Lines, w: usize) {
     normal(out, "");
     title(out, "UTC midpoint    Filter    RA (°)       Dec (°)");
     for o in obs {
-        let band = label(&frames[o["frame"].as_u64().unwrap_or(0) as usize]["band"]);
+        let band = frames
+            .get(o["frame"].as_u64().unwrap_or(0) as usize)
+            .map(|f| label(&f["band"]))
+            .unwrap_or("—");
         normal(
             out,
             format!(

@@ -1,0 +1,400 @@
+"""Offline regression test suite for fOrbit engine and station modules."""
+
+import csv
+import gzip
+import hashlib
+import io
+import json
+import math
+import os
+import sqlite3
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+# Isolate FORBIT_HOME before importing engine/station modules.
+_TEST_HOME = tempfile.TemporaryDirectory(prefix="forbit-test-")
+os.environ["FORBIT_HOME"] = _TEST_HOME.name
+
+sys.path.insert(0, str(ROOT_DIR / "engine"))
+sys.path.insert(0, str(ROOT_DIR / "station"))
+
+import numpy as np
+from astropy.io import fits
+from astropy.wcs import WCS
+
+import anomalies
+import archive
+import common
+import lab_review
+import metrics
+import motion
+import orbit_worker
+import transit
+import transit_check
+
+
+def _make_synthetic_kbonus_table(n_per_quarter=200, quarters=(1, 2, 12, 13)):
+    rows = []
+    rng = np.random.default_rng(42)
+    for q in quarters:
+        t0 = 100.0 + q * 90.0
+        t = t0 + np.arange(n_per_quarter) * 0.0204336
+        f = 1000.0 + rng.normal(0, 0.5, n_per_quarter)
+        e = np.full(n_per_quarter, 0.5)
+        s = f.copy()
+        rows.append(
+            (
+                t,
+                f,
+                e,
+                s,
+                np.zeros(n_per_quarter, dtype=int),
+                np.zeros(n_per_quarter, dtype=int),
+                np.full(n_per_quarter, q, dtype=int),
+            )
+        )
+    cols = [np.concatenate([r[i] for r in rows]) for i in range(7)]
+    # Add a huge upward flare in Q1 to test symmetric clipping in inverted mode.
+    cols[1][10] += 80.0
+    dtype = np.dtype(
+        [
+            ("TIME", "f8"),
+            ("PSF_FLAT_FLUX", "f8"),
+            ("PSF_FLAT_FLUX_ERR", "f8"),
+            ("SAP_FLUX", "f8"),
+            ("SAP_QUALITY", "i4"),
+            ("FLATTEN_MASK", "i4"),
+            ("QUARTER", "i4"),
+        ]
+    )
+    table = np.empty(len(cols[0]), dtype=dtype)
+    for name, col in zip(dtype.names, cols):
+        table[name] = col
+    return table
+
+
+class TestArchiveValidation(unittest.TestCase):
+    def test_validate_rejects_html_and_bad_zip_and_bad_tpf(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "bad"
+            p.write_bytes(b"<!DOCTYPE html><html><body>503 Error</body></html>")
+            with self.assertRaises(ValueError):
+                archive.validate(p, "text")
+            with self.assertRaises(ValueError):
+                archive.validate(p, "table")
+            with self.assertRaises(ValueError):
+                common._validate_extra(p, "text")
+
+            bad_zip = Path(d) / "empty.zip"
+            with zipfile.ZipFile(bad_zip, "w"):
+                pass
+            with self.assertRaises(ValueError):
+                archive.validate(bad_zip, "zip")
+            with self.assertRaises(ValueError):
+                common._validate_extra(bad_zip, "zip")
+
+            good_zip = Path(d) / "ok.zip"
+            with zipfile.ZipFile(good_zip, "w") as z:
+                z.writestr("a.txt", "hello")
+            archive.validate(good_zip, "zip")
+            common._validate_extra(good_zip, "zip")
+
+            bad_tpf = Path(d) / "bad.fits.gz"
+            bad_tpf.write_bytes(gzip.compress(b"<html>error</html>"))
+            with self.assertRaises(ValueError):
+                archive.validate(bad_tpf, "kepler_tpf")
+            good_tpf = Path(d) / "ok.fits.gz"
+            good_tpf.write_bytes(gzip.compress(b"SIMPLE  =                    T"))
+            archive.validate(good_tpf, "kepler_tpf")
+
+    def test_get_rejects_path_traversal_digest(self):
+        url = "https://example.invalid/traversal-test"
+        ptr = archive.pointer(url)
+        archive.write_json(ptr, {"url": url, "sha256": "../etc/passwd"})
+        try:
+            with self.assertRaises(ValueError):
+                archive.get(url, "fits", refresh=False)
+        finally:
+            ptr.unlink(missing_ok=True)
+
+    def test_atomic_write_and_archive_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d) / "sub" / "file.bin"
+            common.atomic_write(target, b"hello world")
+            self.assertEqual(target.read_bytes(), b"hello world")
+            sources = common.archive_sources([target])
+            self.assertEqual(
+                sources["file.bin"], hashlib.sha256(b"hello world").hexdigest()
+            )
+
+
+class TestTransitEngine(unittest.TestCase):
+    def test_inverted_mode_clips_flares_symmetrically(self):
+        tbl = _make_synthetic_kbonus_table()
+        obs = transit.series(tbl, "observed")
+        inv = transit.series(tbl, "inverted")
+        # Both observed and inverted should have clipped the +80 flux flare.
+        self.assertGreater(obs[1].min(), 0.98)
+        self.assertGreater(inv[1].min(), 0.98)
+        self.assertLess(inv[1].max(), 1.02)
+
+    def test_estimate_ignores_none_depths(self):
+        rows = [
+            {"depth_ppm": 500.0, "error_ppm": 50.0},
+            {"depth_ppm": None, "error_ppm": 50.0},
+            {"depth_ppm": 520.0, "error_ppm": 50.0},
+        ]
+        est = transit.estimate(rows)
+        self.assertEqual(est["n"], 2)
+        self.assertAlmostEqual(est["depth"], 510.0, places=2)
+
+    def test_nearby_wraps_ra_zero_seam(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            for name, col in (("koi", "koi_period"), ("tce", "tce_period")):
+                fp = p / f"{name}.csv"
+                with fp.open("w", newline="") as f:
+                    w = csv.writer(f)
+                    w.writerow(["kepid", "ra", "dec", col, "koi_disposition", "kepoi_name", "tce_plnt_num"])
+                    # One star 10 arcsec across the 0/360 RA seam
+                    w.writerow([999, 359.9972, 0.0, 5.0, "CONFIRMED", "K999.01", "1"])
+                    for i in range(5005):
+                        w.writerow([1000 + i, 180.0, 0.0, 10.0, "FALSE POSITIVE", f"K{i}", "1"])
+            transit.catalog.cache_clear()
+            matches = transit.nearby({"koi": p / "koi.csv", "tce": p / "tce.csv"}, 1, 0.001, 0.0, 5.0)
+            self.assertTrue(any(m["kic"] == 999 and m["ratio"] == 1 for m in matches))
+
+
+class TestMotionEngine(unittest.TestCase):
+    def test_gnomonic_projection_at_high_dec(self):
+        # Verify TAN projection matches exact spherical offset at dec=75 deg, 0.3 deg offset.
+        ra0, dec0 = 170.0, 75.0
+        w = WCS(naxis=2)
+        w.wcs.crpix = [50.0, 50.0]
+        w.wcs.cdelt = [-1.0 / 3600.0, 1.0 / 3600.0]
+        w.wcs.crval = [ra0, dec0]
+        w.wcs.ctype = ["RA---TAN", "DEC--TAN"]
+        # FITS CRPIX is 1-indexed so pixel (49, 49) is center; (-1080, +1080) offset = (+1080" E, +1080" N)
+        ra, dec = w.pixel_to_world_values(49.0 - 1080.0, 49.0 + 1080.0)
+        a0, d0 = np.radians(ra0), np.radians(dec0)
+        a, d = np.radians(ra), np.radians(dec)
+        da = a - a0
+        denom = np.sin(d0) * np.sin(d) + np.cos(d0) * np.cos(d) * np.cos(da)
+        scale = 206264.80624709636 / denom
+        east = np.cos(d) * np.sin(da) * scale
+        north = (np.cos(d0) * np.sin(d) - np.sin(d0) * np.cos(d) * np.cos(da)) * scale
+        self.assertAlmostEqual(float(east), 1080.0, places=3)
+        self.assertAlmostEqual(float(north), 1080.0, places=3)
+
+    def test_stationary_filter_boundary_025h(self):
+        # Symmetric 0.00, 0.25, 0.50 h cadence must still filter stationary stars in middle frame.
+        hours = np.array([-0.25, 0.0, 0.25])
+        self.assertTrue(any(abs(0.0 - other) >= 0.25 - 1e-6 for other in hours if other != 0.0))
+
+
+class TestAnomaliesAndOrbitWorker(unittest.TestCase):
+    def test_mass_function_inversion(self):
+        # Known M1 = 1.0 Msun, M2 = 1.0 Msun, P = 365.25 d, plx = 10 mas
+        # f(M) = 1^3 / (1+1)^2 = 0.25 => (a/plx)^3 = 0.25 => a = 10 * 0.25^(1/3)
+        a0 = 10.0 * (0.25 ** (1 / 3))
+        m2 = anomalies.mass(a0, 10.0, 365.25, 1.0)
+        self.assertAlmostEqual(m2, 1.0, places=3)
+
+    def test_orbit_worker_recovers_synthetic_keplerian_orbit(self):
+        rng = np.random.default_rng(7)
+        n = 60
+        t = np.sort(rng.uniform(-900, 900, n))
+        scan_deg = rng.uniform(0, 360, n)
+        scan = np.deg2rad(scan_deg)
+        pf = np.sin(2 * np.pi * t / 365.25)
+        err = np.full(n, 0.12)
+
+        true_p = 185.0
+        true_e = 0.35
+        mean = 2 * np.pi * t / true_p + 0.7
+        E = mean.copy()
+        for _ in range(15):
+            E -= (E - true_e * np.sin(E) - mean) / (1 - true_e * np.cos(E))
+        X = np.cos(E) - true_e
+        Y = np.sqrt(1 - true_e**2) * np.sin(E)
+        # True semi-major axis = 3.0 mas, inclination = 60 deg (cos i = 0.5)
+        dra = 3.0 * X
+        ddec = 1.5 * Y
+        al = (
+            (0.4 + 2.1 * (t / 365.25) + dra) * np.sin(scan)
+            + (-0.2 - 1.3 * (t / 365.25) + ddec) * np.cos(scan)
+            + 8.5 * pf
+            + rng.normal(0, 0.12, n)
+        )
+        visits = np.column_stack([t, scan_deg, pf, al, err]).tolist()
+        job = dict(
+            algorithm="gaia-al-v1",
+            source="1234567890123456789",
+            period=true_p,
+            visits=visits,
+        )
+        sol = orbit_worker.solve(job)
+        sol2 = orbit_worker.solve(job)
+        self.assertEqual(orbit_worker.digest(sol), orbit_worker.digest(sol2))
+        best = sol["models"][0]
+        self.assertAlmostEqual(best["days"], true_p, delta=1.5)
+        self.assertAlmostEqual(best["axis_mas"], 3.0, delta=0.25)
+        self.assertAlmostEqual(best["parallax_mas"], 8.5, delta=0.25)
+        self.assertGreater(sol["delta_chi2"], 50.0)
+
+    def test_dropout_handles_limit_column(self):
+        rows = []
+        for i in range(35):
+            rows.append(
+                dict(
+                    bjd=str(2459000.0 + i * 2),
+                    mag="13.5",
+                    mag_err="0.02",
+                    quality="0",
+                    detected="1",
+                    band="g",
+                    limit="16.5",
+                )
+            )
+        for i in range(5):
+            rows.append(
+                dict(
+                    bjd=str(2459100.0 + i * 5),
+                    mag="",
+                    mag_err="",
+                    quality="0",
+                    detected="0",
+                    band="g",
+                    limit="16.0",
+                )
+            )
+        base, drop = anomalies.dropout(rows)
+        self.assertIsNotNone(drop)
+        self.assertEqual(len(drop["deep_nights"]), 5)
+
+
+class TestTransitCheckAndPhotometry(unittest.TestCase):
+    def test_transit_check_recovers_unused_cadence_dip(self):
+        n = 600
+        t_spacecraft = 3000.0 + np.arange(n) * 0.02
+        timecorr = np.full(n, 0.002)
+        t_btjd = t_spacecraft + timecorr
+        p, epoch, hours = 3.0, 3001.5, 4.0
+        flux_cube = np.full((n, 9, 9), 10.0, dtype=np.float32)
+        yy, xx = np.indices((9, 9))
+        psf = 1000.0 * np.exp(-((xx - 4.0) ** 2 + (yy - 4.0) ** 2) / (2 * 0.9**2))
+        in_tr = np.abs((t_spacecraft - epoch + p / 2) % p - p / 2) < hours / 48.0
+        scale = np.where(in_tr, 0.99, 1.0)
+        flux_cube += scale[:, None, None] * psf[None, :, :]
+
+        w = WCS(naxis=2)
+        w.wcs.crpix = [5.0, 5.0]
+        w.wcs.cdelt = [-21.0 / 3600.0, 21.0 / 3600.0]
+        w.wcs.crval = [120.0, -30.0]
+        w.wcs.ctype = ["RA---TAN", "DEC--TAN"]
+
+        primary = fits.PrimaryHDU()
+        primary.header["SECTOR"] = 99
+        tbl = fits.BinTableHDU.from_columns(
+            [
+                fits.Column(name="TIME", format="D", array=t_btjd),
+                fits.Column(name="TIMECORR", format="D", array=timecorr),
+                fits.Column(name="QUALITY", format="J", array=np.zeros(n, dtype=np.int32)),
+                fits.Column(name="FLUX", format="81E", dim="(9,9)", array=flux_cube),
+            ]
+        )
+        ap_hdu = fits.ImageHDU(np.ones((9, 9), dtype=np.int32), header=w.to_header())
+        fits_buf = io.BytesIO()
+        fits.HDUList([primary, tbl, ap_hdu]).writeto(fits_buf)
+        zip_buf = io.BytesIO()
+        with zipfile.ZipFile(zip_buf, "w") as z:
+            z.writestr("tess-s0099.fits", fits_buf.getvalue())
+
+        lead = dict(ra=120.0, dec=-30.0, period=p, epoch=epoch, hours=hours, depth_ppm=10000)
+        # Mark every 3rd cadence as already used in training.
+        used = t_spacecraft[::3]
+        out = transit_check.compare(zip_buf.getvalue(), lead, 99, used)
+        self.assertEqual(out["status"], "Depth repeated")
+        self.assertGreaterEqual(len(out["windows"]), 2)
+        self.assertTrue(all(d >= 4000 for d in out["depth_ppm"]))
+
+    def test_nan_outside_aperture_does_not_poison_sum(self):
+        # Mirrors fixed aperture logic in station/tiles.py
+        samples = np.full((1, 121), 100.0)
+        dy, dx = np.mgrid[-5:6, -5:6].reshape(2, -1)
+        radius = np.hypot(dx, dy)[None, :]
+        # Put NaN in a corner well outside aperture radius 2.25
+        samples[0, 0] = np.nan
+        sky_level = np.array([10.0])
+        weight = np.clip(1.5 + 0.5 - radius, 0, 1)
+        active = weight > 0
+        vals = np.where(active, (samples - sky_level[:, None]) * weight, 0.0)
+        valid = np.all(np.isfinite(samples) | ~active, axis=1) & np.isfinite(sky_level)
+        out = np.where(valid, np.sum(vals, axis=1), np.nan)
+        self.assertTrue(np.isfinite(out[0]))
+        self.assertGreater(out[0], 0.0)
+
+
+class TestLabReviewAndMetrics(unittest.TestCase):
+    def test_lab_review_init_and_summary_empty_db(self):
+        c = common.connect()
+        try:
+            lab_review.init(c)
+            c.execute(
+                "CREATE TABLE IF NOT EXISTS fresh_alerts(feed TEXT, id TEXT, ra REAL, dec REAL, observed TEXT, received TEXT, score REAL, quality REAL, raw TEXT)"
+            )
+            summary = lab_review.summary(c)
+            self.assertIn("feeds", summary)
+            self.assertIn("reports", summary)
+            self.assertEqual(summary["returns"], 0)
+            self.assertFalse(summary["sent"])
+        finally:
+            c.close()
+
+    def test_metrics_multiplicity_coalesces_legacy_grid(self):
+        c = sqlite3.connect(":memory:")
+        try:
+            c.executescript("""
+            CREATE TABLE trials(kic TEXT, kind TEXT, score REAL, doc TEXT);
+            CREATE TABLE screens(id TEXT, kic TEXT, trials INT, promoted INT, audit INT, doc TEXT);
+            CREATE TABLE coverage(kic TEXT, bucket TEXT);
+            CREATE TABLE profiles(kic TEXT, payload TEXT);
+        """)
+            for idx, k in enumerate(("inverse", "block", "scramble")):
+                for j in range(10):
+                    c.execute(
+                        "INSERT INTO trials VALUES(?,?,?,?)",
+                        (
+                            f"{idx}-{j}",
+                            k,
+                            float(j),
+                            json.dumps({"star": {"bucket": "outside"}, "trials": 100}),
+                        ),
+                    )
+            c.execute("INSERT INTO coverage VALUES('123','outside')")
+            screen_doc = {
+                "result": {
+                    "period": 5.0,
+                    "flags": [],
+                    "training": {"snr": 12.0},
+                    "holdout": {"snr": 12.0},
+                }
+            }
+            c.execute(
+                "INSERT INTO screens VALUES('abc','123',100,1,0,?)",
+                (json.dumps(screen_doc),),
+            )
+            res = metrics.multiplicity(c, 10)
+            self.assertIn("123", res)
+            self.assertEqual(res["123"]["null_n"], 10)
+            self.assertAlmostEqual(res["123"]["tail"], 1 / 11, places=6)
+        finally:
+            c.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

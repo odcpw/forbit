@@ -23,8 +23,8 @@ use theme::Theme;
 
 fn root() -> Result<PathBuf> {
     Ok(match std::env::var_os("FORBIT_HOME") {
-        Some(path) => PathBuf::from(path),
-        None => dirs::data_local_dir()
+        Some(path) if !path.is_empty() => PathBuf::from(path),
+        _ => dirs::data_local_dir()
             .context("No local data directory")?
             .join("forbit"),
     })
@@ -33,10 +33,42 @@ fn worker() -> Result<Command> {
     let project = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut c = Command::new(project.join(".venv/bin/python"));
     c.env("OPENBLAS_NUM_THREADS", "1")
+        .env("OMP_NUM_THREADS", "1")
         .env("FORBIT_HOME", root()?)
         .arg("-u")
         .arg(project.join("engine/forbit.py"));
     Ok(c)
+}
+fn parse_field_args(arg: &str) -> Result<(String, String, String)> {
+    let args: Vec<_> = arg.split_whitespace().collect();
+    ensure!(args.len() == 3, "Expected UTC date, RA and Dec");
+    let date = args[0];
+    let parts: Vec<_> = date.split('-').collect();
+    ensure!(
+        parts.len() == 3
+            && parts[0].len() == 4
+            && parts[1].len() == 2
+            && parts[2].len() == 2
+            && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_digit()))
+            && (1..=12).contains(&parts[1].parse::<u8>().unwrap_or(0))
+            && (1..=31).contains(&parts[2].parse::<u8>().unwrap_or(0)),
+        "Expected YYYY-MM-DD UTC date"
+    );
+    ensure!(
+        !args[1].starts_with('-') && !args[2].starts_with("--"),
+        "Invalid coordinates"
+    );
+    let ra: f64 = args[1].parse().context("Invalid RA")?;
+    let dec: f64 = args[2].parse().context("Invalid Dec")?;
+    ensure!(
+        ra.is_finite() && (0.0..360.0).contains(&ra),
+        "RA must be in [0, 360)"
+    );
+    ensure!(
+        dec.is_finite() && (-75.0..=75.0).contains(&dec),
+        "Dec must be in [-75, 75]"
+    );
+    Ok((date.to_owned(), format!("{ra}"), format!("{dec}")))
 }
 
 #[derive(Clone, Copy)]
@@ -198,11 +230,20 @@ impl Desk {
                 continue;
             }
             let id = p.file_stem().unwrap().to_string_lossy().into_owned();
-            if id.len() != 64 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
+            if id.len() != 64
+                || !id
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || matches!(b, b'a'..=b'f'))
+            {
                 continue;
             }
-            let data: V = serde_json::from_slice(&fs::read(&p)?)
-                .with_context(|| format!("Unreadable record {}", p.display()))?;
+            let Ok(raw) = fs::read(&p) else {
+                continue;
+            };
+            let Ok(data) = serde_json::from_slice::<V>(&raw) else {
+                self.note = format!("Skipped unreadable record {}", &id[..12]);
+                continue;
+            };
             runs.push(Run { id, data });
         }
         runs.sort_by(|a, b| {
@@ -260,10 +301,14 @@ impl Desk {
         }
         if let Some(job) = &mut self.job {
             let status = job.child.try_wait()?;
-            let log = fs::read_to_string(&job.log)?;
+            let log = fs::read(&job.log)
+                .map(|b| String::from_utf8_lossy(&b).into_owned())
+                .unwrap_or_default();
             let line = log.lines().last().unwrap_or("Starting science worker");
             if let Some(status) = status {
+                let log_path = job.log.clone();
                 self.job = None;
+                let _ = fs::remove_file(log_path);
                 self.refresh()?;
                 self.note = if status.success() {
                     if let Some(path) = line.strip_prefix("Saved ") {
@@ -335,9 +380,8 @@ impl Desk {
                     self.start(&["scan", &arg])?;
                 }
                 if field == 'f' {
-                    let args: Vec<_> = arg.split_whitespace().collect();
-                    ensure!(args.len() == 3, "Expected UTC date, RA and Dec");
-                    self.start(&["field", args[0], args[1], args[2]])?;
+                    let (date, ra, dec) = parse_field_args(&arg)?;
+                    self.start(&["field", "--", &date, &ra, &dec])?;
                 }
                 self.field = None;
             }
@@ -433,6 +477,7 @@ impl Desk {
                         job.child.kill()?;
                         job.child.wait()?;
                     }
+                    let _ = fs::remove_file(&job.log);
                     self.refresh()?;
                     self.note = "Stopped · completed reports kept".into();
                 }
@@ -464,7 +509,11 @@ impl Desk {
                     self.palette = (self.palette + 1) % 3;
                     self.theme = Theme::load(self.palette, &theme::colors_path());
                     self.note = theme::NAMES[self.palette].into();
-                } else {
+                } else if k.modifiers.contains(Modifiers::CTRL) && k.code == K::Char('c') {
+                    return self.act(Action::Key(K::Char('q')));
+                } else if !k.modifiers.contains(Modifiers::CTRL)
+                    && !k.modifiers.contains(Modifiers::ALT)
+                {
                     return self.act(Action::Key(k.code));
                 }
             }
@@ -497,6 +546,17 @@ impl Desk {
         Ok(Cmd::none())
     }
 }
+impl Drop for Desk {
+    fn drop(&mut self) {
+        if let Some(mut job) = self.job.take() {
+            if job.child.try_wait().ok().flatten().is_none() {
+                let _ = job.child.kill();
+                let _ = job.child.wait();
+            }
+            let _ = fs::remove_file(&job.log);
+        }
+    }
+}
 impl Model for Desk {
     type Message = Event;
     fn init(&mut self) -> Cmd<Event> {
@@ -526,4 +586,24 @@ fn main() -> Result<()> {
     );
     ftui::App::fullscreen(Desk::new()?).with_mouse().run()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn field_args_validation() {
+        assert_eq!(
+            parse_field_args("2021-03-05 170.39 5.08").unwrap(),
+            ("2021-03-05".into(), "170.39".into(), "5.08".into())
+        );
+        assert!(parse_field_args("2021-03-05 170.39 -12.5").is_ok());
+        assert!(parse_field_args("--refresh 170.39 5.08").is_err());
+        assert!(parse_field_args("2021-03-05 --size 5.08").is_err());
+        assert!(parse_field_args("2021-13-05 170.39 5.08").is_err());
+        assert!(parse_field_args("2021-03-05 360.0 5.08").is_err());
+        assert!(parse_field_args("2021-03-05 170.39 80.0").is_err());
+        assert!(parse_field_args("2021-03-05 170.39").is_err());
+    }
 }
