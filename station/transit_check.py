@@ -12,12 +12,24 @@ from astropy.wcs import WCS
 from scipy.ndimage import median_filter
 
 
-def compare(raw, lead, sector, used=None):
+def compare(raw, lead, sector, used=None, *, detector=None):
     with ZipFile(io.BytesIO(raw)) as z:
         files = [f for f in z.infolist() if f.filename.lower().endswith(".fits")]
-        if len(files) != 1 or files[0].file_size > 96 * 1024**2:
+        if not 1 <= len(files) <= 16 or sum(f.file_size for f in files) > 96 * 1024**2:
             raise ValueError("Unexpected cutout archive")
-        with fits.open(io.BytesIO(z.read(files[0]))) as h:
+        # A single position can fall on overlapping camera footprints. Never
+        # choose a light curve by its depth or combine duplicate observations.
+        matches = []
+        for member in files:
+            with z.open(member) as stream:
+                hdr = fits.Header.fromfile(stream)
+            if hdr.get("SECTOR") == sector and (
+                detector is None or (hdr.get("CAMERA"), hdr.get("CCD")) == detector
+            ):
+                matches.append(member)
+        if len(matches) != 1:
+            return dict(status="No unique matching detector", matches=len(matches))
+        with fits.open(io.BytesIO(z.read(matches[0]))) as h:
             if h[0].header["SECTOR"] != sector:
                 raise ValueError("Different sector")
             x, y = map(
@@ -28,6 +40,8 @@ def compare(raw, lead, sector, used=None):
             yy, xx = np.indices((9, 9))
             radius = np.hypot(xx - x, yy - y)
             d = h[1].data
+            if d["FLUX"].shape[1:] != (9, 9):
+                raise ValueError("Unexpected cutout size")
             ok = (
                 (d["QUALITY"] == 0)
                 & np.isfinite(d["TIME"])

@@ -83,6 +83,7 @@ def source_hashes():
             "lab_review.py",
             "anomalies.py",
             "gaia_epochs.py",
+            "companion_review.py",
             "orbit_worker.py",
             "transit_check.py",
             "metrics.py",
@@ -282,7 +283,10 @@ def summary(c):
             dict(r)
             for r in c.execute(
                 """select target,stamp,state,summary,digest,task
-            from lab_result where lane=? order by (state='review') desc,(summary='W3 image reviewed') desc,stamp desc,target limit 40""",
+            from lab_result where lane=? order by (state='review') desc,
+            (summary like 'Deep check%' or summary like 'Gaia register%') desc,
+            (state='queued') desc,
+            (summary='W3 image reviewed') desc,stamp desc,target limit 40""",
                 (name,),
             )
         ]

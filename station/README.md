@@ -22,6 +22,19 @@ When ESA DataLink is unavailable the companion worker checks the [DR4 Golden Sam
 
 Infrared registration uses a free Gaussian initialized at the target and the brightest nearby pixel. A clipped, ambiguous or failed centroid leaves the offset unavailable and the review on hold. Fixed-position fluxes and sky checks remain available in the saved packet.
 
+### Companion follow-up
+
+Passing first fits wait in the Lab queue. The worker checks each exact source ID against a pinned copy of the [Gaia DR4 black-hole register](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_performance_verification/ssec_dm_bh_two_body_orbit.html). Matches, including refuted systems, become references. An empty result leaves publication history open. The packet links to its original fit by hash.
+
+An adverse mass estimate of at least 2 M☉ triggers the following checks. This cutoff allocates follow-up time and does not establish a mass confidence limit.
+
+* Repeat the frequency search four times, each time omitting a different quarter of the ordered visits. Each fit needs a mass estimate of at least 2 M☉, no orbit flags and no more than 0.15 cycle of drift across the original baseline.
+* Use the astrometric orbit to predict line-of-sight motion at the [Gaia velocity epochs](https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/). Fit only systemic velocity and the choice of reflection. Flag possible double lines. Require eight valid observations, a full cycle of time coverage, predicted variation with weighted squared signal-to-noise of at least 25, nominal χ² per degree of freedom at most four and improvement of at least 25 over constant velocity. These are diagnostic cuts. Both measurements share the Gaia mission.
+* Check the [Gaia eclipse table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_variability/ssec_dm_vari_eclipsing_binary.html). Compare the motion of the centre of light with a simple main-sequence luminosity model for a single companion and for an equal pair, using mass exponents from 2.5 to 5. Evolved stars, blends and other triples can evade this test.
+* Search APOGEE DR17 and LAMOST DR5 within 4″ of the J2000 position propagated using Gaia proper motion. Repeat observations within 1″ are leads for independent verification. Identity, timing, velocities and the literature still require manual review. Missing evidence blocks specialist handoff.
+
+For overlapping TESSCut footprints the repeat check requires exactly one file for the original sector, camera and CCD. An ambiguous match or insufficient clean data leaves the result on hold.
+
 ### Volunteer pilot and review
 
 Choose an orbit in **Reference checks** and download **Volunteer kit**. Share only the intended public-data kit. The recipient can inspect the code and run one finite CPU job offline with Python 3.11+, NumPy and SciPy. Return only `result.json`. On the station, validate a returned file from the installation directory with
@@ -149,6 +162,8 @@ Open **Stars → Discovery queue & accuracy** for the background workers. Each s
 * Each active host supplies four standard long-cadence Kepler files, two from Q9–11 and two from Q12–14. This comparison does not measure long-period or full KBONUS-BKG completeness. Check each FITS checksum over the entire padded HDU, including when a separate DATASUM is missing, and pin the resulting SHA-256 values. Compare the station and reference box search on observed, block-noise, injected planet and binary cases using the [pilot scoring rules](benchmark/README.md). One download can overlap one evaluation. Detector checkpoints are keyed by the roster, code, inputs and seed. Counts reflect completed pairs only. A coverage failure on pinned data or two matching sets of missing quarters (HTTP 404) is recorded as an exclusion for this evaluation version. Checksum errors, disconnects, rate limits and detector failures stay pending with backoff across restarts. No replacement is drawn. The status file shows counts by reason and class and identifies the prior version supplying verified completed pairs. Case groups share hosts, so never pool the intervals. The expanded evaluation cannot authorize specialist contact.
 
 ### Period-search controls
+
+The Stars view shows follow-up diagnostics from completed control records. The Lab worker compares random and selected extreme trials separately and identifies which held-out stars contribute most to each excess. Omitting the top three is a sensitivity check only. The official sample stays intact. After panel completion, `/api/panel-misses` lists missed confirmed and injected signals with their target periods, recovered periods, vetoes and paired baseline outcomes. These diagnostics leave the reserved sample and live search thresholds untouched.
 
 The low-priority `forbit-nullsearch` service samples verified incoming files before looking at their search outcomes. It excludes manual focus, known-planet subtraction and curves without enough data in both splits. The first experiment pins at most 2,400 hosts in `station/null-search` under the data directory. It caps cached inputs at 13 GB and checks for 140 GiB free and a GPU temperature below 80 °C before each host. It requests no new observations. Progress survives restarts at host boundaries.
 

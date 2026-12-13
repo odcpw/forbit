@@ -22,6 +22,8 @@ const lanes = {
   Motion: "Moving objects",
 };
 const status = {
+  queued: "Awaiting companion checks",
+  screened: "Catalogue screened",
   reference: "Reference",
   review: "Internal review",
   excluded: "Screened out",
@@ -612,6 +614,88 @@ function Prefilter({ evidence, digest }) {
   );
 }
 
+function CompanionChecks({ evidence }) {
+  const { deep, assessment } = evidence;
+  const { register, refits, velocity, light, spectra, gaia } = deep;
+  return (
+    <section className="lab-model">
+      <b>Companion follow-up</b>
+      <p>
+        <a className="link" href="https://arxiv.org/abs/2612.04279" target="_blank" rel="noreferrer">
+          Gaia DR4 black-hole register
+        </a>{" · "}
+        {register ? (
+          <>
+            {register.gaia_black_hole_name && register.gaia_black_hole_name + " · "}
+            {register.gaia_black_hole_candidate_id} · level {register.confidence_level} · {register.period?.toFixed(3)} d
+            {register.refute_reason && " · refuted (" + register.refute_reason + ")"}
+          </>
+        ) : "No exact ID in this table. Publication history remains open."}
+      </p>
+      <div className="lab-fit">
+        <div><small>Fitted mass</small><strong>{assessment.fit_mass_solar?.toFixed(2)} M☉</strong>
+          <span>Dark companion assumed</span></div>
+        <div><small>Stress test</small><strong>{assessment.stressed_solar.toFixed(2)} M☉</strong>
+          <span>Conservative inputs</span></div>
+        <div><small>Stable refits</small><strong>{refits ? refits.filter(f => f.stable).length + " / " + refits.length : "—"}</strong>
+          <span>One block omitted</span></div>
+      </div>
+      {!deep.extended ? (
+        <p>Detailed review starts at {deep.threshold} M☉ in the stress test.</p>
+      ) : (
+        <>
+          <p><b>{velocity.status}</b> · {velocity.valid} of {velocity.total} usable Gaia radial velocities.
+            {velocity.double_lines && " Possible double lines."}
+            {" "}Gaia spectroscopy shares the mission with the astrometry.</p>
+          {velocity.orbit_chi2 != null && (
+            <p>Predicted velocity span {velocity.predicted_span_kms} km/s · observed {velocity.observed_span_kms} km/s.
+              {" "}Fixed orbit χ² {velocity.orbit_chi2} · constant velocity χ² {velocity.constant_chi2}.
+              {" "}These are diagnostic fits with nominal errors.</p>
+          )}
+          <details>
+            <summary>Ground spectroscopy · 4″ search radius</summary>
+            {Object.entries(spectra).map(([name, rows]) => (
+              <div key={name}>
+                <p>{name} · {rows.length} nearby records</p>
+                {rows.map((r,i) => (
+                  <p key={i}>{r.APOGEE || r.ObsID} · {r.separation_arcsec}″ ·{" "}
+                    {r.HRV ? r.HRV + " km/s" : "No velocity"}{r.Nvis && " · " + r.Nvis + " visits"}</p>
+                ))}
+              </div>
+            ))}
+            <p>Each match needs a separate identity and timing check.</p>
+          </details>
+          <details>
+            <summary>Orbit stability and luminous alternatives</summary>
+            {refits.map((f,i) => (
+              <p key={i}>Block {i+1} · {f.removed} visits removed · {f.days ? f.days + " d" : "Unresolved"} ·{" "}
+                {f.stable ? "Stable" : f.reason || "Review required"}{f.flags?.length ? " · " + f.flags.join(", ") : ""}</p>
+            ))}
+            <p>Scaled photocentre motion {light.measured}. The largest value in a simple main-sequence model is{" "}
+              {light.single} for one luminous companion and {light.equal_pair} for an equal pair.
+              {" "}Evolved stars and other triples remain possible.</p>
+          </details>
+        </>
+      )}
+      {gaia?.eclipse_days && (
+        <p className="lab-warn">
+          Gaia DR4 models eclipses every {gaia.eclipse_days} d. Check the light curve for a
+          binary, a third star or contamination before interpreting the orbital mass.
+        </p>
+      )}
+      {evidence.prior?.simbad?.length > 0 && (
+        <details>
+          <summary>SIMBAD within {evidence.prior.radius_arcsec}″ · {evidence.prior.simbad.length} matches</summary>
+          {evidence.prior.simbad.map((row) => (
+            <p key={row.main_id}>{row.main_id} · {row.otype} · {row.nbref} references</p>
+          ))}
+          <p>Nearby entries need an identity check.</p>
+        </details>
+      )}
+    </section>
+  );
+}
+
 function Evidence({ item, map, checks }) {
   const [report, setReport] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -678,6 +762,7 @@ function Evidence({ item, map, checks }) {
           </p>
         </>
       )}
+      {e.deep && <CompanionChecks evidence={e} />}
       {point && (
         <div className="lab-fit">
           {["A", "B"].map((k) => (
@@ -717,6 +802,7 @@ function Evidence({ item, map, checks }) {
       )}
       {e.cutout && (
         <p>
+          {e.cutout.training_detector && "Camera " + e.cutout.training_detector[0] + " · CCD " + e.cutout.training_detector[1] + " · "}
           {e.cutout.unused != null ? (
             <>
               {fmt(e.cutout.unused)} unused cadences ·{" "}
@@ -928,6 +1014,7 @@ export default function Lab({ tick, map }) {
   const r = data.rolling,
     rows = data.reports[lane];
   const feed = data.feeds.find((f) => f.lane === lane);
+  const follow = data.feeds.find((f) => f.lane === "Forensics");
   const item = rows.find((x) => x.target === selected) || rows[0];
   const open = (name) => {
     setSelected(null);
@@ -1000,6 +1087,13 @@ export default function Lab({ tick, map }) {
         <p role="status" className="lab-warn">
           {feed.failure || feed.problem} · Automatic retry scheduled. Missing
           evidence keeps a result on hold.
+        </p>
+      )}
+      {lane === "Companions" && follow && (
+        <p className={follow.failure || follow.problem ? "lab-warn" : ""}>
+          Companion follow-up · {fmt(follow.pending)} queued · {fmt(follow.retry)} retries.
+          {" "}All passing orbits enter the Gaia register check. Higher mass estimates trigger velocity and stability tests.
+          {follow.failure || follow.problem ? " " + (follow.failure || follow.problem) : ""}
         </p>
       )}
       <div className="lab-grid">

@@ -5,7 +5,6 @@ import gzip
 import hashlib
 import io
 import json
-import math
 import os
 import sqlite3
 import sys
@@ -29,6 +28,7 @@ from astropy.wcs import WCS
 import anomalies
 import archive
 import common
+import companion_review
 import expert
 import gaia_epochs
 import infrared
@@ -40,7 +40,6 @@ import morphology
 import lab_review
 import metrics
 import models
-import motion
 import orbit_worker
 import transit
 import transit_check
@@ -308,6 +307,21 @@ class TestAnomaliesAndOrbitWorker(unittest.TestCase):
         self.assertAlmostEqual(best["parallax_mas"], 8.5, delta=0.25)
         self.assertGreater(sol["delta_chi2"], 50.0)
 
+        # The known projected orbit fixes the line-of-sight velocity up to sign.
+        speed = (2*np.pi / (true_p*86400) * 149597870.7 * 3 / 8.5 * np.sin(np.pi/3)
+                 * np.sqrt(1-true_e**2) * np.cos(E)/(1-true_e*np.cos(E)))
+        epochs = [dict(source_id=job["source"], transit_id=i, obs_time_rv=float(day+2739.375),
+                       radial_velocity=65-float(speed[i]), radial_velocity_error=1.,
+                       rv_validity_flag=True, rv_assumed_sb2=False) for i,day in enumerate(t)]
+        check = companion_review.velocity_check(epochs, job, best, 0)
+        self.assertEqual(check["status"], "Consistent with fixed orbit")
+        for row in epochs:
+            row["radial_velocity"] = 65.
+        self.assertEqual(companion_review.velocity_check(epochs, job, best, 0)["status"], "Velocity tension")
+        for row in epochs:
+            row["rv_validity_flag"] = False
+        self.assertEqual(companion_review.velocity_check(epochs, job, best, 0)["valid"], 0)
+
     def test_dropout_handles_limit_column(self):
         rows = []
         for i in range(35):
@@ -393,6 +407,22 @@ class TestTransitCheckAndPhotometry(unittest.TestCase):
         self.assertEqual(out["status"], "Depth repeated")
         self.assertGreaterEqual(len(out["windows"]), 2)
         self.assertTrue(all(d >= 4000 for d in out["depth_ppm"]))
+
+        with zipfile.ZipFile(zip_buf, "a") as z:
+            primary.header["CAMERA"] = 1
+            primary.header["CCD"] = 1
+            other = io.BytesIO()
+            fits.HDUList([primary, tbl, ap_hdu]).writeto(other)
+            z.writestr("second.fits", other.getvalue())
+        for detector in (None, (2, 4)):
+            self.assertNotEqual(
+                transit_check.compare(zip_buf.getvalue(), lead, 99, used, detector=detector)["status"],
+                "Depth repeated",
+            )
+        self.assertEqual(
+            transit_check.compare(zip_buf.getvalue(), lead, 99, used, detector=(1, 1))["status"],
+            "Depth repeated",
+        )
 
     def test_nan_outside_aperture_does_not_poison_sum(self):
         # Mirrors fixed aperture logic in station/tiles.py
@@ -526,6 +556,10 @@ class TestLabReviewAndMetrics(unittest.TestCase):
         c = sqlite3.connect(":memory:")
         self.addCleanup(c.close)
         lab_review.init(c)
+        lab_review.save(c, "Companions", "old", "review", "first pass", {}, [])
+        with self.assertRaises(ValueError):
+            expert.eligible(c, c.execute("select digest from lab_result where lane='Companions'").fetchone()[0])
+        c.rollback()
         with c:
             lab_review.save(c, "Infrared", "rehearsal", "review", "control", {}, [])
         with self.assertRaises(ValueError):

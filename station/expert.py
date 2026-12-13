@@ -146,6 +146,17 @@ def eligible(c, key):
                 "Changed independent test",
             )
         require(investigate.lookup("benchmark", {}), "Missing recovery controls")
+    if lane == "Companions":
+        deep = e.get("deep")
+        require(
+            deep
+            and deep["extended"]
+            and not deep["register"]
+            and deep["gaia"].get("eclipse_id") == ""
+            and not deep["holds"]
+            and deep["velocity"]["status"] == "Consistent with fixed orbit",
+            "Companion follow-up missing or unresolved",
+        )
     if lane == "Infrared":
         image = e.get("imaging")
         require(

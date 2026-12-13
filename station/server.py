@@ -422,7 +422,13 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/tile":
                         out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
-                        out = dict(metrics.summary(), null_search=readfile("null-search/status") or None)
+                        out = dict(metrics.summary(), null_search=readfile("null-search/status") or None,
+                                   calibration=readfile("lab/calibration"))
+                    elif path == "/api/panel-misses":
+                        digest = readfile("lab/calibration").get("misses", "")
+                        if not re.fullmatch("[a-f0-9]{64}", digest):
+                            return self.send_error(404)
+                        out = fb.read(DATA / "lab" / (digest + ".json"))
                     elif path == "/api/partial":
                         if not c.execute(
                             "select 1 from partial_stacks where digest=?", (q["id"],)

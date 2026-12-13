@@ -1,4 +1,4 @@
-"""Bounded reads of ESA's Gaia DR4 epoch astrometry Golden Sample."""
+"""Bounded reads of ESA's Gaia DR4 epoch astrometry and single-lined velocities."""
 
 import hashlib
 import json
@@ -25,7 +25,19 @@ COLUMNS = (
 )
 
 
-def region_files(index, source):
+RVS = "https://cdn.gea.esac.esa.int/Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/"
+RV_COLUMNS = (
+    "source_id",
+    "transit_id",
+    "obs_time_rv",
+    "rv_validity_flag",
+    "rv_assumed_sb2",
+    "radial_velocity",
+    "radial_velocity_error",
+)
+
+
+def region_files(index, source, base=BASE):
     # Gaia IDs start with a base HEALPix face and two bits per nested level.
     cell = format(source >> 59, "X") + "".join(
         str((source >> shift) & 3) for shift in range(57, 46, -2)
@@ -35,7 +47,8 @@ def region_files(index, source):
         path, size = line.split()
         match = re.fullmatch(
             r"\./data/region=([0-9AB][0-3]{2,6})/sector_(\d{3})/"
-            r"EpochAstrometryGoldenSample_\1_\2_\d{3}\.parquet",
+            + re.escape(base.rstrip("/").split("/")[-1])
+            + r"_\1_\2_\d{3}\.parquet",
             path,
         )
         if not match or not 8 < int(size) <= 1024**3 or path in matches:
@@ -44,7 +57,7 @@ def region_files(index, source):
             matches[path] = int(size)
     if not 1 <= len(matches) <= 100:
         raise ValueError("Unresolved DR4 region")
-    return [(BASE + path[2:], size) for path, size in matches.items()]
+    return [(base + path[2:], size) for path, size in matches.items()]
 
 
 def byte_range(refs, url, size, start, end, etag=None, *, cache=True):
@@ -86,19 +99,19 @@ def byte_range(refs, url, size, start, end, etag=None, *, cache=True):
     return data
 
 
-def chunks(group):
+def chunks(group, columns):
     """Join close columns so a selected row group only needs a few requests."""
     ranges = []
     names = set()
     for i in range(group.num_columns):
         col = group.column(i)
         name = col.path_in_schema.split(".")[0]
-        if name not in COLUMNS:
+        if name not in columns:
             continue
         names.add(name)
         start = col.dictionary_page_offset or col.data_page_offset
         ranges.append((start, start + col.total_compressed_size))
-    if names != set(COLUMNS) or len(ranges) != len(COLUMNS):
+    if names != set(columns) or len(ranges) != len(columns):
         raise ValueError("Unexpected DR4 column layout")
     merged = []
     for start, end in sorted(ranges):
@@ -113,20 +126,24 @@ def chunks(group):
     return merged
 
 
-def golden(source, refs, fetch):
+def golden(source, refs, fetch, *, spectroscopy=False):
     import pyarrow as pa
     import pyarrow.ipc as ipc
 
     # Keep the original typed CCD columns for this source. The other stars in
     # each selected row group would cost tens of MB per target indefinitely.
-    key = BASE + f"#projection-v1={source}"
+    base, columns = (RVS, RV_COLUMNS) if spectroscopy else (BASE, COLUMNS)
+    key = base + f"#projection-v1={source}"
     if pointer(key).is_file():
         item = get(key, "text")
         projection = ipc.open_file(RAW / item["sha256"]).read_all()
     else:
         ranges = []
-        parts = list(project(source, ranges, fetch))
+        parts = list(project(source, ranges, fetch, base, columns))
         if not parts:
+            if spectroscopy:
+                refs.extend(ranges)
+                return [], pa.__version__
             raise ValueError("Source absent from DR4 Golden Sample")
         projection = pa.concat_tables(parts).replace_schema_metadata(
             {"ranges": json.dumps(ranges), "pyarrow": pa.__version__}
@@ -143,14 +160,14 @@ def golden(source, refs, fetch):
     return projection.to_pylist(), projection.schema.metadata[b"pyarrow"].decode()
 
 
-def project(source, refs, fetch):
+def project(source, refs, fetch, base, columns):
     import pyarrow as pa
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
 
-    index = fetch(refs, BASE + "_data_file_sizes.txt")
+    index = fetch(refs, base + "_data_file_sizes.txt")
     volume = 0
-    for url, size in region_files(index, source):
+    for url, size in region_files(index, source, base):
         # Inspect every file and row group. A source can span boundaries.
         tail = byte_range(refs, url, size, max(0, size - 65536), size)
         tag = refs[-1]["etag"]
@@ -198,13 +215,13 @@ def project(source, refs, fetch):
                 selected = pc.equal(ids, source)
                 if not pc.any(selected).as_py():
                     continue
-                for a, b in chunks(group):
+                for a, b in chunks(group, columns):
                     volume += b - a
                     if volume > 200 * 1024**2 or group.total_byte_size > 400 * 1024**2:
                         raise ValueError("DR4 source exceeds local budget")
                     f.seek(a)
                     f.write(byte_range(refs, url, size, a, b, tag, cache=False))
-                block = table.read_row_group(i, list(COLUMNS), use_threads=False)
+                block = table.read_row_group(i, list(columns), use_threads=False)
                 part = block.filter(selected)
                 if (
                     part.num_rows > 600

@@ -35,7 +35,7 @@ const color = {
   complete: "#60d9aa",
   unknown: "#8396a7",
 };
-function SearchControls({ run, Table }) {
+function SearchControls({ run, audit, Table }) {
   const rate = run.session_seconds > 0
     ? Math.round(run.session_controls * 3600 / run.session_seconds)
     : 0;
@@ -58,6 +58,25 @@ function SearchControls({ run, Table }) {
         {fmt(run.random_audits)} random checks passed the signal cuts before
         catalogue review. {fmt(run.skipped)} skipped · {fmt(run.deferred)} deferred.
       </p>
+      {audit && (
+        <details>
+          <summary>Noise follow-up · {audit.checks.filter(c => c.state === "Outside interval").length} outside interval</summary>
+          <p>At {fmt(audit.hosts)} stars, {fmt(audit.random.survived)} of {fmt(audit.random.n)} preselected noise trials
+            survived signal testing. Of {fmt(audit.selected.n)} separately selected extreme trials, {fmt(audit.selected.survived)} survived.
+            {" "}The extreme trials cannot estimate the survey false-alarm rate.</p>
+          {audit.checks.filter(c => c.state === "Outside interval").map(c => (
+            <div key={[c.cohort,c.family,...c.period_days].join("-")}>
+              <p><b>{labels[c.cohort] || c.cohort} · {c.family} · {c.period_days.join("–")} d</b><br/>
+                {pct(c.observed)} of held-out trials exceeded the training cutoff, compared with {pct(c.prediction)} predicted.
+                {" "}{c.contributing} of {c.held_out_hosts} stars produced {fmt(c.exceedances)} exceedances.
+                {" "}Without the three largest contributors the observed fraction would be {pct(c.without_three)}.</p>
+              <p>{c.top.map(t => "KIC " + t.kic + " (" + t.hits + "/" + t.draws + ")").join(" · ")}</p>
+            </div>
+          ))}
+          <p>This sensitivity check keeps every star in the official results.
+            {audit.unvalidated > 0 && " Unstable fits awaiting more data · " + audit.unvalidated}</p>
+        </details>
+      )}
       <details>
         <summary>Extreme-value model · {fmt(run.held)} held-out stars</summary>
         <p>
@@ -294,7 +313,8 @@ export function Survey({ data: d, change, Table }) {
                 </p>
               </>
             )}
-            {d.null_search && <SearchControls run={d.null_search} Table={Table} />}
+            {d.null_search && <SearchControls run={d.null_search} Table={Table}
+              audit={d.calibration?.noise_version === d.null_search.version && d.calibration.noise} />}
             {d.panel && (
               <>
                 <h3>Kepler evaluation panel</h3>
@@ -337,6 +357,25 @@ export function Survey({ data: d, change, Table }) {
                 </p>
                 {d.panel.rates.length > 0 && (
                   <PanelResults rates={d.panel.rates} Table={Table} />
+                )}
+                {d.calibration?.panel_version === d.panel.version && (
+                  <details>
+                    <summary>Missed planets · {d.calibration.panel.CONFIRMED.missed} confirmed hosts</summary>
+                    <div className="surveyResults">
+                      <Table headers={["Period found", "Confirmed", "Injected"]}
+                        rows={["At target period, vetoed", "Within 1% of target", "Half or double period", "Other period"].map(label =>
+                          [label, ...["CONFIRMED","PLANET"].map(kind => fmt(d.calibration.panel[kind].reasons[label]))])} />
+                    </div>
+                    <p>Rows are exclusive. The first uses the benchmark’s 0.02% period tolerance.
+                      Both searches missed {fmt(d.calibration.panel.CONFIRMED.paired.neither)} known planets.
+                      {" "}Only fOrbit recovered {d.calibration.panel.CONFIRMED.paired.station_only} and only the BLS reference recovered{" "}
+                      {d.calibration.panel.CONFIRMED.paired.baseline_only}.</p>
+                    <p>Flags on missed confirmed hosts can overlap.{" "}
+                      {Object.entries(d.calibration.panel.CONFIRMED.flags).map(([key,n]) => key+" ("+n+")").join(" · ")}</p>
+                    <a href="/api/panel-misses" download="kepler-panel-misses.json">
+                      Download matched periods and rejection flags
+                    </a>
+                  </details>
                 )}
                 <p>
                   Passes on comparison stars need

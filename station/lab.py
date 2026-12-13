@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 
 import anomalies as science
 import gaia_epochs
+import companion_review
+import calibration_review
 import metrics
 import shortlist
 import orbit_worker
@@ -132,6 +134,9 @@ def enqueue(c, lane, target, rank, payload):
 def page(c, lane, cursor):
     refs = []
     picks = []
+    if lane == "Forensics":
+        count = companion_review.schedule(c, enqueue)
+        return cursor + count, count, 60
     if lane == "Controls":
         for k, r in ELG.items():
             if "url" in r:
@@ -419,7 +424,9 @@ def tess(c, item, refs):
         "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?"
         f"ra={lead['ra']:.7f}&dec={lead['dec']:.7f}&x=9&y=9&units=px&sector={doc['sector']}"
     )
-    check = compare(fetch(refs, url, 86400), lead, doc["sector"], t)
+    detector = (doc["cam"], doc["ccd"])
+    check = compare(fetch(refs, url, 86400), lead, doc["sector"], t, detector=detector)
+    check["training_detector"] = list(detector)
     evidence = dict(cutout=check, original=digest, lead=lead, training_sha256=checksum)
     state = "incomplete"
     if check["status"] == "Depth repeated":
@@ -592,6 +599,8 @@ def check_reference(key, evidence):
 def process(c, lane, record):
     key = record["target"]
     item = json.loads(record["payload"])
+    if lane == "Forensics":
+        return companion_review.process(c, sys.modules[__name__], key, item["parent"])
     refs = item.get("refs", [])
     if lane == "TESS" and "follow" in item:
         old = fb.read(DATA / "lab" / (item["follow"] + ".json"))
@@ -608,6 +617,8 @@ def process(c, lane, record):
     else:
         result = {"Infrared": infrared, "Fading": fading}[lane](item["row"], refs)
     state, label, evidence, unit = result
+    if lane == "Companions" and state == "review":
+        state = "queued"
     if lane == "Controls":
         evidence["expectation_met"] = check_reference(key, evidence)
         if not evidence["expectation_met"]:
@@ -623,6 +634,8 @@ def process(c, lane, record):
 def cycle(c, lane):
     if shutil.disk_usage(ROOT).free < 120 * 2**30:
         raise OSError("Disk reserve")
+    if lane == "Calibration":
+        return calibration_review.refresh()
     if lane == "Catalogues":
         return shortlist.refresh(c, sys.modules[__name__])
     if lane == "Station":
@@ -706,7 +719,9 @@ def main():
         "Controls",
         "Station",
         "Catalogues",
+        "Calibration",
         "Companions",
+        "Forensics",
         "Fading",
         "Infrared",
         "TESS",
@@ -719,7 +734,7 @@ def main():
                      examined integer,eligible integer,refs text,primary key(lane,start))""")
         c.executemany(
             "insert or ignore into lab_feed(lane) values(?)",
-            [(k,) for k in lanes if k not in ("Station", "Catalogues")],
+            [(k,) for k in lanes if k not in ("Station", "Catalogues", "Calibration")],
         )
     with ThreadPoolExecutor(max_workers=len(lanes)) as pool:
         list(pool.map(worker, lanes))
