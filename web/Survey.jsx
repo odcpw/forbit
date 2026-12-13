@@ -305,11 +305,29 @@ export function Survey({ data: d, change, Table }) {
                   recovery and full KBONUS-BKG survey completeness remain separate.
                 </p>
                 <p>
-                  {d.panel.state} · {fmt(d.panel.completed)} of{" "}
+                  {d.panel.state} · {fmt(d.panel.completed)} scored out of{" "}
                   {fmt(Object.values(d.panel.counts).reduce((a,b) => a+b, 0) - d.panel.reserved)} hosts
-                  {" · "}{fmt(d.panel.failures)} deferred · {fmt(d.panel.reserved)} held in reserve.
+                  {" · "}{fmt(d.panel.excluded ?? 0)} excluded for coverage
+                  {" · "}{fmt(d.panel.failures)} awaiting retry · {fmt(d.panel.reserved)} held in reserve.
                   Updated {stamp(d.panel.stamp)} UTC.
                 </p>
+                {d.panel.excluded > 0 && (
+                  <details>
+                    <summary>Coverage exclusions</summary>
+                    <p>
+                      {Object.entries(d.panel.exclusion_reasons).map(([reason, n]) =>
+                        fmt(n) + " × " + reason).join(" · ")}
+                    </p>
+                    <p>
+                      {Object.entries(d.panel.excluded_by_class).map(([category, n]) =>
+                        fmt(n) + " × " + category).join(" · ")}
+                    </p>
+                    <p>
+                      Rates use scored hosts only. Excluded hosts keep their place
+                      in the roster and contribute no detector outcomes.
+                    </p>
+                  </details>
+                )}
                 <p>
                   The roster includes {fmt(d.panel.counts.CONFIRMED)} confirmed planet hosts,{" "}
                   {fmt(d.panel.counts["FALSE POSITIVE"])} false positives, {fmt(d.panel.counts.EB)} eclipsing

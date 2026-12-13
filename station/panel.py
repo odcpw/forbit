@@ -26,6 +26,17 @@ CACHE = ROOT_DIR / "lightcurves"
 DATES = ("2011177032512", "2011271113734", "2012004120508",
          "2012088054726", "2012179063303", "2012277125453")
 COUNTS = {"CONFIRMED": 300, "FALSE POSITIVE": 300, "EB": 200, "COMPARISON": 200}
+# The previous coordinator used exactly the same selection, inputs and scoring.
+# Validate its content hashes against the same inputs. Retire when scoring changes.
+PREVIOUS_PANEL = "ea9aaff3f7cc8c0b4afa8274f0c77369ffc93fc2bf390a6261f97964ba96a650"
+
+
+class CoverageError(ValueError):
+    """Fixed input fails the frozen protocol before either detector runs."""
+
+
+class MissingQuarters(CoverageError):
+    """Confirm the same set of 404s on a later pass before excluding the host."""
 
 
 def rank(k):
@@ -165,16 +176,18 @@ def acquire(row):
     files = []
     for q in (9, 12):
         group = []
+        missing = []
         for n in range(q, q+3):
             try:
                 group.append(fetch(k, n))
             except HTTPError as exc:
                 if exc.code != 404:
                     raise
+                missing.append(n)
             if len(group) == 2:
                 break
         if len(group) != 2:
-            raise ValueError("Missing two quarters in each split")
+            raise MissingQuarters("Missing quarters " + ", ".join(map(str, missing)))
         files.extend(group)
     doc = dict(kepid=k, files=files)
     digest = fb.identity(doc)
@@ -183,9 +196,21 @@ def acquire(row):
     return files
 
 
+def load_curve(row, files):
+    try:
+        return run.read(dict(row, files=files), CACHE, offline=True)
+    except ValueError as exc:
+        # Only these pre-detector checks are exclusions. Integrity errors,
+        # malformed files and detector failures must stay visible as failures.
+        if str(exc) in ("Insufficient coverage or unordered data",
+                        "Need two disjoint train and two test quarters"):
+            raise CoverageError(str(exc)) from exc
+        raise
+
+
 def evaluate(folder, row, files, version):
     # A paired comparison uses the very same bytes and data transformations.
-    a = run.read(dict(row, files=files), CACHE, offline=True)
+    a = load_curve(row, files)
     results = []
     for kind, data, truth in run.cases(row, a):
         for detector in (investigate.station_detector, run.baseline):
@@ -211,7 +236,7 @@ def evaluate(folder, row, files, version):
     return results
 
 
-def report(folder, version, panel, seen, completed, errors, state, current=None):
+def report(folder, version, panel, seen, completed, errors, excluded, reused, state, current=None):
     from scipy.stats import binomtest
     totals = defaultdict(Counter)
     for values in completed.values():
@@ -227,8 +252,11 @@ def report(folder, version, panel, seen, completed, errors, state, current=None)
     doc = dict(stamp=utc(), version=version, manifest=fb.identity(panel),
                state=state, current=current, counts=COUNTS, reserved=sum(
                    row["reserved"] for row in panel["controls"]),
-               completed=len(completed), overlap=seen, failures=len(errors), rates=rates)
-    write_json(folder / "status.json", dict(doc, errors=errors))
+               completed=len(completed), overlap=seen, failures=len(errors), rates=rates,
+               excluded=len(excluded), reused=reused,
+               exclusion_reasons=Counter(e["reason"] for e in excluded.values()),
+               excluded_by_class=Counter(e["star"]["koi_disposition"] for e in excluded.values()))
+    write_json(folder / "status.json", dict(doc, errors=errors, exclusions=excluded))
     write_json(ROOT_DIR / "status.json", doc)
 
 
@@ -247,6 +275,91 @@ def pause():
 
 
 
+def checkpoint(folder, row, suffix):
+    path = folder / (row["kepid"] + suffix)
+    if not path.exists():
+        return
+    doc = fb.read(folder / (path.read_text().strip() + ".json"))
+    if doc["version"] != folder.name or doc["star"] != row:
+        raise ValueError("Stale checkpoint")
+    return doc
+
+
+def verify_previous(folder, row, doc):
+    """Keep the original producing version, checking both detectors for each case."""
+    k = row["kepid"]
+    pin = (ROOT_DIR / (k + ".inputs")).read_text().strip()
+    if fb.read(ROOT_DIR / (pin + ".json")) != dict(kepid=k, files=doc["files"]):
+        raise ValueError("Changed panel inputs")
+    outcomes = []
+    for kind in (row["koi_disposition"], "BLOCK", "PLANET", "BINARY"):
+        for detector in (investigate.station_detector, run.baseline):
+            key = dict(version=folder.name, star=row, files=doc["files"], kind=kind,
+                       detector=detector.__name__, seed=run.SEED)
+            digest = (folder / fb.identity(key)).read_text().strip()
+            result = fb.read(folder / (digest + ".json"))
+            if result["key"] != key or type(result["hit"]) is not bool:
+                raise ValueError("Mismatched panel result")
+            outcomes.append([kind, detector.__name__, result["hit"]])
+    if doc["results"] != outcomes:
+        raise ValueError("Mismatched host outcomes")
+
+
+def resume(folder, previous, queue):
+    completed, excluded, errors = {}, {}, {}
+    reused = Counter()
+    status = folder / "status.json"
+    if not status.exists():
+        status = previous / "status.json"
+    saved = json.loads(status.read_text()) if status.exists() else {}
+    if saved and saved["version"] != status.parent.name:
+        raise ValueError("Wrong panel status")
+    for row in queue:
+        k = row["kepid"]
+        current = checkpoint(folder, row, ".done")
+        if current:
+            completed[k] = current["results"]
+        elif doc := checkpoint(folder, row, ".excluded"):
+            excluded[k] = doc
+        elif doc := checkpoint(previous, row, ".done"):
+            verify_previous(previous, row, doc)
+            completed[k] = doc["results"]
+            reused[previous.name] += 1
+        elif error := saved.get("errors", {}).get(k):
+            errors[k] = (dict(message=error, attempts=1, due=0)
+                         if isinstance(error, str) else error)
+            # Recheck legacy input failures offline, even if the archive is paused.
+            if error == "Insufficient coverage or unordered data" and (ROOT_DIR / (k + ".inputs")).exists():
+                files = None
+                try:
+                    files = acquire(row)
+                    load_curve(row, files)
+                except (ValueError, OSError) as exc:
+                    record_failure(folder, row, errors, excluded, exc, files)
+    return completed, excluded, errors, reused
+
+
+def record_failure(folder, row, errors, excluded, exc, files=None):
+    k = row["kepid"]
+    prior = errors.get(k, {})
+    message = str(exc)[:160]
+    missing = isinstance(exc, MissingQuarters)
+    if isinstance(exc, CoverageError) and (not missing or prior.get("missing") == message):
+        doc = dict(version=folder.name, star=row, reason=message, files=files, stamp=utc())
+        digest = fb.identity(doc)
+        write_json(folder / (digest + ".json"), doc)
+        atomic_write(folder / (k + ".excluded"), digest.encode())
+        excluded[k] = doc
+        errors.pop(k, None)
+        print("Excluded", k, message, flush=True)
+    else:
+        attempts = prior.get("attempts", 0) + 1
+        delay = min(21600, 300 * 2 ** min(7, attempts - 1))
+        errors[k] = dict(message=message, attempts=attempts, due=time.time()+delay,
+                         missing=message if missing else prior.get("missing"))
+        print("Deferred", k, message, flush=True)
+
+
 def main():
     ROOT_DIR.mkdir(exist_ok=True)
     CACHE.mkdir(exist_ok=True)
@@ -261,28 +374,30 @@ def main():
             write_json(overlap, dict(at=utc(), hosts=[v["kepid"] for v in panel["controls"]
                                                       if v["kepid"] in seen]))
     seen = len(json.loads(overlap.read_text())["hosts"])
-    version = fb.identity(dict(engine=investigate.version("benchmark"),
-                               panel=sha(Path(__file__)), manifest=fb.identity(panel),
-                               versions=fb.versions(),
-                               fnp=sha(next((HERE.parent / "fnp/fnp_python").glob("*.so")))))
+    inputs = dict(engine=investigate.version("benchmark"), manifest=fb.identity(panel),
+                  versions=fb.versions(),
+                  fnp=sha(next((HERE.parent / "fnp/fnp_python").glob("*.so"))))
+    version = fb.identity(dict(inputs, panel=sha(Path(__file__))))
+    previous = ROOT_DIR / fb.identity(dict(inputs, panel=PREVIOUS_PANEL))
     folder = ROOT_DIR / version
     folder.mkdir(exist_ok=True)
-    completed, errors = {}, {}
     queue = [v for v in panel["controls"] if not v["reserved"]]
-    for row in queue:
-        path = folder / (row["kepid"] + ".done")
-        if path.exists():
-            d = fb.read(folder / (path.read_text().strip()+".json"))
-            if d["version"] != version or d["star"] != row:
-                raise ValueError("Stale checkpoint")
-            completed[row["kepid"]] = d["results"]
+    completed, excluded, errors, reused = resume(folder, previous, queue)
+
     def status(state, k=None):
-        report(folder, version, panel, seen, completed, errors, state, k)
+        report(folder, version, panel, seen, completed, errors, excluded, reused, state, k)
 
     # Run a single download ahead. One CPU baseline and one CUDA owner per host.
     with ThreadPoolExecutor(1) as fetcher:
-        while len(completed) < len(queue):
-            pending = [v for v in queue if v["kepid"] not in completed]
+        while len(completed) + len(excluded) < len(queue):
+            now = time.time()
+            pending = [v for v in queue if v["kepid"] not in completed
+                       and v["kepid"] not in excluded
+                       and errors.get(v["kepid"], {}).get("due", 0) <= now]
+            if not pending:
+                status("Waiting for retry")
+                time.sleep(max(1, min(e["due"] for e in errors.values()) - now))
+                continue
             upcoming = None
             for i, row in enumerate(pending):
                 k = row["kepid"]
@@ -295,8 +410,8 @@ def main():
                     upcoming = None
                 except Exception as exc:
                     upcoming = None
-                    errors[k] = str(exc)[:160]
-                    print("Deferred", k, errors[k], flush=True)
+                    record_failure(folder, row, errors, excluded, exc)
+                    status("Checking coverage" if isinstance(exc, CoverageError) else "Archive delay")
                     time.sleep(90 if getattr(exc, "code", None) in (429, 503) else 5)
                     continue
                 if i+1 < len(pending):
@@ -310,12 +425,11 @@ def main():
                     completed[k] = results
                     errors.pop(k, None)
                     print("Evaluated", k, digest, flush=True)
+                except CoverageError as exc:
+                    record_failure(folder, row, errors, excluded, exc, files)
                 except Exception as exc:
                     traceback.print_exc()
-                    errors[k] = str(exc)[:160]
-            if errors:
-                status("Retrying unresolved hosts")
-                time.sleep(21600)
+                    record_failure(folder, row, errors, excluded, exc, files)
         status("Evaluation complete")
 
 
