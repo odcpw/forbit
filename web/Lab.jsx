@@ -119,6 +119,7 @@ function Benchmark({ results }) {
 
 function ModelFits({ job }) {
   const r = job.result;
+  const depth = r.timing?.depth;
   return (
     <section className="lab-pre">
       <b>Planet and binary fits</b>
@@ -126,15 +127,74 @@ function ModelFits({ job }) {
         Models fit early quarters. Positive margins favor a planet on later
         data. Values near zero provide little separation.
       </p>
+      {depth && r.hosts.some((h) => "stress" in h) && (
+        <p>
+          Early dip · {depth.depth.toFixed(0)} ± {depth.error.toFixed(0)} ppm
+          across {depth.n} events
+        </p>
+      )}
       {r.hosts.map((h) => (
         <div className="lab-model" key={h.host.source}>
           <b>
             {h.host.source} · {h.host.radius.toFixed(3)} solar radii
           </b>
           <p>
-            Late fit margin {h.late_margin} · {h.solutions.planet.radius_earth}{" "}
-            Earth radii if planetary
+            Circular margin {h.late_margin} · {h.solutions.planet.radius_earth}{" "}
+            Earth radii for a circular planet
           </p>
+          {h.stress ? (
+            <>
+              <p>
+                Including eccentric orbits · <b>{h.stress.margin}</b> against
+                the strongest later binary fit. Lowest margin after omitting one
+                quarter · {h.stress.minimum ?? "unavailable"}.
+              </p>
+              <details>
+                <summary>Which orbits competed?</summary>
+                <p>
+                  Early data select the planet model. Each competing binary gets
+                  a chance to challenge it on the later data. A margin of 25 is
+                  required under every stellar assumption.
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Orbit</th>
+                      <th>Days</th>
+                      <th>Late gain</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[h.stress.planet, h.stress.rival].map((v) => (
+                      <tr key={v.kind}>
+                        <th>
+                          {v.kind === "planet"
+                            ? "Planet"
+                            : v.kind === "binary"
+                              ? "Binary"
+                              : "Binary at 2P"}
+                          <br />
+                          <small>
+                            {v.eccentricity
+                              ? `e = ${v.eccentricity}, ω = ${v.omega_deg}°`
+                              : "Circular"}
+                          </small>
+                        </th>
+                        <td>{v.period.toFixed(4)}</td>
+                        <td>{v.late_gain}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>
+                  Gain measures the reduction in weighted squared error compared
+                  with a flat light curve.
+                </p>
+              </details>
+            </>
+          ) : (
+            h.stress === null && <p>Eccentric comparison inconclusive.</p>
+          )}
           <details>
             <summary>Shape recovery on these timestamps</summary>
             {Object.entries(h.injection).map(([k, v]) => (
@@ -162,11 +222,84 @@ function ModelFits({ job }) {
   );
 }
 
+function Cutout({ band, image }) {
+  const { pixels, x, y, centroid_x, centroid_y } = image;
+  const levels = pixels.flat().sort((a, b) => a - b);
+  const n = pixels.length;
+  const sky = levels[Math.floor(levels.length / 2)];
+  const scale = Math.max(1e-12, levels.at(-1) - sky);
+  const color = (v) => {
+    const t = Math.asinh((8 * Math.max(0, v - sky)) / scale) / Math.asinh(8);
+    return `rgb(${8 + 240 * t * t} ${22 + 225 * t} ${35 + 216 * Math.sqrt(t)})`;
+  };
+  return (
+    <figure>
+      <svg
+        viewBox={`0 0 ${n} ${n}`}
+        role="img"
+        aria-label={
+          band + " unWISE cutout with catalogue position and fitted center"
+        }
+      >
+        <g shapeRendering="crispEdges">
+          {pixels.map((row, j) =>
+            row.map((v, i) => (
+              <rect
+                key={j * n + i}
+                x={i}
+                y={n - 1 - j}
+                width={1}
+                height={1}
+                fill={color(v)}
+              />
+            )),
+          )}
+        </g>
+        <circle
+          cx={x + 0.5}
+          cy={n - y - 0.5}
+          r={2.3}
+          stroke="#77ffe1"
+          strokeWidth={0.11}
+          fill="none"
+        />
+        <path
+          transform={`translate(${centroid_x + 0.5} ${n - centroid_y - 0.5})`}
+          d="M-1 0H1 M0 -1V1"
+          stroke="#ffc16b"
+          strokeWidth={0.18}
+        />
+      </svg>
+      <figcaption>
+        {band} · {band === "W1" ? "3.4" : "12"} µm
+      </figcaption>
+    </figure>
+  );
+}
+
 function Imaging({ job }) {
-  const { bands, sed, assumptions } = job.result;
+  const { bands, sed, assumptions, registration } = job.result;
   return (
     <section className="lab-pre">
       <b>unWISE image check</b>
+      {bands.W1.stamp && bands.W3.stamp && (
+        <>
+          <div className="lab-cutouts">
+            {["W1", "W3"].map((band) => (
+              <Cutout key={band} band={band} image={bands[band].stamp} />
+            ))}
+          </div>
+          <small>
+            Ring at catalogue position · Cross at fitted center · 2.75″ per
+            pixel. Each image has its own brightness scale.
+            <br />
+            <a href="https://unwise.me/" target="_blank" rel="noreferrer">
+              unWISE
+            </a>{" "}
+            / NASA/JPL-Caltech / D. Lang (Perimeter Institute)
+          </small>
+        </>
+      )}
       <div className="lab-fit">
         <div>
           <small>W3 flux</small>
@@ -184,13 +317,57 @@ function Imaging({ job }) {
           <span>Sky noise units</span>
         </div>
       </div>
+      {registration && (
+        <div className="lab-model">
+          <p>
+            W1 to W3 separation · {registration[0].relative_arcsec}″ on the
+            displayed tile. Review above 1.5″.
+          </p>
+          <details>
+            <summary>
+              Fixed-position fit · {registration.length}{" "}
+              {registration.length === 1 ? "tile" : "overlapping tiles"}
+            </summary>
+            {registration.map((tile) => (
+              <p key={tile.file}>
+                {tile.file.split("-")[1]} · {tile.relative_arcsec}″ separation ·
+                aperture {tile.aperture_mjy.toFixed(3)} mJy
+                {tile.profile ? (
+                  <>
+                    {" "}
+                    · profile {tile.profile.flux_mjy.toFixed(3)} ±{" "}
+                    {tile.profile.sigma_mjy.toFixed(3)} mJy from{" "}
+                    {tile.profile.sky_count} sky controls. Minimum exposure
+                    count {tile.profile.min_exposures}.
+                    {tile.profile_margin_sigma != null && (
+                      <>
+                        {" "}
+                        Excess margin {tile.profile_margin_sigma} nominal
+                        errors.
+                      </>
+                    )}
+                  </>
+                ) : (
+                  " · insufficient profile coverage"
+                )}
+              </p>
+            ))}
+          </details>
+        </div>
+      )}
       {sed && (
         <details>
           <summary>Stellar spectrum · {sed.temperature_k} K fit</summary>
           <p>
-            W3 exceeds the upper fitted continuum by {sed.w3_margin_sigma}{" "}
-            nominal errors. The calculation uses a simplified model and includes
-            a 10% uncertainty floor.
+            W3 margin above the upper stellar fit · {sed.w3_margin_sigma}{" "}
+            nominal errors.
+            {sed.robust_margin_sigma != null && (
+              <>
+                {" "}
+                The lowest margin when testing the fit with all five bands and
+                dropping one at a time is {sed.robust_margin_sigma}.
+              </>
+            )}
           </p>
           <table>
             <thead>
@@ -349,8 +526,27 @@ function Prefilter({ evidence, digest }) {
           )}
           {f.target.gaia} · TIC {f.target.tic.join(", ") || "unresolved"}
           <br />
-          {f.target.ra.toFixed(7)}°, {f.target.dec.toFixed(7)}°
+          KBONUS · {f.target.ra.toFixed(7)}°, {f.target.dec.toFixed(7)}°
+          {source?.j2000 && (
+            <>
+              <br />
+              J2000 · {source.j2000.ra.toFixed(7)}°,{" "}
+              {source.j2000.dec.toFixed(7)}°
+            </>
+          )}
         </p>
+        {f.simbad && (
+          <p>
+            SIMBAD · {f.simbad.reason}
+            {f.simbad.offset_arcsec != null && (
+              <>
+                {" "}
+                · {f.simbad.main_id} ({f.simbad.otype || "untyped"}) ·{" "}
+                {f.simbad.offset_arcsec}″
+              </>
+            )}
+          </p>
+        )}
         {["Gaia", "ExoFOP", "SIMBAD", "VSX"].map((name) => {
           const record = f.records[name],
             v = record?.value;
