@@ -32,6 +32,7 @@ import common
 import expert
 import investigate
 import replication
+import resample
 import shortlist
 import morphology
 import lab_review
@@ -161,6 +162,20 @@ class TestTransitEngine(unittest.TestCase):
             fit = morphology.window(data, p, d, 0)
             self.assertAlmostEqual(fit["flat"], (1 - ratio) / (1 + ratio), delta=0.05)
             self.assertEqual(fit["resolved"], ratio < 0.2)
+
+    def test_residual_donors_exclude_the_transit_and_preserve_quarters(self):
+        t = np.arange(0, 80, 0.02)
+        q = np.where(t < 40, 10, 13)
+        a = np.array([t, np.ones_like(t), np.ones_like(t), np.ones_like(t), q])
+        event = dict(period=2., epoch=1., hours=4.)
+        # Each quarter has its own marker. A copied transit or a donor from
+        # another quarter would leave the wrong marker in the masked series.
+        z = q.astype(float)
+        centers = abs(t % 2 - 1) < 2 / 24
+        z[centers] = 5000
+        clean, _ = resample.residual_donors(a, event, z, 122)
+        np.testing.assert_array_equal(clean, q)
+        self.assertTrue(np.all(z[centers] == 5000))
 
     def test_inverted_mode_clips_flares_symmetrically(self):
         tbl = _make_synthetic_kbonus_table()
