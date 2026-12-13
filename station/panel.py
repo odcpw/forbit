@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import sqlite3
-import tempfile
+import io
 import time
 import traceback
 from urllib.error import HTTPError
@@ -17,7 +17,6 @@ from astropy.io import fits
 
 from common import (DATA, DB, HERE, RAW, ROOT, archive_budget, atomic_write,
                     fb, sha, utc, write_json)
-from archive import validate
 import investigate
 from benchmark import run
 import survey
@@ -103,6 +102,34 @@ def manifest(c):
     return fb.read(ROOT_DIR / (pinned.read_text().strip() + ".json"))
 
 
+def validate_quarter(raw, k, quarter):
+    # Some Kepler DR25 products include CHECKSUM without DATASUM. In that
+    # case Astropy 8 verify_checksum assumes zero data. Sum *all* original
+    # 32-bit words including header and FITS padding, without reserialization.
+    end = 0
+    with fits.open(io.BytesIO(raw), memmap=False) as hdus:
+        hdus.verify("exception")
+        if (hdus[0].header["KEPLERID"] != int(k) or hdus[0].header["QUARTER"] != quarter
+                or hdus[1].name != "LIGHTCURVE" or not len(hdus[1].data)):
+            raise ValueError("Wrong quarter or target")
+        for hdu in hdus:
+            info = hdu.fileinfo()
+            start = info["hdrLoc"]
+            if end != start or "CHECKSUM" not in hdu.header:
+                raise ValueError("Missing FITS checksum or discontinuous HDU")
+            end = info["datLoc"] + info["datSpan"]
+            if end > len(raw) or end % 2880:
+                raise ValueError("Incomplete FITS HDU")
+            total = int(np.frombuffer(raw, dtype=">u4", offset=start,
+                                      count=(end-start)//4).sum(dtype=np.uint64))
+            while total >> 32:
+                total = (total & 0xffffffff) + (total >> 32)
+            if total != 0xffffffff or hdu.verify_datasum() == 0:
+                raise ValueError("Invalid whole-HDU FITS checksum")
+    if end != len(raw):
+        raise ValueError("Trailing FITS data")
+
+
 def fetch(k, quarter):
     key = str(int(k)).zfill(9)
     name = f"kplr{key}-{DATES[quarter-9]}_llc.fits"
@@ -113,22 +140,17 @@ def fetch(k, quarter):
         while reason := pause():
             print(reason, flush=True)
             time.sleep(30)
-        with tempfile.NamedTemporaryFile(dir=CACHE) as temp:
-            with archive_budget(url, lab=True), urlopen(
-                Request(url, headers={"User-Agent": "fOrbit/0.2 Kepler evaluation"}),
-                timeout=90
-            ) as response:
-                raw = response.read(8 * 1024**2)
-                if len(raw) >= 8 * 1024**2 or len(raw) != int(response.headers.get("Content-Length", len(raw))):
-                    raise ValueError("Invalid light curve length")
-            temp.write(raw)
-            temp.flush()
-            validate(Path(temp.name), "fits")
-            with fits.open(temp.name) as hdus:
-                h = hdus[0].header
-                if h["KEPLERID"] != int(k) or h["QUARTER"] != quarter:
-                    raise ValueError("Wrong quarter or target")
-            atomic_write(dest, raw)
+        with archive_budget(url, lab=True), urlopen(
+            Request(url, headers={"User-Agent": "fOrbit/0.2 Kepler evaluation"}),
+            timeout=90
+        ) as response:
+            raw = response.read(8 * 1024**2)
+            if len(raw) >= 8 * 1024**2 or len(raw) != int(response.headers.get("Content-Length", len(raw))):
+                raise ValueError("Invalid light curve length")
+        validate_quarter(raw, k, quarter)
+        atomic_write(dest, raw)
+    else:
+        validate_quarter(dest.read_bytes(), k, quarter)
     return dict(quarter=quarter, url=url, sha256=sha(dest))
 
 
