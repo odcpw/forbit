@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { fmt, get, stamp } from "./shared";
 import "./lab.css";
+import Sweep from "./Sweep";
 
 const lanes = {
   Controls: "Reference checks",
@@ -1185,6 +1186,16 @@ export default function Lab({ tick, map }) {
           <span>{data.expert.contacted} contacts recorded</span>
         </div>
       )}
+      <Sweep
+        report={data.sweep}
+        available={data.reports.TESS}
+        map={map}
+        select={(target) => {
+          setLane("TESS");
+          setSelected(target);
+          document.querySelector(".lab-tabs")?.scrollIntoView({ block: "start" });
+        }}
+      />
       <Benchmark results={data.benchmark} />
       <div className="lab-tabs">
         {Object.keys(lanes).map((k) => (

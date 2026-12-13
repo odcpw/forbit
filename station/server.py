@@ -452,6 +452,7 @@ class Handler(BaseHTTPRequestHandler):
                         out = bundle.read_bytes()
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
+                        out["sweep"] = readfile("sky/latest") or None
                     elif path == "/api/figure":
                         lab_review.packet(c, q["id"])
                         out = figure.png(q["id"])
