@@ -48,6 +48,8 @@ const groups = {
   board: "Signal leaderboard",
   outside: "Clean · Outside DR25",
   gap: "Clean · Short-duration gaps",
+  outside2: "Tier 2 · Outside DR25",
+  gap2: "Tier 2 · Short gaps",
   comparison: "Comparison sample",
   news: "Archive alerts",
   processed: "Recent profiles",

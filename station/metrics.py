@@ -143,7 +143,8 @@ def multiplicity(c, n):
         k,
         g,
         doc,
-    ) in c.execute("""select s.kic,a.bucket,s.doc from screens s join coverage a using(kic)
+    ) in c.execute("""select s.kic,coalesce(nullif(d.bucket,'focus'),a.bucket),s.doc
+ from screens s join coverage a using(kic) left join dispatch d using(kic)
  where s.trials>0 and ((s.promoted and not s.audit) or exists(select 1 from profiles p where p.kic=s.kic and json_extract(payload,'$.extended') is not null))"""):
         r = json.loads(doc)["result"]
         value = measure(r)

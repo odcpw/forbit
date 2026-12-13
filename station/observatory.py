@@ -194,7 +194,7 @@ def stars(c, q):
         order = "p.stamp DESC"
     elif program == "multi":
         clause = "s.confirmed>=2"
-    elif program in ("outside", "gap", "comparison"):
+    elif program in ("outside", "gap", "outside2", "gap2", "comparison"):
         clause = "s.kic in (select kic from coverage where bucket=?)"
         params = [program]
     elif program in WEIGHTS:

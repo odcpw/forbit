@@ -1,6 +1,6 @@
 """Versioned public cross-match. Publish only a complete generation."""
 
-import csv, math, sys, traceback
+import csv, hashlib, math, sys, traceback
 from urllib.parse import urlencode
 from common import DATA, RAW, ROOT, connect, get, sha, utc, time, json, write_json
 from archive import KOI, TCE
@@ -128,6 +128,22 @@ def catalog(files):
     return entries, ids, counts
 
 
+def wider_cohort(q, crowd, psf, mag, links, gap, dr):
+    if (not links and q >= 12 and (crowd or 0) >= 0.75
+            and (psf or 0) >= 0.4 and 0 < (mag or 0) <= 17):
+        if dr == "outside":
+            return "outside2"
+        if gap:
+            return "gap2"
+
+
+def defer_low_psf(k, psf):
+    # Preserve a fixed, outcome-independent 10% sample at its original weight.
+    if psf is None or psf >= 0.20:
+        return False
+    return int.from_bytes(hashlib.sha256(("psf-v1/" + str(k)).encode()).digest()[:8], "big") % 10 != 0
+
+
 def build(c, refresh):
     files = inputs(refresh)
     entries, ids, counts = catalog(files)
@@ -219,6 +235,8 @@ def build(c, refresh):
                 bucket = "outside" if dr == "outside" else "gap"
             elif program == "hidden":
                 bucket = "hidden"
+            elif wider := wider_cohort(q, crowd, psf, g, links, gap, dr):
+                bucket = wider
             elif (
                 quality
                 and not links
@@ -232,6 +250,8 @@ def build(c, refresh):
             else:
                 bucket = "deep"
                 score += int(not links) * 20 + int(dr != "complete") * 10
+            if bucket in ("deep", "red") and defer_low_psf(k, psf):
+                score -= 12
             yield (
                 k,
                 gaia,

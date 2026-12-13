@@ -4,6 +4,8 @@ import { fmt, stamp } from "./shared";
 const labels = {
   outside: "Outside DR25",
   gap: "Short-duration gaps",
+  outside2: "Tier 2 · Outside DR25",
+  gap2: "Tier 2 · Short gaps",
   comparison: "Comparison stars",
   partial: "Incomplete search",
   complete: "All durations finished",
@@ -88,7 +90,7 @@ export function Survey({ data: d, change, Table }) {
                 "Scanned",
                 "Last hour",
               ]}
-              rows={["outside", "gap", "comparison"].map((k) => [
+              rows={["outside", "gap", "outside2", "gap2", "comparison"].map((k) => [
                 <button className="accent" onClick={() => change(k)}>
                   {labels[k]} ↗
                 </button>,
@@ -100,7 +102,9 @@ export function Survey({ data: d, change, Table }) {
             <p>
               Clean cohorts require 12+ quarters, G ≤ 16, crowding ≥ 0.85, PSF
               fraction ≥ 0.6 and no match within 60″ in five catalogs and the
-              local list of public reports. Scans include earlier runs.
+              local list of public reports. Tier 2 keeps the coverage and match
+              checks, with G ≤ 17, crowding ≥ 0.75 and PSF fraction ≥ 0.4.
+              Scans include earlier runs. Dispatch counts retain the original cohort.
             </p>
             <div className="ticketGrid">
               {Object.entries(d.allocation).map(([k, v]) => (

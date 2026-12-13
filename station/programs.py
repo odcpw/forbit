@@ -207,9 +207,14 @@ def pick(c, excluded):
         (
             "focus",
             group,
-            "deep",
+            # Preserve the clean tier and the comparison sample. Refill a
+            # depleted programme before falling back to general deep fields.
+            *([group + "2"] if group in ("gap", "outside") else []),
             "gap",
             "outside",
+            "gap2",
+            "outside2",
+            "deep",
             "red",
             "long",
             "hidden",
