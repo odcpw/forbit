@@ -76,6 +76,9 @@ def timing_summary():
             if replay.get("seal") == key:
                 out["download"] = replay["sha256"]
                 out["ranking"] = replay["ranking"]
+                methods = readfile("methods/report")
+                if methods.get("kit") == replay["sha256"]:
+                    out["methods"] = methods
     return out
 
 
@@ -441,6 +444,12 @@ class Handler(BaseHTTPRequestHandler):
                         if not digest or not bundle.is_file() or sha(bundle) != digest:
                             return self.send_error(404)
                         out = bundle.read_bytes()
+                    elif path == "/api/methods-kit":
+                        bundle = DATA / "methods/report.zip"
+                        receipt = (timing_summary() or {}).get("methods")
+                        if not receipt or not bundle.is_file() or sha(bundle) != receipt["sha256"]:
+                            return self.send_error(404)
+                        out = bundle.read_bytes()
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
                     elif path == "/api/figure":
@@ -531,7 +540,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit")
+                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit")
                             else "application/octet-stream"
                         )
                     )
@@ -552,6 +561,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", mime)
             if path == "/api/recovery-kit":
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-replay.zip"')
+            if path == "/api/methods-kit":
+                self.send_header("Content-Disposition", 'attachment; filename="forbit-methods.zip"')
             if path == "/api/benchmark":
                 self.send_header(
                     "Content-Disposition",

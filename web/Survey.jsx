@@ -161,6 +161,67 @@ const recoveryGroups = {
   EB: "Eclipsing binaries", COMPARISON: "Comparison", "FALSE POSITIVE": "False positives",
 };
 
+function CandidateSearch({ report, Table }) {
+  const { development, diagnostic, design } = report;
+  const g = development.groups;
+  const m = development.wrong;
+  const gap = Object.entries(design.missing).filter(([, n]) => n > 0);
+  return (
+    <details>
+      <summary>Multi-period search · research only · {development.hosts} stars</summary>
+      <p><b>Live detector unchanged.</b>{" "}
+        {gap.length ? "Fresh validation is blocked." : "Fresh validation is still required."}{" "}
+        {gap.map(([key, missing]) => (
+          <span key={key}>{recoveryGroups[key]} · {design.available[key]} eligible of {design.required[key]} needed ({missing} short).{" "}</span>
+        ))}
+        Population checked {stamp(report.stamp)} UTC.</p>
+      <h4>Where we found the right period</h4>
+      <p>Each list has up to six proposals. A match here means within 0.05% of the expected period.
+        The new search concentrates on 1.2–7 days. The original GPU search covers a wider range.</p>
+      <div className="surveyResults">
+        <Table headers={["Development","Cases","GPU six","Trial six","Trial first"]}
+          rows={["CONFIRMED","PLANET"].map(k => [recoveryGroups[k], g[k].n,
+            g[k].proposal_original,g[k].proposal_ranked,g[k].proposal_first])}/>
+      </div>
+      <p>Of {m.unavailable} wrong-period misses with no close GPU or reference proposal, {m.rescued} returned
+        to the top six. {m.new_pass} also cleared the full first-candidate checks.</p>
+      <h4>What survived vetting</h4>
+      <p>The original 50 ppm timing rule and 0.02% planet recovery tolerance apply to the first choice.
+        Extra passes in negative groups count against the method.</p>
+      <div className="surveyResults">
+        <Table headers={["Group","Cases","Original","Trial","Added","Lost"]}
+          rows={Object.keys(recoveryGroups).filter(k => g[k]).map(k => [
+            recoveryGroups[k],g[k].n,g[k].original,g[k].trial,g[k].gained,g[k].lost])}/>
+      </div>
+      <details>
+        <summary>Two injected planets · {diagnostic.hosts} fresh light curves</summary>
+        <p>We added two simulated transits to each previously unscreened comparison star.
+          Both CPU searches used the same period range and six slots. {diagnostic.excluded} hosts lacked coverage.</p>
+        <div className="surveyResults">
+          <Table headers={["Search","Inner","Outer","Both"]}
+            rows={["reference","trial"].map(k => [
+              k === "reference" ? "Box search" : "Multi-period",diagnostic.groups[k].first,
+              diagnostic.groups[k].second,diagnostic.groups[k].both])}/>
+        </div>
+        <p>Both periods appeared on {diagnostic.paired.gain} additional hosts and disappeared on {diagnostic.paired.loss}.
+          On unmodified data, {diagnostic.unmodified_passes} passed the trial screen.
+          This exercise measures proposal recovery. Synthetic planets cannot qualify a method for deployment.</p>
+      </details>
+      <details>
+        <summary>Correlated noise and displaced transits</summary>
+        <p>A Gaussian process models time-correlated noise in each quarter. The ranking averages over
+          stellar size, gravity, transit depth, duration and relative calibration. It removes the overlap
+          with each selected signal before looking for the next one.</p>
+        <p>We kept the later flux fixed and moved each predicted transit off its expected time in
+          31 different patterns. On block-noise controls, {g.BLOCK.above_all} of {g.BLOCK.scored} unshifted templates
+          beat all 31 alternatives. The same happened on {g.BINARY.above_all} of {g.BINARY.scored} injected binaries.
+          A periodic signal alone cannot identify a planet. This check does not estimate survey false-alarm probability.</p>
+      </details>
+      <a href="/api/methods-kit" download>Download search code, paired results and injection records ↓</a>
+    </details>
+  );
+}
+
 function Holdout({ timing, Table }) {
   const { blind, ranking, download } = timing;
   if (!blind) return null;
@@ -444,6 +505,9 @@ export function Survey({ data: d, change, Table }) {
                       signals that passed. More passes on negatives are a warning. These development results
                       do not change the live detector.</p>
                   </details>
+                )}
+                {d.timing?.panel === d.panel.version && d.timing?.methods && (
+                  <CandidateSearch report={d.timing.methods} Table={Table} />
                 )}
                 {d.timing?.panel === d.panel.version && d.timing && <Holdout timing={d.timing} Table={Table} />}
                 {d.calibration?.panel_version === d.panel.version && (

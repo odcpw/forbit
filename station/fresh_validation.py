@@ -36,7 +36,7 @@ def power_plan(available):
     )
 
 
-def inventory(c):
+def inventory(c, *, prepare=False):
     c.execute("BEGIN")
     snapshot = json.loads(
         c.execute("select doc from surveys order by rowid desc limit 1").fetchone()[0]
@@ -103,7 +103,7 @@ def inventory(c):
         raise ValueError("Incomplete diagnostic cohort")
     pool["COMPARISON"] = compare - set(ids)
     available = {k: len(v - set(ids)) for k, v in pool.items()}
-    return dict(
+    plan = dict(
         trial=TRIAL,
         stamp=utc(),
         manifest=key,
@@ -114,19 +114,76 @@ def inventory(c):
         exposure_now=len(set(ids) & seen),
         population_digest=fb.identity(sorted(seen)),
     )
+    if prepare:
+        if not plan["design"]["can_enroll"]:
+            raise SystemExit(
+                "Cannot freeze an underpowered roster. No validation data opened."
+            )
+        # Select from metadata only. Reserve the original and trial detector
+        # bytes before fitting anything. Never authorize a release here.
+        plan["roster"] = {
+            group: sorted(
+                pool[group] - set(ids), key=lambda k: fb.identity([TRIAL, group, k])
+            )[:size]
+            for group, size in TARGETS.items()
+        }
+        flat = [k for ids_for_group in plan["roster"].values() for k in ids_for_group]
+        if len(set(flat)) != sum(TARGETS.values()):
+            raise ValueError("Incomplete or overlapping trial groups")
+        plan["sources"] = {
+            name: sha(HERE / name)
+            for name in (
+                "fresh_validation.py",
+                "timing_preflight.py",
+                "panel.py",
+                "screen.py",
+                "science.py",
+                "gpu.py",
+                "fold.cu",
+                "follow.py",
+                "../engine/transit.py",
+                "benchmark/run.py",
+                "benchmark/decision.py",
+                "benchmark/research.py",
+                "benchmark/comb.py",
+                "benchmark/transit_modes.py",
+                "benchmark/process_noise.py",
+                "benchmark/shifted.py",
+            )
+        }
+        plan["rules"] = dict(
+            primary="CONFIRMED",
+            cohorts=TARGETS,
+            positive=["CONFIRMED", "PLANET"],
+            negative=["FALSE POSITIVE", "EB", "COMPARISON", "BLOCK", "BINARY"],
+            alpha=plan["design"]["alpha"],
+            minimum_class_fraction=0.90,
+            selection="first candidate only",
+            period_tolerance=0.0002,
+            timing_ppm=50,
+        )
+    return plan
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--reserve-diagnostic", action="store_true")
+    action = p.add_mutually_exclusive_group()
+    action.add_argument("--reserve-diagnostic", action="store_true")
+    action.add_argument(
+        "--freeze", action="store_true", help="Lock a powered real-host roster once"
+    )
     args = p.parse_args()
     with closing(sqlite3.connect(f"file:{DB}?mode=ro", uri=True)) as c:
-        plan = inventory(c)
-    if args.reserve_diagnostic:
+        plan = inventory(c, prepare=args.freeze)
+    if args.reserve_diagnostic or args.freeze:
         folder = DATA / "methods"
         folder.mkdir(exist_ok=True)
-        with (folder / "challenge.json").open("x") as f:
+        name = TRIAL + ".lock.json" if args.freeze else "challenge.json"
+        with (folder / name).open("x") as f:
             json.dump(plan, f, sort_keys=True)
+        if args.freeze:
+            print(fb.identity(plan))
+            return
     print(json.dumps(plan, sort_keys=True))
     if not args.reserve_diagnostic and not plan["design"]["can_enroll"]:
         raise SystemExit("No blind enrollment. Insufficient independent hosts.")

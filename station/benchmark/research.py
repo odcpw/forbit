@@ -116,7 +116,10 @@ def summarize(results, reference):
             g["scored"] += check["status"] == "scored"
             g["above_all"] += check.get("exceed") == 0
             if "coverage" in v:
-                g.update(v["coverage"])
+                # Proposal recall and final passes have different endpoints.
+                # Keep even identically named baseline counts separate.
+                for key, hit in v["coverage"].items():
+                    g["proposal_" + key] += hit
             if name == "CONFIRMED" and not a:
                 r = saved["fits"][0]["period"] / v["truth"]
                 if min(abs(r / x - 1) for x in (1, 0.5, 2)) >= 0.01:
@@ -126,6 +129,11 @@ def summarize(results, reference):
                         wrong["unavailable"] += 1
                         wrong["rescued"] += v["coverage"]["ranked"]
                         wrong["new_pass"] += b
+    for counts in groups.values():
+        if counts["trial"] - counts["original"] != counts["gained"] - counts[
+            "lost"
+        ] or any(v < 0 or v > counts["n"] for v in counts.values()):
+            raise ValueError("Inconsistent paired denominators")
     return dict(
         hosts=len(results),
         groups=groups,

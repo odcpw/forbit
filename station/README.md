@@ -167,6 +167,8 @@ Open **Stars → Discovery queue & accuracy** for the background workers. Each s
 
 ### Period-search controls
 
+**Short-period research** runs separately on CPU. The [method guide](benchmark/METHODS.md) covers search assumptions and reproduction. The Stars page serves the study through `/api/methods-kit`. Its report belongs to the exact original replay ZIP. Use `.science/bin/python station/fresh_validation.py` to check current exposure and sample size from a read-only catalogue snapshot. `--freeze` refuses an underpowered roster and can write a new lock only once. The 48-star double-injection exercise is permanently excluded from the real trial. The study cannot change the production detector.
+
 **One-use timing validation** ran on 13 December 2026. Keep the live limit at 50 ppm. The [locked protocol](benchmark/holdout.json) yielded 25 versus 24 real recoveries in 59 usable hosts and 171 versus 177 injected recoveries in 197 hosts. Of the 60 reserved confirmed hosts, 59 had appeared in ordinary station screening. The unscreened comparison could never attain the specified significance. The reserve is spent. `blind_timing.py` preserves the original worker and has no promotion path.
 
 Before freezing any **new** panel, run `.science/bin/python station/timing_preflight.py --policy FILE --gain 0.05 --loss 0.01` with a fresh manifest and prospective assumptions. Here 5% gains and 1% losses are examples. The command reads prior screening exposure and fails when either primary comparison lacks power. Calculations assume independent hosts, ignore other vetoes and assume all stars are usable. Plan for coverage losses and reserve the clean sample before routine screening.
