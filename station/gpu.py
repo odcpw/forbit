@@ -58,7 +58,7 @@ def kernel(fixed=False):
     ok(nv.nvrtcDestroyProgram(ref(prog)))
     ok(cu.cuModuleLoadData(ref(mod), ptx))
     ok(cu.cuModuleGetFunction(ref(func), mod, b"fold"))
-    return cu, func
+    return cu, func, ctx
 
 
 def spectrum(train, periods, fixed=False):
@@ -78,7 +78,9 @@ def quantize(values):
 
 
 def _fold(train, p, fixed=False):
-    cu, func = kernel(fixed)
+    cu, func, ctx = kernel(fixed)
+    # A cached module is shared, but CUDA context binding is thread-local.
+    ok(cu.cuCtxSetCurrent(ctx))
     t, f, dy = train[:3]
     w = 1 / dy**2
     depth = (1 - f) * w

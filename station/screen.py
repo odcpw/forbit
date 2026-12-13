@@ -465,8 +465,13 @@ def main():
 
     threading.Thread(target=beat, daemon=True).start()
     from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
 
     pending = deque(maxlen=12)
+    # At most one control may compete with live work. GPU batches still share
+    # cuda.lock. The screen thread owns all database writes and budget changes.
+    pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="calibration")
+    running = None
     calibration_budget = 0.0
     next_sample = 0
     while True:
@@ -474,6 +479,20 @@ def main():
             state.update(state="Storage pause")
             time.sleep(60)
             continue
+        if running and running.done():
+            try:
+                info = running.result()
+                calibration_budget -= info["seconds"]
+                with c:
+                    c.execute("INSERT OR IGNORE INTO controls VALUES(?,?,?,?,?,?)",
+                              (target, index, info["trials"], info["seconds"], utc(), json.dumps(info)))
+            except Exception:
+                traceback.print_exc()
+            running = None
+        if not running and pending and calibration_budget >= 0.8:
+            target, data, seed, index = pending.popleft()
+            running = pool.submit(control, data, seed, index)
+        state["calibrating"] = target if running else None
         items = reserve.inventory()
         now = time.time()
         try:
@@ -532,27 +551,6 @@ def main():
                 reserve.retry(c, k, job["attempts"], exc)
             # Remove only after the result or retry was committed.
             item.path.unlink(missing_ok=True)
-            continue
-        if pending and calibration_budget >= 0.8:
-            k, a, seed, i = pending.popleft()
-            state.update(state="Calibrating", target="KIC " + k)
-            try:
-                info = control(a, seed, i)
-                calibration_budget -= info["seconds"]
-                with c:
-                    c.execute(
-                        "INSERT OR IGNORE INTO controls VALUES(?,?,?,?,?,?)",
-                        (
-                            k,
-                            i,
-                            info["trials"],
-                            info["seconds"],
-                            utc(),
-                            json.dumps(info),
-                        ),
-                    )
-            except Exception:
-                traceback.print_exc()
             continue
         time.sleep(1)
 
