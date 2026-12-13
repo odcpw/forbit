@@ -67,9 +67,14 @@ function useArchive(url, tick) {
     if (!url) return;
     const ctrl = new AbortController();
     get(url, ctrl.signal)
-      .then((value) => set({ url, value }))
+      .then((value) => set({ url, value, error: false }))
       .catch(() => {
-        if (!ctrl.signal.aborted) set({ url, error: true });
+        if (!ctrl.signal.aborted)
+          set((prev) => ({
+            url,
+            value: prev.url === url ? prev.value : undefined,
+            error: true,
+          }));
       });
     return () => ctrl.abort();
   }, [url, tick]);

@@ -190,7 +190,7 @@ function SearchLog({
     [list, setList] = useState(null),
     [error, setError] = useState(false);
   const limit = home ? 6 : 20;
-  useEffect(() => setOffset(0), [source, query]);
+  useEffect(() => setOffset(0), [source, query, review]);
   useEffect(() => {
     const ctrl = new AbortController(),
       params = new URLSearchParams({
@@ -216,7 +216,7 @@ function SearchLog({
       clearTimeout(id);
       ctrl.abort();
     };
-  }, [tick, source, query, offset]);
+  }, [tick, source, query, offset, review]);
   return (
     <section className="log panel">
       <div className="logbar">
@@ -683,7 +683,9 @@ function App() {
     [init, setInit] = useState(null);
   useEffect(() => {
     const onHash = () => {
-      setPage(parse());
+      const next = parse();
+      setPage(next);
+      if (next !== 1) setInit(null);
       setId(
         location.hash.match(/^#(?:follow|log)\/([a-f0-9]{64})$/)?.[1] || null,
       );
@@ -693,6 +695,7 @@ function App() {
     window.addEventListener("hashchange", onHash);
     let alive = true;
     async function poll() {
+      if (document.hidden) return;
       try {
         const r = await get("/api/state", AbortSignal.timeout(10000));
         if (alive) {
@@ -703,11 +706,16 @@ function App() {
         if (alive) setError(true);
       }
     }
+    const onVisible = () => {
+      if (!document.hidden) poll();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     poll();
     const h = setInterval(poll, 15000);
     return () => {
       alive = false;
       clearInterval(h);
+      document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("hashchange", onHash);
     };
   }, []);
@@ -723,7 +731,7 @@ function App() {
   if (!data)
     return (
       <main className="empty">
-        <img src="/orbit.svg" />
+        <img src="/orbit.svg" alt="" />
         <h2>
           {error
             ? "Observatory unavailable. Retrying…"
@@ -747,7 +755,7 @@ function App() {
     <>
       <header>
         <a href="#home" className="logo">
-          <img src="/orbit.svg" />
+          <img src="/orbit.svg" alt="" />
           fOrbit
         </a>
         <nav>
@@ -774,7 +782,7 @@ function App() {
         </div>
       </header>
       {error && (
-        <div className="alert">
+        <div className="alert" role="alert">
           Connection lost. Last update {stamp(data.utc)} UTC. Retrying…
         </div>
       )}
@@ -839,10 +847,10 @@ function App() {
         <Atlas
           initial={
             location.hash === "#map/coverage"
-              ? data.controls[2]
-              : init || data.controls[1]
+              ? data.controls[2] || data.controls[0]
+              : init || data.controls[1] || data.controls[0]
           }
-          key={init?.id}
+          key={init?.id || "default"}
           onRun={setId}
           tick={tick}
         />
@@ -856,7 +864,7 @@ function App() {
           </p>
           {page === 2 ? (
             <>
-              <SearchLog {...props} />
+              <SearchLog key="log" {...props} />
               <section className="panel workers">
                 <h2>Station activity</h2>
                 <div className="numbers load">
@@ -927,7 +935,7 @@ function App() {
             </>
           ) : (
             <>
-              <SearchLog review {...props} />
+              <SearchLog key="follow" review {...props} />
               <section className="panel refs">
                 <h2>Reference observations</h2>
                 {data.controls.map((r, i) => (
@@ -958,7 +966,7 @@ function App() {
           tick={tick}
           close={() => {
             setId(null);
-            if (location.hash.includes("/"))
+            if (/^#(?:follow|log)\//.test(location.hash))
               history.replaceState(null, "", "#" + names[page]);
           }}
           onMap={map}
@@ -967,4 +975,28 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error)
+      return (
+        <main className="empty" role="alert">
+          <h2>Observatory view hit an unexpected error.</h2>
+          <p>Reload the page or switch sections to recover.</p>
+          <button onClick={() => this.setState({ error: null })}>Retry</button>
+        </main>
+      );
+    return this.props.children;
+  }
+}
+createRoot(document.getElementById("root")).render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>,
+);

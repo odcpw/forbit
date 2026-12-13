@@ -103,12 +103,24 @@ function render(host, paused) {
   ]);
   sun.position.set(-0.831, 0.54, -1.7);
   scene.add(sun);
+  const rayBase = glow(1, [
+    [0, "#ffedc1"],
+    [0.17, "#ffc47790"],
+    [1, "#ffbc4400"],
+  ]);
+  const rayTex = rayBase.material.map;
   for (let i = 0; i < 7; i++) {
-    let ray = glow(1, [
-      [0, "#ffedc1"],
-      [0.17, "#ffc47790"],
-      [1, "#ffbc4400"],
-    ]);
+    let ray =
+      i === 0
+        ? rayBase
+        : new T.Sprite(
+            new T.SpriteMaterial({
+              map: rayTex,
+              transparent: true,
+              blending: T.AdditiveBlending,
+              depthWrite: false,
+            }),
+          );
     ray.scale.set(0.41 + 0.21 * Math.cos(i * 13.7), 0.009 + 0.009 * (i % 2), 1);
     ray.material.opacity = 0.58;
     ray.material.rotation = (i * Math.PI) / 7;

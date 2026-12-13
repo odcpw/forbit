@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLayer, Legend, drawSurvey } from "./CoverageMap";
 import { Vector3, PerspectiveCamera } from "three";
 import {
@@ -249,18 +249,32 @@ export default function Atlas({ initial, onRun, tick }) {
   const can = useRef(),
     hit = useRef([]),
     moves = useRef(new Map()),
-    drag = useRef(null);
+    startPt = useRef(null),
+    drag = useRef(null),
+    drawState = useRef(null),
+    raf = useRef(0);
   useEffect(() => {
-    get("/stars.json")
+    const abort = new AbortController();
+    get("/stars.json", abort.signal)
       .then(setStars)
-      .catch(() => setError(true));
+      .catch(() => {
+        if (!abort.signal.aborted) setError(true);
+      });
+    return () => abort.abort();
   }, []);
   useEffect(() => {
     const abort = new AbortController();
+    const eid = encodeURIComponent(sel.id);
     Promise.all([
-      get("/api/sky?id=" + sel.id, abort.signal),
-      sel.pending ? null : get("/api/run?id=" + sel.id, abort.signal),
-      sel.tile ? get("/api/tile?id=" + sel.tile, abort.signal) : null,
+      get("/api/sky?id=" + eid, abort.signal),
+      sel.pending
+        ? null
+        : get("/api/run?id=" + eid, abort.signal).catch(() => null),
+      sel.tile
+        ? get("/api/tile?id=" + encodeURIComponent(sel.tile), abort.signal).catch(
+            () => null,
+          )
+        : null,
     ])
       .then(([data, r, tile]) => {
         if (sel.fresh) data.points.unshift(sel);
@@ -269,7 +283,7 @@ export default function Atlas({ initial, onRun, tick }) {
         setReport(r);
         setError(false);
       })
-      .catch((e) => {
+      .catch(() => {
         if (!abort.signal.aborted) setError(true);
       });
     return () => abort.abort();
@@ -290,13 +304,35 @@ export default function Atlas({ initial, onRun, tick }) {
     canvas.addEventListener("wheel", wheel, { passive: false });
     return () => canvas.removeEventListener("wheel", wheel);
   }, []);
+  drawState.current = { v, sky, field, stars, layer, sel };
+  const scheduleDraw = () => {
+    if (raf.current) return;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0;
+      const cur = drawState.current;
+      if (can.current && cur)
+        draw(
+          can.current,
+          cur.v,
+          { ...cur.sky, field: cur.field, stars: cur.stars, layer: cur.layer },
+          cur.sel,
+          hit,
+        );
+    });
+  };
   useEffect(() => {
-    const refresh = () =>
-      draw(can.current, v, { ...sky, field, stars, layer }, sel, hit);
-    refresh();
-    const ro = new ResizeObserver(refresh);
+    const ro = new ResizeObserver(scheduleDraw);
     ro.observe(can.current);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      if (raf.current) {
+        cancelAnimationFrame(raf.current);
+        raf.current = 0;
+      }
+    };
+  }, []);
+  useEffect(() => {
+    scheduleDraw();
   }, [
     sky,
     v,
@@ -308,6 +344,15 @@ export default function Atlas({ initial, onRun, tick }) {
     layer.filter,
     layer.prior,
   ]);
+  const optionList = useMemo(
+    () =>
+      (sky.points || [sel]).slice(0, 20000).map((x) => (
+        <option key={x.id} value={x.id}>
+          {x.name} · {x.ra.toFixed(2)}°
+        </option>
+      )),
+    [sky.points, sel.id],
+  );
   function revealMap() {
     if (matchMedia("(max-width:860px)").matches) {
       can.current.scrollIntoView({
@@ -343,15 +388,25 @@ export default function Atlas({ initial, onRun, tick }) {
     } else {
       const dx = next[0] - old[0],
         dy = next[1] - old[1];
-      const step =
-        v.fov / Math.min(can.current.clientWidth, can.current.clientHeight);
-      if (dx || dy) {
+      const dim =
+        Math.min(can.current.clientWidth, can.current.clientHeight) || 1;
+      if (
+        !drag.current &&
+        startPt.current &&
+        Math.hypot(next[0] - startPt.current[0], next[1] - startPt.current[1]) >=
+          4
+      ) {
         drag.current = true;
-        setV((p) => ({
-          ...p,
-          a: wrap(p.a + (dx * step) / Math.max(0.1, Math.cos(p.b * D))),
-          b: clamp(p.b + dy * step, -89.9, 89.9),
-        }));
+      }
+      if (drag.current && (dx || dy)) {
+        setV((p) => {
+          const step = p.fov / dim;
+          return {
+            ...p,
+            a: wrap(p.a + (dx * step) / Math.max(0.1, Math.cos(p.b * D))),
+            b: clamp(p.b + dy * step, -89.9, 89.9),
+          };
+        });
       }
     }
     m.set(e.pointerId, next);
@@ -410,6 +465,7 @@ export default function Atlas({ initial, onRun, tick }) {
           onPointerDown={(e) => {
             can.current.setPointerCapture(e.pointerId);
             moves.current.set(e.pointerId, [e.clientX, e.clientY]);
+            startPt.current = [e.clientX, e.clientY];
             drag.current = moves.current.size > 1;
           }}
           onPointerMove={move}
@@ -488,15 +544,12 @@ export default function Atlas({ initial, onRun, tick }) {
         <select
           aria-label="Choose observation"
           value={sel.id}
-          onChange={(e) =>
-            select(sky.points.find((x) => x.id === e.target.value))
-          }
+          onChange={(e) => {
+            const pick = sky.points?.find((x) => x.id === e.target.value);
+            if (pick) select(pick);
+          }}
         >
-          {(sky.points || [sel]).slice(0, 20000).map((x) => (
-            <option key={x.id} value={x.id}>
-              {x.name} · {x.ra.toFixed(2)}°
-            </option>
-          ))}
+          {optionList}
         </select>
         {field && sky.stack && (
           <div className="slowBox">
@@ -659,7 +712,14 @@ export default function Atlas({ initial, onRun, tick }) {
         </p>
         <small className="muted">
           Bright stars from{" "}
-          <a href="https://github.com/ofrohn/d3-celestial">D3-Celestial</a>.{" "}
+          <a
+            href="https://github.com/ofrohn/d3-celestial"
+            target="_blank"
+            rel="noreferrer"
+          >
+            D3-Celestial
+          </a>
+          .{" "}
           {layer.active
             ? "Colors show catalogue or processing status. None establishes novelty."
             : field

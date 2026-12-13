@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Radio, ScanLine, MapPin, ArrowUpRight, Crosshair } from "lucide-react";
-import { fmt, get, stamp } from "./shared";
+import { fmt, get, safeUrl, stamp } from "./shared";
 import "./fresh.css";
 
 function age(t, now) {
@@ -248,12 +248,12 @@ function Alerts({ data, map }) {
                   : ""}
               </p>
               <p>Record SHA-256 · {r.digest}</p>
-              {r.check_doc && (
+              {safeUrl(r.check_doc?.url) && (
                 <a
                   className="link"
                   target="_blank"
                   rel="noreferrer"
-                  href={r.check_doc.url}
+                  href={safeUrl(r.check_doc.url)}
                 >
                   SkyBoT check ↗
                 </a>
@@ -321,7 +321,7 @@ export default function Fresh({ tick, map }) {
         alerts and preliminary signals require verification.
       </p>
       {error && (
-        <div className="alert">
+        <div className="alert" role="alert">
           Refresh failed. Showing data from {stamp(data.stamp)}.
         </div>
       )}

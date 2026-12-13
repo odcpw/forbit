@@ -53,7 +53,8 @@ export function Survey({ data: d, change, Table }) {
               <i
                 key={k}
                 style={{
-                  width: (100 * d.counts[k]) / d.catalog.stars + "%",
+                  width:
+                    (100 * (d.counts[k] || 0)) / (d.catalog.stars || 1) + "%",
                   background: color[k],
                 }}
               />

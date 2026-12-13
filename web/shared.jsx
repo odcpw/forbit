@@ -6,11 +6,14 @@ export async function get(url, signal) {
 }
 export const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 export const stamp = (s) => s?.slice(0, 19).replace("T", " ");
+export function safeUrl(u) {
+  return typeof u === "string" && /^https?:\/\//i.test(u) ? u : undefined;
+}
 export function Stamp({ pixels, center }) {
-  if (!pixels) return null;
-  const flat = pixels.flat().filter((v) => v != null),
-    low = Math.min(...flat),
-    high = Math.max(...flat);
+  if (!pixels?.length || !pixels[0]?.length) return null;
+  const flat = pixels.flat().filter((v) => v != null && Number.isFinite(v));
+  const low = flat.length ? Math.min(...flat) : 0,
+    high = flat.length ? Math.max(...flat) : 1;
   const h = pixels.length,
     w = pixels[0].length;
   return (
