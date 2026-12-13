@@ -190,6 +190,19 @@ function ModelFits({ job }) {
                   Gain measures the reduction in weighted squared error compared
                   with a flat light curve.
                 </p>
+                {h.stress.planet.bound && (
+                  <p className="lab-warn">
+                    The planet fit reached a parameter limit. The inferred
+                    geometry is uncertain.
+                  </p>
+                )}
+                {h.stress.rival.bound && (
+                  <p className="lab-warn">
+                    The binary fit reached a parameter limit. It can challenge
+                    the planet interpretation, but its physical parameters
+                    remain uncertain.
+                  </p>
+                )}
               </details>
             </>
           ) : (
