@@ -1,6 +1,12 @@
 """The queue persists compact first-pass records. Full evidence stays content-addressed."""
 
+import fcntl
 import gzip
+import hashlib
+from contextlib import ExitStack, contextmanager
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 import json
 import os
 import re
@@ -91,6 +97,70 @@ def _validate_extra(path, kind, url=""):
     return kind
 
 
+@contextmanager
+def archive_budget(url, *, lab=False):
+    """Pace actual requests across processes. Kernel locks release on crash."""
+    host = urlsplit(url).hostname or ""
+    tess = host == "mast.stsci.edu" and urlsplit(url).path.startswith("/tesscut/")
+    if not tess and not lab:
+        yield
+        return
+    interval = 0.5 if tess else 3.0
+    folder = DATA / "pacing"
+    folder.mkdir(exist_ok=True)
+    name = hashlib.sha256(host.encode()).hexdigest()[:20]
+    # One lock per live transfer, one short lock for the shared start clock.
+    with ExitStack() as stack:
+        slots = [stack.enter_context((folder / f"{name}-{i}").open("a"))
+                 for i in range(3 if tess else 1)]
+        clock = stack.enter_context((folder / name).open("a+"))
+
+        def reserve(delay, force=False):
+            fcntl.flock(clock, fcntl.LOCK_EX)
+            try:
+                clock.seek(0)
+                due = float(clock.read() or 0)
+                now = time.time()
+                if due > now and not force:
+                    return due - now
+                clock.seek(0)
+                clock.truncate()
+                clock.write(str(max(due, now + delay)))
+                clock.flush()
+                return 0
+            finally:
+                fcntl.flock(clock, fcntl.LOCK_UN)
+
+        while True:
+            for slot in slots:
+                try:
+                    fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    continue
+            else:
+                time.sleep(0.2)
+                continue
+            break
+        while delay := reserve(interval):
+            time.sleep(delay)
+        try:
+            yield
+        except HTTPError as exc:
+            if exc.code in (429, 503):
+                value = exc.headers.get("Retry-After", "")
+                delay = 90
+                if value.isdecimal():
+                    delay = max(delay, int(value))
+                elif value:
+                    try:
+                        delay = max(delay, parsedate_to_datetime(value).timestamp() - time.time())
+                    except (ValueError, TypeError, OverflowError):
+                        pass
+                reserve(delay, force=True)
+            raise
+
+
 def get(url, kind="fits", refresh=False):
     if kind in ("fits", "json", "csv"):
         return _archive.get(url, kind, refresh=refresh)
@@ -118,6 +188,7 @@ def get(url, kind="fits", refresh=False):
             path = Path(temp.name)
         try:
             with (
+                archive_budget(url),
                 urlopen(
                     Request(
                         url,

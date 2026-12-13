@@ -1,6 +1,7 @@
 """Independent TESS archive analysis. The reference time solution comes only from Kepler."""
 
 from common import *
+from concurrent.futures import ThreadPoolExecutor
 from programs import watch, notify
 from archive import kbonus
 from science import summarize, timefit, mad, isolated
@@ -401,11 +402,15 @@ def process(c, k, force=False):
             from evidence import register
 
             register(c, info, inputs["curve"])
-        for n in sectors:
+        def cutout(n):
             if shutil.disk_usage(ROOT).free < 120 * 2**30:
                 raise OSError("Disk reserve")
             url = BASE + f"astrocut?{coords}&x=9&y=9&units=px&sector={n}"
-            inputs[f"cut{n:04d}"] = get(url, "zip", refresh=n in growing)
+            return f"cut{n:04d}", get(url, "zip", refresh=n in growing)
+
+        # Input order is part of the scientific replay. Never publish partial visits.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            inputs.update(pool.map(cutout, sectors))
     result = evaluate(info, fb.files(inputs))
     doc = dict(
         created=utc(),

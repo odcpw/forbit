@@ -21,7 +21,7 @@ import shortlist
 import orbit_worker
 import tiles
 from archive import get, ingest, pointer
-from common import DATA, HERE, RAW, ROOT, connect, fb, utc
+from common import archive_budget, DATA, HERE, RAW, ROOT, connect, fb, utc
 from lab_review import init, save, source_hashes
 from transit_check import compare, vsx
 
@@ -55,6 +55,7 @@ def fetch(refs, url, ttl=None):
             path = Path(f.name)
         try:
             with (
+                archive_budget(url, lab=True),
                 urlopen(
                     Request(
                         url, headers={"User-Agent": "fOrbit/0.2 astronomy research"}
@@ -337,7 +338,6 @@ def fading(r, refs):
     if len(rows) != 1 or area["truncated"] or rows[0]["sep_arcsec"] > 2:
         return "incomplete", "No unique counterpart", evidence, None
     star = PATROL + str(int(rows[0]["star_id"]))
-    time.sleep(2.5)
     data = fetch(refs, star + "/gaia/photometry")
     raw = json.loads(data)
     if raw["gaia_release"] != "dr4" or raw["source_id"] != r["source_id"]:
@@ -345,7 +345,6 @@ def fading(r, refs):
     checks = science.gaia_dip(data, r["source_id"])
     evidence["gaia"] = checks
     event = checks["g"]["event"]
-    time.sleep(2.5)
     raw = fetch(refs, star + "/lc?format=csv&exclude_quality=1559&rows=all", 86400)
     obs = science.table(
         b"\n".join(line for line in raw.splitlines() if not line.startswith(b"#")),
@@ -670,9 +669,8 @@ def cycle(c, lane):
         if isinstance(exc, HTTPError) and exc.code == 429:
             return delay
         return min(delay, 120) if lane == "Companions" else 20
-    return {"Controls": 1, "TESS": 120, "Fading": 25, "Companions": 60, "Infrared": 15}[
-        lane
-    ]
+    # Network pacing happens on a cache miss. A local replay costs no requests.
+    return 0
 
 
 def worker(lane):
