@@ -94,6 +94,7 @@ def services(window):
         "lab",
         "investigate",
         "resample",
+        "nullsearch",
         "panel",
     ]
     try:

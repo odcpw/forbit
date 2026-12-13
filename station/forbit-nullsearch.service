@@ -1,0 +1,19 @@
+[Unit]
+Description=fOrbit period-search controls
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=CUPY_GPU_MEMORY_LIMIT=850000000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/nullsearch.py
+Restart=always
+RestartSec=25s
+Nice=18
+CPUQuota=65%
+MemoryMax=6G
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
