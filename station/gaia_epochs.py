@@ -6,8 +6,8 @@ import re
 import tempfile
 from urllib.request import Request, urlopen
 
-from archive import get, pointer
 from common import RAW, archive_budget, atomic_write, utc, write_json
+from archive import get, pointer
 
 BASE = (
     "https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample/"
