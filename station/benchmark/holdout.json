@@ -1,0 +1,22 @@
+{
+  "name": "kepler-timing-holdout-1",
+  "development_digest": "4985bfe7d81ba08521e7679663063e87f74053b76522b8e6efb0a68b01d07281",
+  "detector_commit": "6c739b60125d2a2bab3d01e9cca1912bdd8a0170",
+  "manifest": "7d7cc564d7d4c3090275307a5d3f7c765182d336a732efb8cdd9a1f9e619d991",
+  "cohorts": {"CONFIRMED": 60, "FALSE POSITIVE": 60, "EB": 40, "COMPARISON": 40},
+  "ppm": [50, 200],
+  "positive": ["CONFIRMED", "PLANET"],
+  "negative": ["FALSE POSITIVE", "EB", "COMPARISON", "BLOCK", "BINARY"],
+  "primary": "CONFIRMED",
+  "test": "one-sided exact sign test on discordant confirmed hosts, wider superior",
+  "alpha": 0.05,
+  "minimum_class_fraction": 0.90,
+  "protocol": [
+    "Use every reserved host once. Keep matched pairs together. Exclude overlap with development and pilot. Fail on duplicate IDs, altered code, manifest or incomplete attempts.",
+    "Use panel.py checks and the first two existing quarters in each of Q9-11 and Q12-14. Only fixed missing coverage or pre-detector data quality exclusions are allowed. Retry transport failures without looking at outcomes.",
+    "Use benchmark/run.py cases, seed and 0.0002 relative period tolerance. Use timing_trial.py evaluators and identical early GPU proposals and initial BLS fit. No retuning on later quarters. Score all four cases per host.",
+    "Only inspect aggregate results after all dispositions are sealed. Require at least the minimum fraction scored per real class, significant primary superiority and nondecreasing injected recoveries. No increase in passes in ANY negative group.",
+    "Record prior station survey overlap at lock. If present, additionally require significant primary superiority in confirmed hosts without prior survey exposure. This public roster is a held-out test of the change, not an externally blinded discovery replication.",
+    "No replacement stars, alternate endpoints, optional stopping or second use of the reserve to select a method. Period-selection variants may use only development data. Keep the live limit on any failure or inconclusive result."
+  ]
+}
