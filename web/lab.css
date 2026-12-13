@@ -331,3 +331,40 @@
   color: var(--mut);
   padding-left: 22px;
 }
+.lab-benchmark {
+  margin: 0 0 22px;
+}
+.lab-benchmark summary,
+.lab-model summary {
+  cursor: pointer;
+  color: var(--a);
+}
+.lab table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.lab th,
+.lab td {
+  text-align: right;
+  padding: 10px 2px;
+  border-bottom: var(--lab-line);
+  overflow-wrap: anywhere;
+}
+.lab th:first-child {
+  text-align: left;
+  width: 40%;
+}
+.lab td small {
+  display: block;
+  color: var(--mut);
+}
+.lab-model {
+  padding: 14px 0;
+  border-top: var(--lab-line);
+}
+.lab-model p,
+.lab-benchmark p {
+  margin: 10px 0;
+}

@@ -30,6 +30,9 @@ import anomalies
 import archive
 import common
 import expert
+import investigate
+import replication
+import shortlist
 import morphology
 import lab_review
 import metrics
@@ -358,12 +361,114 @@ class TestTransitCheckAndPhotometry(unittest.TestCase):
 
 
 class TestLabReviewAndMetrics(unittest.TestCase):
+    def test_moving_host_and_unresolved_neighbour(self):
+        g = dict(
+            source_id="1",
+            ra=0.0003,
+            dec=0.0,
+            ref_epoch=2016.0,
+            pmra=900.0,
+            pmdec=0.0,
+            ruwe=1.0,
+        )
+        v = shortlist.gaia_match(
+            g, dict(ra=(0.0003 - 4.6442 * 0.9 / 3600) % 360, dec=0.0)
+        )
+        self.assertGreater(v["raw_offset"], 2)
+        self.assertLess(v["offset"], 0.001)
+        host = dict(v["j2000"], otype="PM*")
+        self.assertFalse(shortlist.simbad_flags([host], v))
+        self.assertTrue(shortlist.simbad_flags([dict(host, otype="IR")], v))
+        self.assertTrue(shortlist.simbad_flags([host, dict(host, otype="EB*")], v))
+        with self.assertRaises(ValueError):
+            shortlist.gaia_match(dict(g, pmra="nan"), dict(ra=0.0, dec=0.0))
+
+    def test_replication_lock_excludes_reuse_and_phase_tuning(self):
+        c = sqlite3.connect(":memory:")
+        self.addCleanup(c.close)
+        replication.init(c)
+        c.execute("create table predictions(id text,kic text,stamp text)")
+        fit = dict(
+            period=2.0,
+            epoch=1000.0,
+            hours=2.34,
+            depth_ppm=2000.0,
+            fit=True,
+            scatter_min=0.0,
+        )
+        plan = dict(
+            kic=28,
+            fit=fit,
+            created="2020-01-01T00:00:00+00:00",
+            covariance=dict(epoch_var=0.0, period_var=0.0, cross=0.0),
+        )
+        pid = common.fb.identity(plan)
+        common.write_json(common.DATA / (pid + ".json"), plan)
+        c.execute("insert into predictions values(?,?,?)", (pid, "28", plan["created"]))
+
+        def series(shift):
+            text = "bjd_tdb,relative_flux,sigma\n"
+            for n in range(13):
+                for i in range(-40, 41):
+                    flux = 0.998 if abs(i - shift) < 10 else 1.0
+                    text += f"{2455833 + 2 * n + i * 0.005},{flux},.0005\n"
+            return text.encode()
+
+        raw = series(0)
+        spec = dict(
+            instrument="ground",
+            mode="withheld archive",
+            kic=28,
+            archive_reference="test",
+            custodian="independent",
+            independence_evidence="prior",
+            localization_evidence="pixels",
+            unseen_complete_series=True,
+            independent_nights=True,
+            sha256=hashlib.sha256(raw).hexdigest(),
+        )
+        c.commit()
+        key = replication.register(c, pid, spec)
+        file = common.DATA / "test.csv"
+        file.write_bytes(series(25))
+        with self.assertRaises(ValueError):
+            replication.reveal(c, key, file)
+        self.assertFalse(
+            replication.evaluate(file.read_bytes(), plan, spec["mode"], 1)["passed"]
+        )
+        with self.assertRaises(ValueError):
+            replication.evaluate(raw, plan, "post-registration ground", 1)
+        file.write_bytes(raw)
+        replication.reveal(c, key, file)
+        self.assertTrue(replication.current(c, pid, verify=True)["passed"])
+        with self.assertRaises(ValueError):
+            replication.reveal(c, key, file)
+        with self.assertRaises(ValueError):
+            replication.register(c, pid, spec)
+
     def test_approval_bound_to_one_unchanged_packet(self):
         c = sqlite3.connect(":memory:")
         self.addCleanup(c.close)
         lab_review.init(c)
         with c:
             lab_review.save(c, "Infrared", "rehearsal", "review", "control", {}, [])
+        with self.assertRaises(ValueError):
+            expert.eligible(c, c.execute("select digest from lab_result").fetchone()[0])
+        investigate.FOLDER.mkdir(exist_ok=True)
+        row = {"designation": "rehearsal"}
+        record = investigate.save(
+            "Infrared", row, dict(holds=[], sed={"twomass": "test"}), []
+        )
+        with c:
+            lab_review.save(
+                c,
+                "Infrared",
+                "rehearsal",
+                "review",
+                "control",
+                dict(row=row, imaging=record),
+                [],
+            )
         key = c.execute("select digest from lab_result").fetchone()[0]
         review = expert.form(expert.eligible(c, key))
         with self.assertRaises(ValueError):
@@ -377,7 +482,15 @@ class TestLabReviewAndMetrics(unittest.TestCase):
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
             )
         )
+        replay = common.DATA / "replay.zip"
+        with zipfile.ZipFile(replay, "w") as archive_file:
+            archive_file.writestr("sample.csv", "sample")
         review.update(
+            reproduction_zip=str(replay),
+            reproduction_sha256=common.sha(replay),
+            independent_reviewer="checker",
+            strongest_objection="Background galaxy",
+            discriminating_measurement="Resolved photometry",
             figure=str(image),
             reviewer="operator",
             recipient="one@example.invalid",
@@ -389,6 +502,8 @@ class TestLabReviewAndMetrics(unittest.TestCase):
         )
         for check in review["checks"].values():
             check.update(verified=True, source="simulation", finding="control")
+        with self.assertRaises(ValueError):
+            expert.stage(c, dict(review, independent_reviewer="Operator"))
         key = expert.stage(c, review)
         (expert.HOME / key / "draft.txt").write_text("changed")
         with self.assertRaises(ValueError):

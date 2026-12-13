@@ -92,6 +92,7 @@ def services(window):
         "tica",
         "tiles",
         "lab",
+        "investigate",
     ]
     try:
         reply = subprocess.run(
@@ -402,6 +403,8 @@ class Handler(BaseHTTPRequestHandler):
                                 active=source["active"] if online else 0,
                                 updated=source["utc"],
                             )
+                    elif path == "/api/benchmark":
+                        out = lab_review.benchmark_kit()
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
                     elif path == "/api/figure":
@@ -483,7 +486,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path == "/api/volunteer"
+                            if path in ("/api/volunteer", "/api/benchmark")
                             else "application/octet-stream"
                         )
                     )
@@ -502,6 +505,11 @@ class Handler(BaseHTTPRequestHandler):
                 mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
             self.send_response(200)
             self.send_header("Content-Type", mime)
+            if path == "/api/benchmark":
+                self.send_header(
+                    "Content-Disposition",
+                    'attachment; filename="forbit-kepler-benchmark.zip"',
+                )
             if path == "/api/volunteer":
                 self.send_header(
                     "Content-Disposition",

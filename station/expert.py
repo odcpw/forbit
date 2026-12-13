@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from common import DATA, HERE, connect, fb, sha, utc, write_json
+import investigate
+import replication
 
 HOME = DATA / "expert"
 CHECKS = {
@@ -49,6 +51,9 @@ CHECKS = {
 }
 COMMON = [
     "Independent reproduction",
+    "Calibrated false alarms, selection effects and negative controls",
+    "Independent data provenance and host localization",
+    "Cross-program aliases and prior contacts",
     "Prior literature and discovery credit",
     "Alternative explanations",
     "Scientific value and remaining uncertainty",
@@ -77,6 +82,9 @@ def eligible(c, key):
     require(
         lane in CHECKS and doc["disposition"] == "review" and not e.get("blockers"),
         "Scientific hold. Inspect the current evidence in Lab.",
+    )
+    require(
+        doc["software"] == lab_review.source_hashes(), "Review methods have changed"
     )
     require(doc["review"]["transmission"] == "disabled", "Unexpected transport setting")
     require(
@@ -113,7 +121,12 @@ def eligible(c, key):
             and current["adjustment"] == e["adjustment"]
             and not current["review"]["blockers"]
             and current["plan"]["id"] == e["prediction"]
-            and current["plan"]["outcome"]["status"] == "Repeated at predicted times",
+            and current["replication"] == e["replication"]
+            and current["replication"]["private_route"]
+            and current["models"] == e["models"]
+            and current["models"]
+            and not current["models"]["result"]["holds"]
+            and f["shape"].get("phase_locked"),
             "Kepler evidence changed or failed. Wait for a fresh Lab record.",
         )
         require(
@@ -122,6 +135,25 @@ def eligible(c, key):
                 for name in ("Gaia", "SIMBAD", "VSX", "ExoFOP")
             ),
             "Incomplete cross-checks",
+        )
+        n = c.execute("select count(*) from screens where trials>0").fetchone()[0]
+        live = metrics.multiplicity(c, n).get(f["target"]["kic"])
+        require(live == e["adjustment"] and live, "Search calibration changed")
+        if e["replication"]["sealed"]:
+            require(
+                replication.current(c, e["prediction"], verify=True)
+                == e["replication"]["sealed"],
+                "Changed independent test",
+            )
+        require(investigate.lookup("benchmark", {}), "Missing recovery controls")
+    if lane == "Infrared":
+        image = e.get("imaging")
+        require(
+            image
+            and image == investigate.lookup(lane, e["row"])
+            and image["result"]["sed"]
+            and not image["result"]["holds"],
+            "Image or SED evidence incomplete",
         )
     if lane == "Motion":
         require(
@@ -139,7 +171,13 @@ def form(doc):
     return dict(
         packet=fb.identity(doc),
         target=doc["target"],
+        purpose="private measurement request",
         reviewer="",
+        independent_reviewer="",
+        strongest_objection="",
+        discriminating_measurement="",
+        reproduction_zip="",
+        reproduction_sha256="",
         recipient="",
         expertise="",
         question="",
@@ -166,7 +204,14 @@ def validate(doc, review):
         review.get("target") == doc["target"] and review["packet"] == fb.identity(doc),
         "Wrong evidence",
     )
+    require(
+        review.get("purpose") == "private measurement request",
+        "No discovery submission route",
+    )
     for field in (
+        "independent_reviewer",
+        "strongest_objection",
+        "discriminating_measurement",
         "reviewer",
         "recipient",
         "expertise",
@@ -176,6 +221,15 @@ def validate(doc, review):
         "private_link",
     ):
         require(valid_text(review.get(field)), "Missing " + field)
+    require(
+        review["reviewer"].strip().casefold()
+        != review["independent_reviewer"].strip().casefold(),
+        "Independent review required",
+    )
+    require(
+        re.fullmatch("[a-f0-9]{64}", review.get("reproduction_sha256", "")),
+        "Missing checked replay archive hash",
+    )
     url = urlsplit(review["private_link"])
     require(
         url.scheme == "https" and url.hostname and not url.username,
@@ -215,6 +269,8 @@ def brief(doc, review):
         )
     return (
         f"Private review request for {doc['target']}\n\n{review['finding']}\n\n{stats}"
+        f"Strongest objection — {review['strongest_objection']}\n"
+        f"Proposed measurement — {review['discriminating_measurement']}\n"
         f"Remaining uncertainty — {review['limitation']}\n\n{review['expertise']} "
         f"{review['question']}\n\nReproducible evidence — {review['private_link']}\n"
         "This is a candidate. We make no claim of discovery.\n"
@@ -232,6 +288,25 @@ def stage(c, review):
     HOME.mkdir(mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=HOME) as tmp:
         folder = Path(tmp)
+        import zipfile
+
+        source = Path(review["reproduction_zip"])
+        require(
+            source.is_file() and sha(source) == review["reproduction_sha256"],
+            "Missing or changed reproduction archive",
+        )
+        dest = folder / "independent-replay.zip"
+        shutil.copyfile(source, dest)
+        require(
+            sha(dest) == review["reproduction_sha256"] and zipfile.is_zipfile(dest),
+            "Invalid copy",
+        )
+        with zipfile.ZipFile(dest) as z:
+            require(
+                any(not x.is_dir() and x.file_size for x in z.infolist())
+                and z.testzip() is None,
+                "Invalid reproduction archive",
+            )
         write_json(folder / "review.json", review)
         write_json(folder / "evidence.json", doc)
         (folder / "draft.txt").write_text(draft)
@@ -255,6 +330,26 @@ def stage(c, review):
                 "Review a PNG figure first",
             )
             shutil.copyfile(path, folder / "figure.png")
+        e = doc["evidence"]
+        for job in (e.get("imaging"), e.get("models")):
+            if job:
+                for ref in job["raw"]:
+                    shutil.copyfile(
+                        fb.files({"input": ref})["input"], folder / ref["sha256"]
+                    )
+        if doc["program"] == "Kepler":
+            write_json(folder / "controls.json", investigate.lookup("benchmark", {}))
+            sealed = e["replication"]["sealed"]
+            if sealed:
+                shutil.copyfile(
+                    fb.files({"test": {"sha256": sealed["input"]}})["test"],
+                    folder / "independent.csv",
+                )
+                for name in ("digest", "commitment", "registration"):
+                    shutil.copyfile(
+                        DATA / (sealed[name] + ".json"),
+                        folder / (sealed[name] + ".json"),
+                    )
         manifest = dict(
             packet=key,
             created=utc(),
@@ -347,12 +442,27 @@ def main():
         for row in c.execute(
             "select lane,target,digest from lab_result where state='review'"
         ):
+            try:
+                eligible(c, row[2])
+            except (ValueError, KeyError, OSError, TypeError):
+                continue
             print(*row)
     elif args.operation == "form":
         print(json.dumps(form(eligible(c, args.packet)), indent=2))
     elif args.operation == "stage":
         print(HOME / stage(c, json.loads(args.review.read_text())))
     elif args.operation == "approve":
+        import sys
+
+        require(sys.stdin.isatty(), "Interactive manual approval only")
+        require(re.fullmatch("[a-f0-9]{64}", args.bundle), "Invalid bundle digest")
+        review = json.loads((HOME / args.bundle / "review.json").read_text())
+        print((HOME / args.bundle / "draft.txt").read_text())
+        require(
+            input("Confirm reviewed draft by typing the single recipient address: ")
+            == review["recipient"],
+            "Approval cancelled",
+        )
         approve(c, args.bundle)
         print("Approved for one manual handoff. Nothing sent.")
     else:

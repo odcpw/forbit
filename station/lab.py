@@ -502,6 +502,8 @@ def station_review(c):
             if detail.get("evidence", {}).get("run") == r["id"]
             else None,
             adjustment=detail.get("adjustment"),
+            models=detail.get("models"),
+            replication=detail.get("replication"),
             centroids=detail.get("centroids"),
             run=r["id"],
             ra=r["ra"],
@@ -619,7 +621,7 @@ def cycle(c, lane):
         station_review(c)
         (DATA / "lab" / "heartbeat").touch()
         missing = c.execute("""select 1 from statistics s join records r using(id)
-          left join lab_crosscheck x using(kic) where r.review=1 and x.kic is null limit 1""").fetchone()
+          left join lab_crosscheck x using(kic) where r.review=1 and (x.kic is null or json_extract(x.doc,'$.Gaia.value.target_epoch') is null) limit 1""").fetchone()
         return 30 if missing else 300
     now = time.time()
     row = c.execute("select * from lab_feed where lane=?", (lane,)).fetchone()

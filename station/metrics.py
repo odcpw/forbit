@@ -9,6 +9,8 @@ from astropy.io import fits
 from common import DB, DATA, HERE, fb, sha, utc
 import vetting
 import shortlist
+import replication
+import investigate
 from programs import ALLOCATION
 
 
@@ -112,12 +114,26 @@ def measure(r):
     )
 
 
+def resolution(n, tests):
+    if not n or not tests:
+        return None
+    scale = n * float(np.sum(1.0 / np.arange(1, n + 1))) / 0.05
+    return dict(
+        stars=n,
+        scored=len(tests),
+        limited=sum(v["resolution_limited"] for v in tests.values()),
+        first_rank_min=math.ceil(scale) - 1,
+        last_rank_min=math.ceil(scale / len(tests)) - 1,
+        best_null_n=max(v["null_n"] for v in tests.values()),
+    )
+
+
 def multiplicity(c, n):
     # Trial unit is one star including all conditional paths. Treat failures as p=1.
     # Use the most conservative tail across three surrogate families within cohort.
     nulls = {}
     for g, h, s, grid in c.execute(
-        """select json_extract(doc,'$.star.bucket'),kind,score,coalesce(json_extract(doc,'$.grid'),'cubic-frequency-v2') from trials where kind in ('inverse','block','scramble') and json_extract(doc,'$.trials')>0"""
+        """select json_extract(doc,'$.star.bucket'),kind,max(score),coalesce(json_extract(doc,'$.grid'),'cubic-frequency-v2') from trials where kind in ('inverse','block','scramble') and json_extract(doc,'$.trials')>0 group by 1,2,4,kic"""
     ):
         nulls.setdefault((g, h, grid), []).append(s)
     for group in nulls.values():
@@ -135,11 +151,13 @@ def multiplicity(c, n):
             continue
         tails = []
         null_counts = []
+        exceedances = []
         grid_ver = r.get("grid") or "cubic-frequency-v2"
         for kind in ("inverse", "block", "scramble"):
             data = nulls.get((g, kind, grid_ver), [])
             null_counts.append(len(data))
-            tails.append((1 + len(data) - bisect_left(data, value)) / (1 + len(data)))
+            exceedances.append(len(data) - bisect_left(data, value))
+            tails.append((1 + exceedances[-1]) / (1 + len(data)))
         periods = [
             v["period"]
             for v in (r, r.get("extended"))
@@ -148,15 +166,29 @@ def multiplicity(c, n):
             and not v["flags"]
             and measure({**v, "extended": None}) == value
         ]
-        tests.append((max(tails), k, value, periods, min(null_counts)))
+        tests.append(
+            (max(tails), k, value, periods, min(null_counts), sum(exceedances))
+        )
     tests.sort()
     harmonic = float(np.sum(1.0 / np.arange(1, n + 1)))
     q = 1.0
     out = {}
     for i in range(len(tests) - 1, -1, -1):
-        p, k, value, periods, null_n = tests[i]
+        p, k, value, periods, null_n, exceed = tests[i]
         q = min(q, p * n * harmonic / (i + 1))
-        out[k] = dict(tail=p, adjusted=q, score=value, periods=periods, null_n=null_n)
+        # The loosest BY cutoff uses the last scored rank. This is an
+        # optimistic lower bound, never a replacement for actual step-up q.
+        cutoff = 0.05 * len(tests) / (n * harmonic)
+        out[k] = dict(
+            tail=p,
+            adjusted=q,
+            score=value,
+            periods=periods,
+            null_n=null_n,
+            tail_floor=1 / (1 + null_n),
+            exceedances=exceed,
+            resolution_limited=1 / (1 + null_n) > cutoff,
+        )
     return out
 
 
@@ -263,6 +295,7 @@ def tally(period):
             review=confirmed,
             review_per_million=round(confirmed * 1e6 / n, 1) if n else None,
             tests=tests,
+            resolution=resolution(n, tests),
             noise=noise,
             trials=trials,
             cpu=cpu,
@@ -443,18 +476,58 @@ def info(c, star):
             blockers.append(
                 "Insufficient independent quarter coverage for source location"
             )
-        if (
-            not v["adjustment"]
-            or v["adjustment"]["adjusted"] > 0.05
-            or not any(abs(period / p - 1) < 0.0002 for p in v["adjustment"]["periods"])
-        ):
+        adj = v["adjustment"]
+        plan = v.get("plan") or {}
+        outcome = (plan.get("outcome") or {}).get("status")
+        sealed = replication.current(c, plan["id"]) if plan else None
+        matched = bool(
+            adj and any(abs(period / p - 1) < 0.0002 for p in adj["periods"])
+        )
+        adjusted = matched and adj["adjusted"] <= 0.05
+        repeated = outcome == "Repeated at predicted times"
+        # A sealed independent experiment can support a *private* follow-up
+        # only when search calibration cannot resolve the tail. Never override
+        # an informative negative result, catalogue veto or a different period.
+        independent = bool(sealed and sealed["passed"])
+        sparse = bool(
+            matched
+            and adj["resolution_limited"]
+            and adj["null_n"] >= 100
+            and adj["exceedances"] == 0
+        )
+        if not adjusted and not (independent and sparse):
             blockers.append("Insufficient evidence after multiple searches")
-        if ((v.get("plan") or {}).get("outcome") or {}).get(
-            "status"
-        ) != "Repeated at predicted times":
+        if not repeated and not independent:
             blockers.append("Independent prediction not reproduced yet")
-        elif not same_signal(ev, v["plan"]["fit"]):
+        if outcome == "Sensitive miss" or (sealed and not independent):
+            blockers.append("Contradictory or inconclusive replication")
+        if plan and not same_signal(ev, plan["fit"]):
             blockers.append("Prediction belongs to a different transit ephemeris")
+        if run and run[0]:
+            f = v["prefilter"]
+            gaia = f["records"].get("Gaia", {}).get("value")
+            model = (
+                investigate.lookup(
+                    "Kepler", investigate.model_inputs(ev["run"], f["target"], gaia)
+                )
+                if gaia
+                else None
+            )
+            v["models"] = model
+            blockers.extend(
+                model["result"]["holds"]
+                if model
+                else ["Planet and binary comparison pending"]
+            )
+        v["replication"] = dict(
+            sealed=sealed,
+            tess=outcome,
+            search_adjusted=bool(adjusted),
+            private_route="sealed photometry"
+            if independent
+            else ("prospective TESS" if repeated else None),
+            discovery_submission=False,
+        )
         v["review"] = dict(
             blockers=blockers,
             status="Hold for evidence" if blockers else "Ready for internal review",

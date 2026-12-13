@@ -11,6 +11,8 @@ from functools import lru_cache
 from pathlib import Path
 
 import expert
+import investigate
+import replication
 import orbit_worker
 import shortlist
 from common import DATA, HERE, connect, fb, sha, utc, write_json
@@ -55,6 +57,7 @@ def init(c):
     LAB.mkdir(exist_ok=True)
     shortlist.init(c)
     expert.init(c)
+    replication.init(c)
     c.executescript("""
     CREATE TABLE IF NOT EXISTS lab_feed(
       lane TEXT PRIMARY KEY, cursor INTEGER DEFAULT 0, examined INTEGER DEFAULT 0,
@@ -89,6 +92,10 @@ def source_hashes():
             "reports.json",
             "figure.py",
             "expert.py",
+            "models.py",
+            "replication.py",
+            "infrared.py",
+            "investigate.py",
             "elg.json",
         )
     }
@@ -164,6 +171,18 @@ def task_for(c, key):
     ):
         raise ValueError("Worker or task changed")
     return unit
+
+
+def benchmark_kit():
+    """Positive file list. Never package station state, paths or operator files."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in investigate.FILES:
+            z.writestr(name, (HERE / "benchmark" / name).read_bytes())
+        result = investigate.lookup("benchmark", {})
+        if result:
+            z.writestr("results.json", json.dumps(result, indent=2, allow_nan=False))
+    return buf.getvalue()
 
 
 def kit(c, key):
@@ -262,7 +281,7 @@ def summary(c):
             dict(r)
             for r in c.execute(
                 """select target,stamp,state,summary,digest,task
-            from lab_result where lane=? order by (state='review') desc,stamp desc,target limit 40""",
+            from lab_result where lane=? order by (state='review') desc,(summary='W3 image reviewed') desc,stamp desc,target limit 40""",
                 (name,),
             )
         ]
@@ -278,7 +297,11 @@ def summary(c):
             r["cautions"],
         )
     )
+    benchmark = investigate.lookup("benchmark", {})
     return dict(
+        benchmark={k: v["summary"] for k, v in benchmark["result"].items()}
+        if benchmark
+        else None,
         expert=dict(
             internal=c.execute(
                 "select count(*) from lab_result where state='review'"

@@ -56,6 +56,168 @@ function Feed({ lane, data, icon: Icon, onClick, active }) {
   );
 }
 
+function Benchmark({ results }) {
+  return (
+    <details className="panel lab-benchmark">
+      <summary>
+        Kepler recovery benchmark ·{" "}
+        {results ? "Compare two searches" : "Running"}
+      </summary>
+      <p>
+        Each search selects a period on two early quarters and checks it on two
+        later quarters. The samples share stars. A pass means the signal
+        survived this part of the search.
+      </p>
+      {results && (
+        <table>
+          <thead>
+            <tr>
+              <th>Challenge</th>
+              <th>CPU reference</th>
+              <th>Station screen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries({
+              CONFIRMED: "Known planets recovered",
+              PLANET: "Injected planets recovered",
+              "FALSE POSITIVE": "Known false positives passed",
+              BINARY: "Injected binaries passed",
+              BLOCK: "Noise controls passed",
+            }).map(([k, label]) => (
+              <tr key={k}>
+                <th>{label}</th>
+                {["baseline", "gpu"].map((key) => {
+                  const v = results[key][k];
+                  return (
+                    <td key={key}>
+                      {v.hits} / {v.n}
+                      <small>
+                        {v.interval95.map((x) => Math.round(100 * x)).join("–")}
+                        %
+                      </small>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p>
+        Ranges show 95% Wilson intervals. The searches use different period
+        ranges and rejection rules. This small, selected sample cannot measure
+        survey reliability.
+      </p>
+      <a className="accent" href="/api/benchmark" download>
+        Download open benchmark · code, public data manifest and{" "}
+        {results ? "results" : "instructions"} ↓
+      </a>
+    </details>
+  );
+}
+
+function ModelFits({ job }) {
+  const r = job.result;
+  return (
+    <section className="lab-pre">
+      <b>Planet and binary fits</b>
+      <p>
+        Models fit early quarters. Positive margins favor a planet on later
+        data. Values near zero provide little separation.
+      </p>
+      {r.hosts.map((h) => (
+        <div className="lab-model" key={h.host.source}>
+          <b>
+            {h.host.source} · {h.host.radius.toFixed(3)} solar radii
+          </b>
+          <p>
+            Late fit margin {h.late_margin} · {h.solutions.planet.radius_earth}{" "}
+            Earth radii if planetary
+          </p>
+          <details>
+            <summary>Shape recovery on these timestamps</summary>
+            {Object.entries(h.injection).map(([k, v]) => (
+              <p key={k}>
+                {
+                  {
+                    planet: "Planet",
+                    binary: "Binary",
+                    double_period_binary: "Twice-period binary",
+                  }[k]
+                }{" "}
+                · {v.resolved} of {v.trials} simulated signals met both
+                flat-bottom checks.
+              </p>
+            ))}
+            <p>
+              These trials reuse residuals. They test what the cadence and noise
+              could hide.
+            </p>
+          </details>
+        </div>
+      ))}
+      <p>{r.assumptions}</p>
+    </section>
+  );
+}
+
+function Imaging({ job }) {
+  const { bands, sed, assumptions } = job.result;
+  return (
+    <section className="lab-pre">
+      <b>unWISE image check</b>
+      <div className="lab-fit">
+        <div>
+          <small>W3 flux</small>
+          <strong>{bands.W3.flux_mjy.toFixed(2)}</strong>
+          <span>± {bands.W3.sigma_mjy.toFixed(2)} mJy</span>
+        </div>
+        <div>
+          <small>W3 offset</small>
+          <strong>{bands.W3.offset_arcsec.toFixed(2)}″</strong>
+          <span>Image centroid</span>
+        </div>
+        <div>
+          <small>W4 signal</small>
+          <strong>{bands.W4.sky_snr}</strong>
+          <span>Sky noise units</span>
+        </div>
+      </div>
+      {sed && (
+        <details>
+          <summary>Stellar spectrum · {sed.temperature_k} K fit</summary>
+          <p>
+            W3 exceeds the upper fitted continuum by {sed.w3_margin_sigma}{" "}
+            nominal errors. The calculation uses a simplified model and includes
+            a 10% uncertainty floor.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Band</th>
+                <th>Measured</th>
+                <th>Stellar fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {["J", "H", "Ks", "W1", "W2", "W3", "W4"].map((b, i) => (
+                <tr key={b}>
+                  <th>{b}</th>
+                  <td>{sed.flux_mjy[i].toFixed(3)}</td>
+                  <td>{sed.photosphere_mjy[i].toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <small>Flux density in mJy · 2MASS and unWISE</small>
+        </details>
+      )}
+      <p>{assumptions}</p>
+    </section>
+  );
+}
+
 function Prefilter({ evidence, digest }) {
   const f = evidence.prefilter;
   const url = "/api/figure?id=" + digest;
@@ -143,10 +305,27 @@ function Prefilter({ evidence, digest }) {
           A future repeat is a separate check.
         </p>
       )}
+      {evidence.adjustment?.resolution_limited && (
+        <p>
+          Search calibration is limited by {evidence.adjustment.null_n}{" "}
+          comparable controls in the smallest group. The search cannot resolve
+          the required false-alarm threshold.
+        </p>
+      )}
+      {evidence.replication && (
+        <p>
+          Independent evidence ·{" "}
+          {evidence.replication.private_route ||
+            evidence.replication.tess ||
+            "Awaiting observations"}
+          . Discovery submission disabled.
+        </p>
+      )}
       <details>
         <summary>Shape and catalogue evidence</summary>
         <p>
-          Flat fraction is the estimated fraction of total duration spent at the
+          {f.shape.phase_locked && "Both windows use fixed timing. "}Flat
+          fraction is the estimated fraction of total duration spent at the
           bottom of a trapezoid. Uncertainty comes from omitting one quarter at
           a time. A grazing planet can also have a V-shaped dip.
         </p>
@@ -162,6 +341,12 @@ function Prefilter({ evidence, digest }) {
           );
         })}
         <p>
+          {source?.target_epoch && (
+            <>
+              Motion corrected to {source.target_epoch} · {source.raw_offset}″ →{" "}
+              {source.offset}″<br />
+            </>
+          )}
           {f.target.gaia} · TIC {f.target.tic.join(", ") || "unresolved"}
           <br />
           {f.target.ra.toFixed(7)}°, {f.target.dec.toFixed(7)}°
@@ -295,6 +480,8 @@ function Evidence({ item, map, checks }) {
           </div>
         </div>
       )}
+      {e.models && <ModelFits job={e.models} />}
+      {e.imaging && <Imaging job={e.imaging} />}
       {e.assessment && (
         <p>
           Dark companion model · {e.assessment.mass_solar} M☉ from the
@@ -442,9 +629,11 @@ function Evidence({ item, map, checks }) {
             ))}
           </ol>
           <p>
-            Each check needs a source and a written finding. Only the station
-            operator can stage a private draft and approve it for one
-            specialist. Nothing is sent here.
+            Record the independent reviewer, strongest objection, decisive
+            measurement and verified reproduction archive. Each check needs a
+            source and a written finding. Only the station operator can stage a
+            private draft and approve it for one specialist. Nothing is sent
+            here.
           </p>
         </details>
       )}
@@ -583,6 +772,7 @@ export default function Lab({ tick, map }) {
           <span>{data.expert.contacted} contacts recorded</span>
         </div>
       )}
+      <Benchmark results={data.benchmark} />
       <div className="lab-tabs">
         {Object.keys(lanes).map((k) => (
           <button key={k} onClick={() => open(k)} aria-pressed={lane === k}>

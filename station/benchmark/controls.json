@@ -1,0 +1,378 @@
+{
+  "query": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid%2Ckepoi_name%2Ckoi_disposition%2Ckoi_period%2Ckoi_depth%2Ckoi_fpflag_ss%2Ckoi_fpflag_co+from+cumulative+where+koi_period+between+1.5+and+6+and+koi_depth+between+1500+and+12000+and+koi_score+is+not+null+and+%28koi_disposition%3D%27CONFIRMED%27+or+%28koi_disposition%3D%27FALSE+POSITIVE%27+and+koi_fpflag_ss%3D1%29%29+order+by+kepid&format=csv",
+  "snapshot": "2026-12-13",
+  "controls": [
+    {
+      "kepid": "3351888",
+      "kepoi_name": "K00801.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "1.625522174",
+      "koi_depth": "7969",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003351888/kplr003351888-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "7c249642fbf506e7afe004f0770a5f6a841b8416300d6d3f8abb23ea32efc48f"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003351888/kplr003351888-2012004120508_llc.fits",
+          "quarter": 11,
+          "sha256": "bbd9fed17358c85c46c858ca0d6aca415315b3118a01854b0e393fcd61ec505b"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003351888/kplr003351888-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "088d40c374463989be9f5fa7cd86bd33214175d662ef3630487ac95fd360a544"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003351888/kplr003351888-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "e54bb882524b986bac2bf66869061e029bac086722cb5ebd1e19b628840b77dc"
+        }
+      ]
+    },
+    {
+      "kepid": "3762468",
+      "kepoi_name": "K00208.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "3.003879547",
+      "koi_depth": "8538",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0037/003762468/kplr003762468-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "f974884d1337211205b8a8f9b6e361b1e303f400c47dffebf5a507fbfa555b1d"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0037/003762468/kplr003762468-2012004120508_llc.fits",
+          "quarter": 11,
+          "sha256": "dc98535467616bc54fed2ac0f3edb921008a257fc6a7126199be6a4fefd0194d"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0037/003762468/kplr003762468-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "78d9147f5bdf8a1ef5a9e072cca2f8e8944a99f21f69468125770edce97a0282"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0037/003762468/kplr003762468-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "435b2943cb5b9eb6c0e3ede930c7a84ed10486bce09efbffd850c9ba91bd4835"
+        }
+      ]
+    },
+    {
+      "kepid": "3847907",
+      "kepoi_name": "K00229.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "3.573202801",
+      "koi_depth": "2975",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0038/003847907/kplr003847907-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "e3203a64d749d240f136fe5c7be3ebbf34aa38d72e0ebc6ac20874a6587803dc"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0038/003847907/kplr003847907-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "c7d26497c729cab748be69e169c227e1fca983d19591ad2e11ab805cdb52f70d"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0038/003847907/kplr003847907-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "d1d36e1d6e31dab7be08519da183918298242e5c870d04526831c87e781519ad"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0038/003847907/kplr003847907-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "5deef860bddd5bdd66090119b66673dbbe5dc0677bf4262db5f3e7173ed4128f"
+        }
+      ]
+    },
+    {
+      "kepid": "3937519",
+      "kepoi_name": "K00221.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "3.413036353",
+      "koi_depth": "3868.7",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0039/003937519/kplr003937519-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "0d99d4d95aa112287136cad04e0f5d2397cd7ddddc19012ef3fd27d4f4e5d1cf"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0039/003937519/kplr003937519-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "79bfdce9876b5b4adea84ac874997fef0fa1a5685616f0b378bb648ced04e337"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0039/003937519/kplr003937519-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "d20f6b0b0a5b7e18a51b1e90ce624ee5548b621ce08cf850cab8ca7d4fbaa952"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0039/003937519/kplr003937519-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "b4e4259b6c80a6f74047c54845f50b450bb17afd39b331d9275f7a2d44912ed7"
+        }
+      ]
+    },
+    {
+      "kepid": "4076098",
+      "kepoi_name": "K01323.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "3.990105908",
+      "koi_depth": "6154.9",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0040/004076098/kplr004076098-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "17d069ca59681cb5b407dc6d47120d213e6e8cbf59dfd513636d85ffa50bd18f"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0040/004076098/kplr004076098-2012004120508_llc.fits",
+          "quarter": 11,
+          "sha256": "c35f7f6dcc0ad3cde85aa7c3d17b1567db290971e676d29137cf6d77c9c38927"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0040/004076098/kplr004076098-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "6d5cb91a75edca52c21a5f5739fa625729f910d53dae1095422c994104d241fc"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0040/004076098/kplr004076098-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "88c1294db72be44294cd46c30a62caeb35d6f8c440cf0bd9c1f9f348aaacb0ed"
+        }
+      ]
+    },
+    {
+      "kepid": "4139816",
+      "kepoi_name": "K00812.01",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": "3.340218842",
+      "koi_depth": "1632.6",
+      "koi_fpflag_ss": "0",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0041/004139816/kplr004139816-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "b349ceb060edd7165d80f3bbd9d0e64889fb7490d1bdf19b8e827be9ce5c53e2"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0041/004139816/kplr004139816-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "ac5b397855455a32f461eda7f065f8c20561dfe528c880c35316e90fae5416dc"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0041/004139816/kplr004139816-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "9f18998abf71ba5aed84a0621485a1493c447f0b18fb195d7b7beff27ac77a87"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0041/004139816/kplr004139816-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "357a1f7f30be445363209c1815fcf597dae632fb1556c4732438f32ecda64708"
+        }
+      ]
+    },
+    {
+      "kepid": "2309585",
+      "kepoi_name": "K01004.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "1.838514968",
+      "koi_depth": "2721.7",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "1",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0023/002309585/kplr002309585-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "2cefa5c1f2dfa7bf1114baa7fc05e63a1139fe3d2c29ddd767f8d1064e722eef"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0023/002309585/kplr002309585-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "947b46c609d10c6f0f6c181c59fac3d1af272c15e0acb2ce6b81b233e25f4efe"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0023/002309585/kplr002309585-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "2761c36c954202de29690a614cc92eed6bbbdbaa3be6ee5c8aa5c9a43d2b60c9"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0023/002309585/kplr002309585-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "2bdcfdc0d17a4faf9b9402ff44a3882464eac1ed172791c06f25237a87fb8cc9"
+        }
+      ]
+    },
+    {
+      "kepid": "2445975",
+      "kepoi_name": "K00053.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "3.388887193",
+      "koi_depth": "11267.8",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "1",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0024/002445975/kplr002445975-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "0c2ce1571e180d561f17f1ed3b16af41a1d5c6851b76f805c2df5ff04dcdf7e0"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0024/002445975/kplr002445975-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "591a57fb8320083f770a3ba420b29f2185146519fe4e61b192d348f03934abb3"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0024/002445975/kplr002445975-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "a076777d73b00079de91e469766849cbcb1c20a387bdde2a23f28497babc3d62"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0024/002445975/kplr002445975-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "742f7db2ca8af522d2b7a2b84f782b75168fbc44a98b07fac69bf7ff94399089"
+        }
+      ]
+    },
+    {
+      "kepid": "3335813",
+      "kepoi_name": "K03632.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "3.711012492",
+      "koi_depth": "7559.8",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "1",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003335813/kplr003335813-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "e3bc1008e9f36e0f494d74831752350513b18a8b94b4042d3d7e8f516235703d"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003335813/kplr003335813-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "7abd0527b62af91bee1d250dec04828b5ee357c0c0aedf3db8b61d4404433d4e"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003335813/kplr003335813-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "7916c98a2ceebbdd274ba556d20c9b02703da77fb1695a40ecb3b3074587fe6f"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003335813/kplr003335813-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "9b13246f34c46f5052d5dfb52ac25279ab870b6b1a6ac25d49c56047d647eb79"
+        }
+      ]
+    },
+    {
+      "kepid": "3338674",
+      "kepoi_name": "K03796.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "1.87337894",
+      "koi_depth": "5444",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "1",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003338674/kplr003338674-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "b88dec50d74c88d7adb1e2180ed388563564502847e59fe9f7e0b53c1ad8353e"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003338674/kplr003338674-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "a28fbb2d33bec22c03db767e4b0c2ec0ade98210cfc212388d31f809cdf9544c"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003338674/kplr003338674-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "82d9b24226c40df9324c69eb9744b60c4bab530005a7087e75909573e7445910"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0033/003338674/kplr003338674-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "635d1fb4f4f455d1254266725083d730beacb68aa317c47391cead66e9fd04a3"
+        }
+      ]
+    },
+    {
+      "kepid": "3443790",
+      "kepoi_name": "K01185.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "1.665784138",
+      "koi_depth": "2006.2",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "1",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003443790/kplr003443790-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "bd2541252594d2559c15313341a128c176c43973e5c0ce3a0206c45cd6b09b85"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003443790/kplr003443790-2011271113734_llc.fits",
+          "quarter": 10,
+          "sha256": "cb716b954d7317e4cad1ee9fc6cd05ce89ca0ff83ace3ef306146b00dbfb0117"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003443790/kplr003443790-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "af08387b2039c580e83cb83139d3ed3e03bf9e48cf50cf53224d2e0fc4d219f3"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003443790/kplr003443790-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "90639fc002f1503b4d0acb6dbd5ba62c393310c17bd5e0d4a375da1b60fa4a2a"
+        }
+      ]
+    },
+    {
+      "kepid": "3459199",
+      "kepoi_name": "K03725.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": "1.570518376",
+      "koi_depth": "2213.2",
+      "koi_fpflag_ss": "1",
+      "koi_fpflag_co": "0",
+      "files": [
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003459199/kplr003459199-2011177032512_llc.fits",
+          "quarter": 9,
+          "sha256": "892223b053f1d3ef6e106f18bf00cb6eff0d80bbd992c1f81dbb436416e516c2"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003459199/kplr003459199-2012004120508_llc.fits",
+          "quarter": 11,
+          "sha256": "0ec5739a85493934ac7b8b01a9bf57538232c3ab1c515c8fbecebe458852c8ed"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003459199/kplr003459199-2012088054726_llc.fits",
+          "quarter": 12,
+          "sha256": "bb5f41f6399f5838c18dafe7b2d2763aa4cd50d555b61e4d42eb4e31969b77dc"
+        },
+        {
+          "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003459199/kplr003459199-2012179063303_llc.fits",
+          "quarter": 13,
+          "sha256": "5f3e8cdbd38f083b7735c8e37113037f302b20361f40174d3038bbe3cf1ff626"
+        }
+      ]
+    }
+  ]
+}

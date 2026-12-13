@@ -45,7 +45,7 @@ def window(a, period, days, epoch):
 
         def residual(params):
             # width at half depth; ingress/width=1 is the triangular limit.
-            width, ratio, shift, amp, base = params
+            width, ratio, amp, base = params
             ingress = width * ratio
 
             def integral(z):
@@ -54,21 +54,19 @@ def window(a, period, days, epoch):
                     np.minimum(abs(z), 0.5 * (width + ingress)) - v * v / (2 * ingress)
                 )
 
-            model = (integral(x - shift + half) - integral(x - shift - half)) / (
-                2 * half
-            )
+            model = (integral(x + half) - integral(x - half)) / (2 * half)
             return (base + amp * model - y) * np.sqrt(weight)
 
         fit = least_squares(
             residual,
-            [1, 0.25, 0, np.median(center), 0],
+            [1, 0.25, np.median(center), 0],
             loss="soft_l1",
-            bounds=([0.55, 0.02, -0.32, 0, -np.inf], [1.65, 1, 0.32, np.inf, np.inf]),
+            bounds=([0.55, 0.02, 0, -np.inf], [1.65, 1, np.inf, np.inf]),
             x_scale="jac",
         )
         if (
             not fit.success
-            or np.any(fit.active_mask[[0, 2, 3]])
+            or np.any(fit.active_mask[[0, 2]])
             or not np.isfinite(fit.x).all()
         ):
             raise ValueError("Unconstrained shape")
@@ -119,5 +117,9 @@ def measure(run):
         for w in (early, ~early)
     ]
     return dict(
-        early=parts[0], late=parts[1], timing=timing, odd_even_z=r["odd_even_z"]
+        phase_locked=True,
+        early=parts[0],
+        late=parts[1],
+        timing=timing,
+        odd_even_z=r["odd_even_z"],
     )

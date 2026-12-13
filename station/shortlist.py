@@ -15,6 +15,74 @@ from transit_check import vsx
 
 CTOI = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"
 WEEK = 7 * 86400
+# Effective coordinate date measured from the v1.0 KBONUS-BKG source catalogue
+# against Gaia DR3. EQUINOX is not an observation date. Ignore FITS PM values.
+KBONUS_EPOCH = 2011.3558
+
+
+def identity(t):
+    return fb.identity(dict(target=t, epoch=KBONUS_EPOCH, protocol=2))
+
+
+def gaia_match(row, target):
+    from astropy.coordinates import SkyCoord
+    from astropy import units as u
+    from anomalies import number
+
+    ra, dec, epoch, pmra, pmdec, ruwe = [
+        number(row, k) for k in ("ra", "dec", "ref_epoch", "pmra", "pmdec", "ruwe")
+    ]
+    if not (0 <= ra < 360 and -90 <= dec <= 90 and epoch == 2016.0 and ruwe > 0):
+        raise ValueError("Invalid DR3 coordinates")
+    pos = SkyCoord(ra, dec, unit="deg")
+    origin = SkyCoord(target["ra"], target["dec"], unit="deg")
+
+    def at(year):
+        return pos.spherical_offsets_by(
+            (year - epoch) * pmra * u.mas, (year - epoch) * pmdec * u.mas
+        )
+
+    offset = at(KBONUS_EPOCH).separation(origin).arcsec
+    if not offset < 2:
+        raise ValueError("Gaia offset exceeds 2 arcsec after epoch correction")
+    j = at(2000.0)
+    return dict(
+        ruwe=ruwe,
+        offset=round(float(offset), 4),
+        source_id=row["source_id"],
+        raw_offset=round(float(pos.separation(origin).arcsec), 4),
+        ref_epoch=epoch,
+        pmra_mas_yr=pmra,
+        pmdec_mas_yr=pmdec,
+        target_epoch=KBONUS_EPOCH,
+        j2000=dict(ra=float(j.ra.deg), dec=float(j.dec.deg)),
+        stellar={
+            key: number(row, key)
+            for key in ("mass_flame", "radius_flame", "teff_gspphot")
+            if row.get(key)
+        },
+    )
+
+
+def simbad_flags(rows, gaia):
+    # SIMBAD main types are not certificates of single-star status.
+    if len(rows) >= 25 or len(rows) > 1:
+        return True
+    if not rows:
+        return False
+    r = rows[0]
+    if r.get("otype") not in {"*", "PM*", "HighPM*", "Low-Mass*", "LM*", "low-mass*"}:
+        return True
+    if not gaia:
+        return True
+    try:
+        j = gaia["j2000"]
+        dx = math.remainder(float(r["ra"]) - j["ra"], 360) * math.cos(
+            math.radians(j["dec"])
+        )
+        return not math.hypot(dx, float(r["dec"]) - j["dec"]) * 3600 < 2
+    except (KeyError, TypeError, ValueError):
+        return True
 
 
 def init(c):
@@ -60,23 +128,17 @@ def query(name, target, refs, lab):
         rows = lab.tap(
             refs,
             lab.GAIA,
-            "SELECT source_id,ruwe,ra,dec FROM gaiadr3.gaia_source WHERE source_id="
+            """SELECT g.source_id,g.ruwe,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,
+            a.mass_flame,a.radius_flame,a.teff_gspphot FROM gaiadr3.gaia_source g
+            LEFT OUTER JOIN gaiadr3.astrophysical_parameters a ON g.source_id=a.source_id
+            WHERE g.source_id="""
             + sid,
-            "source_id ruwe ra dec",
+            "source_id ruwe ra dec ref_epoch pmra pmdec",
             WEEK,
         )
         if len(rows) != 1 or rows[0]["source_id"] != sid:
             raise ValueError("Gaia identity unresolved")
-        row = rows[0]
-        dx = (float(row["ra"]) - target["ra"] + 180) % 360 - 180
-        sep = 3600 * math.hypot(
-            dx * math.cos(math.radians(target["dec"])),
-            float(row["dec"]) - target["dec"],
-        )
-        ruwe = float(row["ruwe"])
-        if not 0 < ruwe < math.inf or not sep < 2:
-            raise ValueError("Invalid Gaia astrometry or source offset")
-        return dict(ruwe=ruwe, offset=round(sep, 3), source_id=sid)
+        return gaia_match(rows[0], target)
     if name == "SIMBAD":
         return lab.prior(refs, target, 10)["simbad"]
     if name == "VSX":
@@ -104,7 +166,7 @@ def refresh(c, lab):
     """One background worker, outside the GPU and report paths. Back off per target."""
     for t in targets(c):
         k = t["kic"]
-        ident = fb.identity(t)
+        ident = identity(t)
         cached = c.execute(
             "select due,doc from lab_crosscheck where kic=? and identity=?", (k, ident)
         ).fetchone()
@@ -116,7 +178,13 @@ def refresh(c, lab):
                 continue
             refs = []
             try:
-                value = query(name, t, refs, lab)
+                position = t
+                if name in ("SIMBAD", "VSX"):
+                    gaia = records.get("Gaia", {}).get("value")
+                    if not gaia:
+                        raise ValueError("Waiting for Gaia position")
+                    position = dict(t, **gaia["j2000"])
+                value = query(name, position, refs, lab)
                 expires = (
                     datetime.fromisoformat(refs[-1]["accessed"]).timestamp() + WEEK
                 )
@@ -148,7 +216,7 @@ def reports(kic):
 def lookup(c, t):
     row = c.execute(
         "select doc from lab_crosscheck where kic=? and identity=?",
-        (t["kic"], fb.identity(t)),
+        (t["kic"], identity(t)),
     ).fetchone()
     records = json.loads(row[0]) if row else {}
     return {k: v for k, v in records.items() if v["expires"] > time.time()}
@@ -203,7 +271,7 @@ def assess(c, star, quarters):
     if values.get("VSX"):
         holds.append("VSX variable within 60″. Check contamination")
     sim = values.get("SIMBAD", [])
-    if len(sim) >= 25 or any(r["otype"] != "*" for r in sim):
+    if simbad_flags(sim, values.get("Gaia")):
         holds.append("Inspect SIMBAD classifications or crowded field")
     offsets = [
         {"quarter": q["quarter"], "offset": q["offset"]}

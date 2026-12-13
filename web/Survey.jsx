@@ -264,6 +264,16 @@ export function Survey({ data: d, change, Table }) {
               {tests.filter((t) => t.adjusted <= 0.05).length} of {tests.length}{" "}
               eligible screen leads pass the exploratory 5% multiple-testing
               threshold. These estimates cannot establish a planet.
+              {d.resolution && (
+                <>
+                  {" "}
+                  {fmt(d.resolution.limited)} are limited by control counts.
+                  Even the most permissive rank needs at least{" "}
+                  {fmt(d.resolution.last_rank_min)} comparable controls per
+                  family with zero exceedances. The largest available minimum is{" "}
+                  {fmt(d.resolution.best_null_n)}.
+                </>
+              )}
             </p>
           </div>
         </div>
