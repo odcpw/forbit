@@ -52,6 +52,19 @@ def readfile(name):
     return json.loads(p.read_bytes()) if p.is_file() else {}
 
 
+def timing_summary():
+    pointer = readfile("timing-trial/status")
+    if not pointer:
+        return None
+    digest = pointer["digest"]
+    if not re.fullmatch("[a-f0-9]{64}", digest):
+        raise ValueError("Invalid trial identifier")
+    trial = fb.read(DATA / "timing-trial" / (digest + ".json"))
+    if trial["protocol"]["panel"] != pointer["panel"]:
+        raise ValueError("Wrong timing panel")
+    return dict(pointer, hosts=trial["hosts"], pairs=trial["pairs"], ppm=trial["protocol"]["ppm"])
+
+
 def report(id):
     if not re.fullmatch("[a-f0-9]{64}", id):
         raise ValueError("invalid id")
@@ -423,7 +436,7 @@ class Handler(BaseHTTPRequestHandler):
                         out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
                         out = dict(metrics.summary(), null_search=readfile("null-search/status") or None,
-                                   calibration=readfile("lab/calibration"))
+                                   calibration=readfile("lab/calibration"), timing=timing_summary())
                     elif path == "/api/panel-misses":
                         digest = readfile("lab/calibration").get("misses", "")
                         if not re.fullmatch("[a-f0-9]{64}", digest):

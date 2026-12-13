@@ -28,7 +28,9 @@ from astropy.wcs import WCS
 import anomalies
 import archive
 import common
+import companion_field
 import companion_review
+import window_calibration
 import expert
 import gaia_epochs
 import infrared
@@ -354,6 +356,18 @@ class TestAnomaliesAndOrbitWorker(unittest.TestCase):
 
 
 class TestTransitCheckAndPhotometry(unittest.TestCase):
+    def test_field_dip_requires_fixed_phase_in_both_apertures(self):
+        t = np.arange(0, 25, 1 / 48)
+        light = np.random.default_rng(904).normal(1, .0005, (len(t), 2))
+        phase = (t + .5) % 2 - 1
+        inside = abs(phase) < .075
+        light[inside, 0] -= .03
+        prediction = [2, .15, .5]
+        self.assertFalse(companion_field.repeat(t, light, prediction)["repeat"])
+        light[inside, 1] -= .017
+        self.assertTrue(companion_field.repeat(t, light, prediction)["repeat"])
+        self.assertFalse(companion_field.repeat(t, light, [2, .15, 1.5])["repeat"])
+
     def test_free_centroid_rejects_neighbor_at_fit_boundary(self):
         y, x = np.mgrid[-4:5, -4:5].reshape(2, -1)
         for offset in (0.5, 3.8):
@@ -442,6 +456,24 @@ class TestTransitCheckAndPhotometry(unittest.TestCase):
 
 
 class TestLabReviewAndMetrics(unittest.TestCase):
+    def test_coverage_calibration_keeps_future_stars_out_of_the_cutoff(self):
+        times = np.arange(0, 900, .02)
+        sparse = times[(times < 70) | (times > 830)]
+        self.assertLess(window_calibration.opportunities(sparse),
+                        window_calibration.opportunities(times))
+        stars = [dict(id=i, held=i >= 200, windows=i % 2 * 1000,
+                      maxima=np.full((64, 2), i % 2)) for i in range(360)]
+        rows = window_calibration.compare("deep", stars, set(range(280)))
+        # Only later holdouts change. Training thresholds must stay frozen.
+        for s in stars[280:]:
+            s["maxima"] = s["maxima"] + 5
+        later = window_calibration.compare("deep", stars, set(range(280)))
+        for a, b in zip(rows, later, strict=True):
+            first, second = (r["families"][0]["matched"] for r in (a,b))
+            self.assertEqual(first["cutoff"], second["cutoff"])
+            self.assertEqual(first["observed"], 0)
+            self.assertEqual(second["observed"], 1 if a["future"] else 0)
+
     def test_moving_host_and_unresolved_neighbour(self):
         g = dict(
             source_id="1",

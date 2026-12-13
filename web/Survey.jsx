@@ -35,7 +35,7 @@ const color = {
   complete: "#60d9aa",
   unknown: "#8396a7",
 };
-function SearchControls({ run, audit, Table }) {
+function SearchControls({ run, audit, windows, Table }) {
   const rate = run.session_seconds > 0
     ? Math.round(run.session_controls * 3600 / run.session_seconds)
     : 0;
@@ -58,6 +58,28 @@ function SearchControls({ run, audit, Table }) {
         {fmt(run.random_audits)} random checks passed the signal cuts before
         catalogue review. {fmt(run.skipped)} skipped · {fmt(run.deferred)} deferred.
       </p>
+      {windows && (
+        <details>
+          <summary>Coverage calibration · 60–300 days</summary>
+          <p>How often did a noise peak exceed a roughly 1% threshold?
+            Each comparison uses the same held-out stars. The matched threshold uses
+            training stars with similar chances of recording three transits.</p>
+          {!windows.rows.length && <p>Waiting for 200 training and 80 held-out stars in one population.</p>}
+          {windows.rows.map(r => (
+            <div key={[r.cohort,r.sparse,r.future].join("-")}>
+              <b>{labels[r.cohort] || r.cohort} · {r.sparse ? "Lower" : "Higher"} coverage · {r.future ? "New arrivals" : "Initial sample"}</b>
+              <p>{r.training} training stars · {r.held} held out · split at {pct(r.split)} of trial windows</p>
+              {r.families.length ? (
+                <div className="surveyResults"><Table headers={["Noise","Pooled","Matched","Target","95% interval"]}
+                  rows={r.families.map(f=>[f.family,pct(f.pooled.observed),pct(f.matched.observed),
+                    pct(f.matched.expected),f.matched.interval.map(pct).join(" – ")])}/></div>
+              ) : <p>Waiting for at least 100 training and 40 held-out stars in this group.</p>}
+            </div>
+          ))}
+          <p>The cutoff stays fixed for new arrivals. Intervals resample held-out stars.
+            These are peak diagnostics before vetting. The live detector is unchanged.</p>
+        </details>
+      )}
       {audit && (
         <details>
           <summary>Noise follow-up · {audit.checks.filter(c => c.state === "Outside interval").length} outside interval</summary>
@@ -314,6 +336,7 @@ export function Survey({ data: d, change, Table }) {
               </>
             )}
             {d.null_search && <SearchControls run={d.null_search} Table={Table}
+              windows={d.calibration?.noise_version === d.null_search.version && d.calibration.windows}
               audit={d.calibration?.noise_version === d.null_search.version && d.calibration.noise} />}
             {d.panel && (
               <>
@@ -357,6 +380,23 @@ export function Survey({ data: d, change, Table }) {
                 </p>
                 {d.panel.rates.length > 0 && (
                   <PanelResults rates={d.panel.rates} Table={Table} />
+                )}
+                {d.timing?.panel === d.panel.version && d.timing && (
+                  <details>
+                    <summary>Timing experiment · {d.timing.hosts} paired stars</summary>
+                    <p>Same initial fit and vetting, two limits on the timing correction. Every original
+                      measurement had to reproduce before inclusion. The reserve stayed sealed.</p>
+                    <div className="surveyResults">
+                      <Table headers={["Group","Cases",...d.timing.ppm.map(n=>n+" ppm"),"Added","Lost"]}
+                        rows={Object.entries(d.timing.pairs).map(([kind,v])=>[
+                          ({PLANET:"Injected planets",BINARY:"Injected binaries",BLOCK:"Noise",EB:"Eclipsing binaries",
+                           CONFIRMED:"Known planets",COMPARISON:"Comparison", "FALSE POSITIVE":"False positives"})[kind] || kind,
+                          v.n,v.original,v.wider,v.gained,v.lost])}/>
+                    </div>
+                    <p>For planets, counts measure recovery at the expected period. For other groups they count
+                      signals that passed. More passes on negatives are a warning. These development results
+                      do not change the live detector.</p>
+                  </details>
                 )}
                 {d.calibration?.panel_version === d.panel.version && (
                   <details>

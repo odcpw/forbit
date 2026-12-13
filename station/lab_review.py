@@ -84,6 +84,7 @@ def source_hashes():
             "anomalies.py",
             "gaia_epochs.py",
             "companion_review.py",
+            "companion_field.py",
             "orbit_worker.py",
             "transit_check.py",
             "metrics.py",

@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 import anomalies as science
 import gaia_epochs
 import companion_review
+import companion_field
 import calibration_review
 import metrics
 import shortlist
@@ -137,6 +138,9 @@ def page(c, lane, cursor):
     if lane == "Forensics":
         count = companion_review.schedule(c, enqueue)
         return cursor + count, count, 60
+    if lane == "FieldChecks":
+        count = companion_field.schedule(c, enqueue)
+        return cursor + count, count, 180
     if lane == "Controls":
         for k, r in ELG.items():
             if "url" in r:
@@ -601,6 +605,8 @@ def process(c, lane, record):
     item = json.loads(record["payload"])
     if lane == "Forensics":
         return companion_review.process(c, sys.modules[__name__], key, item["parent"])
+    if lane == "FieldChecks":
+        return companion_field.process(c, sys.modules[__name__], key, item["parent"])
     refs = item.get("refs", [])
     if lane == "TESS" and "follow" in item:
         old = fb.read(DATA / "lab" / (item["follow"] + ".json"))
@@ -722,6 +728,7 @@ def main():
         "Calibration",
         "Companions",
         "Forensics",
+        "FieldChecks",
         "Fading",
         "Infrared",
         "TESS",

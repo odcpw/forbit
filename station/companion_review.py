@@ -396,7 +396,7 @@ def analyse(lab, refs, evidence, unit, parent):
     if not result["extended"]:
         return "screened", "Orbit screened", result
     return (
-        ("incomplete" if holds else "review"),
+        ("incomplete" if holds else "queued"),
         f"Deep check · {stress:.2f} M☉ stressed",
         result,
     )

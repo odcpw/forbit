@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import numpy as np
+import window_calibration
 
 from common import DATA, fb, sha, utc, write_json
 
@@ -166,7 +167,7 @@ def noise_results(status, records):
 
 def refresh():
     """Recompute once per checkpoint. A stored report is never used for promotion."""
-    source = sha(Path(__file__))
+    source = fb.identity([sha(Path(__file__)), window_calibration.METHOD])
     prior = json.loads(REPORT.read_bytes()) if REPORT.exists() else {}
     if prior.get("source") != source:
         prior = {}
@@ -207,6 +208,7 @@ def refresh():
             records = [fb.read(noise.parent / (name + ".json")) for (name,) in files]
             doc.update(
                 noise=noise_results(v, records),
+                windows=window_calibration.study(records, v["version"]),
                 noise_key=key,
                 noise_version=v["version"],
             )

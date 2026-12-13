@@ -614,6 +614,61 @@ function Prefilter({ evidence, digest }) {
   );
 }
 
+function CompanionField({ report }) {
+  const { field, velocity, tess } = report;
+  const xp = field.xp[0];
+  const nearest = [...field.neighbors].sort((a,b) => a.arcsec - b.arcsec)[0];
+  const tested = tess.sectors.filter(s => !s.training && s.events >= 3);
+  return (
+    <>
+      <h3>Orbit and field checks</h3>
+      <div className="lab-fit">
+        <div><small>Velocity scale</small><strong>{velocity.amplitude}×</strong><span>Relative to prediction</span></div>
+        <div><small>Reduced χ²</small><strong>{velocity.reduced_chi}</strong><span>Nominal errors</span></div>
+        <div><small>TESS repeats</small><strong>{tess.repeated} / {tested.length}</strong><span>Later sectors</span></div>
+      </div>
+      <p>Removing one velocity at a time gives a scale of {velocity.range.join(" – ")}.
+        The largest residual is {velocity.max_residual}σ. Atmosphere, instrument and orbital
+        uncertainties can affect this test.</p>
+      <details>
+        <summary>Stellar assumptions and published Gaia solutions</summary>
+        <p>Primary mass {Number(field.mass.m1).toFixed(2)} M☉ · {field.mass.combination_method}.
+          {" "}Gaia table flags {field.mass.flag || "none"}.{" "}
+          <a className="link" href="https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_masses.html" target="_blank" rel="noreferrer">ESA definitions</a></p>
+        {xp?.mass_gspphot && <p>The Gaia photometric model gives a primary of {Number(xp.mass_gspphot).toFixed(2)} M☉.
+          {" "}That would imply {xp.alternative_mass?.toFixed(2)} M☉ for a dark secondary at the fitted orbit.</p>}
+        {xp?.short_axis_solar && <p>Stellar radius {Number(xp.radius_gspphot).toFixed(2)} R☉ · separation for
+          the same pair at the eclipse period {xp.short_axis_solar} R☉.</p>}
+        {field.solutions.concat(field.lia).map((s,i) => (
+          <p key={i}>{s.solution_type || "RVS line integral"} · {Number(s.period).toFixed(2)} days
+            {s.semi_amplitude_primary && " · " + Number(s.semi_amplitude_primary).toFixed(2) + " km/s"}</p>
+        ))}
+        <p>These products share Gaia observations. They cannot supply independent confirmation.</p>
+      </details>
+      <details>
+        <summary>TESS photometry · {tess.sectors.length} of {tess.available} sectors</summary>
+        {tess.prediction && <p>Frozen {tess.prediction[0].toFixed(6)} d period from {tess.prior_period ? "Gaia eclipses" : "the first usable TESS sector"}.
+          The first sector fixes phase and duration. Each later sector tests both apertures.</p>}
+        {tess.sectors.map(s => (
+          <p key={s.sector}><b>S{s.sector}</b> · {s.bins ? (
+            <>{s.training ? "Training" : s.repeat ? "Repeated dip" : "Inconclusive"} · {s.events} events
+              {s.depth_ppm && " · " + s.depth_ppm.join(" / ") + " ppm"}
+              {s.offset_px != null && " · difference offset " + s.offset_px + " px"}
+              {s.half_phase?.depth_ppm && <><br/>Half a cycle later · {s.half_phase.depth_ppm.join(" / ")} ppm</>}
+              <br/>Free search {s.free_days} d · {s.bins} time bins</>
+          ) : "Insufficient clean measurements"}</p>
+        ))}
+        <p>{field.neighbors.length} Gaia neighbours within 60″ up to five magnitudes fainter.
+          {nearest && " Nearest at " + nearest.arcsec + "″."}
+          {field.neighbors.filter(n=>n.delta_g<0).map(n=>(
+            <span key={n.source_id}> A source {Math.abs(n.delta_g)} mag brighter lies {n.arcsec}″ away.</span>
+          ))} These are field measurements.
+          A small offset cannot rule out an unresolved blend.</p>
+      </details>
+    </>
+  );
+}
+
 function CompanionChecks({ evidence }) {
   const { deep, assessment } = evidence;
   const { register, refits, velocity, light, spectra, gaia } = deep;
@@ -644,7 +699,7 @@ function CompanionChecks({ evidence }) {
         <p>Detailed review starts at {deep.threshold} M☉ in the stress test.</p>
       ) : (
         <>
-          <p><b>{velocity.status}</b> · {velocity.valid} of {velocity.total} usable Gaia radial velocities.
+          <p><b>{evidence.field_check ? "Passed initial velocity screen" : velocity.status}</b> · {velocity.valid} of {velocity.total} usable Gaia radial velocities.
             {velocity.double_lines && " Possible double lines."}
             {" "}Gaia spectroscopy shares the mission with the astrometry.</p>
           {velocity.orbit_chi2 != null && (
@@ -677,6 +732,7 @@ function CompanionChecks({ evidence }) {
           </details>
         </>
       )}
+      {evidence.field_check && <CompanionField report={evidence.field_check} />}
       {gaia?.eclipse_days && (
         <p className="lab-warn">
           Gaia DR4 models eclipses every {gaia.eclipse_days} d. Check the light curve for a
@@ -1015,6 +1071,7 @@ export default function Lab({ tick, map }) {
     rows = data.reports[lane];
   const feed = data.feeds.find((f) => f.lane === lane);
   const follow = data.feeds.find((f) => f.lane === "Forensics");
+  const field = data.feeds.find((f) => f.lane === "FieldChecks");
   const item = rows.find((x) => x.target === selected) || rows[0];
   const open = (name) => {
     setSelected(null);
@@ -1094,6 +1151,8 @@ export default function Lab({ tick, map }) {
           Companion follow-up · {fmt(follow.pending)} queued · {fmt(follow.retry)} retries.
           {" "}All passing orbits enter the Gaia register check. Higher mass estimates trigger velocity and stability tests.
           {follow.failure || follow.problem ? " " + (follow.failure || follow.problem) : ""}
+          {field && <> Field checks · {fmt(field.pending)} queued · {fmt(field.retry)} retries.
+            {" "}{field.failure || field.problem}</>}
         </p>
       )}
       <div className="lab-grid">

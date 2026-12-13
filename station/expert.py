@@ -154,6 +154,8 @@ def eligible(c, key):
             and not deep["register"]
             and deep["gaia"].get("eclipse_id") == ""
             and not deep["holds"]
+            and e.get("field_check")
+            and not e["field_check"]["holds"]
             and deep["velocity"]["status"] == "Consistent with fixed orbit",
             "Companion follow-up missing or unresolved",
         )
