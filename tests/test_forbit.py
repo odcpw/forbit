@@ -29,6 +29,8 @@ from astropy.wcs import WCS
 import anomalies
 import archive
 import common
+import expert
+import morphology
 import lab_review
 import metrics
 import motion
@@ -133,6 +135,22 @@ class TestArchiveValidation(unittest.TestCase):
 
 
 class TestTransitEngine(unittest.TestCase):
+    def test_cadence_smeared_box_and_grazing_event(self):
+        # Integrate numerically. A broken trapezoid integral can turn the
+        # out-of-transit continuum into another full-depth eclipse.
+        t = np.arange(0, 600, 0.0204336)
+        p, d = 3.83238, 0.125
+        texp = t[:, None] + np.linspace(-0.0102168, 0.0102168, 51)
+        phase = abs((texp + p / 2) % p - p / 2) / d
+        noise = np.random.default_rng(28).normal(0, 0.0002, len(t))
+        for ratio in (0.14, 0.9):
+            dip = np.clip((0.5 * (1 + ratio) - phase) / ratio, 0, 1).mean(axis=1)
+            f = 1 - dip * 0.005 + noise
+            data = np.array([t, f, f, np.full(len(t), 0.0002), np.floor(t / 90)])
+            fit = morphology.window(data, p, d, 0)
+            self.assertAlmostEqual(fit["flat"], (1 - ratio) / (1 + ratio), delta=0.05)
+            self.assertEqual(fit["resolved"], ratio < 0.2)
+
     def test_inverted_mode_clips_flares_symmetrically(self):
         tbl = _make_synthetic_kbonus_table()
         obs = transit.series(tbl, "observed")
@@ -340,6 +358,46 @@ class TestTransitCheckAndPhotometry(unittest.TestCase):
 
 
 class TestLabReviewAndMetrics(unittest.TestCase):
+    def test_approval_bound_to_one_unchanged_packet(self):
+        c = sqlite3.connect(":memory:")
+        self.addCleanup(c.close)
+        lab_review.init(c)
+        with c:
+            lab_review.save(c, "Infrared", "rehearsal", "review", "control", {}, [])
+        key = c.execute("select digest from lab_result").fetchone()[0]
+        review = expert.form(expert.eligible(c, key))
+        with self.assertRaises(ValueError):
+            expert.stage(c, review)
+        image = common.DATA / "example.png"
+        # One transparent pixel for a completely local rehearsal.
+        import base64
+
+        image.write_bytes(
+            base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            )
+        )
+        review.update(
+            figure=str(image),
+            reviewer="operator",
+            recipient="one@example.invalid",
+            expertise="Photometry",
+            question="Contamination?",
+            finding="control",
+            limitation="simulation",
+            private_link="https://example.invalid/data",
+        )
+        for check in review["checks"].values():
+            check.update(verified=True, source="simulation", finding="control")
+        key = expert.stage(c, review)
+        (expert.HOME / key / "draft.txt").write_text("changed")
+        with self.assertRaises(ValueError):
+            expert.approve(c, key)
+        final = expert.stage(c, review)
+        expert.approve(c, final)
+        with self.assertRaises(ValueError):
+            expert.approve(c, final)
+
     def test_lab_review_init_and_summary_empty_db(self):
         c = common.connect()
         try:

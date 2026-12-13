@@ -260,7 +260,7 @@ def overview(c):
                 category="Public report"
                 if any(
                     v["kic"] == row["name"].split()[1]
-                    and abs(row["period"] / v["period"] - 1) < 0.002
+                    and (v["period"] is None or abs(row["period"] / v["period"] - 1) < 0.002)
                     for v in reports
                 )
                 else ("GPU signal" if row["gpu"] else "Periodic"),

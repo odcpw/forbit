@@ -10,7 +10,9 @@ import zipfile
 from functools import lru_cache
 from pathlib import Path
 
+import expert
 import orbit_worker
+import shortlist
 from common import DATA, HERE, connect, fb, sha, utc, write_json
 
 LAB = DATA / "lab"
@@ -51,6 +53,8 @@ ROUTES = {
 
 def init(c):
     LAB.mkdir(exist_ok=True)
+    shortlist.init(c)
+    expert.init(c)
     c.executescript("""
     CREATE TABLE IF NOT EXISTS lab_feed(
       lane TEXT PRIMARY KEY, cursor INTEGER DEFAULT 0, examined INTEGER DEFAULT 0,
@@ -79,6 +83,12 @@ def source_hashes():
             "transit_check.py",
             "metrics.py",
             "vetting.py",
+            "shortlist.py",
+            "morphology.py",
+            "science.py",
+            "reports.json",
+            "figure.py",
+            "expert.py",
             "elg.json",
         )
     }
@@ -200,6 +210,17 @@ def accept(c, path):
     print("Reproduced" if changed else "Already checked", key)
 
 
+@lru_cache(maxsize=256)
+def kepler_status(key):
+    item = fb.read(LAB / (key + ".json"))
+    f = item["evidence"].get("prefilter") or {}
+    return (
+        f.get("status"),
+        len(f.get("holds", [])),
+        min((v["expires"] for v in f.get("records", {}).values()), default=0),
+    )
+
+
 def summary(c):
     feeds = [
         dict(r)
@@ -245,7 +266,33 @@ def summary(c):
                 (name,),
             )
         ]
+    # Keep the operator's recipient and correspondence off the web service.
+    for row in reports["Kepler"]:
+        status, count, expires = kepler_status(row["digest"])
+        row["screen"] = status if expires > now else "Pending checks"
+        row["cautions"] = count
+    reports["Kepler"].sort(
+        key=lambda r: (
+            r["state"] != "review",
+            r["screen"] != "Internal shortlist",
+            r["cautions"],
+        )
+    )
     return dict(
+        expert=dict(
+            internal=c.execute(
+                "select count(*) from lab_result where state='review'"
+            ).fetchone()[0],
+            approved=c.execute(
+                "select count(*) from expert_log where action='approved'"
+            ).fetchone()[0],
+            contacted=c.execute(
+                "select count(*) from expert_log where action='contacted'"
+            ).fetchone()[0],
+            checks={
+                lane: items + expert.COMMON for lane, items in expert.CHECKS.items()
+            },
+        ),
         feeds=feeds,
         reports=reports,
         pending=pending,

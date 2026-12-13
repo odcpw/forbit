@@ -23,7 +23,7 @@ const lanes = {
 };
 const status = {
   reference: "Reference",
-  review: "Needs review",
+  review: "Internal review",
   excluded: "Screened out",
   incomplete: "On hold",
 };
@@ -56,7 +56,163 @@ function Feed({ lane, data, icon: Icon, onClick, active }) {
   );
 }
 
-function Evidence({ item, map }) {
+function Prefilter({ evidence, digest }) {
+  const f = evidence.prefilter;
+  const url = "/api/figure?id=" + digest;
+  const source = f.records.Gaia?.value;
+  const history = f.history?.tests.find((x) => x.method === "target");
+  const published = evidence.catalogues?.filter(
+    (r) => r.same && r.source === "report",
+  );
+  const complete = Object.values(f.records).filter(
+    (r) => r.value != null && r.expires * 1000 > Date.now(),
+  ).length;
+  const worst = f.offsets.length
+    ? Math.max(...f.offsets.map((q) => q.offset))
+    : null;
+  return (
+    <section className="lab-pre">
+      <div className="lab-line">
+        <b>Kepler prefilter</b>
+        <span className="lab-warn">
+          {complete < 4 ? "Checks pending" : f.status}
+        </span>
+      </div>
+      <div className="lab-fit">
+        <div>
+          <small>Max offset</small>
+          <strong>{worst == null ? "—" : worst + "″"}</strong>
+          <span>{f.offsets.length} quarters</span>
+        </div>
+        <div>
+          <small>Gaia RUWE</small>
+          <strong>{source?.ruwe.toFixed(3) ?? "—"}</strong>
+          <span>Limit 1.4</span>
+        </div>
+        <div>
+          <small>Odd / even</small>
+          <strong>
+            {f.shape.odd_even_z == null
+              ? "—"
+              : f.shape.odd_even_z.toFixed(2) + "σ"}
+          </strong>
+          <span>Limit 3σ</span>
+        </div>
+      </div>
+      {published?.map((r) => (
+        <p key={r.url} className="lab-warn">
+          Public report for this target ·{" "}
+          <a className="link" href={r.url} target="_blank" rel="noreferrer">
+            {r.label} ↗
+          </a>
+        </p>
+      ))}
+      {f.holds.length > 0 && (
+        <ul>
+          {f.holds.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      )}
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        title="Open full-resolution figure"
+      >
+        <img
+          src={url}
+          width="1280"
+          height="808"
+          alt="Early and late folded Kepler measurements and difference images by quarter"
+        />
+      </a>
+      <div className="lab-line">
+        <a href={url} download={"KIC-" + f.target.kic + "-review.png"}>
+          Download figure ↓
+        </a>
+        <span>{complete} of 4 archive checks current</span>
+      </div>
+      {history && (
+        <p>
+          Historical TESS target S/N {history.snr ?? "—"} across {history.n}{" "}
+          events.{" "}
+          {f.history.unresolved
+            ? "Some neighboring sources are unresolved. "
+            : ""}
+          A future repeat is a separate check.
+        </p>
+      )}
+      <details>
+        <summary>Shape and catalogue evidence</summary>
+        <p>
+          Flat fraction is the estimated fraction of total duration spent at the
+          bottom of a trapezoid. Uncertainty comes from omitting one quarter at
+          a time. A grazing planet can also have a V-shaped dip.
+        </p>
+        {["early", "late"].map((w) => {
+          const v = f.shape[w];
+          return (
+            <p key={w}>
+              {w === "early" ? "Early" : "Late"} ·{" "}
+              {v
+                ? `${(v.flat * 100).toFixed(1)} ± ${(v.flat_error * 100).toFixed(1)}% flat · ${v.resolved ? "resolved" : "uncertain"}`
+                : "shape unavailable"}
+            </p>
+          );
+        })}
+        <p>
+          {f.target.gaia} · TIC {f.target.tic.join(", ") || "unresolved"}
+          <br />
+          {f.target.ra.toFixed(7)}°, {f.target.dec.toFixed(7)}°
+        </p>
+        {["Gaia", "ExoFOP", "SIMBAD", "VSX"].map((name) => {
+          const record = f.records[name],
+            v = record?.value;
+          return (
+            <p key={name}>
+              {name} ·{" "}
+              {v == null
+                ? "pending or unavailable"
+                : name === "Gaia"
+                  ? "DR3 identity matched"
+                  : v.length +
+                    " " +
+                    {
+                      ExoFOP: "community TIC matches",
+                      SIMBAD: "objects within 10″",
+                      VSX: "variables within 60″",
+                    }[name]}{" "}
+              {record?.source && (
+                <a
+                  className="link"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={record.source.url}
+                >
+                  Source ↗
+                </a>
+              )}
+            </p>
+          );
+        })}
+      </details>
+      <p>
+        Manually check identities, nearby sources and prior publications before
+        considering specialist review.
+      </p>
+      <div className="lab-search">
+        {Object.entries(f.searches).map(([label, url]) => (
+          <a key={label} href={url} target="_blank" rel="noreferrer">
+            {label} ↗
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Evidence({ item, map, checks }) {
   const [report, setReport] = useState(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -216,6 +372,7 @@ function Evidence({ item, map }) {
           color alone cannot establish an excess.
         </p>
       )}
+      {e.prefilter && <Prefilter evidence={e} digest={item.digest} />}
       {e.vetting && (
         <>
           <h3>Binary and blend checks</h3>
@@ -255,7 +412,7 @@ function Evidence({ item, map }) {
           )}
         </>
       )}
-      <h3>Review route</h3>
+      <h3>Suggested review route</h3>
       <div>
         {review.channel}{" "}
         {review.guide && (
@@ -270,10 +427,27 @@ function Evidence({ item, map }) {
         )}
       </div>
       <ul>
-        {review.holds.map((reason) => (
-          <li key={reason}>{reason}</li>
-        ))}
+        {review.holds
+          .filter((reason) => !e.prefilter?.holds.includes(reason))
+          .map((reason) => (
+            <li key={reason}>{reason}</li>
+          ))}
       </ul>
+      {checks && (
+        <details className="lab-operator">
+          <summary>Required before contact</summary>
+          <ol>
+            {checks.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ol>
+          <p>
+            Each check needs a source and a written finding. Only the station
+            operator can stage a private draft and approve it for one
+            specialist. Nothing is sent here.
+          </p>
+        </details>
+      )}
       <div className="lab-actions">
         <a download={"forbit-" + item.digest.slice(0, 12) + ".json"} href={url}>
           <Download size={16} /> Evidence
@@ -401,6 +575,14 @@ export default function Lab({ tick, map }) {
         <h2>Evidence queue</h2>
         <span>Queue refresh {stamp(data.last_review) || "pending"} UTC</span>
       </div>
+      {data.expert && (
+        <div className="lab-review-line">
+          <span>Specialist review</span>
+          <b>{data.expert.internal} awaiting internal review</b>
+          <span>{data.expert.approved} approvals logged</span>
+          <span>{data.expert.contacted} contacts recorded</span>
+        </div>
+      )}
       <div className="lab-tabs">
         {Object.keys(lanes).map((k) => (
           <button key={k} onClick={() => open(k)} aria-pressed={lane === k}>
@@ -435,12 +617,27 @@ export default function Lab({ tick, map }) {
             >
               <span>{v.target}</span>
               <small>{v.summary}</small>
+              {v.screen && (
+                <small className="lab-screen">
+                  {v.screen}
+                  {v.cautions > 0
+                    ? " · " +
+                      v.cautions +
+                      (v.cautions === 1 ? " caution" : " cautions")
+                    : ""}
+                </small>
+              )}
             </button>
           ))}
           {!rows.length && <p>Awaiting completed checks.</p>}
         </div>
         {item ? (
-          <Evidence key={item.digest} item={item} map={map} />
+          <Evidence
+            key={item.digest}
+            item={item}
+            map={map}
+            checks={data.expert?.checks[lane]}
+          />
         ) : (
           <div className="panel">
             <h2>{lanes[lane]}</h2>

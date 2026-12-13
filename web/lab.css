@@ -282,3 +282,52 @@
     gap: 2px;
   }
 }
+.lab-review-line,
+.lab-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  font-size: 14px;
+  color: var(--mut);
+}
+.lab-review-line {
+  margin: 14px 0;
+  border-block: var(--lab-line);
+  padding: 15px 0;
+}
+.lab-review-line > span:first-child,
+.lab-pre b {
+  color: #f2f8ff;
+  font-size: 16px;
+}
+.lab-review-line b,
+.lab-pre a {
+  color: var(--a);
+}
+.lab-screen {
+  font-size: 12px !important;
+  margin-top: 4px;
+}
+.lab-pre {
+  margin: 20px 0;
+  border-top: var(--lab-line);
+  padding-top: 18px;
+}
+.lab-pre img {
+  width: 100%;
+  height: auto;
+  border: var(--lab-line);
+  border-radius: 9px;
+  margin: 0 0 8px;
+  display: block;
+}
+.lab-operator {
+  margin-bottom: 22px;
+}
+.lab-operator ol {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--mut);
+  padding-left: 22px;
+}

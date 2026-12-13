@@ -1,5 +1,8 @@
 [
   {"kic":"5689121","label":"Bond / Mehta","period":13.7695,"url":"https://openai.com/index/searching-for-distant-planets-with-astra/"},
   {"kic":"6691030","label":"Bond","period":4.772,"url":"https://openai.com/index/searching-for-distant-planets-with-astra/"},
-  {"kic":"6146676","label":"Mia · 2026-12-03","period":40.2906,"url":"https://miaainow.com/ai-planet-hunting/"}
+  {"kic":"6146676","label":"Mia · 2026-12-03","period":40.2906,"url":"https://miaainow.com/ai-planet-hunting/"},
+  {"kic":"6699887","label":"Deployment Inc. · target only","period":null,"url":"https://frontier.deployment.inc/"},
+  {"kic":"3831969","label":"Deployment Inc. · target only","period":null,"url":"https://frontier.deployment.inc/"},
+  {"kic":"11138423","label":"Deployment Inc. · target only","period":null,"url":"https://frontier.deployment.inc/"}
 ]

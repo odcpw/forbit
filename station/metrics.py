@@ -8,6 +8,7 @@ import numpy as np
 from astropy.io import fits
 from common import DB, DATA, HERE, fb, sha, utc
 import vetting
+import shortlist
 from programs import ALLOCATION
 
 
@@ -319,6 +320,9 @@ def info(c, star):
     v = dict(row)
     for key in ("links", "details"):
         v[key] = json.loads(v[key])
+    for report in shortlist.reports(k):
+        if not any(r.get("url") == report["url"] and r.get("same") for r in v["links"]):
+            v["links"].append(report)
     latest = current(c)
     v.update(hours=latest["hours"], version=latest["version"], stamp=latest["stamp"])
     for name, table in [("evidence", "statistics"), ("near", "enrich")]:
@@ -402,7 +406,7 @@ def info(c, star):
         ).fetchone()
         kind = "pixel" if run and run[0] else "pixel_gpu"
         pixel = c.execute(
-            "select summary from checks where id=? and kind=?", (ev["run"], kind)
+            "select summary,digest from checks where id=? and kind=?", (ev["run"], kind)
         ).fetchone()
         px = json.loads(pixel[0]) if pixel else {}
         offsets = [
@@ -410,6 +414,15 @@ def info(c, star):
             for r in (px.get("quarters") or [px])
             if r.get("covered") and r.get("offset") is not None
         ]
+        if run and run[0]:
+            pos = c.execute(
+                "select ra,dec from records where id=?", (ev["run"],)
+            ).fetchone()
+            v["prefilter"] = shortlist.assess(
+                c, dict(v, ra=pos[0], dec=pos[1]), px.get("quarters") or [px]
+            )
+            v["prefilter"]["pixels"] = pixel[1] if pixel else None
+            blockers.extend(b for b in v["prefilter"]["holds"] if b not in blockers)
         if offsets:
             median = round(float(np.median(offsets)), 2)
             v["centroids"] = dict(

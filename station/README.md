@@ -30,6 +30,28 @@ The station repeats the calculation against its original task. Exact agreement a
 
 **Evidence** downloads the measurements, references, software hashes, unresolved checks and proposed review route. A private reviewer still needs to check literature, survey rights and identity before choosing any recipient. The [ExoFOP guidance](https://exofop.ipac.caltech.edu/tess/candidate_help.php), [MPC reporting rules](https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/) and VSX are class-specific references. The service cannot send or submit anything.
 
+### Specialist review
+
+Lab's Kepler prefilter is conservative triage. It requires at least two distinct quarters, every measured image offset below 2″, an odd/even depth difference below 3σ, Gaia DR3 RUWE below 1.4 and a secure flat bottom in both windows. The exposure-integrated trapezoid uses the original period. The flat fraction must exceed 20% after removing any one quarter and after subtracting twice the quarter jackknife error. These are local review preferences. They can exclude real grazing planets and cannot exclude all binaries. See [Gaia DR3 binary detectability](https://arxiv.org/abs/2404.14127). The search keeps every original detection. The survey-wide adjusted test and a matching prospective repeat remain separate requirements.
+
+A low-priority worker checks Gaia DR3 by exact ID, SIMBAD within 10″, VSX within 60″ and the ExoFOP community list by TIC. It caches source hashes for a week and retries failures after an hour. Missing data, uncertain identities, catalogue conflicts and public reports block shortlisting. The manual links cover aliases, ADS and the open web. A public report for a target without timing establishes only prior attention. A historical TESS signal cannot count as a prospective repeat.
+
+On the 3090, use the local operator commands in `~/.local/opt/forbit`. Only internal-review cases can be staged. Lab's **Required before contact** shows the lane-specific checklist. Record the reviewer, one recipient, the concrete research question, remaining uncertainty, a private evidence URL and a cited finding for every manually verified check. Human sign-off requires actual inspection. The program checks completeness and identity, and cannot validate the truth of a written attestation, the recipient's expertise or access rights to a private link.
+
+```bash
+umask 077
+.venv/bin/python station/expert.py queue
+.venv/bin/python station/expert.py form PACKET_DIGEST > review.json
+# Complete and inspect the form locally.
+.venv/bin/python station/expert.py stage review.json
+# Review the files in the printed directory. Approve only that exact bundle.
+.venv/bin/python station/expert.py approve BUNDLE_DIGEST
+# After a separate manual exchange, record it locally.
+.venv/bin/python station/expert.py record BUNDLE_DIGEST contacted "date and reference"
+```
+
+Staging writes a short draft, evidence, a figure and a checksum manifest in the station's private expert directory. Kepler staging adds the archived replay and cross-check files. PNG rendering uses `rsvg-convert`. Other lanes require a reviewed PNG and independent evidence supplied by the operator. Changed evidence or files invalidate a pending draft. Approval requires a draft less than a week old. Only one approval per lane and target is permitted, including revised packets. Check aliases across programmes manually. Record subsequent exchanges with `reply`, `correction` or `closed`. No command uploads, publishes, sends mail or creates a public link. Keep the operator's review form and correspondence private.
+
 ## Fresh sky
 
 [Fresh sky](http://100.81.187.69:8147/#fresh) displays observation age separately from collection time and service health. All three new workers run independently of the historical queues. The newest public data can already have been searched. No absence of a match establishes novelty.

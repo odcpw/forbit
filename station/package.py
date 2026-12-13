@@ -1,6 +1,8 @@
 """Package a full report, its checks, and all referenced raw inputs for local review."""
 
+import hashlib
 import shutil
+from pathlib import Path
 import zipfile
 from common import DATA, ROOT, HERE, connect, fb, json, sha
 
@@ -80,6 +82,16 @@ def package(key):
             names = set(z.namelist())
             if "runs/" + path.name not in names:
                 raise ValueError("Wrong export")
+            if fb.identity(json.loads(z.read("runs/" + path.name))) != path.stem:
+                raise ValueError("Damaged archived run")
+            required = {
+                **doc["source"],
+                **{"raw/" + i["sha256"]: i["sha256"] for i in doc["inputs"].values()},
+            }
+            for name, digest in required.items():
+                with z.open(name) as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                        raise ValueError("Damaged original input or source")
             z.writestr("REVIEW.md", GUIDE)
             z.writestr("review.py", REPLAY)
             for name in ("follow.py", "common.py"):
@@ -148,6 +160,7 @@ def package(key):
     finally:
         tmp.unlink(missing_ok=True)
     print(out, sha(out))
+    return out
 
 
 if __name__ == "__main__":

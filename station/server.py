@@ -1,6 +1,7 @@
 """Private observatory. Only the same-origin focus action changes scheduling."""
 
 import fresh
+import figure
 import lab_review
 import observatory
 import metrics
@@ -403,6 +404,9 @@ class Handler(BaseHTTPRequestHandler):
                             )
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
+                    elif path == "/api/figure":
+                        lab_review.packet(c, q["id"])
+                        out = figure.png(q["id"])
                     elif path == "/api/review":
                         out = lab_review.packet(c, q["id"])
                     elif path == "/api/volunteer":
@@ -475,9 +479,13 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(out, bytes):
                     data = out
                     mime = (
-                        "application/zip"
-                        if path == "/api/volunteer"
-                        else "application/octet-stream"
+                        "image/png"
+                        if path == "/api/figure"
+                        else (
+                            "application/zip"
+                            if path == "/api/volunteer"
+                            else "application/octet-stream"
+                        )
                     )
                 else:
                     data = json.dumps(

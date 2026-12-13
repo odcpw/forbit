@@ -4,6 +4,7 @@ import fcntl
 import json
 import math
 import shutil
+import sys
 import tempfile
 import time
 import traceback
@@ -16,6 +17,7 @@ from urllib.request import Request, urlopen
 
 import anomalies as science
 import metrics
+import shortlist
 import orbit_worker
 import tiles
 from archive import get, ingest, pointer
@@ -505,9 +507,17 @@ def station_review(c):
             ra=r["ra"],
             dec=r["dec"],
             statistics=json.loads(r["stats"]),
-            catalogues=json.loads(r["links"]) if r["links"] else None,
+            catalogues=detail.get("links"),
+            survey=detail.get("version"),
+            survey_stamp=detail.get("stamp"),
+            prefilter=detail.get("prefilter")
+            if detail.get("evidence", {}).get("run") == r["id"]
+            else None,
+            prediction=(detail.get("plan") or {}).get("id"),
             outcomes=outcomes,
         )
+        if not evidence["prefilter"]:
+            gates.append("Kepler prefilter unavailable")
         with c:
             save(
                 c,
@@ -603,10 +613,14 @@ def process(c, lane, record):
 def cycle(c, lane):
     if shutil.disk_usage(ROOT).free < 120 * 2**30:
         raise OSError("Disk reserve")
+    if lane == "Catalogues":
+        return shortlist.refresh(c, sys.modules[__name__])
     if lane == "Station":
         station_review(c)
         (DATA / "lab" / "heartbeat").touch()
-        return 300
+        missing = c.execute("""select 1 from statistics s join records r using(id)
+          left join lab_crosscheck x using(kic) where r.review=1 and x.kic is null limit 1""").fetchone()
+        return 30 if missing else 300
     now = time.time()
     row = c.execute("select * from lab_feed where lane=?", (lane,)).fetchone()
     n = c.execute("select count(*) from lab_queue where lane=?", (lane,)).fetchone()[0]
@@ -679,7 +693,15 @@ def queue_history(c):
 def main():
     lock = (DATA / "lab.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    lanes = ["Controls", "Station", "Companions", "Fading", "Infrared", "TESS"]
+    lanes = [
+        "Controls",
+        "Station",
+        "Catalogues",
+        "Companions",
+        "Fading",
+        "Infrared",
+        "TESS",
+    ]
     with closing(connect()) as c, c:
         init(c)
         source_hashes()
@@ -688,7 +710,7 @@ def main():
                      examined integer,eligible integer,refs text,primary key(lane,start))""")
         c.executemany(
             "insert or ignore into lab_feed(lane) values(?)",
-            [(k,) for k in lanes if k != "Station"],
+            [(k,) for k in lanes if k not in ("Station", "Catalogues")],
         )
     with ThreadPoolExecutor(max_workers=len(lanes)) as pool:
         list(pool.map(worker, lanes))
