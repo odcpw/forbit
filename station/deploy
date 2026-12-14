@@ -6,6 +6,9 @@ export RCH_CARGO_WRAPPER_BYPASS=1
 (cd web && /usr/bin/npm ci && /usr/bin/npm run build)
 host=3090
 remote=.local/opt/forbit
+# The survey is deliberately pinned to the 07846c9 engine. A different
+# engine gets a separate versioned trial before any production transition.
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" "cd $remote && sha256sum -c -" < station/production.sha256
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'test "$(hostname -s)" = 3090 && test -s .local/share/forbit/selection/source.fits &&
     cd .local/opt/forbit && test -x .venv/bin/python && test -f cuda/nvidia/cuda_nvrtc/lib/libnvrtc.so.12 && test -d fnp/fnp_python'
 rsync -a --exclude __pycache__ station verify "$host:$remote/"

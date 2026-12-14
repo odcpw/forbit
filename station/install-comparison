@@ -1,0 +1,16 @@
+#!/bin/bash
+# Stage a frozen engine in parallel. The running survey keeps its original source.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+revision=$(git rev-parse HEAD)
+remote=.local/opt/forbit
+ssh 3090 "cd $remote && test ! -e paired && test ! -L paired && mkdir -p releases/$revision"
+git archive "$revision" station engine | ssh 3090 "set -e; cd $remote/releases/$revision; tar -xf -; printf '%s\\n' $revision >REVISION; ln -s ../../cuda .; ln -s ../../fnp .; ln -s ../../v2-runtime/nvidia/cufft/lib fft"
+ssh 3090 "cd $remote && bash -se -- $revision" <<'SCRIPT'
+rev=$1
+test -e v2-runtime/nvidia/cufft/lib/libcufft.so.11 || uv pip install --python .science/bin/python --target ./v2-runtime --no-deps 'nvidia-cufft-cu12==11.4.1.4'
+ln -s "releases/$rev" paired
+install -m644 paired/station/forbit-comparison.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now forbit-comparison.service
+SCRIPT

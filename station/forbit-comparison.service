@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit sealed pulse comparison and audit
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit/paired
+Environment=CUPY_GPU_MEMORY_LIMIT=850000000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LD_LIBRARY_PATH=%h/.local/opt/forbit/paired/fft
+ExecStart=%h/.local/opt/forbit/.science/bin/python -Bu station/comparison.py
+Nice=17
+MemoryMax=4G
+CPUQuota=100%
+Restart=on-failure
+RestartSec=180
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

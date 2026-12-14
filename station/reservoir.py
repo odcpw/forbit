@@ -7,7 +7,7 @@ import shutil
 import sqlite3
 import time
 import zlib
-from contextlib import closing
+from contextlib import closing, contextmanager
 
 from common import DATA, DB, ROOT, utc, write_json
 
@@ -20,7 +20,9 @@ LIMITS = {
     "k2": 7 * GB,
     "ztf": 1500_000_000,
     "rubin": 1500_000_000,
-    "analysis": 2 * GB,
+    "analysis": GB,
+    "comparison": 800_000_000,
+    "context": 200_000_000,
 }
 
 
@@ -60,19 +62,42 @@ def used(c):
     ).fetchone()[0]
 
 
+@contextmanager
+def admission():
+    """Serialize new study enrollment and rotation without holding a survey DB lock."""
+    with (HOME / "enrollment.lock").open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def trim(c, name, table, batch):
+    if used(c) <= LIMITS[name] * 0.96:
+        return
+    with admission():
+        rotate(c, name, table, batch)
+
+
+def rotate(c, name, table, batch):
     while used(c) > LIMITS[name] * 0.96:
         # The research worker can be paused much longer than the intake worker.
         # A pending blind host may never be replaced with an easier arrival.
         pinned = set()
+        if name == "kepler" and path("comparison").is_file():
+            with closing(read(path("comparison"))) as study:
+                pinned.update(
+                    x[0]
+                    for x in study.execute(
+                        "select digest from hosts where record is null or (eligible=1 and not exists(select 1 from final))"
+                    )
+                )
         if name == "kepler" and path("analysis").is_file():
             with closing(read(path("analysis"))) as research:
-                pinned = {
+                pinned.update(
                     row[0]
                     for row in research.execute(
                         "select digest from blind where doc is null"
                     )
-                }
+                )
         oldest = c.execute(
             f"select rowid,digest from {table} order by rowid limit ?",
             (batch + len(pinned),),
@@ -110,6 +135,21 @@ def report(c, name, state, **info):
     status(name, state, items=count, used=used(c), **info)
 
 
+def bound_replays():
+    """Only expendable shadow replays rotate. Keep both high water marks and all trial evidence."""
+    if not path("analysis").is_file() or path("analysis").stat().st_size < 750_000_000:
+        return
+    with closing(database("analysis")) as db:
+        while used(db) > 700_000_000:
+            with db:
+                changed = db.execute("""delete from measured where rowid in (
+                    select rowid from measured where rowid not in (
+                        select max(rowid) from measured group by mission,version
+                    ) order by rowid limit 2048)""").rowcount
+            if not changed:
+                break
+
+
 def capture():
     import reserve
 
@@ -125,8 +165,11 @@ def capture():
             )
             if k not in seen and (DATA / "shortlist" / (ident + ".fits")).is_file()
         ]
-    last = 0
+    last = maintenance = 0
     while guard:
+        if time.monotonic() - maintenance > 600:
+            bound_replays()
+            maintenance = time.monotonic()
         if not writable():
             report(c, "kepler", "Storage pause")
             time.sleep(60)
