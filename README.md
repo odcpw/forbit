@@ -69,6 +69,17 @@ For a family dedication, pursue an ordinary main-belt asteroid through a program
 
 The [International Astronomical Search Collaboration](https://iasc.cosmosearch.org/Home/Registration/1000) offers a structured route with Pan-STARRS images. It calls for a team of at least two, access to Windows, Astrometrica and reporting via the campaign. Confirm individual credit and naming arrangements before enrolling. Its data and workflow are separate from fOrbit. Exoplanets ordinarily receive host-based designations. The [2019 NameExoWorlds campaign](https://nameexoworlds.iau.org/2019naming-rules) excluded living people.
 
+## Replay the balanced blind trials
+
+Open **Research checks** in the observatory lab. Once both studies close, the offline replay section offers a JSON download and a command with the two result digests. Keep those digests separately. The command runs locally in this checkout with Python, NumPy, SciPy and Astropy at the versions recorded in the download. It checks the source, host assignments and result hashes, then recomputes the paired statistics. It does not rerun image extraction or the GPU search.
+
+The original red and outside-DR25 queues were exhausted. The new sample pairs the deep and long survey groups with two fainter groups outside DR25 (17 < G ≤ 19), split by red-star catalogue membership. All four require at least 12 quarters, a PSF fraction of 0.40 and crowding of 0.75 or better. A 36-arcsecond exclusion around earlier targets and between study targets reduces overlap. The samples test transfer to these populations. They cannot establish survey-wide discovery rates.
+
+* **Noise forecasts** use 48 new stars per group. Four pilot draws predict exceedances in twelve further draws at the historical 99th percentile. Whole stars are resampled within groups. A better mean score alone cannot pass the individual coverage and calibration checks.
+* **Brightenings** use another 16 stars per group. Both methods see the same untouched curves, added sinusoidal variation, isolated flares and injected pulse trains. The trial counts a recovery only at the correct period and phase. It requires a one-sided paired exact p below 0.025, full coverage, no loss in any group and no new stars flagged in any control condition. Control flags measure review workload. Real signals may be present in the original photometry.
+
+Neither study changes production rankings or sends reports.
+
 ## Reproducibility and installation
 
 The Rust interface uses [Doodlestein's FrankenSuite](https://github.com/Dicklesworthstone/Dicklesworthstone#the-frankensuite), specifically FrankenTUI 0.7 and FrankenSQLite 0.4.10 for review marks. The adjacent `f-suite-ui` crate supplies shared desktop controls. Astropy, NumPy and SciPy perform the measurements locally. No model or API key is needed. The project requires Rust nightly, uv and the sibling UI crate. Run `./install.sh` after moving or changing the checkout. The installed binary locates the worker and virtual environment in this directory.

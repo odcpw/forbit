@@ -33,6 +33,7 @@ const assessment = (r) =>
         : "Low priority";
 
 function Source({ id, feed, now }) {
+  const arrivals = feed?.arrival;
   const stale =
     !feed?.success ||
     feed.error ||
@@ -58,6 +59,24 @@ function Source({ id, feed, now }) {
       <small>
         Last success {feed?.success ? stamp(feed.success) : "pending"}
       </small>
+      {arrivals && (
+        <p>
+          {arrivals.receipts ? (
+            <>
+              {fmt(arrivals.receipts)} received in 24h ·{" "}
+              {((100 * arrivals.within15) / arrivals.receipts).toFixed(1)}%
+              within 15 min
+              <br />
+              <small>
+                Age at receipt · median {Math.round(arrivals.median)} min · 90th
+                percentile {Math.round(arrivals.p90)} min
+              </small>
+            </>
+          ) : (
+            <span className="stale">No new alerts in this filter in 24h</span>
+          )}
+        </p>
+      )}
       {feed?.error && <p className="stale">{feed.error}</p>}
     </article>
   );
@@ -319,7 +338,8 @@ export default function Fresh({ tick, map }) {
       <h1>Fresh sky</h1>
       <p>
         Newest observations in the station sample. All times in UTC. Public
-        alerts and preliminary signals require verification.
+        alerts and preliminary signals require verification. Age at receipt
+        starts at the observation and includes older alerts added later.
       </p>
       {error && (
         <div className="alert" role="alert">
@@ -348,7 +368,8 @@ export default function Fresh({ tick, map }) {
               {delivery.detectors < 16 && " Some archive listings are missing."}
               <br />
               {fmt(delivery.remaining)} transfers left in the rolling budget.
-              {delivery.next_credit && ` Next credit at ${stamp(delivery.next_credit)} UTC.`}
+              {delivery.next_credit &&
+                ` Next credit at ${stamp(delivery.next_credit)} UTC.`}
             </p>
           )}
           <div className="detectors">

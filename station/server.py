@@ -71,6 +71,8 @@ def research_summary(c):
         pairs=pairs or None,
         rechecks=rechecks or None,
         trial=readfile("blind-noise-v1/status") or None,
+        noise=readfile("balanced-v2/noise/status") or None,
+        pulses=readfile("balanced-v2/pulses/status") or None,
         bright=readfile("brightening/status") or None,
     )
 
@@ -490,6 +492,9 @@ class Handler(BaseHTTPRequestHandler):
                         out = lab_review.kit(c, q["id"])
                     elif path == "/api/fresh":
                         out = fresh.recent(c)
+                    elif path == "/api/study":
+                        import study_replay
+                        out = study_replay.package()
                     elif path == "/api/tile":
                         out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
@@ -585,6 +590,8 @@ class Handler(BaseHTTPRequestHandler):
                 mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
             self.send_response(200)
             self.send_header("Content-Type", mime)
+            if path == "/api/study":
+                self.send_header("Content-Disposition", 'attachment; filename="forbit-study.json"')
             if path == "/api/recovery-kit":
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-replay.zip"')
             if path == "/api/methods-kit":

@@ -220,9 +220,114 @@ function Repeat({ signal: s, checks, error }) {
   );
 }
 
+const populations = {
+  deep: "Deep",
+  long: "Long",
+  outside2: "Faint",
+  red: "Faint red",
+};
+
+function Study({ report: t, pulse, late }) {
+  if (!t) return null;
+  const closed = t.state === "Complete";
+  const stale = !closed && t.state !== "Incomplete" && late(t.stamp, 180);
+  return (
+    <div>
+      <b>
+        {pulse ? "Pulse recovery" : "Noise forecasts"} ·{" "}
+        {closed
+          ? t.passed
+            ? "Passed for review"
+            : "Held"
+          : stale
+            ? "Update delayed"
+            : t.state}
+      </b>
+      <span>
+        {t.completed} of {t.goal} stars processed
+      </span>
+      <small>
+        Usable ·{" "}
+        {Object.entries(populations)
+          .map(([key, label]) => label + " " + (t.groups[key] ?? 0))
+          .join(" · ")}
+      </small>
+      <small>
+        {pulse
+          ? "One injected pulse train per star. Recovery requires the right period and phase across the observations."
+          : "Four pilot draws predict the next twelve. Each group gets equal weight at the historical 99th percentile."}
+      </small>
+      {closed && pulse && (
+        <>
+          <span>
+            Recovered {t.candidate} vs {t.baseline} previously · {t.wins} gains
+            · {t.losses} losses
+          </span>
+          <small>
+            Paired one-sided p = {t.paired_p.toPrecision(3)} · {t.extra_hosts}{" "}
+            stars with new control flags
+          </small>
+          <details>
+            <summary>Recovery and control flags</summary>
+            {t.strata.map((s) => (
+              <p key={s.group}>
+                {populations[s.group]} · {s.candidate} vs {s.baseline} of {s.n}{" "}
+                usable
+              </p>
+            ))}
+            {Object.entries(t.controls).map(([name, c]) => (
+              <p key={name}>
+                {name} · {c.candidate} vs {c.baseline} flagged
+              </p>
+            ))}
+            <small>
+              Untouched data may contain real signals. Flags measure review
+              volume.
+            </small>
+          </details>
+        </>
+      )}
+      {closed && !pulse && (
+        <>
+          {t.balanced_interval && (
+            <span>
+              Change in Brier loss {t.balanced_delta.toPrecision(3)} · 95%
+              interval{" "}
+              {t.balanced_interval.map((v) => v.toPrecision(3)).join(" to ")}.
+              Lower is better.
+            </span>
+          )}
+          <details>
+            <summary>Forecast checks by group</summary>
+            <p>
+              Each group needs 40 usable stars. Each check needs five stars
+              above threshold, no increase in loss and a bias interval
+              containing zero.
+            </p>
+            {t.cells.map((c) => (
+              <p key={[c.group, c.family, c.period[0]].join("-")}>
+                {populations[c.group]} · {c.family} · {c.period.join("–")} d ·{" "}
+                {c.exceeders} of {c.hosts} above threshold
+                <br />
+                <small>
+                  Loss change {c.delta.toPrecision(3)} · bias interval{" "}
+                  {c.bias_interval.map((v) => v.toPrecision(3)).join(" to ")}
+                </small>
+              </p>
+            ))}
+          </details>
+        </>
+      )}
+      <small title={t.seal}>
+        Protocol {t.seal.slice(0, 12)} · {stamp(t.stamp)} UTC
+      </small>
+    </div>
+  );
+}
+
 export default function Research({ data, reports, now, select }) {
   if (!data) return null;
-  const { pairs, bright, trial, rechecks } = data;
+  const { pairs, bright, trial, rechecks, noise, pulses } = data;
   const delayed = (t, sec) => Date.parse(now) - Date.parse(t) > sec * 1000;
   const link = (lane, name) =>
     reports[lane]?.some((item) => item.target === name) ? (
@@ -246,6 +351,42 @@ export default function Research({ data, reports, now, select }) {
         These searches run separately. They cannot change rankings or contact
         anyone.
       </p>
+      {(noise || pulses) && (
+        <>
+          <h3>Balanced blind validation</h3>
+          <p>
+            The two tests use different stars. Deep and long survey targets have
+            DR25 coverage. Both faint groups lie outside DR25, one drawn from
+            the red-star catalogue. Results stay hidden until each test closes.
+            Neither test measures the odds of a discovery.
+          </p>
+          <div className="sweep-list">
+            <Study report={noise} late={delayed} />
+            <Study report={pulses} pulse late={delayed} />
+          </div>
+          {noise?.state === "Complete" && pulses?.state === "Complete" && (
+            <details className="lab-model">
+              <summary>Replay the statistics offline</summary>
+              <p>
+                <a className="link" href="/api/study" download>
+                  Download study measurements
+                </a>{" "}
+                · JSON without raw light curves
+              </p>
+              <p>
+                Run from the matching fOrbit checkout with the science
+                dependencies installed. No GPU or network connection is needed.
+              </p>
+              <p>
+                <code>
+                  python station/study_replay.py forbit-study.json --noise{" "}
+                  {noise.results} --pulses {pulses.results}
+                </code>
+              </p>
+            </details>
+          )}
+        </>
+      )}
       <div className="sweep-list">
         {bright && (
           <div>

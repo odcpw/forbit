@@ -6,6 +6,24 @@ import time
 from common import DATA, fb, utc
 
 
+def arrival_age(c, feed, now):
+    """Receipt cohort, including backfills. Publication time is absent from these feeds."""
+    seconds = sorted(
+        age for (age,) in c.execute(
+            """select unixepoch(received)-unixepoch(observed)
+               from fresh_alerts where feed=? and received between ? and ?""",
+            (feed, utc(now - 86400), utc(now)),
+        ) if age is not None and age >= 0
+    )
+    if not seconds:
+        return dict(receipts=0)
+    n = len(seconds)
+    return dict(receipts=n,
+                median=(seconds[(n-1)//2]+seconds[n//2])/120,
+                p90=seconds[(9*n-1)//10]/60,
+                within15=sum(v <= 900 for v in seconds))
+
+
 def recent(c):
     now = time.time()
     feeds = {}
@@ -24,6 +42,7 @@ def recent(c):
             (utc(now - 86400), feed),
         ).fetchone()
         feeds.setdefault(feed, {}).update(summary)
+        feeds[feed]["arrival"] = arrival_age(c, feed, now)
         for order in (
             "observed desc,score desc",
             "companion is not null desc, check_doc is not null desc,observed desc",
