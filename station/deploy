@@ -31,6 +31,7 @@ services+=(forbit-stream@ztf forbit-stream@rubin forbit-k2 forbit-reservoir forb
 systemctl --user enable "${services[@]}"
 systemctl --user restart "${services[@]}"
 systemctl --user is-active "${services[@]}"
+systemctl --user enable --now forbit-colours.service
 if test -L paired; then
     systemctl --user enable --now forbit-comparison.service
     systemctl --user enable forbit-context.service

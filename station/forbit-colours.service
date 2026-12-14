@@ -1,0 +1,19 @@
+[Unit]
+Description=fOrbit exploratory colour and multiwavelength comparison
+After=forbit-wavelengths.service
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -Bu station/colour_survey.py
+Nice=19
+MemoryMax=1500M
+CPUQuota=65%
+Restart=on-failure
+RestartSec=150
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
