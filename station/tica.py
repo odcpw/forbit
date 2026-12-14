@@ -27,6 +27,9 @@ CACHE = DATA / "tica"
 SIZE = 80 * 2136 * 4 + 28800
 LIMIT = 1550000000
 DAILY = 3 * 2**30
+# Try deeper cadence coverage with unchanged slots and pixel cache. Leave
+# unused credits on the table whenever the archive or photometry falls behind.
+EXPANDED = 5 * 2**30
 POLL = 1800
 RECENT = 432  # 24 hours at 200 seconds per exposure
 RESERVE = 16 * (RECENT // 6 + 1)
@@ -256,7 +259,11 @@ def collect(c, pool):
     spent, first = c.execute("""select count(*),min(at) from (
       select unixepoch(fetched) as at from strips where unixepoch(fetched)>unixepoch()-86400
       union all select stamp from tica_misses)""").fetchone()
-    budget = max(0, DAILY // SIZE - spent)
+    backlog = c.execute("""select count(*) from strips s left join photometry p using(digest)
+        where s.targets>0 and p.digest is null""").fetchone()[0]
+    misses = c.execute("select count(*) from tica_misses where stamp>unixepoch()-3600").fetchone()[0]
+    allowance = EXPANDED if not misses and backlog < 256 else DAILY
+    budget = max(0, allowance // SIZE - spent)
     failures = []
     queues = {}
     heads = {}
@@ -294,6 +301,7 @@ def collect(c, pool):
                 latest_cadence=max(heads.values()),
                 matched=sum((*k, n) in seen for k, n in heads.items()),
                 remaining=budget,
+                allowance=allowance, pending_photometry=backlog,
                 pending=dict(counts),
                 reserve=RESERVE,
                 next_credit=utc(first + 86400) if first else None,
@@ -332,6 +340,12 @@ def collect(c, pool):
     current = None
     phase = "Waiting for release"
     for tier, job in schedule(queues, yields):
+        if allowance>DAILY and (failures or
+                (tier!="latest" and len(seen)%30<3 and
+                 (DATA/"prefetch.json").exists() and
+                 json.loads((DATA/"prefetch.json").read_bytes()).get("state")=="Cooling down")):
+            phase="Pausing additional transfers"
+            break
         if batch and current != tier:
             transfer(current)
         if len(failures) >= 8 or time.monotonic() - start > POLL:
