@@ -87,10 +87,40 @@ function Case({ row }) {
         </p>
       )}
       {d.sky?.map((l) => (
-        <p key={l.target}>
-          {l.target} · {l.arcsec} arcsec
-        </p>
+        <div key={l.target}>
+          <p>
+            {l.target} · {l.arcsec} arcsec from the packet coordinates.{" "}
+            {l.summary} {l.stamp && "· " + stamp(l.stamp) + " UTC"}
+          </p>
+          {l.simbad?.length > 0 ? (
+            <p>
+              SIMBAD near the catalogue position{" "}
+              {l.radius && "(within " + l.radius + " arcsec)"} ·{" "}
+              {l.simbad
+                .map(
+                  (s) =>
+                    s.main_id +
+                    " (" +
+                    (s.otype === "EB*" ? "eclipsing binary" : s.otype) +
+                    ")",
+                )
+                .join(", ")}
+              . Check the epoch and proper motion before assigning identity.
+            </p>
+          ) : (
+            <p>
+              No verified SIMBAD counterpart in this record. Novelty remains
+              unresolved.
+            </p>
+          )}
+        </div>
       ))}
+      {d.crosscheck && (
+        <p>
+          Available checks · {Object.keys(d.crosscheck).join(", ")}. See the
+          evidence file for the catalogue rows and provenance.
+        </p>
+      )}
       {d.broker && (
         <p>
           {d.broker.length} matching broker records. Check for duplicate

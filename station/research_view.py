@@ -8,7 +8,7 @@ import re
 import sqlite3
 from contextlib import closing
 import reservoir as store
-from common import DATA
+from common import DATA, fb
 
 STATES = {
     "Yielding to survey",
@@ -210,12 +210,45 @@ def snapshot(now):
         return None
 
 
+def sources(index, kind, key, item):
+    """Join prior checks at read time. A coordinate association cannot establish identity."""
+    for hit in item.get("sky", []):
+        lane, _, target = hit["target"].partition(" ")
+        record = index.execute(
+            "select digest,stamp,summary from lab_result where lane=? and target=? order by stamp desc limit 1",
+            (lane, target),
+        ).fetchone()
+        if not record or not checksum(record[0]):
+            continue
+        try:
+            lab = fb.read(DATA / "lab" / (record[0] + ".json"))["evidence"]
+        except (ValueError, OSError, KeyError):
+            continue
+        prior = lab.get("prior") or {}
+        hit.update(
+            digest=record[0],
+            stamp=record[1],
+            summary=record[2],
+            simbad=prior.get("simbad") or [],
+            radius=prior.get("radius_arcsec"),
+        )
+    if kind == "kepler":
+        record = index.execute(
+            "select doc from lab_crosscheck where kic=?", (key,)
+        ).fetchone()
+        if record:
+            item["crosscheck"] = json.loads(record[0])
+
+
 def findings():
     """Private read-only evidence. No open comparison, sealed host or outreach records."""
     if not store.path("context").exists():
         return []
     out = []
-    with closing(store.read(store.path("context"))) as c:
+    with (
+        closing(store.read(store.path("context"))) as c,
+        closing(store.read(store.DB)) as index,
+    ):
         for kind in ("track", "pair", "association", "kepler", "k2"):
             for key, stamp, h, doc, v in c.execute(
                 """select k,stamp,digest,doc,version from findings
@@ -225,6 +258,7 @@ def findings():
                 item = json.loads(doc)
                 if "skip" in item:
                     continue
+                sources(index, kind, key, item)
                 for ev in item.get("events", []):
                     window = max(0.041, ev["width"] / 2)
                     ev["concurrent"] = c.execute(
