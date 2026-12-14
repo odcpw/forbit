@@ -7,6 +7,7 @@ import observatory
 import metrics
 import triples
 import reserve
+import console_view
 import mimetypes
 import re
 import shutil
@@ -24,13 +25,13 @@ def sample():
             text = subprocess.check_output(
                 [
                     "nvidia-smi",
-                    "--query-gpu=utilization.gpu,power.draw",
+                    "--query-gpu=utilization.gpu,power.draw,temperature.gpu",
                     "--format=csv,nounits,noheader",
                 ],
                 timeout=6,
                 text=True,
             )
-            telemetry.append(tuple(map(float, text.splitlines()[0].split(","))))
+            telemetry.append((time.time(),*map(float, text.splitlines()[0].split(","))))
         except (OSError, ValueError, subprocess.SubprocessError):
             telemetry.clear()
         time.sleep(3)
@@ -220,10 +221,11 @@ def state(c):
     stats["scans"] += fast["scans"]
     stats["trials"] += fast["trials"]
     stats["first"] = fast
-    monitor = list(telemetry)
+    monitor = [m for m in list(telemetry) if time.time()-m[0]<65]
     if monitor:
-        stats["load"] = round(sum(v[0] for v in monitor) / len(monitor))
-        stats["watts"] = round(sum(v[1] for v in monitor) / len(monitor))
+        stats["load"] = round(sum(v[1] for v in monitor) / len(monitor))
+        stats["watts"] = round(sum(v[2] for v in monitor) / len(monitor))
+        stats["temperature"] = round(monitor[-1][3])
     stats["calibration"] = dict(
         c.execute("""SELECT count(*) tests,coalesce(sum(iteration>0),0) injected,
         coalesce(sum(json_extract(doc,'$.recovered')),0) recovered,
@@ -551,6 +553,8 @@ class Handler(BaseHTTPRequestHandler):
                         out = observatory.visits(c, q["kic"])
                     elif path == "/api/state":
                         out = state(c)
+                    elif path == "/api/flight":
+                        out = console_view.overview(c)
                     elif path == "/api/log":
                         out = records(c, q)
                     elif path == "/api/sky":
