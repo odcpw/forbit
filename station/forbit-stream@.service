@@ -1,0 +1,17 @@
+[Unit]
+Description=fOrbit Lasair %i public stream
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.stream/bin/python -u station/lasair.py %i
+Restart=on-failure
+RestartSec=90
+Nice=15
+MemoryMax=1G
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

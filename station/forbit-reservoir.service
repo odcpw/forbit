@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit rolling light curves
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/reservoir.py
+Restart=on-failure
+RestartSec=90
+Nice=15
+MemoryMax=2G
+CPUQuota=55%
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
