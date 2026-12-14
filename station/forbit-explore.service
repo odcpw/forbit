@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit background survey and prospective pulse trials
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=CUPY_GPU_MEMORY_LIMIT=850000000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/explore.py
+Restart=on-failure
+RestartSec=90
+Nice=15
+MemoryMax=5G
+CPUQuota=100%
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
