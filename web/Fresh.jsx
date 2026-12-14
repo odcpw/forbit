@@ -5,7 +5,9 @@ import "./fresh.css";
 
 function age(t, now) {
   if (!t) return "Awaiting data";
-  const m = Math.max(0, Math.floor((Date.parse(now) - Date.parse(t)) / 60000));
+  return duration(Math.floor((Date.parse(now) - Date.parse(t)) / 60000));
+}
+function duration(m) {
   if (m < 1) return "<1 min";
   if (m < 60) return m + " min";
   if (m < 1440) return Math.floor(m / 60) + "h " + (m % 60) + "m";
@@ -54,7 +56,7 @@ function Source({ id, feed, now }) {
         {fmt(feed?.total)} {desc[id]} ·{" "}
         {id === "TICA"
           ? fmt(feed?.measured) + " measured"
-          : fmt(feed?.day) + " in 24h"}
+          : fmt(feed?.day) + " observed in 24h"}
       </p>
       <small>
         Last success {feed?.success ? stamp(feed.success) : "pending"}
@@ -68,8 +70,8 @@ function Source({ id, feed, now }) {
               within 15 min
               <br />
               <small>
-                Age at receipt · median {Math.round(arrivals.median)} min · 90th
-                percentile {Math.round(arrivals.p90)} min
+                Age at receipt · median {duration(Math.round(arrivals.median))}{" "}
+                · 90th percentile {duration(Math.round(arrivals.p90))}
               </small>
             </>
           ) : (

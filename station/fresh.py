@@ -9,19 +9,23 @@ from common import DATA, fb, utc
 def arrival_age(c, feed, now):
     """Receipt cohort, including backfills. Publication time is absent from these feeds."""
     seconds = sorted(
-        age for (age,) in c.execute(
+        age
+        for (age,) in c.execute(
             """select unixepoch(received)-unixepoch(observed)
                from fresh_alerts where feed=? and received between ? and ?""",
             (feed, utc(now - 86400), utc(now)),
-        ) if age is not None and age >= 0
+        )
+        if age is not None and age >= 0
     )
     if not seconds:
         return dict(receipts=0)
     n = len(seconds)
-    return dict(receipts=n,
-                median=(seconds[(n-1)//2]+seconds[n//2])/120,
-                p90=seconds[(9*n-1)//10]/60,
-                within15=sum(v <= 900 for v in seconds))
+    return dict(
+        receipts=n,
+        median=(seconds[(n - 1) // 2] + seconds[n // 2]) / 120,
+        p90=seconds[(9 * n - 1) // 10] / 60,
+        within15=sum(v <= 900 for v in seconds),
+    )
 
 
 def recent(c):
