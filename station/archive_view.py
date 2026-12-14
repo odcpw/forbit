@@ -123,6 +123,11 @@ def package(number):
         files[name] = (root / name).read_bytes()
     files["field.json"] = json.dumps(field, allow_nan=False, indent=2).encode()
     files["replay_field.py"] = (HERE / "replay_field.py").read_bytes()
+    files["requirements.txt"] = cpu_requirements(HERE)
+    return archive(files)
+
+
+def cpu_requirements(folder):
     # Field replay only needs the CPU libraries from the station environment.
     packages = {
         "astropy",
@@ -133,9 +138,8 @@ def package(number):
         "pyyaml",
         "scipy",
     }
-    files["requirements.txt"] = "".join(
+    return "".join(
         line
-        for line in (HERE / "science.lock").read_text().splitlines(keepends=True)
+        for line in (folder / "science.lock").read_text().splitlines(keepends=True)
         if line.partition("==")[0] in packages
     ).encode()
-    return archive(files)

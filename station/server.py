@@ -161,6 +161,7 @@ def services(window):
         "comparison",
         "context",
         "wavelengths",
+        "colours",
     ]
     try:
         reply = subprocess.run(
@@ -511,6 +512,15 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/wavelengths":
                         from archive_view import recent
                         out = recent()
+                    elif path == "/api/colours":
+                        from colour_view import lookup, summary
+                        out = lookup(q["key"]) if "key" in q else summary()
+                    elif path == "/api/colour-kit":
+                        from colour_view import package
+                        if q.get("study") == "closed":
+                            out = package()
+                        else:
+                            out = package(int(q["field"]), int(q["row"]))
                     elif path == "/api/wavelength-kit":
                         from archive_view import package
                         number = int(q["field"])
@@ -608,7 +618,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit", "/api/closed-batch", "/api/closed-comparison", "/api/wavelength-kit")
+                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit", "/api/closed-batch", "/api/closed-comparison", "/api/wavelength-kit", "/api/colour-kit")
                             else "application/octet-stream"
                         )
                     )
@@ -633,6 +643,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-comparison.zip"')
             if path == "/api/wavelength-kit":
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-field-{number}.zip"')
+            if path == "/api/colour-kit":
+                filename = "colour-study" if q.get("study") == "closed" else f'object-{int(q["field"])}-{int(q["row"])}'
+                self.send_header("Content-Disposition", f'attachment; filename="forbit-{filename}.zip"')
             if path == "/api/closed-batch":
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-batch-{number}.zip"')
             if path == "/api/recovery-kit":

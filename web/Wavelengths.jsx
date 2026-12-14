@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { fmt, get, stamp } from "./shared";
+import Colours from "./Colours";
 
 const mb = (bytes) => (bytes / 1e6).toFixed(1);
 
@@ -89,6 +90,7 @@ export default function Wavelengths() {
   return (
     <section className="scienceHistory">
       <h3>Multiwavelength fields</h3>
+      <Colours />
       <details
         onToggle={(e) => {
           if (e.target === e.currentTarget && e.currentTarget.open) refresh();

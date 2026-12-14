@@ -771,3 +771,121 @@ body:has(.flight.wide) {
 .scienceHistory p b {
   color: white;
 }
+
+.colourBrowser {
+  overflow-wrap: anywhere;
+}
+.colourBrowser h4 {
+  margin: 16px 0 8px;
+  color: #e9f5ff;
+}
+.colourStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.colourStats > div,
+.colourRecord {
+  background: #101f30;
+  border: 1px solid #263e54;
+  border-radius: 9px;
+  padding: 12px;
+}
+.colourStats > div {
+  font-size: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.colourStats b {
+  display: block;
+  font-size: 19px;
+  font-weight: 550;
+  color: #a6ecff;
+  margin-bottom: 3px;
+}
+.colourStats > div:last-child b,
+.colourChoices b {
+  color: #ffc171;
+}
+.colourRecord {
+  margin: 12px 0;
+}
+.colourRecord .flightLinks {
+  display: flex;
+  margin: 12px 0 0;
+}
+.colourRecord .researchLine {
+  border-bottom: 1px solid #244057;
+}
+.colourRecord .researchLine b {
+  min-width: 0;
+}
+.colourRecord > p {
+  margin: 6px 0 12px;
+}
+.colourLookup {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  scroll-margin-top: 120px;
+}
+.colourLookup input {
+  min-width: 0;
+  flex: 1;
+  background: #070f1c;
+  border: 1px solid #455c72;
+  padding: 9px;
+  border-radius: 7px;
+}
+.colourLookup button {
+  color: #061621;
+  background: #a6ecff;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+.colourChoices button {
+  border-top: 1px solid #24394e;
+  width: 100%;
+  text-align: left;
+  line-height: 1.55;
+  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.colourChoices button span {
+  min-width: 0;
+}
+.colourChoices small {
+  display: block;
+  color: #abbfd2;
+}
+.spectrum > div {
+  display: grid;
+  grid-template-columns: 24px 1fr 114px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+.spectrum span {
+  height: 6px;
+  border-radius: 4px;
+  background: #23384c;
+}
+.spectrum i {
+  height: 100%;
+  display: block;
+  border-radius: 4px;
+  background: #79ddf7;
+}
+.spectrum > div:nth-last-child(-n + 2) i {
+  background: #ffb774;
+}
+.spectrum small {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #d9e5f1;
+}
