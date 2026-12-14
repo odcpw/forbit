@@ -1,7 +1,8 @@
 """Restricted transit and eclipse fits. Diagnostic comparisons only."""
 
 import csv
-import io
+import json
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 
 import morphology
@@ -16,6 +17,37 @@ CADENCE = 0.0204336
 MODELS = ("planet", "binary", "double_period_binary")
 
 
+def tic_row(data, tic):
+    lines = data.decode("utf-8-sig").splitlines()
+    content = [line for line in lines if line.strip() and not line.startswith("#")]
+    fields = ["TIC", "Mass", "Rad", "Teff", "GAIA"]
+    if (
+        "#Name: IV/39/tic82" not in lines
+        or len(content) != 4
+        or content[0].split("\t") != fields
+        or not content[2].startswith("---")
+    ):
+        raise ValueError("Unverified TIC table")
+    values = next(csv.reader([content[-1]], delimiter="\t"))
+    if len(values) != len(fields) or values[0].strip() != tic:
+        raise ValueError("Unexpected TIC identity or columns")
+    return dict(zip(fields, map(str.strip, values)))
+
+
+def mast_row(data, tic):
+    response = json.loads(data)
+    rows = response.get("data") or []
+    if (
+        response.get("status") != "COMPLETE"
+        or len(rows) != 1
+        or str(rows[0].get("ID")) != tic
+        or not {"GAIA", "mass", "rad"} <= rows[0].keys()
+    ):
+        raise ValueError("Unverified MAST TIC response")
+    row = rows[0]
+    return dict(GAIA=str(row["GAIA"]), Mass=row["mass"], Rad=row["rad"])
+
+
 def stellar(target, gaia, lab, refs):
     # Compare separate stellar assumptions rather than averaging discrepant radii.
     g = gaia["stellar"]
@@ -25,27 +57,35 @@ def stellar(target, gaia, lab, refs):
         url = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?" + urlencode(
             {"-source": "IV/39/tic82", "TIC": tic, "-out": "TIC,Mass,Rad,Teff,GAIA"}
         )
-        raw = lab.fetch(refs, url)
-        rows = csv.DictReader(
-            (
-                s
-                for s in io.StringIO(raw.decode())
-                if s.strip() and not s.startswith("#")
-            ),
-            delimiter="\t",
-        )
-        match = [
-            r
-            for r in rows
-            if r["TIC"].strip() == tic and r["GAIA"].strip() == gaia["source_id"]
-        ]
-        if len(match) == 1 and match[0]["Mass"].strip() and match[0]["Rad"].strip():
+        source = "TIC v8.2"
+        try:
+            row = tic_row(
+                lab.fetch(refs, url, validate=lambda data: tic_row(data, tic)), tic
+            )
+        except (ValueError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code == 429:
+                raise
+            request = dict(
+                service="Mast.Catalogs.Filtered.Tic",
+                params=dict(
+                    columns="ID,mass,rad,Teff,GAIA",
+                    filters=[dict(paramName="ID", values=[tic])],
+                ),
+                format="json",
+                pagesize=2,
+                page=1,
+            )
+            alternate = "https://mast.stsci.edu/api/v0/invoke?" + urlencode(
+                dict(request=json.dumps(request, separators=(",", ":")))
+            )
+            row = mast_row(
+                lab.fetch(refs, alternate, validate=lambda data: mast_row(data, tic)),
+                tic,
+            )
+            source = "MAST TIC"
+        if row["GAIA"] == gaia["source_id"] and row["Mass"] and row["Rad"]:
             hosts.append(
-                dict(
-                    source="TIC v8.2",
-                    mass=float(match[0]["Mass"]),
-                    radius=float(match[0]["Rad"]),
-                )
+                dict(source=source, mass=float(row["Mass"]), radius=float(row["Rad"]))
             )
     if g.get("radius_flame") and (g.get("mass_flame") or hosts):
         hosts.append(

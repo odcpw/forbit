@@ -94,7 +94,8 @@ def catalogues(lab, refs, sid):
             e.frequency_error, e.global_ranking FROM gaiadr4.gaia_source AS g
             LEFT OUTER JOIN gaiadr4.vari_eclipsing_binary AS e ON e.source_id=g.source_id
             WHERE g.source_id={int(sid)}""",
-        fields.replace(",", " ") + " eclipse_id frequency frequency_error global_ranking",
+        fields.replace(",", " ")
+        + " eclipse_id frequency frequency_error global_ranking",
     )
     if len(stars) != 1 or stars[0]["source_id"] != sid:
         raise ValueError("Unresolved DR4 spectroscopic counterpart")
@@ -120,7 +121,10 @@ def catalogues(lab, refs, sid):
                 "-out": "RAJ2000,DEJ2000,HRV,e_HRV," + extra,
             }
         )
-        results[name] = spectra(lab.fetch(refs, url), table, center)
+        raw = lab.fetch(
+            refs, url, validate=lambda data, table=table: spectra(data, table, center)
+        )
+        results[name] = spectra(raw, table, center)
     return star, results
 
 
@@ -377,7 +381,9 @@ def analyse(lab, refs, evidence, unit, parent):
         if not all(f["stable"] for f in folds):
             holds.append("Orbit or mass sensitive to observation coverage")
         if star["eclipse_id"]:
-            holds.append(f"Gaia DR4 eclipsing-binary model at {star['eclipse_days']} days")
+            holds.append(
+                f"Gaia DR4 eclipsing-binary model at {star['eclipse_days']} days"
+            )
         if velocity["double_lines"]:
             holds.append("Possible double-lined binary")
         if velocity["status"] != "Consistent with fixed orbit":

@@ -88,6 +88,54 @@ def _make_synthetic_kbonus_table(n_per_quarter=200, quarters=(1, 2, 12, 13)):
 
 
 class TestArchiveValidation(unittest.TestCase):
+    def test_cached_archive_error_requires_a_valid_replacement(self):
+        from contextlib import nullcontext
+        from unittest.mock import patch
+        import lab
+
+        url = "https://example.invalid/asu-tsv?TIC=123"
+        bad = b"Content-Type: application/x-votable+xml\n#INFO\tError=Database offline"
+        blob = archive.RAW / "failed-response"
+        blob.write_bytes(bad)
+        old = archive.ingest(blob, url, "text")
+        good = (
+            b"#Name: IV/39/tic82\nTIC\tMass\tRad\tTeff\tGAIA\n \tMsun\tRsun\tK\t\n"
+            b"---\t---\t---\t---\t---\n123\t0.8\t1.2\t4800\t1234567890123456789\n"
+        )
+
+        def response(data):
+            obj = io.BytesIO(data)
+            obj.headers = {}
+            return obj
+
+        refs = []
+
+        def read():
+            return lab.fetch(
+                refs, url, validate=lambda data: models.tic_row(data, "123")
+            )
+
+        with (
+            patch.object(lab, "archive_budget", return_value=nullcontext()),
+            patch.object(
+                lab,
+                "urlopen",
+                side_effect=[
+                    response(bad),
+                    response(good.replace(b"123\t", b"999\t")),
+                    response(good),
+                ],
+            ),
+        ):
+            for _ in range(2):
+                with self.assertRaises(ValueError):
+                    read()
+                self.assertEqual(archive.get(url), old)
+                self.assertEqual(refs, [])
+            self.assertEqual(read(), good)
+            self.assertEqual(read(), good)
+            self.assertEqual((archive.RAW / old["sha256"]).read_bytes(), bad)
+
     def test_validate_rejects_html_and_bad_zip_and_bad_tpf(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "bad"

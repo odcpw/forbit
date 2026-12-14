@@ -179,7 +179,9 @@ def query(name, target, refs, lab):
                 "-out": "Name,Type,Period,Epoch,RAJ2000,DEJ2000",
             }
         )
-        return vsx(lab.fetch(refs, url, WEEK), target)
+        return vsx(
+            lab.fetch(refs, url, WEEK, validate=lambda data: vsx(data, target)), target
+        )
     if name == "ExoFOP":
         lab.fetch(refs, CTOI, WEEK)
         ids = community(refs[-1]["sha256"])

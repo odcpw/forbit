@@ -3,6 +3,7 @@
 import fcntl
 import json
 import math
+import re
 import shutil
 import sys
 import tempfile
@@ -50,44 +51,59 @@ AND v.max_mag_g_fov-v.median_mag_g_fov>0.6 AND v.mad_mag_g_fov<0.10 ORDER BY v.s
 
 
 def fetch(refs, url, ttl=None, *, validate=None):
+    def checked(path):
+        data = path.read_bytes()
+        head = data[:256].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+        if not head or head.startswith(
+            (b"<!doctype", b"<html", b"<?xml", b"<votable", b"content-type:")
+        ):
+            raise ValueError("Archive returned a document or error page")
+        if "/asu-tsv?" in url and re.search(
+            rb"(?im)^#INFO\s+(?:error|overflow|query_status\s*=\s*(?:error|overflow))\b",
+            data,
+        ):
+            raise ValueError("VizieR reported an error or truncated result")
+        if validate:
+            validate(data)
+        return data
+
     cached = pointer(url)
     if cached.is_file() and (ttl is None or time.time() - cached.stat().st_mtime < ttl):
-        record = get(url, "text")
-    else:
-        # The queue owns retry timing. Never hammer a failing data server.
-        with tempfile.NamedTemporaryFile(dir=RAW, delete=False) as f:
-            path = Path(f.name)
         try:
-            with (
-                archive_budget(url, lab=True),
-                urlopen(
-                    Request(
-                        url, headers={"User-Agent": "fOrbit/0.2 astronomy research"}
-                    ),
-                    timeout=120,
-                ) as reply,
-                path.open("wb") as f,
+            record = get(url, "text")
+            data = checked(RAW / record["sha256"])
+        except (ValueError, FileNotFoundError):
+            # Preserve the previous blob. Only a validated replacement moves the pointer.
+            pass
+        else:
+            refs.append(record)
+            return data
+    if not RAW.exists():
+        RAW.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=RAW) as staging:
+        # The queue owns retry timing. Never hammer a failing data server.
+        path = Path(staging) / "response"
+        with (
+            archive_budget(url, lab=True),
+            urlopen(
+                Request(url, headers={"User-Agent": "fOrbit/0.2 astronomy research"}),
+                timeout=120,
+            ) as reply,
+            path.open("wb") as f,
+        ):
+            while chunk := reply.read(262144):
+                if f.tell() + len(chunk) > 48 * 1024**2:
+                    raise ValueError("Oversize archive response")
+                f.write(chunk)
+            if (
+                f.tell() == 0
+                or int(reply.headers.get("Content-Length", f.tell())) != f.tell()
             ):
-                while chunk := reply.read(262144):
-                    if f.tell() + len(chunk) > 48 * 1024**2:
-                        raise ValueError("Oversize archive response")
-                    f.write(chunk)
-                if (
-                    f.tell() == 0
-                    or int(reply.headers.get("Content-Length", f.tell())) != f.tell()
-                ):
-                    raise ValueError("Incomplete download")
-            with path.open("rb") as response:
-                header = response.read(150).lstrip().lower()
-            if header.startswith((b"<!doctype", b"<html", b"<?xml")):
-                raise ValueError("Archive returned an error page")
-            if validate:
-                validate(path.read_bytes())
-            record = ingest(path, url, "text")
-        finally:
-            path.unlink(missing_ok=True)
+                raise ValueError("Incomplete download")
+        data = checked(path)
+        record = ingest(path, url, "text")
     refs.append(record)
-    return (RAW / record["sha256"]).read_bytes()
+    return data
 
 
 def tap(refs, base, query, fields, ttl=None):
@@ -96,7 +112,9 @@ def tap(refs, base, query, fields, ttl=None):
             REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=" ".join(query.split())
         )
     )
-    return science.table(fetch(refs, url, ttl), fields)
+    return science.table(
+        fetch(refs, url, ttl, validate=lambda data: science.table(data, fields)), fields
+    )
 
 
 def cone(r, radius):
@@ -454,7 +472,9 @@ def earlier_sectors(refs, evidence):
             "-out": "Name,Type,Period,Epoch,RAJ2000,DEJ2000",
         }
     )
-    variables = vsx(fetch(refs, url, 86400 * 7), lead)
+    variables = vsx(
+        fetch(refs, url, 86400 * 7, validate=lambda data: vsx(data, lead)), lead
+    )
     evidence["prior"]["vsx"] = variables
     endpoint = "https://mast.stsci.edu/tesscut/api/v0.1/"
     coords = f"ra={lead['ra']:.8f}&dec={lead['dec']:.8f}"
