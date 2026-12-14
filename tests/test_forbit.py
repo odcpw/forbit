@@ -199,6 +199,16 @@ class TestArchiveValidation(unittest.TestCase):
 
 
 class TestTransitEngine(unittest.TestCase):
+    def test_nearby_ephemerides_must_stay_aligned(self):
+        from coincidence import alignment
+
+        a = dict(kic="1", period=2., hours=2, epoch=132.)
+        b = dict(a, kic="2", period=3., epoch=133.)
+        self.assertEqual(alignment(a, b)["ratio"], "3:2")
+        self.assertIsNone(alignment(a, dict(b, epoch=133.5)))
+        self.assertIsNone(alignment(a, dict(b, period=3.001)))
+        self.assertIsNone(alignment(a, a))
+
     def test_cadence_smeared_box_and_grazing_event(self):
         # Integrate numerically. A broken trapezoid integral can turn the
         # out-of-transit continuum into another full-depth eclipse.
