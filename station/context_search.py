@@ -281,17 +281,23 @@ def source_rows(rows):
             or p.get("centroid_flag")
             or p.get("isDipole")
             or p.get("isNegative")
-            or p.get("timeWithdrawnMjdTai")
         ):
             continue
         try:
-            t, ra, dec = map(float, (p["midpointMjdTai"], p["ra"], p["dec"]))
+            withdrawn = p.get("timeWithdrawnMjdTai")
+            if withdrawn is not None and math.isfinite(float(withdrawn)):
+                continue
+            t, ra, dec = map(
+                float, (p["midpointMjdTai"], p["ra"], p.get("decl", p.get("dec")))
+            )
             if (
                 50000 < t < 100000
                 and 0 <= ra < 360
                 and -90 <= dec <= 90
                 and p.get("visit")
                 and p.get("diaSourceId")
+                and float(p.get("snr", 0)) >= 5
+                and float(p.get("reliability", 0)) >= 0.5
             ):
                 yield (str(p["diaSourceId"]), str(p["visit"]), t, ra, dec)
         except (KeyError, ValueError, TypeError):
