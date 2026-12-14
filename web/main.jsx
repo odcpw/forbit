@@ -16,7 +16,7 @@ import {
   Satellite,
 } from "lucide-react";
 import "./style.css";
-import Planet from "./Planet";
+import Flight from "./Flight";
 import Atlas from "./Atlas";
 import Stars from "./Stars";
 import Fresh from "./Fresh";
@@ -753,7 +753,7 @@ function App() {
   };
   return (
     <>
-      <header>
+      <header className={page === 0 ? "flightHeader" : undefined}>
         <a href="#home" className="logo">
           <img src="/orbit.svg" alt="" />
           fOrbit
@@ -787,43 +787,10 @@ function App() {
         </div>
       )}
       {page === 0 ? (
-        <>
-          <div className="hero">
-            <Planet />
-            <div className="copy">
-              <h1>Observatory</h1>
-              <p>Searching for transits and moving objects.</p>
-              <div className="kpis">
-                {[
-                  [s.stars, "Stars screened", 2],
-                  [s.tracks, "Tracks linked", 1],
-                  [s.pending + s.leads, "Awaiting review", 3],
-                ].map(([n, label, p]) => (
-                  <button
-                    key={p}
-                    onClick={() => {
-                      if (p === 2) {
-                        setSource("kepler");
-                        setQuery("");
-                      }
-                      navigate(p);
-                    }}
-                  >
-                    <b>{fmt(n)}</b>
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <main className="dashboard">
-            <div className="panels">
-              <Panel data={data} index={0} open={setId} />
-              <Panel data={data} index={1} open={setId} />
-            </div>
-            <SearchLog home {...props} />
-          </main>
-        </>
+        <Flight data={data} onRun={setId}>
+          <Panel data={data} index={0} open={setId} />
+          <Panel data={data} index={1} open={setId} />
+        </Flight>
       ) : page === 6 ? (
         <Lab tick={tick} map={map} />
       ) : page === 5 ? (
@@ -897,6 +864,11 @@ function App() {
                           lab: "Discovery lab",
                           watch: "Discovery Watch",
                           survey: "Coverage index",
+                          explore: "Background research",
+                          reservoir: "Light curve cache",
+                          "stream@ztf": "Lasair ZTF",
+                          "stream@rubin": "Lasair Rubin",
+                          k2: "K2 archive",
                           buffer: "Download reserve",
                           calibrate: "Physical controls",
                           evidence: "Predictive checks",

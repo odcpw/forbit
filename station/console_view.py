@@ -91,8 +91,12 @@ def overview(c):
             continue
         try:
             with closing(store.read(store.path(name))) as db:
-                s["hour"] = db.execute(
-                    "select count(*) from packets where received>=?", (since,)
+                s["hour"], s["recentObservation"] = db.execute(
+                    "select count(*),max(observed) from packets where received>=?",
+                    (since,),
+                ).fetchone()
+                s["lastPacket"] = db.execute(
+                    "select max(received) from packets"
                 ).fetchone()[0]
                 for key, ra, dec, observed, label, produced, received in db.execute(
                     """select k,ra,dec,observed,label,produced,received from packets order by rowid desc limit 32"""

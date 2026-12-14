@@ -153,6 +153,11 @@ def services(window):
         "brighten",
         "coincidence",
         "panel",
+        "explore",
+        "reservoir",
+        "stream@ztf",
+        "stream@rubin",
+        "k2",
     ]
     try:
         reply = subprocess.run(
@@ -497,6 +502,12 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/study":
                         import study_replay
                         out = study_replay.package()
+                    elif path == "/api/closed-batch":
+                        from cycle_replay import package
+                        number = int(q["number"])
+                        if not 1 <= number <= 1_000_000:
+                            return self.send_error(404)
+                        out = package(number)
                     elif path == "/api/tile":
                         out = fresh.report(c, q["id"])
                     elif path == "/api/survey":
@@ -579,7 +590,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit")
+                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit", "/api/closed-batch")
                             else "application/octet-stream"
                         )
                     )
@@ -600,6 +611,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", mime)
             if path == "/api/study":
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-study.json"')
+            if path == "/api/closed-batch":
+                self.send_header("Content-Disposition", f'attachment; filename="forbit-batch-{number}.zip"')
             if path == "/api/recovery-kit":
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-replay.zip"')
             if path == "/api/methods-kit":
