@@ -28,6 +28,8 @@ SIZE = 80 * 2136 * 4 + 28800
 LIMIT = 1550000000
 DAILY = 3 * 2**30
 POLL = 1800
+RECENT = 432  # 24 hours at 200 seconds per exposure
+RESERVE = 16 * (RECENT // 6 + 1)
 DETECTORS = [(cam, ccd) for ccd in (2, 3, 1, 4) for cam in range(1, 5)]
 
 
@@ -41,6 +43,7 @@ def setup(c):
       digest TEXT, observed TEXT,modified TEXT, fetched TEXT, targets INTEGER,
       reason TEXT, PRIMARY KEY(sector,cam,ccd,cadence));
     CREATE INDEX IF NOT EXISTS strip_age ON strips(fetched);
+    CREATE TABLE IF NOT EXISTS tica_misses (stamp integer);
     CREATE TABLE IF NOT EXISTS photometry(
       digest TEXT PRIMARY KEY, tjd REAL, flux BLOB);
     CREATE TABLE IF NOT EXISTS tile_runs(
@@ -209,132 +212,151 @@ def cache_trim(c):
 
 
 def schedule(queues, yields):
-    # First sample all detectors over the full baseline. Spend the next
-    # passes filling gaps at 40 and 20 minutes in order of measured yield.
-    order_by_yield = sorted(queues, key=lambda k: -yields.get(k, 0))
-    for step in (36, 12, 6):
-        for key in order_by_yield:
-            jobs = [job for job in queues[key] if job[3] % step == 0]
-            if jobs:
-                queues[key] = [job for job in queues[key] if job[3] % step]
-                yield key, jobs
+    # Each detector gets its newest exposure before any gets a second.
+    # Interleave detectors within a cadence pass to avoid starvation.
+    ordered = sorted(queues, key=lambda k: -yields.get(k, 0))
+    for tier in ("latest", "recent", "backfill"):
+        for step in (1,) if tier == "latest" else (36, 12, 6):
+            batches = []
+            for key in ordered:
+                jobs = queues[key][tier]
+                batches.append([job for job in jobs if job[3] % step == 0])
+                queues[key][tier] = [job for job in jobs if job[3] % step]
+            for i in range(max(map(len, batches), default=0)):
+                for batch in batches:
+                    if i < len(batch):
+                        yield tier, batch[i]
+
+
+def partition(sector, key, files, seen):
+    newest = max(files)
+    queues = dict(latest=[], recent=[], backfill=[])
+    for n in dict.fromkeys(order(files)):
+        if (*key, n) in seen:
+            continue
+        tier = (
+            "latest" if n == newest else "recent" if newest - n < RECENT else "backfill"
+        )
+        queues[tier].append((sector, *key, n, files[n]))
+    return queues
 
 
 def collect(c, pool):
     cache_trim(c)
-    sectors = directories()
-    sector = sectors[0]
+    sector = directories()[0]
     start = time.monotonic()
-    seen = {
-        (r[0], r[1], r[2])
-        for r in c.execute(
-            "SELECT cam,ccd,cadence FROM strips WHERE sector=?", (sector,)
+    seen = set(
+        map(
+            tuple,
+            c.execute("select cam,ccd,cadence from strips where sector=?", (sector,)),
+        )
+    )
+    with c:
+        c.execute("delete from tica_misses where stamp<=unixepoch()-86400")
+    spent, first = c.execute("""select count(*),min(at) from (
+      select unixepoch(fetched) as at from strips where unixepoch(fetched)>unixepoch()-86400
+      union all select stamp from tica_misses)""").fetchone()
+    budget = max(0, DAILY // SIZE - spent)
+    failures = []
+    queues = {}
+    heads = {}
+    # Listings are checked even at the transfer limit. A quiet upstream and
+    # local lag need different operator responses.
+    for key in DETECTORS:
+        try:
+            files = manifest(sector, *key)
+            heads[key] = max(files)
+            queues[key] = partition(sector, key, files, seen)
+        except Exception as exc:
+            failures.append(str(exc))
+    if not heads:
+        raise ValueError("No usable TICA manifests")
+    yields = {
+        (a, b): avg
+        for a, b, avg in c.execute(
+            "select cam,ccd,avg(targets) from strips where sector=? and targets>0 group by cam,ccd",
+            (sector,),
         )
     }
-    budget = (
-        DAILY // SIZE
-        - c.execute(
-            "SELECT count(*) FROM strips WHERE unixepoch(fetched)>unixepoch()-86400"
-        ).fetchone()[0]
-    )
-    if budget <= 0:
-        status(c, "TICA", dict(sector=sector, phase="Daily transfer budget reached"))
-        return
-    failures = []
+    counts = {
+        tier: sum(len(v[tier]) for v in queues.values())
+        for tier in ("latest", "recent", "backfill")
+    }
 
-    def batch(jobs):
-        nonlocal budget
-        futures = [(job, pool.submit(fetch, job)) for job in jobs[:budget]]
-        for job, future in futures:
-            budget -= 1
-            try:
-                record = future.result()
-                with c:
-                    c.execute(
-                        "INSERT OR IGNORE INTO strips VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                        record,
-                    )
-                seen.add(job[1:4])
-            except Exception as e:
-                failures.append(str(e))
-                print("Deferred", job[:4], e)
-        if len(failures) >= 8:
-            raise ValueError("Repeated archive failures: " + failures[-1])
-
-    queues = {}
-    # Probe every detector once per release. Prioritize fields with high
-    # yields of isolated stars before spending bandwidth on a series.
-    for cam, ccd in DETECTORS:
-        if time.monotonic() - start > POLL or budget <= 0:
-            return
-        try:
-            files = manifest(sector, cam, ccd)
-        except Exception as e:
-            failures.append(str(e))
-            continue
-        ns = list(dict.fromkeys(order(files)))
-        key = (cam, ccd)
-        if (*key, ns[0]) not in seen:
-            batch([(sector, *key, ns[0], files[ns[0]])])
-        queues[key] = [(sector, *key, n, files[n]) for n in ns if (*key, n) not in seen]
+    def publish(phase):
         status(
             c,
             "TICA",
             dict(
-                sector=sector, phase="Measuring detector yield", detectors=len(queues)
+                sector=sector,
+                phase=phase,
+                detectors=len(heads),
+                latest_cadence=max(heads.values()),
+                matched=sum((*k, n) in seen for k, n in heads.items()),
+                remaining=budget,
+                pending=dict(counts),
+                reserve=RESERVE,
+                next_credit=utc(first + 86400) if first else None,
+                failures=len(failures),
             ),
+            error=failures[-1] if failures else None,
         )
-    if not queues:
-        raise ValueError("Missing detector listings")
-    yields = {
-        (r[0], r[1]): r[2]
-        for r in c.execute(
-            "SELECT cam,ccd,avg(targets) FROM strips WHERE sector=? AND targets>0 GROUP BY cam,ccd",
-            (sector,),
-        )
-    }
-    for key, jobs in schedule(queues, yields):
-        while jobs and time.monotonic() - start < POLL and budget > 0:
-            if shutil.disk_usage(ROOT).free < 120 * 2**30:
-                raise OSError("Disk reserve")
-            status(
-                c,
-                "TICA",
-                dict(
-                    sector=sector,
-                    phase="Sampling",
-                    cam=key[0],
-                    ccd=key[1],
-                    pending=len(jobs) + sum(map(len, queues.values())),
-                ),
-            )
-            if budget <= 32:
-                # Always leave room to probe the next delivery.
-                status(
-                    c,
-                    "TICA",
-                    dict(sector=sector, phase="Reserving bandwidth for new exposures"),
+
+    batch = []
+
+    def transfer(tier):
+        nonlocal budget
+        if shutil.disk_usage(ROOT).free < 120 * 2**30:
+            raise OSError("Disk reserve")
+        futures = [(job, pool.submit(fetch, job)) for job in batch]
+        for job, future in futures:
+            budget -= 1
+            try:
+                record = future.result()
+            except Exception as exc:
+                with c:
+                    c.execute("insert into tica_misses values(unixepoch())")
+                failures.append(str(exc))
+                continue
+            with c:
+                c.execute(
+                    "insert or ignore into strips values(?,?,?,?,?,?,?,?,?,?,?)", record
                 )
-                return
-            batch(jobs[:3])
-            del jobs[:3]
-            if len(seen) % 30 < 3:
-                cache_trim(c)
-        if time.monotonic() - start > POLL or budget <= 0:
+            seen.add(job[1:4])
+            counts[tier] -= 1
+        batch.clear()
+        if len(seen) % 30 < 3:
+            cache_trim(c)
+            publish("Sampling " + tier)
+
+    current = None
+    phase = "Waiting for release"
+    for tier, job in schedule(queues, yields):
+        if batch and current != tier:
+            transfer(current)
+        if len(failures) >= 8 or time.monotonic() - start > POLL:
+            phase = "Resuming next poll"
             break
+        floor = {"latest": 0, "recent": len(DETECTORS), "backfill": RESERVE}[tier]
+        if budget <= floor:
+            phase = (
+                "Reserving bandwidth for new exposures"
+                if budget
+                else "Daily transfer budget reached"
+            )
+            break
+        if tier != current:
+            publish("Sampling " + tier)
+        current = tier
+        batch.append(job)
+        if len(batch) >= min(3, budget - floor):
+            transfer(tier)
+    if batch:
+        transfer(current)
     cache_trim(c)
+    publish(phase)
     if failures:
-        raise ValueError(f"{len(failures)} deferred transfers: {failures[-1]}")
-    status(
-        c,
-        "TICA",
-        dict(
-            sector=sector,
-            phase="Waiting for release"
-            if budget > 0
-            else "Daily transfer budget reached",
-        ),
-    )
+        raise ValueError(f"{len(failures)} deferred TICA requests. {failures[-1]}")
 
 
 def main():
