@@ -52,6 +52,58 @@ function Recheck({ report, link }) {
   );
 }
 
+function Catalog({ catalog: c, link }) {
+  if (!c) return null;
+  return (
+    <details className="lab-model">
+      <summary>
+        Catalogue timing · {c.targets.length} of {c.reviewed} review targets
+      </summary>
+      <p>
+        Within 1°, we compared the predicted dip times with eclipsing binaries
+        {c.sources.koi
+          ? " and NASA Kepler Objects of Interest"
+          : " only. NASA timing data unavailable"}
+        . Moving each target through {c.shifts} evenly spaced phases gives{" "}
+        {c.phase_expectation} matches on average at these periods. This check
+        cannot identify the source or assign a false alarm probability.
+      </p>
+      <div className="sweep-list">
+        {c.targets.map(({ target, neighbors, seasons }) => (
+          <div key={target.id}>
+            {link("Kepler", "KIC " + target.kic)}
+            <span>
+              {target.period.toFixed(5)} d · {neighbors.length} catalogue{" "}
+              {neighbors.length === 1 ? "entry" : "entries"}
+            </span>
+            <details>
+              <summary>Timing and seasonal depth</summary>
+              {neighbors.map((v) => (
+                <p key={v.label + v.kic + v.period}>
+                  KIC {v.kic} · {v.label}
+                  <br />
+                  {v.period.toFixed(5)} d · {v.arcsec}″ away · {v.ratio} · up to{" "}
+                  {v.minutes} min apart
+                </p>
+              ))}
+              {seasons.length > 0 && (
+                <small>
+                  Median of quarter averages, grouped by spacecraft orientation
+                </small>
+              )}
+              {seasons.map((v) => (
+                <p key={v.quarters.join("-")}>
+                  Q{v.quarters.join(", ")} · {fmt(v.ppm)} ppm
+                </p>
+              ))}
+            </details>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function Trial({ trial: t, late }) {
   return (
     <div>
@@ -168,6 +220,7 @@ export default function Research({ data, reports, now, select }) {
       {pairs && (
         <>
           <h3>Shared Kepler timing</h3>
+          <Catalog catalog={pairs.catalog} link={link} />
           <p>
             {fmt(pairs.hosts)} stars compared within 1° · {pairs.matches.length}{" "}
             pairs involve review targets · {stamp(pairs.stamp)} UTC

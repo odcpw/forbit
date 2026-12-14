@@ -9,7 +9,8 @@ import numpy as np
 from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 
-from common import DATA, DB, HERE, fb, sha, utc, write_json
+from common import DATA, DB, HERE, RAW, fb, sha, utc, write_json
+import survey
 
 # BKJD limits are for this Kepler search only. Do not mix missions or clocks.
 FIRST, LAST = 131.0, 1590.0
@@ -129,6 +130,147 @@ def signals(c):
             )
 
 
+def season_depths(events):
+    """Median quarter means in each four-quarter spacecraft orientation."""
+    quarters = {}
+    for event in events:
+        if event["quarter"] > 0 and event["depth_ppm"] is not None:
+            quarters.setdefault(event["quarter"], []).append(event["depth_ppm"])
+    depths = {q: np.mean(v) for q, v in quarters.items() if len(v) >= 5}
+    result = []
+    for index in range(1, 5):
+        group = sorted(q for q in depths if (q - index) % 4 == 0)
+        if len(group) >= 2:
+            result.append(
+                dict(
+                    quarters=group,
+                    ppm=round(float(np.median([depths[q] for q in group]))),
+                )
+            )
+    return result
+
+
+def reference_tables(c):
+    import lab
+    import anomalies
+
+    (raw,) = c.execute("select doc from surveys order by stamp desc limit 1").fetchone()
+    inputs = json.loads(raw)["inputs"]
+    eb = inputs["eb"]
+    if sha(RAW / eb["sha256"]) != eb["sha256"]:
+        raise ValueError("Damaged binary catalogue")
+    # Kirk et al. 2016, table J/AJ/151/68. BJD0 is BJD - 2400000,
+    # whereas both the NASA KOI time0bk and our fitted epochs use BKJD.
+    catalog = []
+    for row in survey.rows(inputs, "eb"):
+        if all(row[k].strip() for k in ("Per", "BJD0", "_RA", "_DE")):
+            epoch = float(row["BJD0"]) - 54833
+            if not -3650 < epoch < 3650:
+                continue
+            catalog.append(
+                dict(
+                    kic=str(int(row["KIC"])),
+                    label="Eclipsing binary",
+                    ra=float(row["_RA"]),
+                    dec=float(row["_DE"]),
+                    period=float(row["Per"]),
+                    epoch=epoch,
+                    hours=None,
+                )
+            )
+    if len(catalog) < 2000:
+        raise ValueError("Sparse binary catalogue")
+    fields = (
+        "kepid kepoi_name koi_period koi_time0bk koi_duration koi_disposition ra dec"
+    )
+    url = survey.tap("select " + fields.replace(" ", ",") + " from cumulative")
+
+    def checked(data):
+        rows = anomalies.table(data, fields)
+        if len(rows) < 9000:
+            raise ValueError("Incomplete KOI table")
+        return rows
+
+    refs = []
+    try:
+        koi = checked(lab.fetch(refs, url, 7 * 86400, validate=checked))
+    except (OSError, ValueError) as exc:
+        print("KOI comparison unavailable", str(exc)[:180], flush=True)
+        koi = []
+    for row in koi:
+        if all(
+            row[k] for k in ("koi_period", "koi_time0bk", "koi_duration", "ra", "dec")
+        ):
+            catalog.append(
+                dict(
+                    kic=str(int(row["kepid"])),
+                    label=row["kepoi_name"] + " · " + row["koi_disposition"].lower(),
+                    ra=float(row["ra"]),
+                    dec=float(row["dec"]),
+                    period=float(row["koi_period"]),
+                    epoch=float(row["koi_time0bk"]),
+                    hours=float(row["koi_duration"]),
+                )
+            )
+    return catalog, dict(eb=eb["sha256"], koi=refs[0]["sha256"] if refs else None)
+
+
+def reference_matches(c, rows):
+    catalog, sources = reference_tables(c)
+    xyz = survey.vec([(v["ra"], v["dec"]) for v in catalog])
+    tree = cKDTree(xyz)
+    found = []
+    reviewed = 0
+    phase_expectation = 0.0
+    bins = 256
+    for a in rows:
+        if not a["review"]:
+            continue
+        reviewed += 1
+        shifted = set()
+        origin = survey.vec([(a["ra"], a["dec"])])[0]
+        links = []
+        for j in tree.query_ball_point(origin, 2 * math.sin(math.radians(0.5))):
+            b = catalog[j]
+            if not (0 < b["period"] < 2000):
+                continue
+            # Estimate chance alignment conditional on the observed period and
+            # sky position. Count each phase only once across all neighbors.
+            p, q = sorted((a["period"], b["period"]))
+            if not any(abs(m * p - n * q) <= 0.002 * n * q for m, n in RATIOS):
+                continue
+            ref = dict(b, hours=b["hours"] or a["hours"])
+            for i in range(bins):
+                test = dict(a, epoch=a["epoch"] + a["period"] * (i + 0.5) / bins)
+                if i not in shifted and alignment(test, ref):
+                    shifted.add(i)
+            check = alignment(a, ref)
+            if check:
+                sep = (
+                    math.degrees(2 * math.asin(np.linalg.norm(xyz[j] - origin) / 2))
+                    * 3600
+                )
+                links.append(dict(**b, arcsec=round(sep, 1), **check))
+        phase_expectation += len(shifted) / bins
+        if links:
+            events = fb.read(fb.resolve(a["id"]))["result"]["events"]
+            found.append(
+                dict(
+                    target=a,
+                    phase_fraction=len(shifted) / bins,
+                    neighbors=sorted(links, key=lambda v: v["arcsec"]),
+                    seasons=season_depths(events),
+                )
+            )
+    return dict(
+        sources=sources,
+        targets=found,
+        reviewed=reviewed,
+        shifts=bins,
+        phase_expectation=round(phase_expectation, 2),
+    )
+
+
 def scan(c):
     rows = list(signals(c))
     matches = []
@@ -166,6 +308,7 @@ def scan(c):
         hosts=len({r["kic"] for r in rows}),
         review=keys,
         matches=matches,
+        catalog=reference_matches(c, rows),
         promoted=False,
     )
 
