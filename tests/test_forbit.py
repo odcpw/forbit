@@ -201,6 +201,7 @@ class TestArchiveValidation(unittest.TestCase):
 class TestTransitEngine(unittest.TestCase):
     def test_nearby_ephemerides_must_stay_aligned(self):
         from coincidence import alignment
+        from pulse_trial import recovered
 
         a = dict(kic="1", period=2., hours=2, epoch=132.)
         b = dict(a, kic="2", period=3., epoch=133.)
@@ -208,6 +209,14 @@ class TestTransitEngine(unittest.TestCase):
         self.assertIsNone(alignment(a, dict(b, epoch=133.5)))
         self.assertIsNone(alignment(a, dict(b, period=3.001)))
         self.assertIsNone(alignment(a, a))
+
+        # A real harmonic match is still a miss for blind recovery. A tiny period
+        # error can also move the last pulse entirely out of its window.
+        truth = dict(a, width=0.1)
+        edges = [132., 1450.]
+        self.assertTrue(recovered(dict(a, epoch=134.), truth, edges))
+        self.assertFalse(recovered(dict(a, period=4.), truth, edges))
+        self.assertFalse(recovered(dict(a, period=2.0002), truth, edges))
 
     def test_cadence_smeared_box_and_grazing_event(self):
         # Integrate numerically. A broken trapezoid integral can turn the
