@@ -29,6 +29,9 @@ FEEDS = {
 
 def normalize(name, raw):
     r = json.loads(raw)
+    if isinstance(r, dict) and "lasair_error" in r:
+        # Producer quota notices are Kafka records, not astronomical alerts.
+        raise BrokerNotice(str(r["lasair_error"])[:100])
     if name == "ztf":
         key, ra, dec = r["objectId"], r["ramean"], r["decmean"]
         stamp = (float(r["jdmax"]) - 2440587.5) * 86400
@@ -58,6 +61,10 @@ def normalize(name, raw):
     return key, ra, dec, utc(stamp) if stamp else None, label
 
 
+class BrokerNotice(Exception):
+    pass
+
+
 def consume(name):
     guard = store.lock(name)
     host, topics = FEEDS[name]
@@ -68,6 +75,7 @@ def consume(name):
         create index if not exists incoming on packets(received);
         create index if not exists objects on packets(k,observed);
         create table if not exists positions(topic text,part int,next int,primary key(topic,part));
+        create table if not exists notices(topic text primary key,produced text,message text,seen int);
     """)
     client = Consumer(
         {
@@ -132,6 +140,18 @@ def consume(name):
                         ):
                             raise ValueError("Packet bounds")
                         entry = normalize(name, raw)
+                    except BrokerNotice as notice:
+                        ts = m.timestamp()[1]
+                        db.execute(
+                            """insert into notices values(?,?,?,1)
+                               on conflict(topic) do update set seen=seen+1,
+                               produced=max(produced,excluded.produced), message=excluded.message""",
+                            (
+                                m.topic(),
+                                utc(ts / 1000) if ts > 0 else utc(),
+                                str(notice),
+                            ),
+                        )
                     except (
                         KeyError,
                         TypeError,
@@ -168,6 +188,12 @@ def consume(name):
                     partitions=len(assignment),
                     topics=len(set(t.topic for t in assignment)),
                     skipped=skipped,
+                    notices=[
+                        dict(topic=t, produced=at, message=message, seen=seen)
+                        for t, at, message, seen in db.execute(
+                            "select * from notices order by topic"
+                        )
+                    ],
                     gaps=gaps,
                     used=store.used(db),
                     items=db.execute("select count(*) from packets").fetchone()[0],

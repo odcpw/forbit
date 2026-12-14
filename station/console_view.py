@@ -1,12 +1,22 @@
 """Small read-only snapshots for the flight display. No writes to search queues."""
 
 from contextlib import closing
+from functools import lru_cache
 import json
 import sqlite3
 import time
 
 import reservoir as store
 from common import utc
+
+
+@lru_cache(maxsize=1)
+def field():
+    """Lightweight stellar context for the sky view, independent of survey status."""
+    with closing(store.read(store.DB)) as c:
+        return c.execute("""select round(ra,5),round(dec,5),round(mag,2)
+                            from stars where 0<mag and mag<12 and ra>=0 and ra<360
+                            and dec between -90 and 90 order by mag limit 14000""").fetchall()
 
 
 def status(name):

@@ -536,6 +536,8 @@ class Handler(BaseHTTPRequestHandler):
                             dict(
                                 kic=k,
                                 mag=mag,
+                                ra=a,
+                                dec=b,
                                 distance=round(
                                     3600
                                     * math.hypot(
@@ -555,6 +557,8 @@ class Handler(BaseHTTPRequestHandler):
                         out = state(c)
                     elif path == "/api/flight":
                         out = console_view.overview(c)
+                    elif path == "/api/kepler-field":
+                        out = console_view.field()
                     elif path == "/api/log":
                         out = records(c, q)
                     elif path == "/api/sky":
@@ -613,7 +617,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(
                 "Cache-Control",
                 "public,max-age=86400"
-                if path.startswith("/assets/") or path.endswith((".png", ".json"))
+                if path.startswith("/assets/") or path.endswith((".png", ".json", ".jpg")) or path == "/api/kepler-field"
                 else "no-store",
             )
             self.send_header("Content-Length", str(len(data)))
