@@ -81,6 +81,7 @@ def consume(name):
         }
     )
     skipped = gaps = 0
+    replay = store.HOME / (name + ".replay")
     try:
         assignment = []
         for topic in topics:
@@ -96,17 +97,28 @@ def consume(name):
                 if prior:
                     gaps += max(0, lo - prior[0])
                 tp.offset = max(lo, min(hi, prior[0])) if prior else max(lo, hi - 128)
+                if replay.exists():
+                    tp.offset = max(lo, tp.offset - 128)
                 assignment.append(tp)
         if not assignment:
             raise RuntimeError("Public topics unavailable")
         client.assign(assignment)
+        if replay.exists():
+            with db:
+                db.executemany(
+                    "insert or replace into positions values(?,?,?)",
+                    [(p.topic, p.partition, p.offset) for p in assignment],
+                )
+            replay.unlink()
         last = 0
         while guard:
             if not store.writable():
                 store.status(name, "Storage pause")
                 time.sleep(60)
                 continue
-            messages = client.consume(num_messages=64, timeout=2)
+            messages = client.consume(
+                num_messages=4 if name == "rubin" else 64, timeout=2
+            )
             if messages:
                 store.trim(db, name, "packets", 512)
             with db:
@@ -115,7 +127,9 @@ def consume(name):
                         raise RuntimeError(str(m.error()))
                     raw = m.value()
                     try:
-                        if not raw or len(raw) > 2_000_000:
+                        if not raw or len(raw) > (
+                            12_000_000 if name == "rubin" else 512_000
+                        ):
                             raise ValueError("Packet bounds")
                         entry = normalize(name, raw)
                     except (
