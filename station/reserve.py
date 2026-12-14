@@ -187,6 +187,7 @@ class DownloadTrial:
 
 def produce():
     import screen
+    import transfer
 
     DIRECTORY.mkdir(mode=0o700, exist_ok=True)
     lock = (DATA / "prefetch.lock").open("w")
@@ -200,6 +201,7 @@ def produce():
     healthy = done = 0
     cooldown = 0
     trial = DownloadTrial(screen.PARALLEL)
+    delivery = transfer.Delivery()
     with ThreadPoolExecutor(max(trial.order)) as pool:
         while True:
             parallel = min(parallel, trial.limit)
@@ -216,7 +218,7 @@ def produce():
                 and size + (len(inflight) + 1) * RANGE_BYTES <= CAPACITY
                 and time.time() >= cooldown
             ):
-                job = programs.pick(c, excluded)
+                job = delivery.pick(c, excluded) or programs.pick(c, excluded)
                 if not job:
                     exhausted = True
                     break
@@ -260,6 +262,7 @@ def produce():
                     # Confirm the KIC, HDU checksums, and data bounds before publishing.
                     _, _, _, n = screen.unpack(k, raw)
                     publish(k, raw[:n], elapsed)
+                    delivery.retain(k, raw[:n])
                     done += 1
                     trial.observe(k, elapsed, parallel, c)
                     healthy += 1
