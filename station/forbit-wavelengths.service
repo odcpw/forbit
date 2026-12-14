@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit public multiwavelength sky fields
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -Bu station/deep_archive.py
+Nice=19
+MemoryMax=1500M
+CPUQuota=65%
+Restart=on-failure
+RestartSec=120
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
