@@ -21,7 +21,7 @@ function Field({ field: f }) {
         <p key={s.source}>
           <b>{s.source}</b> ·{" "}
           {s.reason ||
-            `${s.contrast.toPrecision(3)} MJy/sr above local sky at ${s.wavelength.toFixed(3)} μm`}
+            `${s.contrast.toPrecision(3)} MJy/sr relative to local sky at ${s.wavelength.toFixed(3)} μm`}
           .
           {!s.reason &&
             " One image sample cannot establish an infrared excess."}
@@ -118,11 +118,17 @@ export default function Wavelengths() {
                 <div key={name}>
                   <span>{name}</span>
                   <b>
-                    {fmt(x.rows)} of {fmt(x.received)} usable
+                    {x.received
+                      ? `${fmt(x.rows)} of ${fmt(x.received)} usable`
+                      : x.fields
+                        ? "No rows returned"
+                        : "Awaiting data"}
                   </b>
                   <small>
                     {x.error
-                      ? "Retry after " + stamp(x.retry) + " UTC"
+                      ? x.retry && Date.parse(x.retry) > Date.now()
+                        ? "Retry after " + stamp(x.retry) + " UTC"
+                        : "Retry pending"
                       : fmt(x.fields) + (x.fields === 1 ? " field" : " fields")}
                   </small>
                 </div>
@@ -130,9 +136,9 @@ export default function Wavelengths() {
             </div>
             <h4>Recent fields</h4>
             <p>
-              Reference fields check the instruments and software. Survey fields
-              sample DESI and existing catalogue positions. Save a field before
-              it rotates out of the cache.
+              Reference fields check the software on known sky positions. Survey
+              fields sample DESI and existing catalogue positions. Save a field
+              before it rotates out of the cache.
             </p>
             {data.fields.length ? (
               data.fields.map((f) => <Field field={f} key={f.id} />)

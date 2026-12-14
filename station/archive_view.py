@@ -123,5 +123,19 @@ def package(number):
         files[name] = (root / name).read_bytes()
     files["field.json"] = json.dumps(field, allow_nan=False, indent=2).encode()
     files["replay_field.py"] = (HERE / "replay_field.py").read_bytes()
-    files["science.lock"] = (HERE / "science.lock").read_bytes()
+    # Field replay only needs the CPU libraries from the station environment.
+    packages = {
+        "astropy",
+        "astropy-iers-data",
+        "numpy",
+        "packaging",
+        "pyerfa",
+        "pyyaml",
+        "scipy",
+    }
+    files["requirements.txt"] = "".join(
+        line
+        for line in (HERE / "science.lock").read_text().splitlines(keepends=True)
+        if line.partition("==")[0] in packages
+    ).encode()
     return archive(files)
