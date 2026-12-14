@@ -19,6 +19,8 @@ def replay():
         files[receipt["url"]] = raw
 
     def fetch(url, limit=4000000):
+        if url not in files and hasattr(wave, "PIC") and url.startswith(wave.DESI):
+            url = url.replace(wave.DESI, wave.PIC)
         raw = files[url]
         if len(raw) > limit:
             raise ValueError("Oversized response")
@@ -32,16 +34,20 @@ def replay():
             groups[name] = data
         elif name == "DESI":
             groups[name] = wave.desi(field["tag"], fetch)
+        elif name == "NEOWISE":
+            groups[name] = wave.neowise(ra, dec, fetch)
         elif name.startswith("SPHEREx "):
             groups[name] = wave.spherex(
                 ra, dec, data["release"], data["query_um"], fetch
             )
             groups[name]["query_um"] = data["query_um"]
-        elif "mirror" in data:
-            groups[name] = wave.catalogue(name, ra, dec, fetch, mirror=data["mirror"])
-            groups[name]["mirror"] = data["mirror"]
         else:
-            groups[name] = wave.catalogue(name, ra, dec, fetch)
+            opts = {"footprint": data["radius"]} if name == "Gaia DR3" else {}
+            if "mirror" in data:
+                opts["mirror"] = data["mirror"]
+            groups[name] = wave.catalogue(name, ra, dec, fetch, **opts)
+            if "mirror" in data:
+                groups[name]["mirror"] = data["mirror"]
         if groups[name] != data:
             raise ValueError("Different measurements for " + name)
     if wave.associations(groups) != field["pairs"]:

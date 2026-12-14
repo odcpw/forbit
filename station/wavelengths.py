@@ -4,7 +4,9 @@ import csv
 import io
 import math
 import re
+from collections import defaultdict
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 
 import numpy as np
 from astropy.io import fits
@@ -17,7 +19,10 @@ LOFAR = "https://vo.astron.nl/tap/sync"
 VIZ = "https://vizier.idia.ac.za/viz-bin/asu-tsv"
 VIZ_ALTERNATE = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 PS = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
-DESI = "https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/healpix/main/"
+S3 = "https://desidata.s3.amazonaws.com/"
+PREFIX = "dr1/spectro/redux/iron/healpix/main/"
+DESI = S3 + PREFIX
+PIC = "https://webdav-hdfs.pic.es/data/public/DESI/DR1/spectro/redux/iron/healpix/main/"
 SIA = "https://irsa.ipac.caltech.edu/SIA"
 MAX_ROWS = 1500
 # Service, table, fields (identifier, position, measurements), field radius in degrees.
@@ -34,7 +39,16 @@ TAP = {
     ),
 }
 VIZIER = {
-    "GALEX": ("II/335/galex_ais", "objid,RAJ2000,DEJ2000,FUVmag,NUVmag", 0.14),
+    "Gaia DR3": (
+        "I/355/gaiadr3",
+        "Source,RA_ICRS,DE_ICRS,e_RA_ICRS,e_DE_ICRS,pmRA,pmDE,e_pmRA,e_pmDE,Gmag",
+        0.04,
+    ),
+    "GALEX": (
+        "II/335/galex_ais",
+        "objid,RAJ2000,DEJ2000,FUVmag,e_FUVmag,NUVmag,e_NUVmag,Fafl,Nafl",
+        0.14,
+    ),
     "ATLAS variables": (
         "J/AJ/156/241/table4",
         "ATOID,RAJ2000,DEJ2000,fp-period,ls-Pday,Class",
@@ -46,9 +60,13 @@ VIZIER = {
         0.38,
     ),
 }
-PS_COLS = "objID,raMean,decMean,nDetections,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag,zMeanPSFMag,yMeanPSFMag,qualityFlag"
+PS_COLS = (
+    "objID,raMean,decMean,nDetections,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag,zMeanPSFMag,yMeanPSFMag,qualityFlag,epochMean,raMeanErr,decMeanErr,"
+    + ",".join(k + "MeanPSFMagErr" for k in "grizy")
+)
 # Exploratory angular gates in arcseconds. They are not catalogue uncertainties.
 RADII = {
+    "Gaia DR3": 1.5,
     "GALEX": 3,
     "Pan-STARRS": 1.5,
     "ATLAS variables": 3,
@@ -110,8 +128,8 @@ class TableUnavailable(ValueError):
     """A mirror returned a successful HTTP status without a usable table."""
 
 
-def catalogue(name, ra, dec, fetch, mirror=VIZ):
-    limit = MAX_ROWS + 1
+def catalogue(name, ra, dec, fetch, mirror=VIZ, footprint=None):
+    limit = 20001 if name == "Gaia DR3" else MAX_ROWS + 1
     unit = {}
     if name in TAP:
         ep, table, fields, radius = TAP[name]
@@ -129,6 +147,8 @@ def catalogue(name, ra, dec, fetch, mirror=VIZ):
         rows = [dict(zip(columns, t)) for t in result]
     elif name in VIZIER:
         table, fields, radius = VIZIER[name]
+        if name == "Gaia DR3" and footprint:
+            radius = footprint
         addr = (
             mirror
             + "?"
@@ -139,6 +159,7 @@ def catalogue(name, ra, dec, fetch, mirror=VIZ):
                     "-c.rs": round(radius * 3600),
                     "-out": fields,
                     "-out.max": limit,
+                    **({"Gmag": "<=18.5"} if name == "Gaia DR3" else {}),
                 }
             )
         )
@@ -164,7 +185,7 @@ def catalogue(name, ra, dec, fetch, mirror=VIZ):
                     raise ValueError("Truncated table")
                 rows.append(dict(zip(columns, cells)))
     elif name == "Pan-STARRS":
-        radius = 0.018
+        radius = 0.04
         raw = fetch(
             PS
             + "?"
@@ -184,13 +205,15 @@ def catalogue(name, ra, dec, fetch, mirror=VIZ):
     else:
         raise KeyError(name)
     selected = []
-    for row in rows[:MAX_ROWS]:
+    for row in rows[: limit - 1]:
         if name == "Pan-STARRS":
             if int(row["nDetections"]) < 2:
                 continue
             for k in columns[4:9]:
                 if not math.isfinite(float(row[k])) or float(row[k]) <= -900:
                     row[k] = None
+        if name == "Gaia DR3" and not (0 < float(row["Gmag"]) <= 18.5):
+            raise ValueError("Unfiltered Gaia response")
         selected.append(
             source(
                 scalar(row[columns[0]]),
@@ -222,7 +245,14 @@ def desi(field, fetch):
     if program not in ("bright", "dark") or not 0 <= p < 49152:
         raise ValueError("Invalid DESI field")
     url = f"{DESI}{program}/{p // 100}/{p}/redrock-main-{program}-{p}.fits"
-    raw = fetch(url, 16_000_000)
+    try:
+        raw = fetch(url, 16_000_000)
+    except (HTTPError, TimeoutError) as error:
+        if isinstance(error, HTTPError) and (
+            error.code not in (500, 502, 503, 504) or error.headers.get("Retry-After")
+        ):
+            raise
+        raw = fetch(url.replace(DESI, PIC), 16_000_000)
     with fits.open(io.BytesIO(raw), memmap=False) as h:
         meta = h[0].header
         if (
@@ -243,6 +273,10 @@ def desi(field, fetch):
             or len(np.unique(z["TARGETID"])) != len(z)
         ):
             raise ValueError("Unpaired DESI rows")
+        dates = defaultdict(set)
+        for item in h["EXP_FIBERMAP"].data:
+            if not item["FIBERSTATUS"] and 50000 < item["MJD"] < 70000:
+                dates[int(item["TARGETID"])].add(float(item["MJD"]))
         rows = []
         for i in range(len(z)):
             if (
@@ -263,11 +297,28 @@ def desi(field, fetch):
                     f["TARGET_RA"][i],
                     f["TARGET_DEC"][i],
                     **{
+                        k: f[k][i]
+                        for k in (
+                            "REF_EPOCH",
+                            "PMRA",
+                            "PMDEC",
+                            "FLUX_G",
+                            "FLUX_R",
+                            "FLUX_Z",
+                            "FLUX_IVAR_G",
+                            "FLUX_IVAR_R",
+                            "FLUX_IVAR_Z",
+                            "MASKBITS",
+                        )
+                        if k in f.names
+                    },
+                    **{
                         k: z[k][i]
                         for k in ("SPECTYPE", "SUBTYPE", "Z", "ZERR", "DELTACHI2")
                     },
                 )
             )
+            rows[-1]["spectroscopy_mjd"] = sorted(dates[int(z["TARGETID"][i])])
         if not rows:
             raise ValueError("No usable DESI objects")
         x, y, d = np.mean(vectors(rows), axis=0)
@@ -333,7 +384,8 @@ def spherex(ra, dec, collection, band, fetch):
         im, flags, var, bg = [h[k].data for k in ("IMAGE", "FLAGS", "VARIANCE", "ZODI")]
         if im.ndim != 2 or not all(v.shape == im.shape for v in (flags, var, bg)):
             raise ValueError("Unaligned image planes")
-        x, y = WCS(header, fobj=h).all_world2pix([[ra, dec]], 0)[0]
+        sky_wcs = WCS(header, fobj=h)
+        x, y = sky_wcs.all_world2pix([[ra, dec]], 0)[0]
         if not (7 <= x < im.shape[1] - 7 and 7 <= y < im.shape[0] - 7):
             raise ValueError("Target too close to cutout edge")
         # The alternate WCS indexes detector pixels directly. Never apply sky SIP to it.
@@ -374,11 +426,43 @@ def spherex(ra, dec, collection, band, fetch):
                 reason="Masked aperture or insufficient clean sky",
             )
         zero = np.median(flux[sky])
+        scatter = 1.4826 * np.median(abs(flux[sky] - zero))
+        sky &= abs(flux - zero) <= 4 * np.maximum(scatter, np.sqrt(var))
+        if sky.sum() < 18:
+            return dict(
+                **info, rows=[], received=1, reason="Contaminated local background"
+            )
+        weight = 1 / var[sky].astype(float)
+        zero = np.average(flux[sky], weights=weight)
+        sky_var = (
+            max(
+                1.0, float(np.sum(weight * (flux[sky] - zero) ** 2) / (len(weight) - 1))
+            )
+            / weight.sum()
+        )
+        directions = xyz(
+            *sky_wcs.all_pix2world(
+                [[x - 0.5, y], [x + 0.5, y], [x, y - 0.5], [x, y + 0.5]], 0
+            ).T
+        )
+        area = np.linalg.norm(
+            np.cross(directions[1] - directions[0], directions[3] - directions[2])
+        )
+        if not 1.0e-11 < area < 1.0e-8:
+            raise ValueError("Invalid sky pixel area")
+        # Integrate the aperture rather than biasing bright pixels down by
+        # inverse variance. Account for shared sky error across all pixels.
+        scale = 1e9 * area
+        aperture_error = scale * math.sqrt(
+            float(var[aperture].sum()) + int(aperture.sum()) ** 2 * sky_var
+        )
         result = source(
             img["obs_id"],
             ra,
             dec,
             mean_contrast_mjy_sr=np.mean(flux[aperture]) - zero,
+            aperture_mjy=scale * (flux[aperture] - zero).sum(),
+            error_mjy=aperture_error,
             local_scatter_mjy_sr=1.4826 * np.median(np.abs(flux[sky] - zero)),
             pixels=int(aperture.sum()),
         )
@@ -386,8 +470,134 @@ def spherex(ra, dec, collection, band, fetch):
             **info,
             rows=[result],
             received=1,
-            units={"mean_contrast_mjy_sr": "MJy/sr", "local_scatter_mjy_sr": "MJy/sr"},
+            units={
+                "mean_contrast_mjy_sr": "MJy/sr",
+                "local_scatter_mjy_sr": "MJy/sr",
+                "aperture_mjy": "mJy",
+                "error_mjy": "mJy",
+            },
         )
+
+
+# Approximate survey epochs (Julian year), epoch uncertainty (yr) and
+# per-axis registration floors (arcsec). These are explicit working priors.
+ASTROMETRY = {
+    "DESI": (2015.5, 3, 0.13),
+    "Gaia DR3": (2016, 0, 0.025),
+    "Pan-STARRS": (2012, 2, 0.12),
+    "GALEX": (2007, 5, 0.75),
+    "ATLAS variables": (2016, 2, 0.6),
+    "VLASS": (2018, 2, 0.4),
+    "LoTSS DR3": (2018, 5, 0.6),
+    "Chandra": (2010, 12, 0.5),
+    "NVSS": (1995, 2, 3.5),
+    "XMM-Newton": (2012, 12, 1.6),
+    "eROSITA": (2020, 1, 3.5),
+    "target": (2016, 6, 0.45),
+}
+RAD = math.pi / 648000
+
+
+def astrometry(name, row):
+    data = row["data"]
+
+    def read(k):
+        try:
+            x = float(data[k])
+            return x if math.isfinite(x) else None
+        except (KeyError, ValueError, TypeError):
+            return None
+
+    year, window, sigma = ASTROMETRY[name]
+    pm = None
+    if name == "Gaia DR3":
+        sigma = math.hypot(
+            sigma, max(read("e_RA_ICRS") or 0, read("e_DE_ICRS") or 0) / 1000
+        )
+        a, b = read("pmRA"), read("pmDE")
+        if a is not None and b is not None:
+            pm = [
+                a / 1000,
+                b / 1000,
+                max(read("e_pmRA") or 1, read("e_pmDE") or 1) / 1000,
+            ]
+    elif name == "DESI" and 1990 < (read("REF_EPOCH") or 0) < 2030:
+        year, window = read("REF_EPOCH"), 0
+        a, b = read("PMRA"), read("PMDEC")
+        if a is not None and b is not None and (a or b):
+            pm = [a / 1000, b / 1000, 0.01]
+    elif name == "Pan-STARRS" and 50000 < (read("epochMean") or 0) < 65000:
+        year, window = 2000 + (read("epochMean") - 51544.5) / 365.25, 0
+    return year, window, sigma, pm
+
+
+def links(left, right, rows, others, coords, trees, metadata, radius):
+    """Local Gaussian association vs a Poisson sky with 1:1 prior odds.
+    Sum over alternative counterparts in both directions including unmatched.
+    The joint screen uses the smaller of the two conditional probabilities.
+    """
+    # Include the full possible proper-motion displacement before gating.
+    lm, rm = metadata[left], metadata[right]
+    speed = max(
+        (math.hypot(*v[3][:2]) for vs in (lm, rm) for v in vs if v[3]), default=0.0
+    )
+    years = [v[0] for vs in (lm, rm) for v in vs]
+    radius_search = radius + speed * (max(years) - min(years))
+    candidates = trees[left].sparse_distance_matrix(
+        trees[right], radius_search * RAD, output_type="coo_matrix"
+    )
+    edges = []
+    a_tot, b_tot = {}, {}
+    for a, b, chord in zip(candidates.row, candidates.col, candidates.data):
+        a, b = int(a), int(b)
+        y1, t1, s1, p1 = lm[a]
+        y2, t2, s2, p2 = rm[b]
+        # Prefer the Gaia motion, then the motion with lower uncertainty.
+        pm = min((p for p in (p1, p2) if p), key=lambda p: p[2], default=None)
+        u, v = coords[left][a], coords[right][b]
+        dt = y2 - y1
+        if pm:
+            ra = math.radians(rows[a]["ra"])
+            east = np.array([-math.sin(ra), math.cos(ra), 0])
+            u = u + dt * RAD * (east * pm[0] + np.cross(u, east) * pm[1])
+            u = u / np.linalg.norm(u)
+        sep = np.linalg.norm(u - v) / RAD
+        if sep > radius:
+            continue
+        sigma2 = s1 * s1 + s2 * s2 + (dt * (pm[2] if pm else 0.035)) ** 2
+        sigma2 += (t1 * t1 + t2 * t2) * (math.hypot(*pm[:2]) if pm else 0.035) ** 2
+        # Use the denser local neighbourhood. A pseudocount prevents
+        # isolated sources from acquiring infinite odds in sparse cones.
+        density = (
+            1
+            + max(
+                trees[k].query_ball_point(pos, 60 * RAD, return_length=True)
+                for k, pos in ((left, coords[left][a]), (right, v))
+            )
+        ) / (math.pi * 60**2)
+        odds = math.exp(-0.5 * sep**2 / sigma2) / (2 * math.pi * sigma2 * density)
+        for total, key in ((a_tot, a), (b_tot, b)):
+            total.setdefault(key, []).append(odds)
+        edges.append(
+            dict(
+                a=a,
+                b=b,
+                arcsec=round(float(sep), 4),
+                native_arcsec=round(float(chord / RAD), 4),
+                years=[y1, y2],
+                motion=pm,
+                sigma=math.sqrt(sigma2),
+                density=density,
+                odds=odds,
+            )
+        )
+    found = {}
+    for p in sorted(edges, key=lambda x: (x["arcsec"], x["b"])):
+        a, b = p["a"], p["b"]
+        p["posterior"] = p["odds"] / (1 + max(sum(a_tot[a]), sum(b_tot[b])))
+        p["ambiguous"] = len(a_tot[a]) > 1 or len(b_tot[b]) > 1
+        found.setdefault(a, p)
+    return [found[j] for j in sorted(found)]
 
 
 def associations(groups):
@@ -402,6 +612,7 @@ def associations(groups):
         if name in RADII and block["rows"]
     }
     trees = {name: cKDTree(p) for name, p in coords.items()}
+    metadata = {k: [astrometry(k, r) for r in groups[k]["rows"]] for k in coords}
     summary = []
     for i, left in enumerate(coords):
         for right in list(coords)[i + 1 :]:
@@ -431,20 +642,17 @@ def associations(groups):
                 moved = coords[left] * math.cos(offset) + axis * math.sin(offset)
                 d, _ = trees[right].query(moved, distance_upper_bound=limit)
                 control.append(int((eligible & np.isfinite(d)).sum()))
-            pairs = []
-            for j in hits:
-                k = int(ix[j, 0])
-                count = len(trees[left].query_ball_point(coords[right][k], limit))
-                pairs.append(
-                    dict(
-                        a=int(j),
-                        b=k,
-                        arcsec=round(
-                            float(np.degrees(2 * np.arcsin(dist[j, 0] / 2)) * 3600), 4
-                        ),
-                        ambiguous=bool(np.isfinite(dist[j, 1]) or count > 1),
-                    )
-                )
+            pairs = links(
+                left,
+                right,
+                rows,
+                groups[right]["rows"],
+                coords,
+                trees,
+                metadata,
+                radius,
+            )
+            # Controls remain the native-coordinate counts, not posterior matches.
             summary.append(
                 dict(
                     left=left,
@@ -461,3 +669,50 @@ def associations(groups):
                 )
             )
     return summary
+
+
+def neowise(ra, dec, fetch):
+    """Unresolved W1/W2 photometry near a seed, not an identity claim."""
+    fields = "mjd,ra,dec,w1mpro,w2mpro,w1sigmpro,w2sigmpro,qual_frame,qi_fact,cc_flags,ph_qual"
+    projection = fields.replace(",qual_frame", ", qual_frame")
+    query = f"SELECT TOP 5000 {projection} FROM neowiser_p1bs_psd WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra:.8f},{dec:.8f},0.00100000))"
+    url = "https://irsa.ipac.caltech.edu/TAP/sync?" + urlencode(
+        dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query)
+    )
+    data = list(csv_rows(fetch(url), fields))
+    clean = []
+    center = xyz(ra, dec)
+    for row in data:
+        if (
+            row["cc_flags"][:2] != "00"
+            or float(row["qual_frame"] or 0) < 5
+            or float(row["qi_fact"] or 0) < 0.9
+        ):
+            continue
+        pos = xyz(float(row["ra"]), float(row["dec"]))
+        if np.linalg.norm(pos - center) > 1.5 * RAD:
+            continue
+        d = {"mjd": float(row["mjd"])}
+        if not 56000 < d["mjd"] < 61000:
+            continue
+        for j, band in enumerate(("w1", "w2")):
+            flag = row["ph_qual"][j : j + 1]
+            if flag not in ("A", "U") or not row[band + "mpro"]:
+                continue
+            value = float(row[band + "mpro"])
+            if not 3 < value < 23:
+                continue
+            sigma = float(row[band + "sigmpro"] or 0)
+            if flag == "A" and not 0 < sigma < 0.2:
+                continue
+            d[band + "mpro"] = value
+            d[band + "sigmpro"] = sigma if flag == "A" else None
+        if len(d) == 1:
+            continue
+        clean.append(source(row["mjd"], row["ra"], row["dec"], **d))
+    return dict(
+        rows=clean,
+        received=len(data),
+        capped=len(data) >= 5000,
+        units={"mjd": "d", "w1mpro": "Vega mag", "w2mpro": "Vega mag"},
+    )

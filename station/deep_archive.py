@@ -1,9 +1,11 @@
 """Bounded, CPU-only sampling of public survey fields and candidate surroundings."""
 
 import hashlib
+import inspect
 import json
 import random
-import re
+import xml.etree.ElementTree as ET
+import math
 import socket
 import time
 import zlib
@@ -15,7 +17,7 @@ from urllib.request import Request, urlopen
 
 import reservoir as store
 import wavelengths as wave
-from common import DATA, archive_budget, archive_sources, fb, sha, utc
+from common import DATA, RAW, archive_budget, archive_sources, fb, sha, utc
 
 NAME = "wavelengths"
 READERS = (Path(__file__), Path(wave.__file__))
@@ -24,6 +26,7 @@ DAY = 1_600_000_000
 INTERVAL = 210
 LANES = ("Infrared", "Companions", "Fading")
 SERVICES = (
+    "Gaia DR3",
     "Pan-STARRS",
     "eROSITA",
     "LoTSS DR3",
@@ -34,6 +37,25 @@ SERVICES = (
     "XMM-Newton",
     "ATLAS variables",
 )
+
+
+def sampling():
+    # Unrelated catalogue and image readers may evolve. Record every full
+    # collector hash too, but freeze the DESI acquisition and geometry.
+    return fb.identity(
+        {
+            f.__name__: hashlib.sha256(inspect.getsource(f).encode()).hexdigest()
+            for f in (
+                directory,
+                start,
+                wave.desi,
+                wave.source,
+                wave.scalar,
+                wave.xyz,
+                wave.vectors,
+            )
+        }
+    )
 
 
 def init(c):
@@ -50,8 +72,11 @@ def init(c):
          usable int default 0, failures int default 0, streak int default 0, next int default 0, last text, error text);
     create table if not exists directories(program text, folder int, pixels text, primary key(program,folder));
     create table if not exists settings(k text primary key,v integer);
+    create table if not exists readers(version text primary key,sampling text);
     insert or ignore into settings values('sequence',0);
     """)
+    with c:
+        c.execute("insert or ignore into readers values(?,?)", (VERSION, sampling()))
 
 
 def pack(obj):
@@ -78,10 +103,20 @@ class Fetch:
     def __init__(self, c):
         self.c = c
         self.files = []
+        self.cache = {}
 
     def __call__(self, url, limit=4000000):
         host = urlsplit(url).hostname
         c = self.c
+        if url in self.cache:
+            row = self.cache[url]
+            h = row["sha256"]
+            path = RAW / h
+            if path.is_file() and path.stat().st_size <= limit:
+                raw = path.read_bytes()
+                if hashlib.sha256(raw).hexdigest() == h:
+                    self.files.append((url, row["accessed"], h, raw))
+                    return raw
         if traffic(c) + limit > DAY or not store.writable():
             raise Pause()
         last = c.execute(
@@ -97,7 +132,7 @@ class Fetch:
             )
             with (
                 archive_budget(url, lab=True),
-                urlopen(request, timeout=38) as response,
+                urlopen(request, timeout=100 if "neowiser" in url else 38) as response,
             ):
                 if response.status != 200 or urlsplit(response.url).scheme != "https":
                     raise ValueError("Unexpected archive response")
@@ -136,21 +171,22 @@ def directory(c, fetch, n):
         if existing:
             pixels = json.loads(existing[0])
         else:
-            try:
-                text = fetch(f"{wave.DESI}{program}/{folder}/", 150000).decode()
-                pixels = sorted(
-                    set(
-                        int(i)
-                        for i in re.findall(r'href="([0-9]+)/"', text)
-                        if int(i) // 100 == folder and int(i) < 49152
-                    )
-                )
-                if not pixels:
-                    raise ValueError("Unknown DESI directory listing")
-            except HTTPError as err:
-                if err.code != 404:
-                    raise
-                pixels = []
+            prefix = f"{wave.PREFIX}{program}/{folder}/"
+            listing = ET.fromstring(
+                fetch(f"{wave.S3}?list-type=2&prefix={prefix}&delimiter=/", 150000)
+            )
+            if (
+                listing.findtext("{*}Prefix") != prefix
+                or listing.findtext("{*}IsTruncated") != "false"
+            ):
+                raise ValueError("Incomplete DESI directory listing")
+            pixels = []
+            for item in listing.findall("{*}CommonPrefixes/{*}Prefix"):
+                pixel = int(item.text.removeprefix(prefix).rstrip("/"))
+                if pixel // 100 != folder or not 0 <= pixel < 49152:
+                    raise ValueError("Unexpected DESI pixel")
+                pixels.append(pixel)
+            pixels = sorted(set(pixels))
             with c:
                 c.execute(
                     "insert into directories values(?,?,?)",
@@ -243,6 +279,7 @@ def record(c, i, name, item, files):
         "insert into downloads values(?,?,?,?,?,?)",
         [(i, name, url, ts, h, zlib.compress(raw, 1)) for url, ts, h, raw in files],
     )
+    name = name.partition("@")[0]
     c.execute("insert or ignore into services(source) values(?)", (name,))
     c.execute(
         """update services set successes=successes+1,total=total+?,usable=usable+?,streak=0,
@@ -325,6 +362,13 @@ def process(c, i):
         )
     }
     order = list(SERVICES)
+    footprint = None
+    if "DESI" in groups:
+        chord = max(
+            math.dist(p, wave.xyz(ra, dec))
+            for p in wave.vectors(groups["DESI"]["rows"])
+        )
+        footprint = round(math.degrees(2 * math.asin(chord / 2)) + 0.02, 5)
     if tag == "Infrared reference field":
         order[1:1] = ["SPHEREx DR1", "SPHEREx QR3"]
         band = 3.32
@@ -332,23 +376,40 @@ def process(c, i):
         n = c.execute(
             "select count(*) from fields where kind='Catalogue' and id<?", (i,)
         ).fetchone()[0]
-        order.insert(1, ("SPHEREx DR1", "SPHEREx QR3")[n % 2])
+        release = ("SPHEREx DR1", "SPHEREx QR3")[n % 2]
+        order.append("NEOWISE")
+        if tag.startswith("Infrared "):
+            order.extend(f"{release}@{w}" for w in (0.99, 1.39, 1.95, 2.92, 3.82, 4.54))
+        else:
+            order.append(release)
         band = (1.24, 2.17, 3.32, 4.50)[(n // 2) % 4]
     for name in order:
-        if name in groups or not ready(c, name):
+        service, _, query = name.partition("@")
+        if name in groups or not ready(c, service):
             continue
         trim(c)
-        status(c, "Querying " + name)
+        status(c, "Querying " + service)
         fetch = Fetch(c)
         try:
             if name.startswith("SPHEREx "):
                 block = wave.spherex(
-                    ra, dec, name.lower().replace(" ", "_"), band, fetch
+                    ra,
+                    dec,
+                    service.lower().replace(" ", "_"),
+                    float(query) if query else band,
+                    fetch,
                 )
-                block["query_um"] = band
+                block["query_um"] = float(query) if query else band
+            elif name == "NEOWISE":
+                parent = groups["target"]["rows"][0]["data"]["parent"]
+                fetch.cache = {
+                    r["url"]: r
+                    for r in fb.read(DATA / "lab" / (parent + ".json"))["inputs"]
+                }
+                block = wave.neowise(ra, dec, fetch)
             else:
                 try:
-                    block = wave.catalogue(name, ra, dec, fetch)
+                    block = wave.catalogue(name, ra, dec, fetch, footprint=footprint)
                 except wave.TableUnavailable:
                     # A mirror can return HTTP 200 with an unreachable database.
                     # Never retry an HTTP rate limit or keep an unconfirmed table.
@@ -356,13 +417,18 @@ def process(c, i):
                     time.sleep(5)
                     fetch = Fetch(c)
                     block = wave.catalogue(
-                        name, ra, dec, fetch, mirror=wave.VIZ_ALTERNATE
+                        name,
+                        ra,
+                        dec,
+                        fetch,
+                        mirror=wave.VIZ_ALTERNATE,
+                        footprint=footprint,
                     )
                     block["mirror"] = wave.VIZ_ALTERNATE
         except Pause:
             raise
         except Exception as exc:
-            failed(c, name, exc)
+            failed(c, service, exc)
             continue
         with c:
             record(c, i, name, block, fetch.files)

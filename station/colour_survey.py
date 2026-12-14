@@ -14,6 +14,7 @@ from common import archive_sources, fb, sha, utc, HERE
 import reservoir as store
 import colour_model as model
 import colour_objects as objects
+from deep_archive import sampling
 
 NAME = "colours"
 P = model.PLAN
@@ -42,6 +43,9 @@ def init(db, source):
       create table if not exists protocol(version text primary key,doc text);
       create table if not exists visits(id integer primary key,role text,info text,original blob,records blob,ranking blob);
       create table if not exists final(id integer primary key check(id=1),result text);
+      create table if not exists history(id integer primary key,field int,anchor text,events blob);
+      create table if not exists aliases(name text,event int,primary key(name,event)) without rowid;
+      create index if not exists alias_event on aliases(event);
     """)
     version = fb.identity(archive_sources(SOURCES))
     row = db.execute("select version,doc from protocol").fetchone()
@@ -62,6 +66,7 @@ def init(db, source):
         plan=P,
         environment=ENV,
         cutoff=cutoff,
+        sampling=sampling(),
         start=start,
         collector=fb.identity(
             {k: sha(HERE / k) for k in ("deep_archive.py", "wavelengths.py")}
@@ -101,9 +106,7 @@ def assign(db, doc, info, n):
         return "explore"
     if total[role][info["tag"].split("/")[0]] >= P[role] // 2:
         return "explore"
-    if role != "fit" and (
-        info["id"] <= doc["cutoff"] or info["started"] <= doc["start"]
-    ):
+    if info["id"] <= doc["cutoff"] or info["started"] <= doc["start"]:
         return "explore"
     for (s,) in db.execute("select info from visits"):
         other = json.loads(s)
@@ -121,6 +124,9 @@ def read_field(source, i):
             (i,),
         ).fetchone()
         kind, tag, ra, dec, start, end, version, blob = meta
+        contract = source.execute(
+            "select sampling from readers where version=?", (version,)
+        ).fetchone()
         info = dict(
             id=i,
             kind=kind,
@@ -129,6 +135,7 @@ def read_field(source, i):
             started=start,
             closed=end,
             reader=version,
+            sampling=contract[0] if contract else None,
         )
         data = source.execute(
             "select source,products from products where field=?", (i,)
@@ -176,7 +183,11 @@ def score(info, rows, bank):
 
 def step(db, source, doc, i):
     info, products, pairs, raw = read_field(source, i)
-    if i > doc["cutoff"] and (products is None or info["reader"] != doc["collector"]):
+    if (
+        i > doc["cutoff"]
+        and info["kind"] == "DESI"
+        and (products is None or info["sampling"] != doc["sampling"])
+    ):
         raise ValueError("Unobserved field or collector change after lock")
     rows = model.extract(zlib.decompress(raw), info) if raw else []
     if info["kind"] == "DESI" and products is not None and not raw:
@@ -184,16 +195,22 @@ def step(db, source, doc, i):
     role = assign(db, doc, info, len(rows)) if products is not None else "expired"
     info["role"] = role
     if role in PHASES:
-        sample = rows[: P["max_fit"] if role == "fit" else P["per_field"]]
+        sample = rows[: P["per_field"] if role == "test" else P["max_fit"]]
         info["selection"] = model.digest(sample)
     else:
         raw = None
     records = ranking = None
     updates = []
+    histories = []
     if role in ("fit", "explore"):
         entries, rejected = objects.assemble(
             products, pairs, {v["id"]: v for v in rows}
         )
+        for obj in entries:
+            events = objects.epochs(obj)
+            if events:
+                aliases = {k + ":" + v["id"] for k, v in obj["members"].items()}
+                histories.append((obj["key"], pack(events), aliases))
         info.update(
             objects=len(entries),
             rejected=rejected,
@@ -215,6 +232,20 @@ def step(db, source, doc, i):
             (i, role, json.dumps(info), raw, records, ranking),
         )
         db.executemany("update visits set ranking=? where id=?", updates)
+        for key, data, aliases in histories:
+            event = db.execute(
+                "insert into history(field,anchor,events) values(?,?,?)", (i, key, data)
+            ).lastrowid
+            db.executemany(
+                "insert into aliases values(?,?)", ((name, event) for name in aliases)
+            )
+        # The longer observing ledger outlives the rolling peer bank.
+        cutoff = db.execute(
+            "select id from history order by id desc limit 1 offset 150000"
+        ).fetchone()
+        if cutoff:
+            db.execute("delete from aliases where event<=?", cutoff)
+            db.execute("delete from history where id<=?", cutoff)
         db.execute(
             "update visits set records=null,ranking=null where records is not null and id not in (select id from visits where records is not null order by id desc limit 96)"
         )
@@ -223,7 +254,15 @@ def step(db, source, doc, i):
                 "select min(id) from visits where records is not null"
             ).fetchone()[0]
             if oldest is None:
-                raise ValueError("Protected study inputs reached storage guard")
+                first = db.execute("select min(field) from history").fetchone()[0]
+                if first is None:
+                    raise ValueError("Protected study inputs reached storage guard")
+                db.execute(
+                    "delete from aliases where event in (select id from history where field=?)",
+                    (first,),
+                )
+                db.execute("delete from history where field=?", (first,))
+                continue
             db.execute(
                 "update visits set records=null,ranking=null where id=?", (oldest,)
             )
@@ -271,6 +310,7 @@ def status(db, doc, state):
         counts=totals,
         goals={k: P[k] for k in PHASES},
         used=store.used(db),
+        histories=db.execute("select count(*) from history").fetchone()[0],
         promoted=False,
         final=json.loads(result[0])["result"] if result else None,
     )

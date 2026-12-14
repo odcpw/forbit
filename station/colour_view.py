@@ -4,12 +4,15 @@ import json
 import zlib
 import time
 import hashlib
+import tempfile
+import zipfile
 from contextlib import closing
 from collections import defaultdict
 
 import reservoir as store
+from colour_objects import timeline
 from common import HERE, DATA, utc, sha, fb
-from archive_view import cpu_requirements, load
+from archive_view import cpu_requirements, load, allowed, visible, open_fields
 from research_kit import archive
 
 OPEN = "role in ('fit','explore') and records is not null"
@@ -19,6 +22,20 @@ def read():
     db = store.read(store.path("colours"))
     db.execute("begin")
     return db
+
+
+def methods():
+    # Explicit allowlist. This kit is usable without a station or study data.
+    names = (
+        "colour_benchmark.py",
+        "colour_model.py",
+        "colour_objects.py",
+        "wavelengths.py",
+        "COLOURS.md",
+    )
+    files = {name: (HERE / name).read_bytes() for name in names}
+    files["requirements.txt"] = cpu_requirements(HERE)
+    return archive(files)
 
 
 def summary():
@@ -89,6 +106,8 @@ def neighbours(db, obj):
                     if g["capped"]
                     else "ambiguous"
                     if hit["ambiguous"]
+                    else "no reliable association"
+                    if hit.get("posterior", 0) < 0.99
                     else "inconsistent links"
                 )
                 result.append(
@@ -107,11 +126,32 @@ def lookup(key):
     if not 2 <= len(key) <= 180:
         raise ValueError("Invalid identifier")
     records = []
-    with closing(store.read(store.path("wavelengths"))) as sky:
-        cached = {
-            i for (i,) in sky.execute("select id from fields where pairs is not null")
-        }
+    histories = {}
+    access = visible()
     with closing(read()) as db:
+        # A bare ID may occur in different catalogues. Keep their histories
+        # distinct and never walk a transitive chain of aliases.
+        names = (
+            [key]
+            if ":" in key
+            else [
+                name
+                for (name,) in db.execute(
+                    "select distinct name from aliases where substr(name,instr(name,':')+1)=?",
+                    (key,),
+                )
+            ]
+        )
+        for name in names:
+            samples = []
+            for i, blob in db.execute(
+                """select h.field,h.events from aliases a join history h on a.event=h.id
+                 join visits v on h.field=v.id where a.name=? and v.role in ('fit','explore') order by h.id""",
+                (name,),
+            ):
+                samples.extend(dict(event, field=i) for event in load(blob))
+            if samples:
+                histories[name] = timeline(samples)
         for i, info, blob, rank in db.execute(
             "select id,info,records,ranking from visits where "
             + OPEN
@@ -141,7 +181,6 @@ def lookup(key):
                         tag=meta["tag"],
                         received=utc(meta["closed"]),
                         reasons=reasons,
-                        raw=i in cached,
                         can_replay=all(
                             db.execute(
                                 "select 1 from visits where id=? and " + OPEN, (j,)
@@ -150,11 +189,44 @@ def lookup(key):
                         ),
                     )
                 )
-    with closing(store.read(store.path("wavelengths"))) as sky:
+    with closing(open_fields()) as sky:
         sky.execute("begin")
         for record in records:
+            row = sky.execute(
+                "select id,tag,started,closed,version from fields where id=? and pairs is not null",
+                (record["field"],),
+            ).fetchone()
+            record["raw"] = bool(row and allowed(row, access))
             record["nearby"] = neighbours(sky, record) if record["raw"] else []
-    return dict(query=key, visits=records)
+    return dict(query=key, visits=records, histories=histories)
+
+
+def study_zip(db, files):
+    # Stream one original at a time. Never build the entire study in RAM.
+    out = tempfile.TemporaryFile()
+    try:
+        hashes = []
+        with zipfile.ZipFile(
+            out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1
+        ) as kit:
+            for name, data in files.items():
+                kit.writestr(name, data)
+                hashes.append(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
+            for info, raw in db.execute(
+                "select info,original from visits where original is not null order by id"
+            ):
+                h = json.loads(info)["hash"]
+                data = zlib.decompress(raw)
+                if hashlib.sha256(data).hexdigest() != h:
+                    raise ValueError("Changed field")
+                kit.writestr("fits/" + h, data)
+                hashes.append(f"{h}  fits/{h}\n")
+            kit.writestr("SHA256SUMS", "".join(hashes))
+        out.seek(0)
+        return out
+    except BaseException:
+        out.close()
+        raise
 
 
 def package(field=None, index=None):
@@ -177,14 +249,7 @@ def package(field=None, index=None):
                 raise FileNotFoundError()
             receipt = dict(doc, **json.loads(result[0]))
             files["study.json"] = json.dumps(receipt, allow_nan=False).encode()
-            for info, raw in db.execute(
-                "select info,original from visits where original is not null"
-            ):
-                h = json.loads(info)["hash"]
-                data = zlib.decompress(raw)
-                if hashlib.sha256(data).hexdigest() != h:
-                    raise ValueError("Changed field")
-                files["fits/" + h] = data
+            return study_zip(db, files)
         else:
             row = db.execute(
                 "select records,ranking,info from visits where id=? and " + OPEN,

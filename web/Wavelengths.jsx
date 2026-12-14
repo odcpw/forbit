@@ -41,9 +41,9 @@ function Field({ field: f }) {
           <summary>Compare with shifted positions</summary>
           <p>
             We move positions 45″ east, west, north and south. Each row compares
-            the original count with the four shifted counts, using positions
-            that stay inside the search area. Gaps and crowding can affect these
-            counts. They give no calibrated probability.
+            the uncorrected position count with the four shifted counts, using
+            positions that stay inside the search area. Gaps and crowding can
+            affect these counts. They give no calibrated probability.
           </p>
           <div className="activityRows">
             {f.comparisons.map((g) => (
@@ -136,16 +136,17 @@ export default function Wavelengths() {
                 </div>
               ))}
             </div>
-            <h4>Recent fields</h4>
+            <h4>Recent open fields</h4>
             <p>
-              Reference fields check the software on known sky positions. Survey
-              fields sample DESI and existing catalogue positions. Save a field
-              before it rotates out of the cache.
+              Pending, calibration and blind test fields stay hidden. Reference
+              fields check the software on known sky positions. Survey fields
+              sample DESI and existing catalogue positions. Save a field before
+              it rotates out of the cache.
             </p>
             {data.fields.length ? (
               data.fields.map((f) => <Field field={f} key={f.id} />)
             ) : (
-              <p>The first field is still in progress.</p>
+              <p>No open fields available yet.</p>
             )}
           </>
         )}

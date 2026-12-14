@@ -14,36 +14,115 @@ COLOURS = ("g − r", "r − z", "z − W1", "W1 − W2")
 CLASSES = ("STAR", "GALAXY", "QSO")
 # Full SFD column only for extragalactic sources. Compare stars at similar reddening.
 EXTINCTION = np.array([3.214, 2.165, 1.211, 0.184, 0.113])
-INJECTIONS = {
-    "g excess": [0],
-    "z excess": [2],
-    "W2 excess": [4],
-    "W1 + W2 excess": [3, 4],
-}
+INJECTIONS = ("warm dust", "hot component", "emission line", "red continuum")
+METHODS = ("stratified median", "matched diagonal", "matched covariance")
 PLAN = dict(
-    fit=24,
-    calibration=24,
+    fit=40,
+    calibration=48,
     test=160,
     per_field=64,
     max_fit=512,
     field_gap_deg=3.2,
     max_radius_deg=1.5,
     max_reddening=0.15,
-    seed="forbit/colours/v1",
+    seed="forbit/colours/v2",
     bands=BANDS,
     neighbours=64,
+    methods=METHODS,
     injections=INJECTIONS,
-    amplitudes_mag=[0.4, 0.7, 1.0, 1.3],
+    amplitudes_mag=[0.2, 0.4, 0.7, 1.0],
     quantile=0.99,
+    min_calibration=100,
     min_gain=0.03,
     alpha=0.01,
     max_alert_upper=0.02,
     max_group_loss=0.05,
     min_coverage=0.95,
-    split="Half bright and half dark per phase. Separate fields in arrival order. Keep one in five for exploration by tag hash. Pre-lock data can only train or explore.",
-    test_definition="One frozen pooled threshold per arm on unchanged calibration sources. Test each held-out source unchanged and with one synthetic brightening at fixed absolute flux error. Count new triggers only. One final analysis.",
-    gate="Field sign test, recovery gain, non-increasing background flags, field bootstrap bound, coverage and subgroup checks. Eligible only for independent review. No automatic promotion.",
+    split="All phases prospectively enrolled. Equal bright and dark fields. Separate by 3.2 degrees from earlier fields. Keep one in five tags open by hash.",
+    test_definition="One frozen rank threshold per method, programme and spectroscopic class. Inject a band-centre template and additional flux noise. One paired analysis. Abstentions are misses.",
+    gate="Beat both comparators on recovery and field signs with Bonferroni correction. Guard unchanged burden, field bootstrap, coverage and subgroups. Manual review only.",
 )
+# Effective wavelengths (micrometres) and approximate optical band widths.
+WAVE = np.array([0.477, 0.641, 0.926, 3.4, 4.6])
+DIFFERENCE = -np.diff(np.eye(5), axis=0)
+
+
+def measurement_cov(row):
+    variance = (2.5 / math.log(10)) ** 2 / (np.square(row["flux"]) * row["ivar"])
+    return (DIFFERENCE * variance) @ DIFFERENCE.T
+
+
+def stratum(row):
+    return (
+        row["kind"],
+        row["system"],
+        row["sub"][:1]
+        if row["kind"] == "STAR"
+        else math.floor(math.asinh(row["z"]) / 0.1),
+    )
+
+
+def covariance_score(row, median, scale, values, noise):
+    # Winsorize outliers, subtract estimated colour noise and project
+    # the intrinsic covariance onto the positive semidefinite cone.
+    x = np.clip(values - median, -3 * scale, 3 * scale)
+    empirical = x.T @ x / len(x)
+    lam, basis = np.linalg.eigh(empirical - noise.mean(axis=0))
+    intrinsic = (basis * np.maximum(0.04**2, lam)) @ basis.T
+    cov = 0.8 * intrinsic + 0.2 * np.diag(np.diag(intrinsic)) + measurement_cov(row)
+    delta = features(row)[0] - median
+    precision = np.linalg.inv(cov)
+    residual = precision @ delta
+    return math.sqrt(max(0.0, float(delta @ residual))), residual / np.sqrt(
+        np.diag(precision)
+    )
+
+
+def perturb(row, injection):
+    family, amp = injection
+    rng = np.random.default_rng(
+        int(digest([PLAN["seed"], row["id"], "spectrum"])[:16], 16)
+    )
+    rest = WAVE / (1 + max(0, row["z"]) if row["kind"] != "STAR" else 1)
+    if family in ("warm dust", "hot component"):
+        temperature = (
+            rng.uniform(500, 1400)
+            if family == "warm dust"
+            else rng.uniform(8000, 30000)
+        )
+        shape = rest**-3 / np.expm1(np.minimum(600, 14387.77 / (rest * temperature)))
+    elif family == "red continuum":
+        shape = rest ** rng.uniform(0.5, 2.0)
+    else:
+        # Choose one redshifted line near an optical passband and approximate
+        # the response with Gaussian windows rather than a delta in one band.
+        lines = (
+            np.array([0.1216, 0.1549, 0.2798, 0.3727, 0.4861, 0.5007, 0.6563])
+            if row["kind"] != "STAR"
+            else np.array([0.4861, 0.6563])
+        )
+        delta = (lines[:, None] / rest[:3] - 1) / np.array([0.13, 0.10, 0.08])
+        choices = np.flatnonzero(np.min(abs(delta), axis=1) < 1.5)
+        j = (
+            rng.choice(choices)
+            if len(choices)
+            else np.argmin(np.min(abs(delta), axis=1))
+        )
+        shape = np.r_[np.exp(-0.5 * np.minimum(600, delta[j] ** 2)), 0.0, 0.0]
+    flux = np.asarray(row["flux"])
+    if row["kind"] != "STAR":
+        shape = shape * 10 ** (-0.4 * EXTINCTION * row["ebv"])
+    ref = np.argmax(shape)
+    extra = shape / shape[ref] * flux[ref] * np.expm1(0.4 * math.log(10) * amp)
+    # Conservative photon-limited approximation. Keep measured noise in
+    # the original observation and add only noise from the new component.
+    variance = 1 / np.asarray(row["ivar"])
+    increment = variance * extra / flux
+    new = flux + extra + rng.normal(size=5) * np.sqrt(increment)
+    ivar = 1 / (variance + increment)
+    if np.any(new * np.sqrt(ivar) < 5):
+        return None
+    return dict(row, flux=new.tolist(), ivar=ivar.tolist())
 
 
 def digest(value):
@@ -110,7 +189,9 @@ def extract(raw, field):
                 not (0 <= ra < 360 and -90 <= dec <= 90)
                 or distance([ra, dec], field["center"]) > PLAN["max_radius_deg"]
             ):
-                raise ValueError("DESI position outside assigned field")
+                # A HEALPix centroid need not enclose every target within
+                # the locked aperture. Never admit out-of-aperture rows.
+                continue
             rows.append(
                 dict(
                     id=str(t["TARGETID"][i]),
@@ -140,7 +221,7 @@ def features(row):
 
 
 def context(row, r):
-    # No band being perturbed is used in this neighbourhood definition.
+    # Recompute this neighbourhood after every perturbation, including changes to r.
     star = row["kind"] == "STAR"
     return [
         r / 1.5,
@@ -155,6 +236,7 @@ def context(row, r):
 class Peers:
     def __init__(self, fields):
         self.groups = {}
+        self.strata = {}
         for kind in CLASSES:
             items = [
                 (i, row) for i, rows in fields for row in rows if row["kind"] == kind
@@ -171,17 +253,24 @@ class Peers:
             fields_used = np.array([i for i, _ in items])
             if len(set(fields_used)) < 3:
                 continue
+            strata = {}
+            for j, (_, row) in enumerate(items):
+                strata.setdefault(stratum(row), []).append(j)
+            for key, indices in strata.items():
+                if len(indices) >= 32 and len(set(fields_used[indices])) >= 3:
+                    self.strata[key] = summary(colours[indices])
             self.groups[kind] = (
                 colours,
                 fields_used,
                 cKDTree(coords),
                 summary(colours),
+                np.array([measurement_cov(row) for _, row in items]),
             )
 
     def estimate(self, row):
         if row["kind"] not in self.groups:
             return None
-        values, fields, tree, baseline = self.groups[row["kind"]]
+        values, fields, tree, baseline, noise = self.groups[row["kind"]]
         _, _, r = features(row)
         dist, ix = tree.query(
             context(row, r),
@@ -191,7 +280,26 @@ class Peers:
         ix = ix[np.isfinite(dist)]
         if len(ix) < 32 or len(set(fields[ix])) < 3:
             return None
-        return baseline, summary(values[ix]), len(ix), len(set(fields[ix]))
+        model = summary(values[ix])
+        return (
+            self.strata.get(stratum(row), baseline),
+            model,
+            len(ix),
+            len(set(fields[ix])),
+            covariance_score(row, *model, values[ix], noise[ix]),
+        )
+
+    def scores(self, row):
+        result = np.full(len(METHODS), np.nan)
+        if row is None or row["kind"] not in self.groups:
+            return result
+        broad = self.strata.get(stratum(row), self.groups[row["kind"]][3])
+        result[0] = np.max(np.abs(residuals(row, broad)))
+        est = self.estimate(row)
+        if est:
+            result[1] = np.max(np.abs(residuals(row, est[1])))
+            result[2] = est[4][0]
+        return result
 
 
 def summary(values):
@@ -209,8 +317,7 @@ def explanation(row, peers):
     est = peers.estimate(row)
     if est is None:
         return None
-    _, model, n, k = est
-    residual = residuals(row, model)
+    _, model, n, k, (score, residual) = est
     i = int(np.argmax(np.abs(residual)))
     return dict(
         metric=COLOURS[i],
@@ -218,7 +325,8 @@ def explanation(row, peers):
         center=float(model[0][i]),
         error=float(features(row)[1][i]),
         spread=float(model[1][i]),
-        score=float(abs(residual[i])),
+        score=score,
+        conditional=float(residual[i]),
         peers=n,
         fields=k,
         unit="mag",
@@ -229,7 +337,7 @@ def explanation(row, peers):
 
 def assignment(field, idx):
     # Shuffled source order is fixed by ID before measuring any residual.
-    key = list(INJECTIONS)[idx % 4]
+    key = INJECTIONS[idx % 4]
     amp = PLAN["amplitudes_mag"][(idx // 4 + field) % 4]
     return key, amp
 
@@ -246,7 +354,8 @@ def evaluate(fields):
         if (
             role not in ("fit", "calibration", "test")
             or len(rows) < PLAN["per_field"]
-            or (role != "fit" and len(rows) != PLAN["per_field"])
+            or (role == "test" and len(rows) != PLAN["per_field"])
+            or len(rows) > PLAN["max_fit"]
         ):
             raise ValueError("Invalid study batch")
         if any(distance(info["center"], p) < PLAN["field_gap_deg"] for p in coords):
@@ -270,92 +379,137 @@ def evaluate(fields):
                 raise ValueError("Study incomplete")
     peers = Peers([(f["id"], rows) for f, rows in fit])
 
-    def measure(row, inject=None):
-        est = peers.estimate(row)
-        sample = row
-        if inject:
-            key, amplitude = inject
-            flux = np.array(row["flux"])
-            flux[INJECTIONS[key]] *= 10 ** (0.4 * amplitude)
-            sample = dict(row, flux=flux.tolist())
-        if est is None:
-            group = peers.groups.get(row["kind"])
-            return np.array(
-                [max(abs(residuals(sample, group[3]))) if group else np.nan, np.nan]
-            )
-        return np.array([max(abs(residuals(sample, s))) for s in est[:2]])
+    def cell(f, row):
+        return f["tag"].split("/")[0] + "/" + row["kind"]
 
-    calibration = np.array([measure(row) for _, rows in cal for row in rows])
-    eligible = int(np.isfinite(calibration[:, 1]).sum())
-    if not eligible:
-        raise ValueError("No calibration support")
-    thresholds = np.nanquantile(calibration, PLAN["quantile"], axis=0, method="higher")
+    calibration = {}
+    for f, rows in cal:
+        for row in rows:
+            calibration.setdefault(cell(f, row), []).append(peers.scores(row))
+    thresholds = {}
+    supports = {}
+    for key, items in calibration.items():
+        cuts = []
+        counts = []
+        for col in np.array(items).T:
+            x = np.sort(col[np.isfinite(col)])
+            counts.append(len(x))
+            rank = math.ceil(PLAN["quantile"] * (len(x) + 1))
+            cuts.append(
+                float(x[rank - 1])
+                if len(x) >= max(PLAN["min_calibration"], rank)
+                else None
+            )
+        supports[key] = counts
+        thresholds[key] = cuts
+    coverage = np.zeros(3, int)
     gains = []
-    background = []
+    matched = []
     groups = {}
-    coverage = 0
+    background = []
+    matched_alerts = np.zeros(3, int)
+    common_n = 0
+    declined = np.zeros(2, int)
+    charged = []
     for f, rows in test:
-        clean = np.zeros(2, int)
-        detected = np.zeros(2, int)
+        clean = np.zeros(3, int)
+        detected = np.zeros(3, int)
+        paired = np.zeros(3, int)
+        fallback = 0
         for j, row in enumerate(rows):
             injection = assignment(f["id"], j)
-            base = measure(row)
-            coverage += int(np.isfinite(base[1]))
-            triggered = base > thresholds
+            cut = np.array(thresholds.get(cell(f, row), [None] * 3), dtype=float)
+            base = peers.scores(row)
+            altered = peers.scores(perturb(row, injection))
+            ready = np.isfinite(base) & np.isfinite(cut)
+            coverage += ready
+            triggered = ready & (base > cut)
             clean += triggered
-            hit = (~triggered & (measure(row, injection) > thresholds)).astype(int)
+            if ready.all():
+                common_n += 1
+                matched_alerts += triggered
+            if not ready[2]:
+                declined += triggered[:2]
+                fallback += int(triggered[:2].any())
+            hit = (ready & ~triggered & (altered > cut)).astype(int)
             detected += hit
-            for key in (injection[0], row["kind"], f["tag"].split("/")[0]):
-                group = groups.setdefault(key, np.zeros(3, int))
-                group += np.r_[1, hit]
+            if ready.all() and np.isfinite(altered).all():
+                paired += hit
+            for key in (
+                injection[0],
+                str(injection[1]) + " mag",
+                row["kind"],
+                f["tag"].split("/")[0],
+            ):
+                groups.setdefault(key, np.zeros(4, int))[:] += np.r_[1, hit]
         gains.append(detected)
+        matched.append(paired)
         background.append(clean)
+        charged.append(clean[2] + fallback)
     total = len(test) * PLAN["per_field"]
     gain = np.array(gains)
-    diff = gain[:, 1] - gain[:, 0]
-    win = int((diff > 0).sum())
-    loss = int((diff < 0).sum())
-    p = (
-        float(binomtest(win, win + loss, alternative="greater").pvalue)
-        if win + loss
-        else 1.0
-    )
     recovery = gain.sum(axis=0) / total
+    matched_recovery = np.array(matched).sum(axis=0) / total
     alert = np.array(background) / PLAN["per_field"]
+    comparisons = []
+    for i in (0, 1):
+        diff = gain[:, 2] - gain[:, i]
+        win, loss = int((diff > 0).sum()), int((diff < 0).sum())
+        p = (
+            float(binomtest(win, win + loss, alternative="greater").pvalue)
+            if win + loss
+            else 1.0
+        )
+        comparisons.append(dict(baseline=METHODS[i], wins=win, losses=loss, p=p))
     rng = np.random.default_rng(8749221)
-    # Resample whole fields within each programme. Objects in a field are correlated.
     resampled = np.zeros(10000)
     for program in ("bright", "dark"):
-        sub = alert[
-            [i for i, (f, _) in enumerate(test) if f["tag"].startswith(program + "/")],
-            1,
-        ]
+        sub = (
+            np.array(
+                [
+                    charged[i]
+                    for i, (f, _) in enumerate(test)
+                    if f["tag"].startswith(program + "/")
+                ]
+            )
+            / PLAN["per_field"]
+        )
         resampled += rng.choice(sub, (len(resampled), len(sub))).mean(axis=1) / 2
     upper = float(np.quantile(resampled, 0.95, method="higher"))
+    calibrated = sum(v[2] for v in supports.values())
     checks = dict(
-        coverage=min(eligible / (len(cal) * PLAN["per_field"]), coverage / total)
+        coverage=min(
+            calibrated / sum(len(rows) for _, rows in cal), coverage.min() / total
+        )
         >= PLAN["min_coverage"],
-        gain=recovery[1] - recovery[0] >= PLAN["min_gain"],
-        sign=p <= PLAN["alpha"],
-        background=alert[:, 1].sum() <= alert[:, 0].sum(),
+        gain=recovery[2] - max(recovery[:2]) >= PLAN["min_gain"],
+        common_support=matched_recovery[2] > max(matched_recovery[:2]),
+        sign=all(x["p"] <= PLAN["alpha"] / 2 for x in comparisons),
+        background=sum(charged) <= min(np.array(background).sum(axis=0)[:2]),
+        paired_background=common_n / total >= PLAN["min_coverage"]
+        and matched_alerts[2] <= min(matched_alerts[:2]),
         upper=0 < upper <= PLAN["max_alert_upper"],
         subgroups=all(
-            n >= 100 and (b - a) / n >= -PLAN["max_group_loss"]
-            for n, a, b in groups.values()
+            n >= 100 and (c - max(a, b)) / n >= -PLAN["max_group_loss"]
+            for n, a, b, c in groups.values()
         )
         and all(k in groups for k in CLASSES),
     )
     return dict(
         n=total,
-        covered=coverage,
-        calibrated=eligible,
-        thresholds=thresholds.tolist(),
+        methods=list(METHODS),
+        covered=coverage.tolist(),
+        calibrated=supports,
+        thresholds=thresholds,
         recovery=recovery.tolist(),
+        common_support_yield=matched_recovery.tolist(),
         background=alert.mean(axis=0).tolist(),
+        matched_n=common_n,
+        matched_alerts=matched_alerts.tolist(),
+        declined_alerts=declined.tolist(),
+        charged_background=float(sum(charged) / total),
         upper=upper,
-        wins=win,
-        losses=loss,
-        p=p,
+        comparisons=comparisons,
         subgroups={k: g.tolist() for k, g in groups.items()},
         checks={k: bool(v) for k, v in checks.items()},
         eligible_for_review=bool(all(checks.values())),
@@ -369,14 +523,14 @@ def replay(manifest, read):
         raise ValueError("Wrong plan")
     fields = []
     for field in manifest["fields"]:
-        if field["role"] in ("calibration", "test") and (
+        if field["sampling"] != manifest["sampling"] or (
             field["id"] <= manifest["cutoff"] or field["started"] <= manifest["start"]
         ):
             raise ValueError("Stale evaluation field")
         raw = read(field["hash"])
         if hashlib.sha256(raw).hexdigest() != field["hash"]:
             raise ValueError("Changed DESI response")
-        n = PLAN["max_fit"] if field["role"] == "fit" else PLAN["per_field"]
+        n = PLAN["per_field"] if field["role"] == "test" else PLAN["max_fit"]
         rows = extract(raw, field)[:n]
         if digest(rows) != field["selection"]:
             raise ValueError("Changed source selection")

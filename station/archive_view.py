@@ -21,16 +21,46 @@ def load(blob):
     return json.loads(zlib.decompress(blob))
 
 
+def visible():
+    # The collector closes before the study assigns a role. Default deny,
+    # including on rotation, pending assignment or a missing study ledger.
+    if not store.path("colours").is_file():
+        return {}
+    with closing(store.read(store.path("colours"))) as ledger:
+        return {
+            i: json.loads(info)
+            for i, info in ledger.execute(
+                "select id,info from visits where role in ('reference','fit','explore')"
+            )
+        }
+
+
+def allowed(row, access):
+    meta = access.get(row["id"])
+    return (
+        meta
+        and all(meta[k] == row[k] for k in ("tag", "started", "closed"))
+        and meta["reader"] == row["version"]
+    )
+
+
 def recent():
     status = json.loads((store.HOME / "wavelengths.json").read_text())
     status["limit"] = store.LIMITS["wavelengths"]
     status["fields"] = []
+    access = visible()
+    for item in status["services"].values():
+        if item.get("error") and not item["error"].startswith("HTTP "):
+            item["error"] = "Archive unavailable"
     with closing(open_fields()) as c:
         c.execute("begin")
         for field in c.execute(
-            """select id,kind,tag,closed,ra,dec,pairs from fields
-               where pairs is not null order by id desc limit 12"""
+            """select * from fields where pairs is not null order by id desc"""
         ):
+            if len(status["fields"]) == 12:
+                break
+            if not allowed(field, access):
+                continue
             number = field["id"]
             counts = [
                 dict(row)
@@ -83,12 +113,15 @@ def recent():
 
 def package(number):
     files = {}
+    access = visible()
+    if number not in access:
+        raise FileNotFoundError()
     with closing(open_fields()) as c:
         c.execute("begin")
         row = c.execute(
             "select * from fields where id=? and pairs is not null", (number,)
         ).fetchone()
-        if not row:
+        if not row or not allowed(row, access):
             raise FileNotFoundError()
         field = dict(row)
         field["pairs"] = load(field["pairs"])

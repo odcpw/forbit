@@ -516,8 +516,10 @@ class Handler(BaseHTTPRequestHandler):
                         from colour_view import lookup, summary
                         out = lookup(q["key"]) if "key" in q else summary()
                     elif path == "/api/colour-kit":
-                        from colour_view import package
-                        if q.get("study") == "closed":
+                        from colour_view import package, methods
+                        if q.get("study") == "methods":
+                            out = methods()
+                        elif q.get("study") == "closed":
                             out = package()
                         else:
                             out = package(int(q["field"]), int(q["row"]))
@@ -611,7 +613,10 @@ class Handler(BaseHTTPRequestHandler):
                         out = detail(c, q["id"])
                     else:
                         return self.send_error(404)
-                if isinstance(out, bytes):
+                if path == "/api/colour-kit" and hasattr(out, "read"):
+                    data = out
+                    mime = "application/zip"
+                elif isinstance(out, bytes):
                     data = out
                     mime = (
                         "image/png"
@@ -644,7 +649,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/wavelength-kit":
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-field-{number}.zip"')
             if path == "/api/colour-kit":
-                filename = "colour-study" if q.get("study") == "closed" else f'object-{int(q["field"])}-{int(q["row"])}'
+                filename = {"methods":"colour-methods", "closed":"colour-study"}.get(q.get("study"))
+                if not filename:
+                    filename = f'object-{int(q["field"])}-{int(q["row"])}'
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-{filename}.zip"')
             if path == "/api/closed-batch":
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-batch-{number}.zip"')
@@ -668,7 +675,12 @@ class Handler(BaseHTTPRequestHandler):
                 if path.startswith("/assets/") or path.endswith((".png", ".json", ".jpg")) or path == "/api/kepler-field"
                 else "no-store",
             )
-            self.send_header("Content-Length", str(len(data)))
+            if hasattr(data,"read"):
+                size=data.seek(0,2)
+                data.seek(0)
+            else:
+                size=len(data)
+            self.send_header("Content-Length", str(size))
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'",
@@ -676,7 +688,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             self.end_headers()
-            self.wfile.write(data)
+            if hasattr(data,"read"):
+                with data:
+                    shutil.copyfileobj(data,self.wfile)
+            else:
+                self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except (KeyError, ValueError, FileNotFoundError):
