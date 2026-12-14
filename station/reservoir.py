@@ -62,13 +62,26 @@ def used(c):
 
 def trim(c, name, table, batch):
     while used(c) > LIMITS[name] * 0.96:
+        # The research worker can be paused much longer than the intake worker.
+        # A pending blind host may never be replaced with an easier arrival.
+        pinned = set()
+        if name == "kepler" and path("analysis").is_file():
+            with closing(read(path("analysis"))) as research:
+                pinned = {
+                    row[0]
+                    for row in research.execute(
+                        "select digest from blind where doc is null"
+                    )
+                }
+        oldest = c.execute(
+            f"select rowid,digest from {table} order by rowid limit ?",
+            (batch + len(pinned),),
+        )
+        evict = [(i,) for i, digest in oldest if digest not in pinned][:batch]
+        if not evict:
+            raise OSError("No replaceable entries within storage limit")
         with c:
-            n = c.execute(
-                f"delete from {table} where rowid in (select rowid from {table} order by rowid limit ?)",
-                (batch,),
-            ).rowcount
-        if not n:
-            raise OSError("Metadata full")
+            c.executemany(f"delete from {table} where rowid=?", evict)
 
 
 def status(name, state, **fields):
