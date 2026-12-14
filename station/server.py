@@ -502,6 +502,9 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/study":
                         import study_replay
                         out = study_replay.package()
+                    elif path == "/api/closed-comparison":
+                        from research_kit import comparison
+                        out = comparison()
                     elif path == "/api/closed-batch":
                         from cycle_replay import package
                         number = int(q["number"])
@@ -590,7 +593,7 @@ class Handler(BaseHTTPRequestHandler):
                         if path == "/api/figure"
                         else (
                             "application/zip"
-                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit", "/api/closed-batch")
+                            if path in ("/api/volunteer", "/api/benchmark", "/api/recovery-kit", "/api/methods-kit", "/api/closed-batch", "/api/closed-comparison")
                             else "application/octet-stream"
                         )
                     )
@@ -611,6 +614,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", mime)
             if path == "/api/study":
                 self.send_header("Content-Disposition", 'attachment; filename="forbit-study.json"')
+            if path == "/api/closed-comparison":
+                self.send_header("Content-Disposition", 'attachment; filename="forbit-comparison.zip"')
             if path == "/api/closed-batch":
                 self.send_header("Content-Disposition", f'attachment; filename="forbit-batch-{number}.zip"')
             if path == "/api/recovery-kit":

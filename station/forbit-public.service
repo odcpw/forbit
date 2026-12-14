@@ -1,0 +1,13 @@
+[Unit]
+Description=Sign and publish fOrbit public counters and sky sample
+After=network-online.target forbit-web.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/public_feed.py publish
+UMask=0077
+NoNewPrivileges=true
+Nice=15
+TimeoutStartSec=50

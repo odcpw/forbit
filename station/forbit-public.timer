@@ -1,0 +1,11 @@
+[Unit]
+Description=Update the public fOrbit sky once a minute
+
+[Timer]
+OnStartupSec=20
+OnUnitActiveSec=60
+AccuracySec=3
+Unit=forbit-public.service
+
+[Install]
+WantedBy=timers.target

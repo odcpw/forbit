@@ -7,6 +7,7 @@ import sqlite3
 import time
 
 import reservoir as store
+import research_view
 from common import utc
 
 
@@ -58,7 +59,8 @@ def overview(c):
             c.execute(
                 "select * from records where name=? order by stamp desc limit 1",
                 ("KIC " + k,),
-            ).fetchone()
+            ).fetchone(),
+            "Pinned case",
         )
     for row in c.execute("""select 'KIC '||s.kic as name,r.id,s.ra,s.dec,r.stamp,
                   json_extract(r.doc,'$.result.period') period,json_extract(r.doc,'$.result.status') status
@@ -91,10 +93,15 @@ def overview(c):
             continue
         try:
             with closing(store.read(store.path(name))) as db:
-                s["hour"], s["recentObservation"] = db.execute(
-                    "select count(*),max(observed) from packets where received>=?",
-                    (since,),
-                ).fetchone()
+                s["hour"], s["recentObservation"], s["prompt"], s["undated"] = (
+                    db.execute(
+                        """select count(*),max(observed),
+                    count(case when unixepoch(received)-unixepoch(produced) between 0 and 60 then 1 end),
+                    count(case when unixepoch(produced) is null or produced>received then 1 end)
+                    from packets where received>=?""",
+                        (since,),
+                    ).fetchone()
+                )
                 s["lastPacket"] = db.execute(
                     "select max(received) from packets"
                 ).fetchone()[0]
@@ -137,6 +144,7 @@ def overview(c):
     return dict(
         points=list(points.values()),
         streams=streams,
+        research=research_view.snapshot(now),
         k2=status("k2"),
         analysis=status("analysis"),
         storage=storage,

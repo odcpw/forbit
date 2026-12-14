@@ -1,0 +1,166 @@
+"""Read only completed measurements and explicit public counters. Never open trial rows."""
+
+import datetime as dt
+from functools import lru_cache
+import json
+import math
+import re
+import sqlite3
+from contextlib import closing
+import reservoir as store
+from common import DATA
+
+STATES = {
+    "Waiting for arrivals",
+    "Waiting for release",
+    "Pausing additional transfers",
+    "Resuming next poll",
+    "Reserving bandwidth for new exposures",
+    "Subscribed",
+    "Receiving",
+    "Capturing",
+    "Retrying",
+    "Storage pause",
+    "Thermal pause",
+    "Waiting for new hosts",
+    "Blind comparison",
+    "Closed",
+    "Stopped for integrity check",
+    "kepler",
+    "k2",
+    "blind",
+    "Waiting",
+    "Waiting for data",
+    "Auditing",
+    "Monitoring",
+    "Daily transfer budget reached",
+    "Sampling latest",
+    "Sampling recent",
+    "Sampling backfill",
+    "Caught up",
+    "Replaying",
+    "Backfill",
+    "Processing",
+    "Running",
+}
+
+
+def number(x):
+    if type(x) in (int, float) and math.isfinite(x):
+        return x
+
+
+def numbers(obj, keys):
+    return {k: number(obj.get(k)) for k in keys.split()}
+
+
+def date(x):
+    if isinstance(x, str):
+        try:
+            t = dt.datetime.fromisoformat(x.replace("Z", "+00:00"))
+            if t.tzinfo:
+                return t.astimezone(dt.timezone.utc).isoformat(timespec="seconds")
+        except ValueError:
+            pass
+
+
+def worker(obj):
+    state = obj.get("state")
+    return dict(
+        state=state if state in STATES else "Unknown", stamp=date(obj.get("stamp"))
+    )
+
+
+def read(name):
+    try:
+        return json.loads((store.HOME / (name + ".json")).read_bytes())
+    except (ValueError, OSError):
+        return {}
+
+
+def checksum(x):
+    return x if isinstance(x, str) and re.fullmatch("[a-f0-9]{64}", x) else None
+
+
+@lru_cache(maxsize=2)
+def ledger(minute):
+    result = []
+    if store.path("analysis").is_file():
+        with closing(store.read(store.path("analysis"))) as c:
+            for n, closed, raw in c.execute(
+                "select number,stamp,doc from cycles order by number"
+            ):
+                row = json.loads(raw)
+                result.append(
+                    dict(
+                        number=n,
+                        closed=date(closed),
+                        digest=checksum(row.get("digest")),
+                        **numbers(
+                            row, "baseline candidate wins losses extra skipped paired_p"
+                        ),
+                    )
+                )
+    v = read("comparison")
+    progress = dict(
+        **worker(v),
+        **numbers(v, "completed goal skipped waiting"),
+        start=date(v.get("start")),
+        version=checksum(v.get("version")),
+    )
+    if v.get("state") == "Closed" and v.get("summary"):
+        s = v["summary"]
+        progress["final"] = dict(
+            **numbers(s, "wins losses p upper95"),
+            eligible=s.get("eligible_for_review") is True,
+        )
+    with closing(store.read(store.DB)) as c:
+        total = c.execute("select count(*) from stars").fetchone()[0]
+        scanned = c.execute(
+            "select count(distinct kic) from screens where trials>0"
+        ).fetchone()[0]
+        tess = c.execute(
+            "select checked,detail,error from fresh_status where feed='TICA'"
+        ).fetchone()
+    t = {}
+    if tess:
+        info = json.loads(tess[1] or "{}")
+        t = dict(
+            **worker(dict(state=info.get("phase"), stamp=tess[0])),
+            **numbers(
+                info,
+                "sector matched detectors remaining allowance pending_photometry failures",
+            ),
+            next=date(info.get("next_credit")),
+            error=bool(tess[2]),
+        )
+    sizes = {
+        name: store.path(name).stat().st_size if store.path(name).exists() else 0
+        for name in store.LIMITS
+    }
+    sizes["tica"] = sum(
+        p.stat().st_size for p in (DATA / "tica").glob("*") if p.is_file()
+    )
+    ctx = read("context")
+    return dict(
+        batches=result,
+        comparison=progress,
+        total=total,
+        scanned=scanned,
+        tess=t,
+        sizes=sizes,
+        context=dict(
+            **worker(ctx),
+            **numbers(ctx, "curves k2 packets pairs tracks linked events"),
+        ),
+        analysis=worker(read("analysis")),
+        kepler=worker(read("kepler")),
+        k2=worker(read("k2")),
+    )
+
+
+def snapshot(now):
+    try:
+        return ledger(int(now // 60))
+    except (ValueError, OSError, sqlite3.Error):
+        return None
