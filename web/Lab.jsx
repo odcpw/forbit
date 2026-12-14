@@ -12,6 +12,7 @@ import {
 import { fmt, get, stamp } from "./shared";
 import "./lab.css";
 import Sweep from "./Sweep";
+import Research from "./Research";
 
 const lanes = {
   Controls: "Reference checks",
@@ -1186,6 +1187,13 @@ export default function Lab({ tick, map }) {
           <span>{data.expert.contacted} contacts recorded</span>
         </div>
       )}
+      <Research data={data.research} reports={data.reports} now={data.stamp}
+        select={(name,target) => {
+          setLane(name);
+          setSelected(target);
+          document.querySelector(".lab-tabs")?.scrollIntoView({ block: "start" });
+        }}
+      />
       <Sweep
         report={data.sweep}
         available={data.reports.TESS}

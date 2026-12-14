@@ -53,6 +53,28 @@ def readfile(name):
     return json.loads(p.read_bytes()) if p.is_file() else {}
 
 
+def research_summary(c):
+    pairs = readfile("coincidence")
+    if pairs:
+        pairs["matches"] = [
+            m for m in pairs["matches"] if m["a"]["review"] or m["b"]["review"]
+        ]
+    rechecks = readfile("rechecks/latest")
+    for report in rechecks.get("reports", {}).values():
+        report["current"] = bool(
+            c.execute(
+                "select 1 from lab_result where target=? and digest=?",
+                (report["target"], report["parent"]),
+            ).fetchone()
+        )
+    return dict(
+        pairs=pairs or None,
+        rechecks=rechecks or None,
+        trial=readfile("blind-noise-v1/status") or None,
+        bright=readfile("brightening/status") or None,
+    )
+
+
 def timing_summary():
     pointer = readfile("timing-trial/status")
     if not pointer:
@@ -125,6 +147,8 @@ def services(window):
         "investigate",
         "resample",
         "nullsearch",
+        "brighten",
+        "coincidence",
         "panel",
     ]
     try:
@@ -453,6 +477,7 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
                         out["sweep"] = readfile("sky/latest") or None
+                        out["research"] = research_summary(c)
                     elif path == "/api/figure":
                         lab_review.packet(c, q["id"])
                         out = figure.png(q["id"])

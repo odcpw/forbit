@@ -312,6 +312,7 @@ export default function Fresh({ tick, map }) {
       </main>
     );
   const { tiles, feeds } = data;
+  const delivery = feeds.TICA?.detail;
   const selected = tiles.find((t) => label(t) === selection) || tiles[0];
   return (
     <main className="subpage fresh">
@@ -339,6 +340,17 @@ export default function Fresh({ tick, map }) {
             {feeds.TICA?.detail?.phase} · 80 rows per detector. Taller bars mark
             more measured frames.
           </p>
+          {delivery?.pending && (
+            <p>
+              {delivery.matched} of {delivery.detectors} checked detectors at
+              their newest listed exposure · {delivery.pending.recent} recent
+              gaps · {fmt(delivery.pending.backfill)} older gaps.
+              {delivery.detectors < 16 && " Some archive listings are missing."}
+              <br />
+              {fmt(delivery.remaining)} transfers left in the rolling budget.
+              {delivery.next_credit && ` Next credit at ${stamp(delivery.next_credit)} UTC.`}
+            </p>
+          )}
           <div className="detectors">
             {[...tiles]
               .sort((a, b) => a.cam - b.cam || a.ccd - b.ccd)

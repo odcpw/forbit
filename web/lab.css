@@ -392,6 +392,7 @@
   margin: 10px 0;
 }
 
+.research small,
 .sweep small {
   color: var(--mut);
   overflow-wrap: anywhere;

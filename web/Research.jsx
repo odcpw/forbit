@@ -1,0 +1,212 @@
+import React from "react";
+import { fmt, stamp } from "./shared";
+
+function Recheck({ report, link }) {
+  const r = report.result;
+  const rv = r.kind === "velocity";
+  return (
+    <div>
+      {link(rv ? "Companions" : "Infrared", report.target)}
+      {rv ? (
+        <>
+          <b>
+            {r.visits} velocities · {r.folds.length} time blocks
+          </b>
+          <span>
+            Leaving out one block at a time, the orbit beat both simpler models
+            in{" "}
+            {
+              r.folds.filter((v) => v.orbit < v.constant && v.orbit < v.trend)
+                .length
+            }{" "}
+            of {r.folds.length} blocks.
+          </span>
+          <small>
+            Summed prediction χ² · orbit {r.score.orbit}, constant{" "}
+            {r.score.constant}, trend {r.score.trend}. Lower is better. Mass
+            flag {r.flag || "absent"}.
+          </small>
+        </>
+      ) : (
+        <>
+          <b>{r.relative.toFixed(2)}″ between W1 and W3</b>
+          <span>
+            Across {r.models.length} assumed widths, allowing a displaced source
+            improved the fit on{" "}
+            {r.models.filter((m) => m.loss_ratio < 1).length} pixel-split
+            checks.
+          </span>
+          <small>
+            W3 is {r.counterpart.w3.toFixed(2)}″ from the Gaia position. The
+            fixed profile gives {Math.round(100 * r.ratio)}% of the aperture
+            flux.
+          </small>
+        </>
+      )}
+      <small>{r.limit}</small>
+      <small title={report.digest}>
+        {report.current ? "On hold" : "Earlier evidence"} ·{" "}
+        {report.digest.slice(0, 12)}
+      </small>
+    </div>
+  );
+}
+
+function Trial({ trial: t, late }) {
+  return (
+    <div>
+      <b>Blind noise test · {late ? "Update delayed" : t.state}</b>
+      <span>
+        {t.enrolled} of {t.goal} hosts enrolled · {t.completed} processed
+      </span>
+      {t.state !== "Complete" ? (
+        <small>
+          Scoring starts after enrollment closes. Results stay hidden until the
+          last host.
+        </small>
+      ) : (
+        <>
+          <span>
+            {t.eligible ? "Eligible for review" : "Validation gate not met"} ·{" "}
+            {t.usable} usable · {t.skipped} skipped
+          </span>
+          {t.interval && (
+            <small>
+              Change in Brier loss {t.delta.toPrecision(3)} · 95% interval{" "}
+              {t.interval.map((v) => v.toPrecision(3)).join(" to ")}. Negative
+              favors the new forecast.
+            </small>
+          )}
+          <small>
+            Usable hosts by group ·{" "}
+            {Object.entries(
+              Object.fromEntries(t.cells.map((c) => [c.group, c.hosts])),
+            )
+              .map(([k, n]) => k + " " + n)
+              .join(" · ") || "none"}
+          </small>
+        </>
+      )}
+      <small>
+        First-stage peaks only. Require at least 40 hosts in each of four
+        groups, enough extreme cases, improved loss and calibrated estimates.
+      </small>
+      <small title={t.seal}>
+        Protocol {t.seal.slice(0, 12)} · {stamp(t.stamp)} UTC
+      </small>
+    </div>
+  );
+}
+
+export default function Research({ data, reports, now, select }) {
+  if (!data) return null;
+  const { pairs, bright, trial, rechecks } = data;
+  const delayed = (t, sec) => Date.parse(now) - Date.parse(t) > sec * 1000;
+  const link = (lane, name) =>
+    reports[lane]?.some((item) => item.target === name) ? (
+      <button type="button" className="link" onClick={() => select(lane, name)}>
+        {name}
+      </button>
+    ) : (
+      <strong>{name}</strong>
+    );
+  return (
+    <details className="panel lab-benchmark research">
+      <summary>
+        Research checks · {fmt(bright?.searched || 0)} stars checked for
+        brightenings · {pairs?.review.length ?? 0} review targets with timing
+        matches
+      </summary>
+      <p>
+        These searches run separately. They cannot change rankings or contact
+        anyone.
+      </p>
+      <div className="sweep-list">
+        {bright && (
+          <div>
+            <b>
+              Recurring brightenings ·{" "}
+              {delayed(bright.stamp, 120) ? "Update delayed" : bright.state}
+            </b>
+            <span>
+              {fmt(bright.searched)} stars searched ·{" "}
+              {fmt(bright.counts.repeat || 0)} with repeated signals
+            </span>
+            <small>
+              Periods from 0.7 to 300 days. The later observations and aperture
+              flux must support the brightening.
+            </small>
+            <small>
+              {fmt(bright.counts.coverage || 0)} with limited coverage ·{" "}
+              {fmt(bright.counts.invalid || 0)} invalid · {stamp(bright.stamp)}{" "}
+              UTC
+            </small>
+            {bright.signals.map((s) => (
+              <span key={s.kic + s.period.toString()}>
+                KIC {s.kic} · {s.period.toFixed(5)} d · unverified
+              </span>
+            ))}
+          </div>
+        )}
+        {trial && (
+          <Trial
+            trial={trial}
+            late={trial.state !== "Complete" && delayed(trial.stamp, 180)}
+          />
+        )}
+      </div>
+      {rechecks && (
+        <>
+          <h3>Candidate rechecks</h3>
+          <div className="sweep-list">
+            {Object.values(rechecks.reports).map((report) => (
+              <Recheck key={report.digest} report={report} link={link} />
+            ))}
+          </div>
+        </>
+      )}
+      {pairs && (
+        <>
+          <h3>Shared Kepler timing</h3>
+          <p>
+            {fmt(pairs.hosts)} stars compared within 1° · {pairs.matches.length}{" "}
+            pairs involve review targets · {stamp(pairs.stamp)} UTC
+            {delayed(pairs.stamp, 1800) ? " · Update delayed" : ""}
+          </p>
+          <p>
+            Periods and predicted event times must agree across the mission.
+            Shared dips can point to contamination or a detector effect. The
+            match alone cannot tell us which star is responsible.
+          </p>
+          <div className="sweep-list">
+            {pairs.matches.map(({ a, b, arcsec, ratio, minutes, measured }) => (
+              <div key={a.id + a.kind + b.id + b.kind}>
+                <span>
+                  {link("Kepler", "KIC " + a.kic)} ·{" "}
+                  {link("Kepler", "KIC " + b.kic)}
+                </span>
+                <span>
+                  {a.period.toFixed(5)} d and {b.period.toFixed(5)} d · {ratio}
+                </span>
+                <small>
+                  {arcsec}″ apart · predicted times differ by up to {minutes}{" "}
+                  min
+                </small>
+                {measured ? (
+                  <small>
+                    {measured.windows} shared windows · {measured.both_dimmer}{" "}
+                    dimmed together
+                    {measured.rho != null &&
+                      " · depth correlation ρ = " + measured.rho}
+                  </small>
+                ) : (
+                  <small>Timing comparison only</small>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </details>
+  );
+}
