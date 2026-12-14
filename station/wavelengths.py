@@ -14,7 +14,8 @@ from scipy.spatial import cKDTree
 
 HEA = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync"
 LOFAR = "https://vo.astron.nl/tap/sync"
-VIZ = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+VIZ = "https://vizier.idia.ac.za/viz-bin/asu-tsv"
+VIZ_ALTERNATE = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
 PS = "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
 DESI = "https://data.desi.lbl.gov/public/dr1/spectro/redux/iron/healpix/main/"
 SIA = "https://irsa.ipac.caltech.edu/SIA"
@@ -105,7 +106,11 @@ def vectors(rows):
     return xyz([s["ra"] for s in rows], [s["dec"] for s in rows])
 
 
-def catalogue(name, ra, dec, fetch):
+class TableUnavailable(ValueError):
+    """A mirror returned a successful HTTP status without a usable table."""
+
+
+def catalogue(name, ra, dec, fetch, mirror=VIZ):
     limit = MAX_ROWS + 1
     unit = {}
     if name in TAP:
@@ -125,7 +130,7 @@ def catalogue(name, ra, dec, fetch):
     elif name in VIZIER:
         table, fields, radius = VIZIER[name]
         addr = (
-            VIZ
+            mirror
             + "?"
             + urlencode(
                 {
@@ -141,7 +146,7 @@ def catalogue(name, ra, dec, fetch):
         if "#Name: " + table + "\n" not in txt or re.search(
             r"^#(?:INFO\s+)?(?:Error|Warning)", txt, re.M | re.I
         ):
-            raise ValueError("VizieR did not confirm the table")
+            raise TableUnavailable("VizieR did not confirm the table")
         content = [s for s in txt.splitlines() if s.strip() and not s.startswith("#")]
         columns = fields.split(",")
         rows = []

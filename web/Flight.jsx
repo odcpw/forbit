@@ -23,6 +23,7 @@ import { get, fmt, stamp } from "./shared";
 import "./flight.css";
 import Ledger from "./Ledger";
 import Exploration from "./Exploration";
+import Wavelengths from "./Wavelengths";
 const published = import.meta.env.MODE === "showcase";
 
 const missions = Object.keys(colors);
@@ -287,6 +288,7 @@ function More({ dialog, data, flight, children }) {
         </p>
       )}
       <Ledger flight={flight} />
+      <Wavelengths />
       <Exploration />
       {!flight?.research && a?.latest && (
         <div className="batchResult">

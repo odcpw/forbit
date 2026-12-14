@@ -15,12 +15,13 @@ from urllib.request import Request, urlopen
 
 import reservoir as store
 import wavelengths as wave
-from common import DATA, archive_budget, fb, sha, utc
+from common import DATA, archive_budget, archive_sources, fb, sha, utc
 
 NAME = "wavelengths"
-VERSION = fb.identity({p.name: sha(p) for p in (Path(__file__), Path(wave.__file__))})
+READERS = (Path(__file__), Path(wave.__file__))
+VERSION = fb.identity({p.name: sha(p) for p in READERS})
 DAY = 1_600_000_000
-INTERVAL = 300
+INTERVAL = 210
 LANES = ("Infrared", "Companions", "Fading")
 SERVICES = (
     "Pan-STARRS",
@@ -298,7 +299,7 @@ def status(c, state):
         )
     }
     count = c.execute(
-        "select count(*) from fields where closed is not null"
+        "select count(*) from fields where closed is not null and closed>0"
     ).fetchone()[0]
     store.status(
         NAME,
@@ -346,7 +347,18 @@ def process(c, i):
                 )
                 block["query_um"] = band
             else:
-                block = wave.catalogue(name, ra, dec, fetch)
+                try:
+                    block = wave.catalogue(name, ra, dec, fetch)
+                except wave.TableUnavailable:
+                    # A mirror can return HTTP 200 with an unreachable database.
+                    # Never retry an HTTP rate limit or keep an unconfirmed table.
+                    print(name, "trying alternate VizieR mirror", flush=True)
+                    time.sleep(5)
+                    fetch = Fetch(c)
+                    block = wave.catalogue(
+                        name, ra, dec, fetch, mirror=wave.VIZ_ALTERNATE
+                    )
+                    block["mirror"] = wave.VIZ_ALTERNATE
         except Pause:
             raise
         except Exception as exc:
@@ -376,6 +388,8 @@ def process(c, i):
 
 def run():
     lock = store.lock(NAME)
+    if fb.identity(archive_sources(READERS)) != VERSION:
+        raise ValueError("Readers changed while starting")
     c = store.database(NAME)
     init(c)
     while lock:
@@ -392,10 +406,9 @@ def run():
                 if field[1] != VERSION:
                     # Do not mix a partial run with a new parser.
                     with c:
-                        c.execute(
-                            "update fields set closed=unixepoch(),pairs=? where id=?",
-                            (pack([]), field[0]),
-                        )
+                        c.execute("delete from downloads where field=?", (field[0],))
+                        c.execute("delete from products where field=?", (field[0],))
+                        c.execute("update fields set closed=0 where id=?", (field[0],))
                     continue
                 process(c, field[0])
                 continue
