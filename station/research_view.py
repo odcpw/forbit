@@ -11,6 +11,7 @@ import reservoir as store
 from common import DATA
 
 STATES = {
+    "Yielding to survey",
     "Waiting for arrivals",
     "Waiting for release",
     "Pausing additional transfers",

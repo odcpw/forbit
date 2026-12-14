@@ -1,0 +1,18 @@
+[Unit]
+Description=fOrbit exploratory multi-archive crossmatches and K2 photometry
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 CUPY_GPU_MEMORY_LIMIT=850000000 LD_LIBRARY_PATH=%h/.local/opt/forbit/v2-runtime/nvidia/cufft/lib
+ExecStart=%h/.local/opt/forbit/.science/bin/python -Bu station/context_search.py
+Nice=19
+MemoryMax=3G
+CPUQuota=65%
+Restart=on-failure
+RestartSec=120
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
