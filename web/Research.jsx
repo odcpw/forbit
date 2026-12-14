@@ -181,6 +181,45 @@ function Trial({ trial: t, late }) {
   );
 }
 
+function Repeat({ signal: s, checks, error }) {
+  const match = checks?.find(
+    (v) => v.input === s.input && v.period === s.period,
+  );
+  return (
+    <details>
+      <summary>
+        KIC {s.kic} · {s.period.toFixed(5)} d · unverified
+      </summary>
+      <p>
+        {s.early.n} early and {s.later.n} later windows · later signal-to-noise{" "}
+        {s.later.snr}
+      </p>
+      {match ? (
+        <>
+          <small>
+            Each step subtracts one more cycle fitted to early data. A nearly
+            whole number of cycles per repeat can mimic a pulse.
+          </small>
+          {match.modes.map((m, i) => (
+            <p key={i}>
+              {m.days.toFixed(5)} d · {m.cycles.toFixed(3)} cycles
+              <br />
+              Later signal-to-noise {m.later.snr ?? "unavailable"}
+            </p>
+          ))}
+          <small>These checks reuse the same observations.</small>
+        </>
+      ) : (
+        <small>
+          {error
+            ? "Timing check failed. Retrying next cycle."
+            : "Waiting for the next timing check"}
+        </small>
+      )}
+    </details>
+  );
+}
+
 export default function Research({ data, reports, now, select }) {
   if (!data) return null;
   const { pairs, bright, trial, rechecks } = data;
@@ -228,9 +267,12 @@ export default function Research({ data, reports, now, select }) {
               UTC
             </small>
             {bright.signals.map((s) => (
-              <span key={s.kic + s.period.toString()}>
-                KIC {s.kic} · {s.period.toFixed(5)} d · unverified
-              </span>
+              <Repeat
+                key={s.kic + "-" + s.period}
+                signal={s}
+                checks={pairs?.pulses}
+                error={pairs?.pulse_error}
+              />
             ))}
           </div>
         )}

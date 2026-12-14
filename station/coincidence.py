@@ -4,6 +4,7 @@ import json
 import math
 import sqlite3
 import time
+import traceback
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -271,6 +272,67 @@ def reference_matches(c, rows):
     )
 
 
+def pulse_residuals():
+    """Explain long periods with short, smoother cycles, never discard a repeat."""
+    from astropy.timeseries import LombScargle
+    import screen
+    import transit
+
+    store = DATA / "brightening"
+    if not (store / "status.json").exists():
+        return []
+    records = []
+    summary = json.loads((store / "status.json").read_bytes())
+    for peak in summary["signals"]:
+        path = store / (peak["input"] + ".fits")
+        if sha(path) != peak["input"]:
+            raise ValueError("Brightening input mismatch")
+        a = screen.unpack(peak["kic"], path.read_bytes())[0]
+        t, flux, error, _, quarter = a
+        early = quarter <= transit.PARAMS["last_training_quarter"]
+        residual = flux - 1
+        base = float(residual[~early] @ residual[~early])
+        if base <= 0:
+            continue
+        modes = []
+        # Fixed sequence, no selection by later performance. Reuse the
+        # original pulse windows. The later data already helped flag the
+        # repeat so this does not constitute another validation sample.
+        for _ in range(3):
+            if not np.ptp(residual[early]):
+                break
+            fit = LombScargle(t[early], residual[early], error[early])
+            freq, power = fit.autopower(
+                minimum_frequency=0.02, maximum_frequency=5, samples_per_peak=10
+            )
+            w = float(freq[power.argmax()])
+            residual = residual - fit.model(t, w)
+            later = a[:, ~early].copy()
+            later[1] = 1 - residual[~early]
+            event = transit.estimate(
+                transit.events(later, peak["period"], peak["hours"] / 24, peak["epoch"])
+            )
+            modes.append(
+                dict(
+                    days=1 / w,
+                    cycles=w * peak["period"],
+                    later=event,
+                    explained=1 - float(residual[~early] @ residual[~early]) / base,
+                )
+            )
+        records.append(
+            dict(
+                input=peak["input"],
+                kic=peak["kic"],
+                period=peak["period"],
+                modes=modes,
+                version=summary["version"],
+                deps=fb.versions(),
+            )
+        )
+    return records
+
+
 def scan(c):
     rows = list(signals(c))
     matches = []
@@ -317,6 +379,11 @@ if __name__ == "__main__":
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=10)
     while True:
         result = scan(c)
+        try:
+            result["pulses"] = pulse_residuals()
+        except Exception:
+            traceback.print_exc()
+            result["pulse_error"] = True
         write_json(DATA / "coincidence.json", result)
         print(result["hosts"], "hosts", len(result["matches"]), "pairs", flush=True)
         time.sleep(1200)
