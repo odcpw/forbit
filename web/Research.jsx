@@ -105,6 +105,12 @@ function Catalog({ catalog: c, link }) {
 }
 
 function Trial({ trial: t, late }) {
+  const groups = {
+    deep: "Deep",
+    long: "Long period",
+    outside2: "Outside DR25 · tier 2",
+    red: "Red",
+  };
   return (
     <div>
       <b>Blind noise test · {late ? "Update delayed" : t.state}</b>
@@ -113,8 +119,10 @@ function Trial({ trial: t, late }) {
       </span>
       {t.state !== "Complete" ? (
         <small>
-          Scoring starts after enrollment closes. Results stay hidden until the
-          last host.
+          {t.enrolled < t.goal
+            ? "Scoring starts after enrollment closes. "
+            : ""}
+          Results stay hidden until the last host.
         </small>
       ) : (
         <>
@@ -129,14 +137,37 @@ function Trial({ trial: t, late }) {
               favors the new forecast.
             </small>
           )}
-          <small>
-            Usable hosts by group ·{" "}
-            {Object.entries(
-              Object.fromEntries(t.cells.map((c) => [c.group, c.hosts])),
-            )
-              .map(([k, n]) => k + " " + n)
-              .join(" · ") || "none"}
-          </small>
+          <details>
+            <summary>Group coverage and forecasts</summary>
+            <p>
+              Each row compares the old and new estimates with the observed rate
+              of extreme peaks.
+            </p>
+            {Object.entries(groups).map(([id, label]) => {
+              const cells = t.cells.filter((cell) => cell.group === id);
+              const count = cells[0]?.hosts ?? 0;
+              const pct = (v) => (100 * v).toFixed(2) + "%";
+              return (
+                <div key={id}>
+                  <p>
+                    <b>{label}</b> · {count} usable{" "}
+                    {count < 40 ? " · below minimum" : ""}
+                  </p>
+                  {cells.map((c) => (
+                    <p key={c.family + c.period[0]}>
+                      <small>
+                        {c.family} · {c.period.join("–")} d · {c.exceeders}{" "}
+                        hosts above threshold
+                        <br />
+                        Old {pct(c.old)} · New {pct(c.predicted)} · Observed{" "}
+                        {pct(c.observed)}
+                      </small>
+                    </p>
+                  ))}
+                </div>
+              );
+            })}
+          </details>
         </>
       )}
       <small>
@@ -165,9 +196,12 @@ export default function Research({ data, reports, now, select }) {
   return (
     <details className="panel lab-benchmark research">
       <summary>
-        Research checks · {fmt(bright?.searched || 0)} stars checked for
-        brightenings · {pairs?.review.length ?? 0} review targets with timing
-        matches
+        Research checks
+        {bright && ` · ${fmt(bright.searched)} stars checked for brightenings`}
+        {pairs &&
+          ` · ${pairs.review.length} targets share timing with another search result`}
+        {pairs?.catalog &&
+          ` · ${pairs.catalog.targets.length} match catalogue timing`}
       </summary>
       <p>
         These searches run separately. They cannot change rankings or contact

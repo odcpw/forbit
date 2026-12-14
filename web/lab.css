@@ -418,3 +418,12 @@
   padding: 2px 0;
   font-weight: 600;
 }
+.research .sweep-list .link {
+  display: inline-flex;
+  margin-left: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.research .sweep-list details {
+  width: 100%;
+}
