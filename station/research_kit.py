@@ -109,7 +109,51 @@ def comparison():
     return archive(files)
 
 
+def locked_protocol():
+    """Publish the precommitted inputs to the hash and scoring code, with no enrolments or outcomes."""
+    with closing(store.read(store.path("comparison"))) as db:
+        version, start, raw = db.execute(
+            "select version,start,doc from protocol"
+        ).fetchone()
+    record = json.loads(raw)
+    key = {
+        k: record[k]
+        for k in ("plan", "files", "deps", "cupy", "driver", "runtime", "fft", "arrays")
+    }
+    scorer = (HERE.parent / "paired/station/comparison_stats.py").read_bytes()
+    if (
+        cycle_replay.digest(key) != version
+        or hashlib.sha256(scorer).hexdigest()
+        != key["files"]["station/comparison_stats.py"]
+    ):
+        raise ValueError("Protocol changed")
+    verify = b"""import hashlib,json,sys
+from pathlib import Path
+p=json.loads(Path("protocol.json").read_bytes())
+if hashlib.sha256(json.dumps(p,sort_keys=True,allow_nan=False).encode()).hexdigest()!=sys.argv[1]:
+    raise SystemExit("protocol mismatch")
+if hashlib.sha256(Path("comparison_stats.py").read_bytes()).hexdigest()!=p["files"]["station/comparison_stats.py"]:
+    raise SystemExit("scorer mismatch")
+print("Protocol and scorer match")
+"""
+    return archive(
+        {
+            "protocol.json": json.dumps(key, indent=2).encode(),
+            "comparison_stats.py": scorer,
+            "verify.py": verify,
+            "README.md": (
+                f"# fOrbit · paired pulse comparison\n\nLocked {start} UTC. Check with Python from this folder.\n\n"
+                f"`python verify.py {version}`\n\n"
+                "The public commitment identifies the method, software, scoring rules and runtime. No target identifiers or interim "
+                "measurements are included. The final paired analysis requires SciPy and the closed measurements.\n"
+            ).encode(),
+        }
+    )
+
+
 if __name__ == "__main__":
     import sys
 
-    sys.stdout.buffer.write(community(int(sys.argv[1])))
+    sys.stdout.buffer.write(
+        locked_protocol() if sys.argv[1] == "protocol" else community(int(sys.argv[1]))
+    )

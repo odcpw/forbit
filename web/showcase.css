@@ -1,0 +1,97 @@
+.showcase .health {
+  display: flex;
+  font-size: 12px;
+}
+.showcase time {
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.connecting {
+  display: grid;
+  height: 100dvh;
+  place-items: center;
+}
+.visitor {
+  --a: #ffc171;
+}
+.curve {
+  display: block;
+  background: #08111b;
+  border-radius: 8px;
+  margin: 10px 0;
+  width: 100%;
+  touch-action: pan-y;
+}
+.bins {
+  width: 100%;
+  accent-color: #ffc171;
+}
+.switches,
+.frames {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.frames {
+  gap: 20px;
+  margin-bottom: 15px;
+}
+.frames .stamp {
+  width: min(46%, 185px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.switches button {
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid #405468;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.switches [aria-pressed="true"] {
+  color: #ffc171;
+  background: #392d20;
+  border-color: #896435;
+}
+@media (max-width: 1000px) {
+  .showcase nav {
+    gap: 14px;
+    margin-left: 12px;
+  }
+  .showcase .health span {
+    display: none;
+  }
+  .showcase time {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .showcase nav {
+    font-size: 12px;
+    gap: 6px;
+    margin: 0;
+  }
+  .showcase .health {
+    gap: 6px;
+  }
+  .showcase time {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .showcase .health {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+  }
+  .showcase .health span {
+    display: block;
+  }
+  .showcase .health i {
+    display: none;
+  }
+  .showcase nav {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+}

@@ -83,6 +83,46 @@ def checksum(x):
     return x if isinstance(x, str) and re.fullmatch("[a-f0-9]{64}", x) else None
 
 
+@lru_cache(maxsize=8192)
+def batch_checks(number, digest):
+    """Use the archived endpoint on completed groups only."""
+    import cycle_replay
+
+    with closing(store.read(store.path("analysis"))) as c:
+        n = json.loads(c.execute("select doc from protocol").fetchone()[0])["batch"]
+        rows = [
+            json.loads(x)
+            for (x,) in c.execute(
+                "select doc from blind where id between ? and ? order by id",
+                ((number - 1) * n + 1, number * n),
+            )
+        ]
+    if len(rows) != n or cycle_replay.digest(rows) != digest:
+        raise ValueError("Unverified measurements")
+    results = {}
+    for method in ("baseline", "candidate"):
+        triggers = wrong = aliases = 0
+        for row in rows:
+            if "cases" not in row:
+                continue
+            cases = row["cases"]
+            triggers += any(
+                cases[k][method] for k in ("unchanged", "sinusoid", "flare")
+            )
+            peaks = cases["signal"][method]
+            if peaks and not any(
+                cycle_replay.hit(p, row["truth"], row["edges"]) for p in peaks
+            ):
+                wrong += 1
+                aliases += any(
+                    abs(p["period"] / row["truth"]["period"] / r - 1) <= 0.0002
+                    for p in peaks
+                    for r in (0.5, 2, 1 / 3, 3, 0.25, 4, 2 / 3, 1.5)
+                )
+        results[method] = dict(triggers=triggers, wrong=wrong, aliases=aliases)
+    return results
+
+
 @lru_cache(maxsize=2)
 def ledger(minute):
     result = []
@@ -95,6 +135,7 @@ def ledger(minute):
                 result.append(
                     dict(
                         number=n,
+                        checks=batch_checks(n, row["digest"]),
                         closed=date(closed),
                         digest=checksum(row.get("digest")),
                         **numbers(
@@ -152,7 +193,9 @@ def ledger(minute):
         sizes=sizes,
         context=dict(
             **worker(ctx),
-            **numbers(ctx, "curves k2 packets pairs tracks linked events"),
+            **numbers(
+                ctx, "curves k2 packets pairs tracks linked events aliases skipped"
+            ),
         ),
         analysis=worker(read("analysis")),
         kepler=worker(read("kepler")),
@@ -165,3 +208,44 @@ def snapshot(now):
         return ledger(int(now // 60))
     except (ValueError, OSError, sqlite3.Error):
         return None
+
+
+def findings():
+    """Private read-only evidence. No open comparison, sealed host or outreach records."""
+    if not store.path("context").exists():
+        return []
+    out = []
+    with closing(store.read(store.path("context"))) as c:
+        for kind in ("track", "pair", "association", "kepler", "k2"):
+            for key, stamp, h, doc, v in c.execute(
+                """select k,stamp,digest,doc,version from findings
+               where kind=? order by score desc,stamp desc limit 10""",
+                (kind,),
+            ):
+                item = json.loads(doc)
+                if "skip" in item:
+                    continue
+                for ev in item.get("events", []):
+                    window = max(0.041, ev["width"] / 2)
+                    ev["concurrent"] = c.execute(
+                        """select count(distinct k) from epochs where
+                         kind=? and k!=? and day between ? and ? and sign=?""",
+                        (
+                            kind,
+                            key,
+                            ev["day"] - window,
+                            ev["day"] + window,
+                            1 if ev["contrast"] > 0 else -1,
+                        ),
+                    ).fetchone()[0]
+                out.append(
+                    dict(
+                        kind=kind,
+                        key=key,
+                        stamp=stamp,
+                        digest=h,
+                        record=item,
+                        version=v,
+                    )
+                )
+    return out

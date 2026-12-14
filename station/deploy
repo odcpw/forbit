@@ -21,6 +21,7 @@ uv pip install --only-binary :all: --python .stream/bin/python -r station/stream
 uv pip install --python .venv/bin/python pyarrow==26.0.1
 .science/bin/python station/survey.py init
 install -m 644 station/forbit*.service ~/.config/systemd/user/
+install -m 644 station/forbit-public.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
 .venv/bin/python station/worker.py sync
 .venv/bin/python station/programs.py
@@ -30,6 +31,14 @@ services+=(forbit-stream@ztf forbit-stream@rubin forbit-k2 forbit-reservoir forb
 systemctl --user enable "${services[@]}"
 systemctl --user restart "${services[@]}"
 systemctl --user is-active "${services[@]}"
+if test -L paired; then
+    systemctl --user enable --now forbit-comparison.service
+    systemctl --user enable forbit-context.service
+    systemctl --user restart forbit-context.service
+fi
+if test -s ~/.local/share/forbit/station/reservoir/site-signing.pem; then
+    systemctl --user enable --now forbit-public.timer
+fi
 REMOTE
 rsync -a web/dist/assets/ "$host:$remote/web/dist/assets/"
 rsync -a --exclude assets --exclude index.html web/dist/ "$host:$remote/web/dist/"

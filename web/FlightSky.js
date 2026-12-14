@@ -114,7 +114,10 @@ export function startSky(host, data, pick, readout) {
   };
   const globe = panorama(background, request);
   const abort = new AbortController();
-  fetch("/api/kepler-field", { signal: abort.signal })
+  fetch(
+    import.meta.env.MODE === "showcase" ? "/field.json" : "/api/kepler-field",
+    { signal: abort.signal },
+  )
     .then((r) => r.json())
     .then((rows) => {
       field = rows;
@@ -355,7 +358,7 @@ export function startSky(host, data, pick, readout) {
       clamp(700 + angle * 6, 780, 1700),
       Math.min(55, angle * 0.65),
     );
-    if (row.source === "Kepler") {
+    if (import.meta.env.MODE !== "showcase" && row.source === "Kepler") {
       fetch("/api/star?kic=" + encodeURIComponent(row.name.slice(4)), {
         signal: abort.signal,
       })

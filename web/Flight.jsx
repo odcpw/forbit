@@ -21,6 +21,9 @@ import {
 import { startSky, colors } from "./FlightSky";
 import { get, fmt, stamp } from "./shared";
 import "./flight.css";
+import Ledger from "./Ledger";
+import Exploration from "./Exploration";
+const published = import.meta.env.MODE === "showcase";
 
 const missions = Object.keys(colors);
 function mixed(points) {
@@ -145,7 +148,7 @@ function Instruments({ data, flight, show }) {
         title="Kepler screens"
         value={s.first?.last_hour}
         unit="targets / h"
-        max={Math.max(1500, Math.ceil(s.first?.last_hour / 500) * 500)}
+        max={2000}
         color="#6bdcff"
         note={fmt(s.first?.last_minute) + " in the last minute"}
       />
@@ -153,16 +156,20 @@ function Instruments({ data, flight, show }) {
         title="Alert intake"
         value={count}
         unit="packets / h"
-        max={Math.max(8000, Math.ceil(count / 4000) * 4000)}
+        max={8000}
         color="#bba1ff"
         note={
           count == null
             ? "Waiting for feeds"
-            : fmt(z) + " ZTF · " + fmt(r) + " Rubin"
+            : flight.streams.ztf?.prompt == null ||
+                flight.streams.rubin?.prompt == null
+              ? "Timing unavailable"
+              : fmt(flight.streams.ztf.prompt + flight.streams.rubin.prompt) +
+                " within 60 s"
         }
       />
       <Gauge
-        title="GPU load"
+        title="Whole GPU load"
         value={s.load}
         unit="%"
         max={100}
@@ -269,7 +276,7 @@ function More({ dialog, data, flight, children }) {
         {fmt(flight?.kepler?.items)} cached Kepler curves and{" "}
         {fmt(flight?.k2?.items)} K2 products. The cache has a 45 GB ceiling
         including headroom for database writes. Rate gauges use rolling counts
-        over the past hour and expand their scale when needed.
+        over the past hour.
       </p>
       {a && (
         <p>
@@ -279,7 +286,9 @@ function More({ dialog, data, flight, children }) {
           require manual review. <a href="#lab">View lab ↗</a>
         </p>
       )}
-      {a?.latest && (
+      <Ledger flight={flight} />
+      <Exploration />
+      {!flight?.research && a?.latest && (
         <div className="batchResult">
           <b>Closed batch {a.latest.number} · injected signals</b>
           <p>
@@ -344,8 +353,8 @@ function More({ dialog, data, flight, children }) {
     </dialog>
   );
 }
-export default function Flight({ data, onRun, children }) {
-  const [flight, setFlight] = useState(null),
+export default function Flight({ data, onRun, children, onInfo }) {
+  const [local, setFlight] = useState(null),
     [error, setError] = useState(false),
     [pinned, pin] = useState(null);
   const [filter, setFilter] = useState("All"),
@@ -359,6 +368,7 @@ export default function Flight({ data, onRun, children }) {
     fov = useRef(),
     dialog = useRef(),
     scroll = useRef();
+  const flight = published ? data.flight : local;
   const points = useMemo(() => mixed(flight?.points || []), [flight]);
   const chosen =
     points.find((row) => row.uid === pinned?.uid) || pinned || points[0];
@@ -380,6 +390,7 @@ export default function Flight({ data, onRun, children }) {
     sky.current?.reset();
   }
   useEffect(() => {
+    if (published) return;
     const ctrl = new AbortController();
     get(
       "/api/flight",
@@ -399,7 +410,8 @@ export default function Flight({ data, onRun, children }) {
   }, [data.utc]);
   useEffect(() => {
     const key = (e) => {
-      if (e.key === "Escape" && !dialog.current.open) expand(false);
+      if (e.key === "Escape" && !document.querySelector("dialog[open]"))
+        expand(false);
     };
     window.addEventListener("keydown", key);
     sky.current = startSky(host.current, scene, select, (v, gl) => {
@@ -424,7 +436,7 @@ export default function Flight({ data, onRun, children }) {
   useEffect(() => {
     scroll.current.scrollTop = 0;
   }, [query, filter]);
-  const show = () => dialog.current.showModal();
+  const show = published ? onInfo : () => dialog.current.showModal();
   const list = points.filter(
     (row) =>
       (filter === "All" || row.source === filter) &&
@@ -523,7 +535,17 @@ export default function Flight({ data, onRun, children }) {
                 <Navigation size={15} />
                 Fly to target
               </button>
-              {chosen.report ? (
+              {published ? (
+                <button
+                  onClick={() => {
+                    expand(false);
+                    onRun(chosen);
+                  }}
+                >
+                  {chosen.report ? "Observation" : "Details"}{" "}
+                  <ArrowUpRight size={16} />
+                </button>
+              ) : chosen.report ? (
                 <button
                   onClick={() => {
                     expand(false);
@@ -561,7 +583,7 @@ export default function Flight({ data, onRun, children }) {
           </h2>
           <button className="sample" onClick={show}>
             <Radio size={15} />
-            {error
+            {error || data.stale
               ? "Stale"
               : flight?.errors?.length
                 ? "Partial"
@@ -637,9 +659,11 @@ export default function Flight({ data, onRun, children }) {
         </div>
       </aside>
       <Instruments data={data} flight={flight} show={show} />
-      <More dialog={dialog} data={data} flight={flight}>
-        {children}
-      </More>
+      {!published && (
+        <More dialog={dialog} data={data} flight={flight}>
+          {children}
+        </More>
+      )}
     </main>
   );
 }

@@ -158,6 +158,8 @@ def services(window):
         "stream@ztf",
         "stream@rubin",
         "k2",
+        "comparison",
+        "context",
     ]
     try:
         reply = subprocess.run(
@@ -502,6 +504,9 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/study":
                         import study_replay
                         out = study_replay.package()
+                    elif path == "/api/exploratory":
+                        from research_view import findings
+                        out = findings()
                     elif path == "/api/closed-comparison":
                         from research_kit import comparison
                         out = comparison()

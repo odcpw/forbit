@@ -456,6 +456,19 @@ function Detail({ id, close, onMap, tick }) {
                 <h3>Early fit and later observations</h3>
                 <Plot points={r.early_plot} label="Early flux" />
                 <Plot points={r.late_plot} color="#ffc576" label="Later flux" />
+                {r.odd_even_z != null && (
+                  <p>
+                    Odd and even depth difference {r.odd_even_z.toFixed(2)} σ ·
+                    secondary S/N{" "}
+                    {r.secondary?.snr?.toFixed(2) ?? "unavailable"} · raw
+                    aperture median{" "}
+                    {r.raw_aperture_median_ppm == null
+                      ? "unavailable"
+                      : fmt(r.raw_aperture_median_ppm) + " ppm"}
+                    . Signal-to-noise alone does not measure the probability of
+                    a false alarm.
+                  </p>
+                )}
                 <p>
                   Each curve spans two transit durations on either side of the
                   predicted center. The later data show{" "}
@@ -856,31 +869,31 @@ function App() {
                   <div key={k}>
                     <i className={"dot " + (!v.live ? "amber" : "")} />
                     <b>
-                      {
-                        {
-                          alerts: "Live alerts",
-                          tiles: "TESS photometry",
-                          tica: "TESS images",
-                          lab: "Discovery lab",
-                          watch: "Discovery Watch",
-                          survey: "Coverage index",
-                          explore: "Background research",
-                          reservoir: "Light curve cache",
-                          "stream@ztf": "Lasair ZTF",
-                          "stream@rubin": "Lasair Rubin",
-                          k2: "K2 archive",
-                          buffer: "Download reserve",
-                          calibrate: "Physical controls",
-                          evidence: "Predictive checks",
-                          stack: "Slow motion",
-                          confirm: "CPU review",
-                          gpu: "GPU recheck",
-                          kepler: "GPU first pass",
-                          ztf: "ZTF",
-                          vet: "Follow-up",
-                          orbits: "Orbit fitting",
-                        }[k] || k
-                      }
+                      {{
+                        alerts: "Live alerts",
+                        tiles: "TESS photometry",
+                        tica: "TESS images",
+                        lab: "Discovery lab",
+                        watch: "Discovery Watch",
+                        survey: "Coverage index",
+                        explore: "Background research",
+                        comparison: "Blind pulse study",
+                        context: "Exploratory searches",
+                        reservoir: "Light curve cache",
+                        "stream@ztf": "Lasair ZTF",
+                        "stream@rubin": "Lasair Rubin",
+                        k2: "K2 archive",
+                        buffer: "Download reserve",
+                        calibrate: "Physical controls",
+                        evidence: "Predictive checks",
+                        stack: "Slow motion",
+                        confirm: "CPU review",
+                        gpu: "GPU recheck",
+                        kepler: "GPU first pass",
+                        ztf: "ZTF",
+                        vet: "Follow-up",
+                        orbits: "Orbit fitting",
+                      }[k] || k}
                     </b>
                     <span>{v.live ? v.state : "Offline"}</span>
                     <span>{v.target}</span>

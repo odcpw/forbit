@@ -711,3 +711,63 @@ body:has(.flight.wide) {
     display: none;
   }
 }
+
+.flightInfo details {
+  border-top: 1px solid #28394b;
+  padding: 12px 0;
+  color: #c1d1df;
+  font-size: 14px;
+}
+.flightInfo summary {
+  cursor: pointer;
+  line-height: 1.55;
+  font-weight: 560;
+  color: #eef4ff;
+}
+.flightInfo details[open] summary {
+  margin-bottom: 12px;
+}
+.flightInfo details code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  margin: 10px 0;
+  color: #9fb8ca;
+}
+.researchLine,
+.activityRows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.researchLine span {
+  color: #ffbf75;
+}
+.activityRows > div {
+  border-top: 1px solid #223244;
+}
+.activityRows span {
+  min-width: 80px;
+}
+.activityRows b {
+  flex: 1;
+  color: #adddee;
+  font-weight: 530;
+}
+.activityRows small {
+  color: #b3c0d0;
+  font: 11px var(--mono);
+}
+.scienceHistory progress {
+  accent-color: #6feac8;
+  margin-bottom: 12px;
+  width: 100%;
+  height: 10px;
+}
+.scienceHistory p b {
+  color: white;
+}
