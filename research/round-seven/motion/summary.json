@@ -1,0 +1,72 @@
+{
+  "blind_blocks": 0,
+  "bytes": 502781760,
+  "controls_and_injections": {
+    "blank": {
+      "cases": 7,
+      "line_alerts": 0,
+      "orbit_alerts": 0
+    },
+    "bright": {
+      "cases": 56,
+      "line_correct": 24,
+      "line_only": 2,
+      "line_template": 33,
+      "line_wrong": 5,
+      "orbit_correct": 22,
+      "orbit_only": 0,
+      "orbit_template": 33,
+      "orbit_wrong": 5
+    },
+    "faint": {
+      "cases": 56,
+      "line_correct": 14,
+      "line_only": 0,
+      "line_template": 33,
+      "line_wrong": 6,
+      "orbit_correct": 15,
+      "orbit_only": 1,
+      "orbit_template": 33,
+      "orbit_wrong": 6
+    },
+    "one_night": {
+      "cases": 56,
+      "line_alerts": 2,
+      "orbit_alerts": 2
+    },
+    "swapped": {
+      "cases": 56,
+      "line_alerts": 8,
+      "orbit_alerts": 8
+    }
+  },
+  "fields": 13,
+  "fields_by_status": {
+    "comparable": 6,
+    "insufficient_cadence": 6,
+    "no_common_path": 1
+  },
+  "geometry": {
+    "central_pilot_paths": 2460,
+    "covered_geometries": 33,
+    "in_nominal_rate_range": 53,
+    "injected_geometries": 56,
+    "max_flexure_mas": 243,
+    "proposed_per_model": 2158541,
+    "selected_pilot_paths": 4125,
+    "supported_per_model": 1161546
+  },
+  "images": 99,
+  "nights": 26,
+  "nominal_rate_groups": {
+    "5": 7,
+    "8": 6
+  },
+  "production_eligible": false,
+  "receipts_sha256": "9a77cd8680d7c61c2be2a9e3b49960bd56faf4b1a7427d9d0436054f09746ed5",
+  "requested_frames": 99,
+  "unusable_frames": {
+    "clock": 1,
+    "masked": 28
+  }
+}
