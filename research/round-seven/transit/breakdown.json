@@ -1,0 +1,20 @@
+{
+  "guarded_periods": {
+    "binary": {
+      "neither_at_primary": 1,
+      "primary_and_half": 103,
+      "primary_with_other": 28
+    },
+    "single": {
+      "primary_and_half": 1,
+      "primary_with_other": 85
+    }
+  },
+  "new_control_hosts": {
+    "binary": 3,
+    "single": 42,
+    "single+binary": 7,
+    "untouched": 2
+  },
+  "removed_control_hosts": 0
+}
