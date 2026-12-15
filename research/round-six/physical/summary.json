@@ -1,0 +1,32 @@
+{
+  "adjudicated": 0,
+  "clocks_sha256": "ca49ae66d27ad05e0a9f29c2d3a60b7d7da5e481411b13cc81bd28c905995e75",
+  "coverage": {
+    "additional_images": {
+      "explicit_clock_hosts": 82,
+      "ground_records_available": 50,
+      "ground_two_cycles": 45,
+      "hosts": 129,
+      "unique_event_match": 74
+    },
+    "linked_subset": {
+      "explicit_clock_hosts": 3,
+      "ground_and_phase_same_planet": 1,
+      "ground_records_available": 2,
+      "ground_two_cycles": 1,
+      "hosts": 3,
+      "phase_support": 3,
+      "unique_event_match": 3
+    },
+    "velocities": {
+      "explicit_clock_hosts": 17,
+      "ground_and_phase_same_planet": 2,
+      "ground_records_available": 4,
+      "ground_two_cycles": 2,
+      "hosts": 50,
+      "phase_support": 16
+    }
+  },
+  "ground_sha256": "533449b7a9bede2541d78c6a2697913762ad30262bce319c79d87f02f538348c",
+  "production_eligible": false
+}
