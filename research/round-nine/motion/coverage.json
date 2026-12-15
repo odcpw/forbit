@@ -1,0 +1,86 @@
+{
+  "assignments_sha256": "b6888a5286306b0f08741f22fd6a736bce2a3adfbbab6ba71fd73df63aab96f9",
+  "bytes": 521579520,
+  "covered": {
+    "central": 1711,
+    "complete": 3837,
+    "early": 2690
+  },
+  "effective_square_arcseconds": {
+    "central": 13.3671875,
+    "complete": 29.9765625,
+    "early": 21.015625
+  },
+  "field_status": {
+    "complete_schedule": 2,
+    "missing_early": 9,
+    "missing_late": 1,
+    "positive_support": 2
+  },
+  "fields": 12,
+  "fields_with_visits": [
+    {
+      "complete_vs": {
+        "central": {
+          "gained": 335,
+          "lost": 0
+        },
+        "early": {
+          "gained": 406,
+          "lost": 0
+        }
+      },
+      "covered": {
+        "central": 1711,
+        "complete": 2046,
+        "early": 1640
+      },
+      "predicted": [
+        227,
+        200,
+        256
+      ]
+    },
+    {
+      "complete_vs": {
+        "central": {
+          "gained": 1791,
+          "lost": 0
+        },
+        "early": {
+          "gained": 935,
+          "lost": 194
+        }
+      },
+      "covered": {
+        "central": 0,
+        "complete": 1791,
+        "early": 1050
+      },
+      "predicted": [
+        0,
+        137,
+        237
+      ]
+    }
+  ],
+  "held_draws_per_field": 2048,
+  "images": 98,
+  "losses": {
+    "clock": 5,
+    "masked": 41,
+    "missing": 0,
+    "profile": 1,
+    "skipped": 37
+  },
+  "planned_frames": 135,
+  "planning_draws_per_site": 256,
+  "production_eligible": false,
+  "receipts_sha256": "fbcefe5c36845b4fe5ee99037ccf2fa377a71e4b09463633fb5f8e7f3741f900",
+  "requested_dates": 36,
+  "requested_frames": 98,
+  "returned_dates": 26,
+  "sites": 1369,
+  "stopped_fields": 6,
+  "total_opportunities": 24576
+}
