@@ -1,0 +1,1258 @@
+{
+  "budget_ppm": 100.0,
+  "eligible": 183,
+  "fields": {
+    "LRa01": {
+      "gap": {
+        "decision": {
+          "adaptive": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          }
+        },
+        "hosts": 47,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 61,
+            "extra_hosts_vs_guard": 5,
+            "extra_vs_guard": 5,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 0,
+            "max_variance_saving_vs_rescue_pct": 0.0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 56,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 56,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 61,
+            "extra_hosts_vs_guard": 5,
+            "extra_vs_guard": 5,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      },
+      "natural": {
+        "decision": {
+          "adaptive": {
+            "distinct": 35,
+            "gain_vs_original": 13,
+            "gain_vs_separated": 8,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 35,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 22,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 5,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 22,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 35,
+            "gain_vs_original": 13,
+            "gain_vs_separated": 8,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 35,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 35,
+            "gain_vs_original": 13,
+            "gain_vs_separated": 8,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 35,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 35,
+            "gain_vs_original": 13,
+            "gain_vs_separated": 8,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 35,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 27,
+            "gain_vs_original": 5,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 22,
+            "original_gate_single": 0,
+            "pair": 27,
+            "single": 0
+          }
+        },
+        "hosts": 47,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 16,
+            "affected_hosts": 12,
+            "changed_response_on_shared": 46,
+            "events": 823,
+            "extra_hosts_vs_guard": 1,
+            "extra_vs_guard": 1,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 48,
+            "max_variance_saving_vs_rescue_pct": 0.547124,
+            "peak_abs_bias_ppm": 6.455655
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 822,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 16,
+            "above_budget_hosts": 12,
+            "affected": 22,
+            "affected_hosts": 15,
+            "changed_response_on_shared": 46,
+            "events": 840,
+            "extra_hosts_vs_guard": 14,
+            "extra_vs_guard": 18,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 2269.361617
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 823,
+            "extra_hosts_vs_guard": 1,
+            "extra_vs_guard": 1,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      }
+    },
+    "LRa02": {
+      "gap": {
+        "decision": {
+          "adaptive": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          }
+        },
+        "hosts": 46,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 53,
+            "extra_hosts_vs_guard": 4,
+            "extra_vs_guard": 4,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 0,
+            "max_variance_saving_vs_rescue_pct": 0.0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 49,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 49,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 53,
+            "extra_hosts_vs_guard": 4,
+            "extra_vs_guard": 4,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      },
+      "natural": {
+        "decision": {
+          "adaptive": {
+            "distinct": 42,
+            "gain_vs_original": 14,
+            "gain_vs_separated": 4,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 42,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 28,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 10,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 28,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 42,
+            "gain_vs_original": 14,
+            "gain_vs_separated": 4,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 42,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 42,
+            "gain_vs_original": 14,
+            "gain_vs_separated": 4,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 42,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 42,
+            "gain_vs_original": 14,
+            "gain_vs_separated": 4,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 42,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 38,
+            "gain_vs_original": 10,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 28,
+            "original_gate_single": 0,
+            "pair": 38,
+            "single": 0
+          }
+        },
+        "hosts": 46,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 9,
+            "affected_hosts": 9,
+            "changed_response_on_shared": 32,
+            "events": 772,
+            "extra_hosts_vs_guard": 4,
+            "extra_vs_guard": 4,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 45,
+            "max_variance_saving_vs_rescue_pct": 0.254036,
+            "peak_abs_bias_ppm": 7.423309
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 768,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 9,
+            "above_budget_hosts": 8,
+            "affected": 13,
+            "affected_hosts": 12,
+            "changed_response_on_shared": 32,
+            "events": 784,
+            "extra_hosts_vs_guard": 15,
+            "extra_vs_guard": 16,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 2101.157427
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 772,
+            "extra_hosts_vs_guard": 4,
+            "extra_vs_guard": 4,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      }
+    },
+    "LRc01": {
+      "gap": {
+        "decision": {
+          "adaptive": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          }
+        },
+        "hosts": 46,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 4,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 0,
+            "max_variance_saving_vs_rescue_pct": 0.0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 4,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 4,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 4,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      },
+      "natural": {
+        "decision": {
+          "adaptive": {
+            "distinct": 44,
+            "gain_vs_original": 8,
+            "gain_vs_separated": 3,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 44,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 36,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 5,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 36,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 44,
+            "gain_vs_original": 8,
+            "gain_vs_separated": 3,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 44,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 44,
+            "gain_vs_original": 8,
+            "gain_vs_separated": 3,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 44,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 44,
+            "gain_vs_original": 8,
+            "gain_vs_separated": 3,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 44,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 41,
+            "gain_vs_original": 5,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 36,
+            "original_gate_single": 0,
+            "pair": 41,
+            "single": 0
+          }
+        },
+        "hosts": 46,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 4,
+            "affected_hosts": 3,
+            "changed_response_on_shared": 31,
+            "events": 890,
+            "extra_hosts_vs_guard": 2,
+            "extra_vs_guard": 2,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 38,
+            "max_variance_saving_vs_rescue_pct": 0.271804,
+            "peak_abs_bias_ppm": 4.17196
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 888,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 2,
+            "above_budget_hosts": 2,
+            "affected": 5,
+            "affected_hosts": 4,
+            "changed_response_on_shared": 31,
+            "events": 894,
+            "extra_hosts_vs_guard": 5,
+            "extra_vs_guard": 6,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 1546.045919
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 890,
+            "extra_hosts_vs_guard": 2,
+            "extra_vs_guard": 2,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      }
+    },
+    "LRc02": {
+      "gap": {
+        "decision": {
+          "adaptive": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 0,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 0,
+            "original_gate_single": 0,
+            "pair": 0,
+            "single": 0
+          }
+        },
+        "hosts": 44,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 65,
+            "extra_hosts_vs_guard": 3,
+            "extra_vs_guard": 4,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 0,
+            "max_variance_saving_vs_rescue_pct": 0.0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 61,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 61,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 65,
+            "extra_hosts_vs_guard": 3,
+            "extra_vs_guard": 4,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      },
+      "natural": {
+        "decision": {
+          "adaptive": {
+            "distinct": 38,
+            "gain_vs_original": 11,
+            "gain_vs_separated": 2,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 38,
+            "single": 0
+          },
+          "baseline": {
+            "distinct": 27,
+            "gain_vs_original": 0,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 9,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 27,
+            "single": 0
+          },
+          "guarded": {
+            "distinct": 38,
+            "gain_vs_original": 11,
+            "gain_vs_separated": 2,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 38,
+            "single": 0
+          },
+          "nominal": {
+            "distinct": 38,
+            "gain_vs_original": 11,
+            "gain_vs_separated": 2,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 38,
+            "single": 0
+          },
+          "rescue": {
+            "distinct": 38,
+            "gain_vs_original": 11,
+            "gain_vs_separated": 2,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 38,
+            "single": 0
+          },
+          "separated": {
+            "distinct": 36,
+            "gain_vs_original": 9,
+            "gain_vs_separated": 0,
+            "loss_vs_original": 0,
+            "loss_vs_separated": 0,
+            "original_gate_pair": 27,
+            "original_gate_single": 0,
+            "pair": 36,
+            "single": 0
+          }
+        },
+        "hosts": 44,
+        "intervention": {
+          "adaptive": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 7,
+            "affected_hosts": 6,
+            "changed_response_on_shared": 41,
+            "events": 958,
+            "extra_hosts_vs_guard": 6,
+            "extra_vs_guard": 7,
+            "extra_vs_rescue": 0,
+            "lost_vs_guard": 0,
+            "lower_variance_than_rescue": 47,
+            "max_variance_saving_vs_rescue_pct": 0.431696,
+            "peak_abs_bias_ppm": 3.659245
+          },
+          "guarded": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 951,
+            "extra_hosts_vs_guard": 0,
+            "extra_vs_guard": 0,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          },
+          "nominal": {
+            "above_budget": 4,
+            "above_budget_hosts": 4,
+            "affected": 8,
+            "affected_hosts": 7,
+            "changed_response_on_shared": 41,
+            "events": 967,
+            "extra_hosts_vs_guard": 11,
+            "extra_vs_guard": 16,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 590.60486
+          },
+          "rescue": {
+            "above_budget": 0,
+            "above_budget_hosts": 0,
+            "affected": 0,
+            "affected_hosts": 0,
+            "changed_response_on_shared": 0,
+            "events": 958,
+            "extra_hosts_vs_guard": 6,
+            "extra_vs_guard": 7,
+            "lost_vs_guard": 0,
+            "peak_abs_bias_ppm": 0.0
+          }
+        }
+      }
+    }
+  },
+  "gap": {
+    "decision": {
+      "adaptive": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      },
+      "baseline": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      },
+      "guarded": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      },
+      "nominal": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      },
+      "rescue": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      },
+      "separated": {
+        "distinct": 0,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 0,
+        "original_gate_single": 0,
+        "pair": 0,
+        "single": 0
+      }
+    },
+    "hosts": 183,
+    "intervention": {
+      "adaptive": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 183,
+        "extra_hosts_vs_guard": 12,
+        "extra_vs_guard": 13,
+        "extra_vs_rescue": 0,
+        "lost_vs_guard": 0,
+        "lower_variance_than_rescue": 0,
+        "max_variance_saving_vs_rescue_pct": 0.0,
+        "peak_abs_bias_ppm": 0.0
+      },
+      "guarded": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 170,
+        "extra_hosts_vs_guard": 0,
+        "extra_vs_guard": 0,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 0.0
+      },
+      "nominal": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 170,
+        "extra_hosts_vs_guard": 0,
+        "extra_vs_guard": 0,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 0.0
+      },
+      "rescue": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 183,
+        "extra_hosts_vs_guard": 12,
+        "extra_vs_guard": 13,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 0.0
+      }
+    }
+  },
+  "inputs": 732,
+  "natural": {
+    "decision": {
+      "adaptive": {
+        "distinct": 159,
+        "gain_vs_original": 46,
+        "gain_vs_separated": 17,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 159,
+        "single": 0
+      },
+      "baseline": {
+        "distinct": 113,
+        "gain_vs_original": 0,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 29,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 113,
+        "single": 0
+      },
+      "guarded": {
+        "distinct": 159,
+        "gain_vs_original": 46,
+        "gain_vs_separated": 17,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 159,
+        "single": 0
+      },
+      "nominal": {
+        "distinct": 159,
+        "gain_vs_original": 46,
+        "gain_vs_separated": 17,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 159,
+        "single": 0
+      },
+      "rescue": {
+        "distinct": 159,
+        "gain_vs_original": 46,
+        "gain_vs_separated": 17,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 159,
+        "single": 0
+      },
+      "separated": {
+        "distinct": 142,
+        "gain_vs_original": 29,
+        "gain_vs_separated": 0,
+        "loss_vs_original": 0,
+        "loss_vs_separated": 0,
+        "original_gate_pair": 113,
+        "original_gate_single": 0,
+        "pair": 142,
+        "single": 0
+      }
+    },
+    "hosts": 183,
+    "intervention": {
+      "adaptive": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 36,
+        "affected_hosts": 30,
+        "changed_response_on_shared": 150,
+        "events": 3443,
+        "extra_hosts_vs_guard": 13,
+        "extra_vs_guard": 14,
+        "extra_vs_rescue": 0,
+        "lost_vs_guard": 0,
+        "lower_variance_than_rescue": 178,
+        "max_variance_saving_vs_rescue_pct": 0.547124,
+        "peak_abs_bias_ppm": 7.423309
+      },
+      "guarded": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 3429,
+        "extra_hosts_vs_guard": 0,
+        "extra_vs_guard": 0,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 0.0
+      },
+      "nominal": {
+        "above_budget": 31,
+        "above_budget_hosts": 26,
+        "affected": 48,
+        "affected_hosts": 38,
+        "changed_response_on_shared": 150,
+        "events": 3485,
+        "extra_hosts_vs_guard": 45,
+        "extra_vs_guard": 56,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 2269.361617
+      },
+      "rescue": {
+        "above_budget": 0,
+        "above_budget_hosts": 0,
+        "affected": 0,
+        "affected_hosts": 0,
+        "changed_response_on_shared": 0,
+        "events": 3443,
+        "extra_hosts_vs_guard": 13,
+        "extra_vs_guard": 14,
+        "lost_vs_guard": 0,
+        "peak_abs_bias_ppm": 0.0
+      }
+    }
+  },
+  "production_eligible": false,
+  "seal": "240fb260de3c20f5ed00c359d6ea76e7944915a8fa4549bd6851c3c1efd5714b",
+  "status": "spent CoRoT development only"
+}

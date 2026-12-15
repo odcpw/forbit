@@ -1,0 +1,401 @@
+{
+  "fresh_blocks": 0,
+  "promotion": false,
+  "fields": 1,
+  "nights": 2,
+  "calibration_nulls": 480,
+  "evaluation_nulls": 480,
+  "evaluation_per_level": 120,
+  "covered_per_level": {
+    "fast": 22,
+    "slow": 60
+  },
+  "main_two_percent": {
+    "methods": {
+      "split": {
+        "threshold": 6.094404,
+        "calibration_calls": 9,
+        "false_calls": 5,
+        "affected_cases": 5,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 4,
+          "broken": 1
+        },
+        "faint": {
+          "recovered": 0,
+          "wrong": 0,
+          "fast": 0,
+          "slow": 0
+        },
+        "medium": {
+          "recovered": 4,
+          "wrong": 1,
+          "fast": 0,
+          "slow": 4
+        },
+        "bright": {
+          "recovered": 59,
+          "wrong": 6,
+          "fast": 17,
+          "slow": 42
+        }
+      },
+      "sum": {
+        "threshold": 6.917148,
+        "calibration_calls": 8,
+        "false_calls": 8,
+        "affected_cases": 8,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 8,
+          "broken": 0
+        },
+        "faint": {
+          "recovered": 3,
+          "wrong": 0,
+          "fast": 0,
+          "slow": 3
+        },
+        "medium": {
+          "recovered": 41,
+          "wrong": 0,
+          "fast": 4,
+          "slow": 37
+        },
+        "bright": {
+          "recovered": 71,
+          "wrong": 6,
+          "fast": 12,
+          "slow": 59
+        }
+      },
+      "balanced": {
+        "threshold": 2.950219,
+        "calibration_calls": 9,
+        "false_calls": 8,
+        "affected_cases": 5,
+        "false_by_group": {
+          "blank": 1,
+          "flare": 1,
+          "one_night": 5,
+          "broken": 1
+        },
+        "faint": {
+          "recovered": 45,
+          "wrong": 3,
+          "fast": 6,
+          "slow": 39
+        },
+        "medium": {
+          "recovered": 66,
+          "wrong": 3,
+          "fast": 9,
+          "slow": 57
+        },
+        "bright": {
+          "recovered": 72,
+          "wrong": 4,
+          "fast": 12,
+          "slow": 60
+        }
+      },
+      "linked": {
+        "threshold": 3.029497,
+        "calibration_calls": 8,
+        "false_calls": 4,
+        "affected_cases": 4,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 4,
+          "broken": 0
+        },
+        "faint": {
+          "recovered": 31,
+          "wrong": 2,
+          "fast": 4,
+          "slow": 27
+        },
+        "medium": {
+          "recovered": 52,
+          "wrong": 6,
+          "fast": 8,
+          "slow": 44
+        },
+        "bright": {
+          "recovered": 65,
+          "wrong": 8,
+          "fast": 12,
+          "slow": 53
+        }
+      }
+    },
+    "balanced_vs_faint": {
+      "split": {
+        "gained": 45,
+        "lost": 0
+      },
+      "sum": {
+        "gained": 42,
+        "lost": 0
+      },
+      "linked": {
+        "gained": 18,
+        "lost": 4
+      }
+    }
+  },
+  "sensitivity_one_percent": {
+    "methods": {
+      "split": {
+        "threshold": 6.747088,
+        "calibration_calls": 4,
+        "false_calls": 3,
+        "affected_cases": 3,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 3,
+          "broken": 0
+        },
+        "faint": {
+          "recovered": 0,
+          "wrong": 0,
+          "fast": 0,
+          "slow": 0
+        },
+        "medium": {
+          "recovered": 1,
+          "wrong": 0,
+          "fast": 0,
+          "slow": 1
+        },
+        "bright": {
+          "recovered": 42,
+          "wrong": 5,
+          "fast": 13,
+          "slow": 29
+        }
+      },
+      "sum": {
+        "threshold": 6.953718,
+        "calibration_calls": 4,
+        "false_calls": 8,
+        "affected_cases": 8,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 8,
+          "broken": 0
+        },
+        "faint": {
+          "recovered": 3,
+          "wrong": 0,
+          "fast": 0,
+          "slow": 3
+        },
+        "medium": {
+          "recovered": 40,
+          "wrong": 0,
+          "fast": 4,
+          "slow": 36
+        },
+        "bright": {
+          "recovered": 71,
+          "wrong": 6,
+          "fast": 12,
+          "slow": 59
+        }
+      },
+      "balanced": {
+        "threshold": 3.125606,
+        "calibration_calls": 1,
+        "false_calls": 7,
+        "affected_cases": 4,
+        "false_by_group": {
+          "blank": 1,
+          "flare": 1,
+          "one_night": 4,
+          "broken": 1
+        },
+        "faint": {
+          "recovered": 37,
+          "wrong": 3,
+          "fast": 4,
+          "slow": 33
+        },
+        "medium": {
+          "recovered": 64,
+          "wrong": 3,
+          "fast": 9,
+          "slow": 55
+        },
+        "bright": {
+          "recovered": 70,
+          "wrong": 3,
+          "fast": 11,
+          "slow": 59
+        }
+      },
+      "linked": {
+        "threshold": 3.189386,
+        "calibration_calls": 4,
+        "false_calls": 4,
+        "affected_cases": 4,
+        "false_by_group": {
+          "blank": 0,
+          "flare": 0,
+          "one_night": 4,
+          "broken": 0
+        },
+        "faint": {
+          "recovered": 28,
+          "wrong": 1,
+          "fast": 4,
+          "slow": 24
+        },
+        "medium": {
+          "recovered": 51,
+          "wrong": 6,
+          "fast": 8,
+          "slow": 43
+        },
+        "bright": {
+          "recovered": 65,
+          "wrong": 8,
+          "fast": 12,
+          "slow": 53
+        }
+      }
+    },
+    "balanced_vs_faint": {
+      "split": {
+        "gained": 37,
+        "lost": 0
+      },
+      "sum": {
+        "gained": 34,
+        "lost": 0
+      },
+      "linked": {
+        "gained": 13,
+        "lost": 4
+      }
+    }
+  },
+  "retrospective_max_false_calls": {
+    "0": {
+      "split": {
+        "false_calls": 0,
+        "faint": 0,
+        "wrong": 0
+      },
+      "sum": {
+        "false_calls": 0,
+        "faint": 1,
+        "wrong": 0
+      },
+      "balanced": {
+        "false_calls": 0,
+        "faint": 3,
+        "wrong": 0
+      },
+      "linked": {
+        "false_calls": 0,
+        "faint": 3,
+        "wrong": 0
+      }
+    },
+    "1": {
+      "split": {
+        "false_calls": 1,
+        "faint": 0,
+        "wrong": 0
+      },
+      "sum": {
+        "false_calls": 1,
+        "faint": 1,
+        "wrong": 0
+      },
+      "balanced": {
+        "false_calls": 1,
+        "faint": 7,
+        "wrong": 0
+      },
+      "linked": {
+        "false_calls": 1,
+        "faint": 8,
+        "wrong": 0
+      }
+    },
+    "2": {
+      "split": {
+        "false_calls": 2,
+        "faint": 0,
+        "wrong": 0
+      },
+      "sum": {
+        "false_calls": 2,
+        "faint": 1,
+        "wrong": 0
+      },
+      "balanced": {
+        "false_calls": 2,
+        "faint": 37,
+        "wrong": 2
+      },
+      "linked": {
+        "false_calls": 2,
+        "faint": 19,
+        "wrong": 0
+      }
+    },
+    "4": {
+      "split": {
+        "false_calls": 4,
+        "faint": 0,
+        "wrong": 0
+      },
+      "sum": {
+        "false_calls": 4,
+        "faint": 2,
+        "wrong": 0
+      },
+      "balanced": {
+        "false_calls": 2,
+        "faint": 37,
+        "wrong": 2
+      },
+      "linked": {
+        "false_calls": 4,
+        "faint": 35,
+        "wrong": 2
+      }
+    },
+    "8": {
+      "split": {
+        "false_calls": 8,
+        "faint": 0,
+        "wrong": 0
+      },
+      "sum": {
+        "false_calls": 8,
+        "faint": 3,
+        "wrong": 0
+      },
+      "balanced": {
+        "false_calls": 8,
+        "faint": 59,
+        "wrong": 3
+      },
+      "linked": {
+        "false_calls": 8,
+        "faint": 35,
+        "wrong": 2
+      }
+    }
+  }
+}

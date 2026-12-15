@@ -1,0 +1,9 @@
+{
+  "question":"Two-night fixed search vs independent peaks with geometric linking",
+  "samples":{"faint":256,"controls":256},
+  "tests":{
+    "correct_links":{"sample":"faint","test":"paired","gain":0.15,"loss":0.05},
+    "wrong_links":{"sample":"faint","test":"lower","null":0.05,"alternative":0.025},
+    "control_alerts":{"sample":"controls","test":"lower","null":0.05,"alternative":0.017}
+  }
+}
