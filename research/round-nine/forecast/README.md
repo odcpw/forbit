@@ -73,6 +73,8 @@ There is a useful model-conditional bound. Fix the training data and observing s
 
 **This bound is conditional on a correctly specified future density.** The actual stars need not obey any of these models. The threshold gives neither a calibrated astronomical false-alarm rate nor a posterior probability. Upstream selection must use early data alone. Timing support is local, the waveform is approximate, and noise may change across sectors. Missing data can depend on the source. Sector normalization and real calibration systematics may leave temporal dependence. The empirical blind test, with one unit per star and explicit controls, governs the decision.
 
+The conditioning includes enrollment and the realized observation times. The distribution in this argument is the distribution of projected contrasts, with amplitudes and scale integrated under their priors. It need not hold at every fixed value of those parameters. It gives no 5% guarantee for the union of three controls, a catalogue of selected candidates or a real survey. This is one chronological split on archival data with adequate later coverage. For broader context see [Bürkner, Gabry & Vehtari on leave-future-out validation](https://arxiv.org/abs/1902.06281).
+
 ## Numerical check
 
 Run from this directory with the [scientific Python environment](../../round-four/README.md).
