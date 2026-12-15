@@ -1,0 +1,260 @@
+{
+  "attempted_fields": 14,
+  "blind_blocks": 0,
+  "bytes": 441921600,
+  "fields_status": {
+    "missing_early_visit": 11,
+    "missing_late_visit": 2,
+    "three_visits": 1
+  },
+  "frame_losses": {
+    "clock": 2,
+    "masked": 60,
+    "missing": 15
+  },
+  "geometry": {
+    "crossings": 16,
+    "crossings_separated": 16,
+    "mask_eligible": 52,
+    "mask_pool": 512,
+    "proposed": 970218,
+    "train_supported": 739891
+  },
+  "images": 137,
+  "mask_stress": {
+    "bright": {
+      "alerts": 10,
+      "cases": 10,
+      "comparable": 10,
+      "early_correct_comparable": 10,
+      "forecasts_diverge": 10,
+      "input_covered": 10,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "line_error_sum_mas": 20680,
+      "line_recovered": 0,
+      "line_recovered_comparable": 0,
+      "line_well_predicted": 0,
+      "line_wrong": 0,
+      "orbit_accepted": 9,
+      "orbit_accepted_comparable": 9,
+      "orbit_error_sum_mas": 3563,
+      "orbit_recovered": 9,
+      "orbit_recovered_comparable": 9,
+      "orbit_well_predicted": 10,
+      "orbit_wrong": 0,
+      "tested": 10,
+      "train_correct": 10
+    },
+    "faint": {
+      "alerts": 4,
+      "cases": 10,
+      "comparable": 4,
+      "early_correct_comparable": 4,
+      "forecasts_diverge": 4,
+      "input_covered": 10,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "line_error_sum_mas": 8289,
+      "line_recovered": 0,
+      "line_recovered_comparable": 0,
+      "line_well_predicted": 0,
+      "line_wrong": 0,
+      "orbit_accepted": 1,
+      "orbit_accepted_comparable": 1,
+      "orbit_error_sum_mas": 1262,
+      "orbit_recovered": 1,
+      "orbit_recovered_comparable": 1,
+      "orbit_well_predicted": 4,
+      "orbit_wrong": 0,
+      "tested": 4,
+      "train_correct": 4
+    },
+    "impostor": {
+      "alerts": 10,
+      "cases": 10,
+      "comparable": 10,
+      "forecasts_diverge": 10,
+      "input_covered": 10,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "orbit_accepted": 0,
+      "orbit_accepted_comparable": 0,
+      "tested": 10
+    },
+    "lost": {
+      "alerts": 10,
+      "cases": 10,
+      "comparable": 10,
+      "forecasts_diverge": 10,
+      "input_covered": 10,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "orbit_accepted": 0,
+      "orbit_accepted_comparable": 0,
+      "tested": 10
+    },
+    "matched": {
+      "cases": 10,
+      "line_clean": 0,
+      "line_correct": 0,
+      "line_false": 0,
+      "orbit_clean": 9,
+      "orbit_correct": 9,
+      "orbit_false": 0
+    }
+  },
+  "nights": 42,
+  "production_eligible": false,
+  "receipts_sha256": "dcf938c38363772ee56300aeb19fe5e475e251d81ccf3dd35858f4f963e843c6",
+  "requested_images": 152,
+  "totals": {
+    "blank": {
+      "cases": 2,
+      "input_covered": 2
+    },
+    "bright": {
+      "alerts": 16,
+      "cases": 16,
+      "comparable": 1,
+      "early_correct_comparable": 1,
+      "forecasts_diverge": 1,
+      "input_covered": 1,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "line_error_sum_mas": 2384,
+      "line_recovered": 0,
+      "line_recovered_comparable": 0,
+      "line_well_predicted": 0,
+      "line_wrong": 0,
+      "orbit_accepted": 1,
+      "orbit_accepted_comparable": 1,
+      "orbit_error_sum_mas": 281,
+      "orbit_recovered": 1,
+      "orbit_recovered_comparable": 1,
+      "orbit_well_predicted": 1,
+      "orbit_wrong": 0,
+      "prediction_missing": 15,
+      "tested": 1,
+      "train_correct": 16
+    },
+    "faint": {
+      "alerts": 7,
+      "cases": 16,
+      "input_covered": 1,
+      "prediction_missing": 7,
+      "train_correct": 7
+    },
+    "impostor": {
+      "alerts": 16,
+      "cases": 16,
+      "comparable": 1,
+      "forecasts_diverge": 1,
+      "input_covered": 1,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "orbit_accepted": 0,
+      "orbit_accepted_comparable": 0,
+      "prediction_missing": 15,
+      "tested": 1
+    },
+    "lost": {
+      "alerts": 16,
+      "cases": 16,
+      "comparable": 1,
+      "forecasts_diverge": 1,
+      "input_covered": 15,
+      "line_accepted": 0,
+      "line_accepted_comparable": 0,
+      "orbit_accepted": 0,
+      "orbit_accepted_comparable": 0,
+      "prediction_missing": 15,
+      "tested": 1
+    },
+    "matched": {
+      "cases": 1,
+      "line_clean": 0,
+      "line_correct": 0,
+      "line_false": 0,
+      "orbit_clean": 1,
+      "orbit_correct": 1,
+      "orbit_false": 0
+    }
+  },
+  "training_decisions_sha256": "ce96d56838aebd2b86b3d457dddfc7c25705710f8ffc40133ed6420d2bdd5627",
+  "usable_fields": [
+    {
+      "blank": {
+        "cases": 2,
+        "input_covered": 2
+      },
+      "bright": {
+        "alerts": 16,
+        "cases": 16,
+        "comparable": 1,
+        "early_correct_comparable": 1,
+        "forecasts_diverge": 1,
+        "input_covered": 1,
+        "line_accepted": 0,
+        "line_accepted_comparable": 0,
+        "line_error_sum_mas": 2384,
+        "line_recovered": 0,
+        "line_recovered_comparable": 0,
+        "line_well_predicted": 0,
+        "line_wrong": 0,
+        "orbit_accepted": 1,
+        "orbit_accepted_comparable": 1,
+        "orbit_error_sum_mas": 281,
+        "orbit_recovered": 1,
+        "orbit_recovered_comparable": 1,
+        "orbit_well_predicted": 1,
+        "orbit_wrong": 0,
+        "prediction_missing": 15,
+        "tested": 1,
+        "train_correct": 16
+      },
+      "faint": {
+        "alerts": 7,
+        "cases": 16,
+        "input_covered": 1,
+        "prediction_missing": 7,
+        "train_correct": 7
+      },
+      "impostor": {
+        "alerts": 16,
+        "cases": 16,
+        "comparable": 1,
+        "forecasts_diverge": 1,
+        "input_covered": 1,
+        "line_accepted": 0,
+        "line_accepted_comparable": 0,
+        "orbit_accepted": 0,
+        "orbit_accepted_comparable": 0,
+        "prediction_missing": 15,
+        "tested": 1
+      },
+      "lost": {
+        "alerts": 16,
+        "cases": 16,
+        "comparable": 1,
+        "forecasts_diverge": 1,
+        "input_covered": 15,
+        "line_accepted": 0,
+        "line_accepted_comparable": 0,
+        "orbit_accepted": 0,
+        "orbit_accepted_comparable": 0,
+        "prediction_missing": 15,
+        "tested": 1
+      },
+      "matched": {
+        "cases": 1,
+        "line_clean": 0,
+        "line_correct": 0,
+        "line_false": 0,
+        "orbit_clean": 1,
+        "orbit_correct": 1,
+        "orbit_false": 0
+      }
+    }
+  ]
+}

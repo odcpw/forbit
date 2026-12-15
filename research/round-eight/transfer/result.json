@@ -1,0 +1,197 @@
+{
+  "mechanism_passed": true,
+  "omit": {
+    "S001": {
+      "gain_p_upper": 1.4167609497099816e-15,
+      "gains": 98,
+      "guarded": 471,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 8,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 381,
+      "separated_singles": 0
+    },
+    "S002": {
+      "gain_p_upper": 3.1483576660221814e-16,
+      "gains": 100,
+      "guarded": 470,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 7,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 377,
+      "separated_singles": 0
+    },
+    "S005": {
+      "gain_p_upper": 2.0989051106814543e-16,
+      "gains": 101,
+      "guarded": 488,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 7,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 394,
+      "separated_singles": 0
+    },
+    "S007": {
+      "gain_p_upper": 1.2437956211445655e-16,
+      "gains": 104,
+      "guarded": 496,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 8,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 400,
+      "separated_singles": 0
+    },
+    "S009": {
+      "gain_p_upper": 1.8656934317168483e-16,
+      "gains": 103,
+      "guarded": 501,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 8,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 406,
+      "separated_singles": 0
+    },
+    "S011": {
+      "gain_p_upper": 4.1978102213629085e-16,
+      "gains": 101,
+      "guarded": 525,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 8,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 432,
+      "separated_singles": 0
+    },
+    "S013": {
+      "gain_p_upper": 4.781568205271188e-15,
+      "gains": 95,
+      "guarded": 481,
+      "guarded_singles": 0,
+      "hosts": 900,
+      "losses": 8,
+      "passed": true,
+      "safety_p_upper": 1.2690189963775446e-08,
+      "separated": 394,
+      "separated_singles": 0
+    },
+    "none": {
+      "gain_p_upper": 1.2781818650820794e-18,
+      "gains": 117,
+      "guarded": 572,
+      "guarded_singles": 0,
+      "hosts": 1050,
+      "losses": 9,
+      "passed": true,
+      "safety_p_upper": 6.128856840743946e-10,
+      "separated": 464,
+      "separated_singles": 0
+    }
+  },
+  "per_run": {
+    "S001": {
+      "gain": 19,
+      "guarded": 101,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 1,
+      "separated": 83,
+      "separated_singles": 0
+    },
+    "S002": {
+      "gain": 17,
+      "guarded": 102,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 2,
+      "separated": 87,
+      "separated_singles": 0
+    },
+    "S005": {
+      "gain": 16,
+      "guarded": 84,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 2,
+      "separated": 70,
+      "separated_singles": 0
+    },
+    "S007": {
+      "gain": 13,
+      "guarded": 76,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 1,
+      "separated": 64,
+      "separated_singles": 0
+    },
+    "S009": {
+      "gain": 14,
+      "guarded": 71,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 1,
+      "separated": 58,
+      "separated_singles": 0
+    },
+    "S011": {
+      "gain": 16,
+      "guarded": 47,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 1,
+      "separated": 32,
+      "separated_singles": 0
+    },
+    "S013": {
+      "gain": 22,
+      "guarded": 91,
+      "guarded_singles": 0,
+      "hosts": 150,
+      "loss": 1,
+      "separated": 70,
+      "separated_singles": 0
+    }
+  },
+  "primary": {
+    "full": {
+      "gain_miss_bound": 0.001554201068203467,
+      "hosts": 1050,
+      "max_singles": 12,
+      "safety_miss_bound": 3.38442128629639e-07
+    },
+    "joint_floor": 0.9586842041711163,
+    "omit_one": {
+      "gain_miss_bound": 0.005661434132892202,
+      "hosts": 900,
+      "max_singles": 9,
+      "safety_miss_bound": 1.8745341186590117e-05
+    }
+  },
+  "production_eligible": false,
+  "sensitivity_gain_005": {
+    "full": {
+      "gain_miss_bound": 0.021215542640527097,
+      "hosts": 1050,
+      "max_singles": 12,
+      "safety_miss_bound": 3.38442128629639e-07
+    },
+    "joint_floor": 0.6062546857829171,
+    "omit_one": {
+      "gain_miss_bound": 0.05319974510658872,
+      "hosts": 900,
+      "max_singles": 9,
+      "safety_miss_bound": 1.8745341186590117e-05
+    }
+  }
+}
