@@ -1,0 +1,62 @@
+{
+ "admission": {
+  "entered": {
+   "14": 150,
+   "17": 150,
+   "20": 150,
+   "23": 150,
+   "47": 150,
+   "50": 150,
+   "53": 150
+  },
+  "held": {
+   "sampling": 25,
+   "surplus": 150
+  }
+ },
+ "cases": "87be643d469339c7031cc655f329cda8866c7380eb032e087d6428e96b8ae368",
+ "labels": "8510f91fa7ec437a90fb267994b0b361ba1726f380374553ed28f8269b5e9de6",
+ "methods": {
+  "research/round-eight/joint/Protocol.md": "be095268e6403cf531fd24b87e4abb2f6c4e44cfd9cb1c1066e0c6c4c0ab6811",
+  "research/round-eight/joint/cohort.py": "7099dfb45c65281554be004f7f6adcd0f97d0d06e6f784d5ab486daf62e3b8d6",
+  "research/round-eight/joint/collect.py": "2bcbe293009c359bc01e0fc7f3cc5e1a61e60df863e981cf0a153e5fbeb3cb68",
+  "research/round-eight/joint/custodian.py": "10f4044aa5d1676e72885981669586c01737d91aa9a42799961c556ae64ab864",
+  "research/round-eight/joint/detector.py": "3d81a18082e49eceb53c219287682d25f73b3198d1cc4c122cd3d1bd18fe8572",
+  "research/round-eight/joint/lock.json": "f440ae19764575f272122edd175cf91a09dd7c965d3ea7751bd5a77ee793101e",
+  "research/round-eight/joint/model.py": "91e969d09482f380a812fd5524a319670910dd681cb742bcb416beeb2f1983f1",
+  "research/round-eight/joint/record.py": "d7e4a67877606f893bd045f42ca5bdcdd0619b8ee5e052a3def8d19bc64f6c43",
+  "research/round-eight/joint/used.py": "6e695abb37fd8c1e7b0a48003a16bc0ddcaa61612ebfdd776e5d6ef954508b21",
+  "research/round-eight/transfer/archive.py": "8c7bafac84ca19985bfa709641cf5c74cccacb56b55bfb10b94c1142d64b34f7",
+  "research/round-eight/transfer/spoc.py": "1dffb412d1aaa774873021067e895fb20b0cdbf5d55e0f461cece99422971a8c",
+  "research/round-four/adaptive/standalone.py": "4bcac3c66e4ce348ae50a278f3af9b1853dbaa3d11ab0564d202f13f54a57b71",
+  "research/round-nine/forecast/predict.py": "e04e036b04f3b7613f8e48c1e28033b54f0781567684c4b55f62bc1bd2a49c83",
+  "research/round-nine/rotation/activity.py": "6550de19f1168fcbb5fa2f8d16e004b0f8928ee68b46a8b21b3a63d50e384f54",
+  "research/round-nine/trial/Protocol.md": "6273c8218fa889b4e5f7ae1f471cb4e5fb90fe17f928e0bf28e6211139813306",
+  "research/round-nine/trial/cohort.py": "36f588fd707bd8c8c611d87c0f619d8a13436c7cde19ea357b75a26016c4d5a5",
+  "research/round-nine/trial/common9.py": "604c080a5bef896478ae52a865caf20a0204a3d06c0765dc7a24caeab9a4b3a4",
+  "research/round-nine/trial/make.py": "95bd0dd177245daf61e1193a8e7817da798713f7327c0222a869c4c1b53ead13",
+  "research/round-nine/trial/prepare.py": "2299572b8446bdaf48552cfc3769e34032b5e4285c372627f27de6289ca79b35",
+  "research/round-nine/trial/results.py": "ddf65a36c5cab25c182c0ef58c0b9173aa4e936470ab76556f422d8ed4d2fe40",
+  "research/round-nine/trial/run.py": "027c54c38d225239a70a296e54527441c99f7efe491fac0075f1c7c698986211",
+  "research/round-nine/trial/stars.py": "0755cc2b128f2fc7921fd7ce26ab3412dd13791fefd7da7e1967ee9b41302fde",
+  "research/round-nine/trial/triples.py": "96be6712684543aba8d2ffa18935b66fe850b4d22160933a7f00301d5769d05a",
+  "research/round-seven/transit/Protocol.md": "058c262d4ad4788f57a342db5333c11f65a48ea3679cac4916835131de495697",
+  "research/round-seven/transit/acquire.py": "26a352c89642c0efaf182490308291294375382d9a007e74884550a1dbd96b2e",
+  "research/round-seven/transit/lock.json": "43ab226dbeab70a1e7854538b7e24c9d215830d8172c42c0f8e0a5f9fe88433e",
+  "research/round-seven/transit/outcome.py": "a4d6f344d4d3103b92aefc80e2d0d4d47f05b3fb8e6353858624b8b2990e38e3",
+  "research/round-seven/transit/search.py": "f5a541995f80bcf4fe6c9b805aef1d62945ce32ad81e1e937febc72410094bdc",
+  "research/round-seven/transit/trial.py": "d23270a534be373474f2f2c5025b0b9446bf32fc7e465b5f5e2dca11ca9ac085",
+  "research/round-six/transit/design.py": "dceed94a6f28bb0e8cf6f04e549012e625cba751d208fcf37b8ff872a5480f24",
+  "research/round-six/transit/enroll.py": "038776273e9124158e7be0e58423732d2dfe9bf69e7c9c7609dab55bd0ddfb5d",
+  "research/round-six/transit/validate.py": "11c923362835459ed109914cadd32e2352f211f22a2defc9fc7b82f77902aed2",
+  "research/round-three/blind/estimator.py": "166d4e21d2d1ab58a74d1798b0a42393d899c966a479e5118d030749ff31b694",
+  "research/round-three/blind/population.py": "49de556bba1b932e022bfda204d3b3631fdb139262703f3d091816d5db020303",
+  "research/round-three/blind/recurrence.py": "df187d53c85f3b5a275993c6a2a40e0527f45e6b7e704b8089348b6c174c429e",
+  "station/fold.cu": "b9101f685483e8f5c4ff98adc5790d194b234127c5a4c8dc39e7f1ee3b18c406",
+  "station/gpu.py": "b0d21ca29d472bb2b5d9cf0f7a308f947cafd38f75ae3eef43cee200ab052d6a"
+ },
+ "prepared": "979e4331ea99b3b792c2777641b17ea6446edd462036853fa30a79f421c02b48",
+ "products": "3ab8dd1ac15f526d290bcdbf81927c34c06838237768947ddb8c8f74e6c10dac",
+ "roster": "2f1af72b0db1db99e10a1c346f18317008643dab8138161a2bbd89fb3155a117",
+ "seeds": "05fbb6ee0ff110ecd3410375e02fc402b7708651894b72f1932e3fc341ce1369"
+}
