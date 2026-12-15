@@ -21,7 +21,8 @@ def sources():
     ]
     paths.extend(BASE / "round-six/transit" / n for n in ("design.py", "validate.py"))
     paths.extend(
-        BASE / "round-three/blind" / n for n in ("recurrence.py", "estimator.py")
+        BASE / "round-three/blind" / n
+        for n in ("recurrence.py", "estimator.py", "population.py")
     )
     paths.append(BASE / "round-four/adaptive/standalone.py")
     paths.extend(BASE.parent / "station" / n for n in ("gpu.py", "fold.cu"))
@@ -168,6 +169,11 @@ def evaluate(folder):
             **s,
             **check(s["hosts"], s["gains"], s["losses"], s["guarded_control_hosts"]),
         }
+    for result in tests.values():
+        require(
+            result.pop("guarded_singles") == result["guarded_control_hosts"],
+            "ambiguous control count",
+        )
     return {
         "campaigns": {str(k): v for k, v in records.items()},
         "omit": tests,

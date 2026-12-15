@@ -28,6 +28,11 @@ population.D = DT
 
 
 def history(old, six, work):
+    require(
+        sha((six / "history.json").read_bytes())
+        == load(BASE / "round-six/transit/lock.json")["admission"]["history_sha256"],
+        "previous sky mask changed",
+    )
     coords = []
     for root in (old, six, work.parent):
         for key in ("previous", "reserved", "current"):
