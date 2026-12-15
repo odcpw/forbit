@@ -1,0 +1,105 @@
+{
+  "blind_trials_started": 0,
+  "events": {
+    "detector_changes": {
+      "EB": 130,
+      "NEB": 70,
+      "planet": 111
+    },
+    "files": 466,
+    "held": {
+      "field_or_history": 84,
+      "http_404": 1,
+      "insufficient_sectors": 3,
+      "near_velocity_sample": 3,
+      "prior_reservation": 104,
+      "unmatched_event": 23
+    },
+    "multi_sector_before_sky_filter": 440,
+    "proposed": 571,
+    "remaining": {
+      "EB": 149,
+      "NEB": 75,
+      "planet": 129
+    },
+    "same_tic_within_three_arcsec_already_in_velocity_sample": {
+      "planet": 3
+    },
+    "sector_images": 1877
+  },
+  "ledger_sha256": {
+    "blends/inventory.json": "db366247f15debcdd654068ddcae5676f12fae0dbc70b1f9184f40440728347d",
+    "history.json": "db2831ae5d6903947fae631b3cc648659e13148263ed549e72fc64006fed7e2c",
+    "motion/inventory.json": "3383758ea502b64b5bd579c2fda6141796ffeedf482978d55d2ec11447a3ca2d",
+    "physical/inventory.json": "699ffd5d1a004be1e4e0cd64d1f237e9fc03f02fefa03844316b9ac129e08e2b",
+    "physical/pilot/anchors.json": "3415299484444475e5433ac8e232a068e507f9129991b1fe0c5c28e710188b04",
+    "physical/pilot/exposures.json": "7c1525a695946b3b8bbf00f61615101a45548c020b71a64ac9dade998068adaa",
+    "physical/receipts.json": "454d5a171a56325562587e612e2776c080020fecdc96e7fff76e6cb83887f1de",
+    "physical/roster.json": "e18002549230fed4b92c15d8c97824e5073f176e260f83f8421a537a96954738",
+    "physical/spectra/spectra.json": "6d347784a473878ef8bdeee843f2955ee0d1d9edfb4142e3b984eb7db6475e5d",
+    "transit/inventory.json": "5865a0f7a34ed8720c81e82cee3ec29242d189624e01900403d2067e96afddaf"
+  },
+  "motion": {
+    "attempted": 32,
+    "blocks_with_any_path_arcsec_per_hour": {
+      "1": 13,
+      "2": 10,
+      "4": 4,
+      "8": 0,
+      "16": 0,
+      "32": 0
+    },
+    "candidate_pairs": 32,
+    "fits_files": 244,
+    "geometry_ready": 13,
+    "independent_dates": 26,
+    "instrument": "PS1 GPC1 DR2 warps",
+    "pointings_requested": 64,
+    "production_eligible": false,
+    "within_360_arcsec_of_history_or_other_studies": 0,
+    "ztf_blocks": 0
+  },
+  "production_eligible": false,
+  "transit": {
+    "balanced_capacity": 427,
+    "coverage": 448,
+    "held": 5,
+    "illustrative_iid_power_floor": 0.925307,
+    "remaining": 443,
+    "runs": {
+      "LRa03": 64,
+      "LRa04": 62,
+      "LRa05": 64,
+      "LRc04": 64,
+      "LRc05": 64,
+      "LRc07": 61,
+      "LRc08": 64
+    }
+  },
+  "velocities": {
+    "binary": {
+      "before": 382,
+      "direct_dr11": {
+        "eight_dates": 0,
+        "hosts": 321,
+        "records": 406,
+        "two_dates": 57
+      },
+      "eight_distinct_dates": 0,
+      "pilot_cubes": 13,
+      "pilot_gaia_cones": 7,
+      "pilot_rotated_near_epoch": 6,
+      "remaining": 372,
+      "velocity_rows": 472
+    },
+    "planet": {
+      "before": 59,
+      "eight_distinct_dates": 50,
+      "pilot_cubes": 8,
+      "pilot_gaia_cones": 5,
+      "pilot_rotated_near_epoch": 3,
+      "remaining": 50,
+      "velocity_rows": 5126
+    }
+  }
+}
