@@ -1,6 +1,7 @@
 """Private observatory. Only the same-origin focus action changes scheduling."""
 
 import fresh
+from dashboard_address import AUTHORITIES, BIND, PORT
 import figure
 import lab_review
 import observatory
@@ -408,8 +409,7 @@ class Handler(BaseHTTPRequestHandler):
         host = self.headers.get("Host", "")
         if not (
             self.path == "/api/focus"
-            and host
-            in ("100.81.187.69:8147", "3090:8147", "3090.bumblebee-hue.ts.net:8147")
+            and host in AUTHORITIES
             and self.headers.get("Origin") == "http://" + host
             and self.headers.get("Content-Type") == "application/json"
         ):
@@ -435,11 +435,7 @@ class Handler(BaseHTTPRequestHandler):
             url = urlparse(self.path)
             path = url.path
             if path.startswith("/api/"):
-                if self.headers.get("Host", "").split(":")[0] not in (
-                    "100.81.187.69",
-                    "3090",
-                    "3090.bumblebee-hue.ts.net",
-                ):
+                if self.headers.get("Host", "") not in AUTHORITIES:
                     return self.send_error(403)
                 q = {k: v[0] for k, v in parse_qs(url.query).items()}
                 with closing(
@@ -711,4 +707,4 @@ if __name__ == "__main__":
     with closing(connect()) as c, c:
         lab_review.init(c)
     threading.Thread(target=sample, daemon=True).start()
-    ThreadingHTTPServer(("100.81.187.69", 8147), Handler).serve_forever()
+    ThreadingHTTPServer((BIND, PORT), Handler).serve_forever()

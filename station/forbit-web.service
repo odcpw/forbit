@@ -5,6 +5,7 @@ StartLimitIntervalSec=0
 
 [Service]
 WorkingDirectory=%h/.local/opt/forbit
+Environment=FORBIT_DASHBOARD=tailscale
 Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -u station/server.py
 Restart=always

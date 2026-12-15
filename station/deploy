@@ -46,4 +46,5 @@ REMOTE
 rsync -a web/dist/assets/ "$host:$remote/web/dist/assets/"
 rsync -a --exclude assets --exclude index.html web/dist/ "$host:$remote/web/dist/"
 rsync -a web/dist/index.html "$host:$remote/web/dist/"
-curl -fsS --retry-connrefused --retry 4 -m 8 http://100.81.187.69:8147/api/state | jq -e .stats
+url=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" "cd $remote && FORBIT_DASHBOARD=tailscale .venv/bin/python station/dashboard_address.py")
+curl -fsS --retry-connrefused --retry 4 -m 8 "$url/api/state" | jq -e .stats

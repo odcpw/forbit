@@ -1,6 +1,12 @@
 # fOrbit
 
-Search archived light curves for repeating dips, or search a night of sky images for moving sources. Use the Omarchy **fOrbit** launcher or run `forbit`. Start with **h** for asteroids or **n** for stars. The terminal works on demand against its own local archive. The [3090 observatory](http://100.81.187.69:8147/) runs continuously against a separate archive. See the [station notes](station/README.md) for the GPU search, verification and operating limits. Nothing uploads results, registers a team, proposes names or submits observations.
+**A local astronomical observatory for searching public archives.** The [CPU benchmark](station/benchmark/README.md) is the quickest way to evaluate the transit search without a GPU or access to a running station. The [research notes](research/README.md) describe the experimental methods. Study enrollment, observing records and specialist decisions stay with the operator.
+
+The MIT license in `station/benchmark` applies to that benchmark. The wider repository has no blanket license. Archive terms and third-party notices continue to apply.
+
+## The observatory
+
+Search archived light curves for repeating dips, or search a night of sky images for moving sources. Use the Omarchy **fOrbit** launcher or run `forbit`. Start with **h** for asteroids or **n** for stars. The terminal works on demand against its own local archive. The optional [station](station/README.md) runs continuously against a separate archive. See the [station notes](station/README.md) for the GPU search, verification and operating limits. Nothing uploads results, registers a team, proposes names or submits observations.
 
 ## What to look at first
 

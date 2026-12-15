@@ -1,5 +1,6 @@
 """Outgoing only. Publish signed, bounded observations. No input from the public site."""
 
+from dashboard_address import BIND, PORT
 import base64
 import http.client
 import json
@@ -31,7 +32,7 @@ PATTERNS = {
 
 
 def get(path):
-    with closing(http.client.HTTPConnection("100.81.187.69", 8147, timeout=12)) as c:
+    with closing(http.client.HTTPConnection(BIND, PORT, timeout=12)) as c:
         c.request("GET", "/api/" + path)
         r = c.getresponse()
         if r.status != 200:
