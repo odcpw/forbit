@@ -6,6 +6,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Reproduce the latest experiments
 
+[**Does the gain survive a different set of stars?**](research/round-six/README.md) reports a blind test on 1,050 CoRoT backgrounds, cross-instrument timing checks and wider moving-object images. The guarded fit recovered 124 more planted pairs with orbital clocks supplied. Verify the published votes offline with `python -BI research/round-six/transit/validate.py`.
+
 [**What observations can we hold out?**](research/round-five/README.md) reports coverage for new CoRoT stars, TESS event images, stellar velocities and two-night Pan-STARRS fields. The collection and offline checks are public. Host lists and observations stay private. No new detector was scored.
 
 [**Which signals survive independent checks?**](research/round-four/README.md) compares guarded transit measurements, physical source attribution and two-night orbit searches. It includes a mandatory sample-size and statistical power check for the new blind challenge. Run `python -BI research/round-four/verify.py` with the documented scientific Python environment.
