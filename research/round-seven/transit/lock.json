@@ -1,0 +1,40 @@
+{
+ "admission": {
+  "enrollment": "586abfe087c21a4a9dc834d816c8a054c88d6da4adcf9629c84b62f0d1cee819",
+  "entered": {
+   "1": 150,
+   "4": 150,
+   "5": 150,
+   "6": 150,
+   "8": 150,
+   "12": 150,
+   "15": 150
+  },
+  "held": {
+   "neighbor": 6,
+   "prior_or_field": 2,
+   "sampling": 64,
+   "surplus": 418
+  },
+  "history": "a60af1c6e15c446bbcc6845d87134bd5b3e435e66d945fd1546f5ff2563946ad",
+  "receipts": "5ca61584d22ae053565f84e0cf1b895d6a835ae6ff02458976a35c4ff554671f"
+ },
+ "cases": "6a96f7aa12ebf1802ea32f15a545868a9823334b7477ec73d7e36bde3aaa9d52",
+ "draws": "0df63236e6c90301e8b6df33778d6dde61ad202921f1a548d80b4b4a4b7bff96",
+ "labels": "6c8e51a3e7bf47347bdd2d57aade74ffc046bd6e98f773974dff6c2d8f69e4ab",
+ "sources": {
+  "research/round-four/adaptive/standalone.py": "4bcac3c66e4ce348ae50a278f3af9b1853dbaa3d11ab0564d202f13f54a57b71",
+  "research/round-seven/transit/Protocol.md": "058c262d4ad4788f57a342db5333c11f65a48ea3679cac4916835131de495697",
+  "research/round-seven/transit/acquire.py": "26a352c89642c0efaf182490308291294375382d9a007e74884550a1dbd96b2e",
+  "research/round-seven/transit/outcome.py": "a4d6f344d4d3103b92aefc80e2d0d4d47f05b3fb8e6353858624b8b2990e38e3",
+  "research/round-seven/transit/search.py": "f5a541995f80bcf4fe6c9b805aef1d62945ce32ad81e1e937febc72410094bdc",
+  "research/round-seven/transit/trial.py": "d23270a534be373474f2f2c5025b0b9446bf32fc7e465b5f5e2dca11ca9ac085",
+  "research/round-six/transit/design.py": "dceed94a6f28bb0e8cf6f04e549012e625cba751d208fcf37b8ff872a5480f24",
+  "research/round-six/transit/validate.py": "11c923362835459ed109914cadd32e2352f211f22a2defc9fc7b82f77902aed2",
+  "research/round-three/blind/estimator.py": "166d4e21d2d1ab58a74d1798b0a42393d899c966a479e5118d030749ff31b694",
+  "research/round-three/blind/population.py": "49de556bba1b932e022bfda204d3b3631fdb139262703f3d091816d5db020303",
+  "research/round-three/blind/recurrence.py": "df187d53c85f3b5a275993c6a2a40e0527f45e6b7e704b8089348b6c174c429e",
+  "station/fold.cu": "b9101f685483e8f5c4ff98adc5790d194b234127c5a4c8dc39e7f1ee3b18c406",
+  "station/gpu.py": "b0d21ca29d472bb2b5d9cf0f7a308f947cafd38f75ae3eef43cee200ab052d6a"
+ }
+}
