@@ -1,0 +1,46 @@
+{
+  "development": {
+    "on_grid": {
+      "family_changes_under_shifted_prior": 3,
+      "held": 49,
+      "leading_model_and_period_correct": 88,
+      "scenes": 96,
+      "unheld_correct": 47,
+      "unheld_incorrect": 0
+    },
+    "perturbed": {
+      "family_changes_under_shifted_prior": 1,
+      "held": 62,
+      "leading_model_and_period_correct": 80,
+      "scenes": 96,
+      "unheld_correct": 34,
+      "unheld_incorrect": 0
+    }
+  },
+  "fresh_validation": false,
+  "holds": {
+    "bad_ground_clock": [
+      "incompatible"
+    ],
+    "contradictory_velocity": [
+      "incompatible"
+    ],
+    "ground_absent": [
+      "ground"
+    ],
+    "no_duration": [
+      "duration"
+    ],
+    "no_velocity": [
+      "phase"
+    ],
+    "one_roll": [
+      "rolls"
+    ],
+    "unresolved": [
+      "unresolved",
+      "ambiguous"
+    ]
+  },
+  "production_eligible": false
+}

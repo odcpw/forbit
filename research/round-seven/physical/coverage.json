@@ -1,0 +1,47 @@
+{
+  "adjudicated": 0,
+  "borrowed_schedule": {
+    "schedules": 1,
+    "synthetic_only": {
+      "neighbor_binary": {
+        "holds": [
+          "ambiguous"
+        ],
+        "leading_family": "neighbor_binary",
+        "ratio": 1.0
+      },
+      "neighbor_planet": {
+        "holds": [
+          "ambiguous"
+        ],
+        "leading_family": "neighbor_binary",
+        "ratio": 1.0
+      },
+      "target_binary": {
+        "holds": [],
+        "leading_family": "target_binary",
+        "ratio": 1.0
+      },
+      "target_planet": {
+        "holds": [
+          "unresolved"
+        ],
+        "leading_family": "target_planet",
+        "ratio": 1.0
+      }
+    }
+  },
+  "ground_controls": {
+    "double_period_within_10_min": 59,
+    "early_cycles": 235,
+    "half_period_within_10_min": 121,
+    "known_hosts": 6,
+    "later_cycles": 121,
+    "later_within_10_min": 121,
+    "later_within_3_formal_errors": 121,
+    "median_abs_minutes": 1.63,
+    "p90_abs_minutes": 4.585
+  },
+  "history": "2ac2f6a491e2564fd45083b0e6e8d8e8703e3ed1400c945a622fc376c5bd24df",
+  "production_eligible": false
+}
