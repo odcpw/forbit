@@ -6,6 +6,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Reproduce the latest experiments
 
+[**Which signals survive independent checks?**](research/round-four/README.md) compares guarded transit measurements, physical source attribution and two-night orbit searches. It includes a mandatory sample-size and statistical power check for the new blind challenge. Run `python -BI research/round-four/verify.py` with the documented scientific Python environment.
+
 [**When should a second signal count?**](research/round-three/README.md) explores transit contamination, missed binaries and faint moving objects. It includes a blind CoRoT challenge, a fixed-budget motion comparison, two Lean proofs, compact decision records and the failures that prevented adoption.
 
 From the repository root, check the published records offline with Python 3.10 or newer.

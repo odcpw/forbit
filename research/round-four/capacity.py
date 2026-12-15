@@ -34,6 +34,12 @@ def admission():
                 ]
         answers[name] = dict(required=plan["samples"], **preflight(plan, fresh, spent))
 
+        counts = answers[name]["observed"]
+        if all(counts.values()) and counts != plan["samples"]:
+            # Report the cost of attrition without changing the fixed roster.
+            observed_plan = dict(plan, samples=counts)
+            answers[name]["power_at_observed_counts"] = design(observed_plan)
+
     # Demonstrate the previous stress failure on published support counts.
     baseline = read(enroll.PREV.parent / "diagnostic/summary.json")["gap"]["stages"][
         "baseline"

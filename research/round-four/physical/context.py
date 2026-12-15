@@ -196,7 +196,8 @@ def summarize(doc):
                 c[match] += n
                 continue
             if len(match) != 4 or any(
-                v not in opts for v, opts in zip(match, ("r-?", "v-", "n-", "c-?"))
+                v not in opts
+                for v, opts in zip(match, ("r-?", "v-", "n-", "c-?"), strict=True)
             ):
                 raise ValueError("invalid evidence")
             c["linked"] += n
@@ -205,6 +206,7 @@ def summarize(doc):
             for f, field in zip(
                 "rvnc",
                 ("ruwe_high", "rv_variable_flag", "non_single_star", "cmd_binary"),
+                strict=True,
             ):
                 c[field] += n * (f in match)
             sources = sum(f in match for f in "rvnc")

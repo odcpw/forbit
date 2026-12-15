@@ -1,0 +1,118 @@
+{
+  "physical": {
+    "required": {
+      "binaries": 150,
+      "blends": 150,
+      "planets": 2000
+    },
+    "plan_sha256": "12f14abe1c50e1e5e602fa341d7ebccc0ba5222ec2e20324bd70e1423ed3bcbf",
+    "alpha_per_endpoint": 0.016666666666666666,
+    "endpoints": {
+      "binary_flags": {
+        "minimum": 15,
+        "power": 0.9717288671870593
+      },
+      "blend_flags": {
+        "minimum": 15,
+        "power": 0.9717288671870593
+      },
+      "planet_flags": {
+        "maximum": 10,
+        "power": 0.9971919057324709
+      }
+    },
+    "joint_power_floor": 0.9406496401065895,
+    "powered": true,
+    "roster_sha256": "b8f01d6163d05f1f8deed489829bdf2907213f1a7a0bca3e6c1043647cb41dbc",
+    "observed": {
+      "binaries": 0,
+      "blends": 0,
+      "planets": 0
+    },
+    "ready": false
+  },
+  "motion": {
+    "required": {
+      "faint": 256,
+      "controls": 256
+    },
+    "plan_sha256": "f87bc3f636352a3f24bd31b8c600e01b3691ad705bbce43471cf31f747e468ac",
+    "alpha_per_endpoint": 0.016666666666666666,
+    "endpoints": {
+      "correct_links": {
+        "power": 0.9261036809450307
+      },
+      "wrong_links": {
+        "maximum": 5,
+        "power": 0.3811046354226053
+      },
+      "control_alerts": {
+        "maximum": 5,
+        "power": 0.7289226797759047
+      }
+    },
+    "joint_power_floor": 0.03613099614354076,
+    "powered": false,
+    "roster_sha256": "0d34dc1607111a98a1b0ab737478faac4d42d4f4ae1b5f3658bd6d260419ac93",
+    "observed": {
+      "faint": 0,
+      "controls": 0
+    },
+    "ready": false
+  },
+  "blind": {
+    "required": {
+      "hosts": 384
+    },
+    "plan_sha256": "83ec3c444251d3761db4d2cb4a5bc34ac5e8e6aabe0941a76fc9f694076ba97f",
+    "alpha_per_endpoint": 0.025,
+    "endpoints": {
+      "paired_recovery": {
+        "power": 0.9670386447330506
+      },
+      "guarded_single": {
+        "maximum": 2,
+        "power": 0.9572362512094947
+      }
+    },
+    "joint_power_floor": 0.9242748959425453,
+    "powered": true,
+    "roster_sha256": "749e44e39383d68165e16f1809df6fb792af9bf46851449efbb9e4fdaca1cb49",
+    "observed": {
+      "hosts": 311
+    },
+    "ready": false,
+    "power_at_observed_counts": {
+      "plan_sha256": "18a19a10a124e74f61c483278199c3327d817e86019b0e81cf17fdeeb639871d",
+      "alpha_per_endpoint": 0.025,
+      "endpoints": {
+        "paired_recovery": {
+          "power": 0.9223332612174625
+        },
+        "guarded_single": {
+          "maximum": 1,
+          "power": 0.8709291239221169
+        }
+      },
+      "joint_power_floor": 0.7932623851395794,
+      "powered": false
+    }
+  },
+  "spent_stress_replay": {
+    "single": {
+      "possible": 15,
+      "required": 20,
+      "feasible": false
+    },
+    "pair": {
+      "possible": 15,
+      "required": 30,
+      "feasible": false
+    }
+  },
+  "sensitivity": {
+    "gains 0.045, singles 0.002": 0.7744091485559431,
+    "gains 0.06, singles 0.005": 0.6654117656114416,
+    "motion 768 per group": 0.9216241819592327
+  }
+}
