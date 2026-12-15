@@ -32,6 +32,8 @@ systemctl --user enable "${services[@]}"
 systemctl --user restart "${services[@]}"
 systemctl --user is-active "${services[@]}"
 systemctl --user enable --now forbit-colours.service
+systemctl --user enable forbit-secondary.service
+systemctl --user restart forbit-secondary.service
 if test -L paired; then
     systemctl --user enable --now forbit-comparison.service
     systemctl --user enable forbit-context.service

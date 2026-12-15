@@ -22,6 +22,7 @@ import { startSky, colors } from "./FlightSky";
 import { get, fmt, stamp } from "./shared";
 import "./flight.css";
 import Ledger from "./Ledger";
+import Secondary from "./Secondary";
 import Exploration from "./Exploration";
 import Wavelengths from "./Wavelengths";
 const published = import.meta.env.MODE === "showcase";
@@ -288,6 +289,7 @@ function More({ dialog, data, flight, children }) {
         </p>
       )}
       <Ledger flight={flight} />
+      <Secondary />
       <Wavelengths />
       <Exploration />
       {!flight?.research && a?.latest && (

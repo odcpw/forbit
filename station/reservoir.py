@@ -14,7 +14,7 @@ from common import DATA, DB, ROOT, utc, write_json
 HOME = DATA / "reservoir"
 GB = 10**9
 CAP = 45 * GB
-# Hard database caps, leaving 1.9 GB for transaction journals and metadata.
+# Hard database caps, leaving 1.75 GB for transaction journals and metadata.
 LIMITS = {
     "kepler": 30 * GB,
     "k2": 7 * GB,
@@ -25,6 +25,7 @@ LIMITS = {
     "context": 200_000_000,
     "wavelengths": 500_000_000,
     "colours": 600_000_000,
+    "secondary": 150_000_000,
 }
 
 

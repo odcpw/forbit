@@ -509,6 +509,9 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/exploratory":
                         from research_view import findings
                         out = findings()
+                    elif path == "/api/secondary":
+                        from secondary_view import summary
+                        out = summary(c, q.get("kic"))
                     elif path == "/api/wavelengths":
                         from archive_view import recent
                         out = recent()

@@ -108,6 +108,14 @@ The original red and outside-DR25 queues were exhausted. The new sample pairs th
 
 Neither study changes production rankings or sends reports.
 
+### Secondary discovery channels
+
+Open **About this observatory → Secondary discovery channels** on the private dashboard. Filter by KIC, Gaia ID or method and select **Inspect** to compare early and later observations. The JSON download includes input hashes, the survey record ID, measurement details and method versions. Agreement on the same data is correlated. The catalogue checks cover only linked periods and common harmonics.
+
+`forbit-secondary` collects earlier alternate-period flags and compares the box and expanded brightening searches on observed Kepler curves in the rolling cache. For rejected transits it tries the wider timing correction only when the original fit could change, requiring the narrow veto to reproduce. It skips the three reserved Kepler partitions, sealed targets and identified study aliases. It neither downloads nor pins data. Older flags may outlive their cached curves.
+
+The worker checkpoints separately within 150 MB of the 45 GB cache. Its inputs are read-only. A flag creates no survey, alert or outreach entry. Keep these observations out of future blind tests. Any production change needs fresh blind validation against predeclared criteria and manual approval.
+
 ## Reproducibility and installation
 
 The Rust interface uses [Doodlestein's FrankenSuite](https://github.com/Dicklesworthstone/Dicklesworthstone#the-frankensuite), specifically FrankenTUI 0.7 and FrankenSQLite 0.4.10 for review marks. The adjacent `f-suite-ui` crate supplies shared desktop controls. Astropy, NumPy and SciPy perform the measurements locally. No model or API key is needed. The project requires Rust nightly, uv and the sibling UI crate. Run `./install.sh` after moving or changing the checkout. The installed binary locates the worker and virtual environment in this directory.
