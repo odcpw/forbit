@@ -1,0 +1,8 @@
+{
+  "question": "Fixed-clock recovery conditional on LRc03 instrument backgrounds",
+  "samples": {"hosts": 384},
+  "tests": {
+    "paired_recovery": {"sample":"hosts","test":"paired","gain":0.06,"loss":0.01},
+    "guarded_single": {"sample":"hosts","test":"lower","null":0.02,"alternative":0.002}
+  }
+}
