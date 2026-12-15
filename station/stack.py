@@ -15,6 +15,7 @@ from common import (
     utc,
     sha,
     get,
+    cached_extra,
     write_json,
     push,
     fieldkey,
@@ -389,10 +390,11 @@ def partial(c):
         url = motion.query(
             dict(p, date=p.get("start", p["date"])), 60 if "start" in p else 1
         )
-        if not pointer(url).exists():
+        metadata = cached_extra(url, "table")
+        if metadata is None:
             continue
         try:
-            inputs = dict(metadata=get(url, "table"))
+            inputs = dict(metadata=metadata)
             urls = list(motion.images(fb.files(inputs)["metadata"], p))
             available = [v for v in urls if pointer(v).exists()]
             if not max(3, (old or 0) + 1) <= len(available) < len(urls):

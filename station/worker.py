@@ -139,8 +139,6 @@ def run(c, lane, key, p):
         q = dict(p, date=p.get("start", p["date"]))
         # A valid IRSA table with headers but no rows is a normal empty field.
         meta = get(motion.query(q, 60 if survey or "start" in p else 1), "table")
-        if not (RAW / meta["sha256"]).open().readline().startswith("in_row_id,"):
-            raise ValueError("Unexpected ZTF response")
         data = RAW / meta["sha256"]
         nights = motion.nights(data)
         if survey:
@@ -259,7 +257,10 @@ def worker(lane):
         except Exception as e:
             traceback.print_exc()
             wait = min(86400, 180 * 2 ** min(job["attempts"], 9))
-            if "503" in str(e) or "429" in str(e):
+            unavailable = isinstance(e, ArchiveUnavailable) or getattr(e, "code", None) in (
+                429, 500, 502, 503, 504
+            ) or "503" in str(e) or "429" in str(e)
+            if unavailable:
                 wait = max(900, wait)
             with c:
                 c.execute(
@@ -267,7 +268,7 @@ def worker(lane):
                     (str(e)[:320], time.time() + wait, lane, key),
                 )
             state.update(state="Retry scheduled", target=label)
-            time.sleep(60 if "503" in str(e) or "429" in str(e) else 5)
+            time.sleep(60 if unavailable else 5)
 
 
 if __name__ == "__main__":

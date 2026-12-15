@@ -61,6 +61,10 @@ def archive_sources(files):
     return sources
 
 
+class ArchiveUnavailable(OSError):
+    """The service returned an error document with a successful HTTP status."""
+
+
 def _validate_extra(path, kind, url=""):
     if kind == "zip":
         with zipfile.ZipFile(path) as z:
@@ -81,7 +85,18 @@ def _validate_extra(path, kind, url=""):
             raise ValueError("Missing Kepler target-pixel links")
         return "kepler_directory"
     elif kind in ("table", "text"):
-        head = path.read_bytes()[:200].lstrip().lower()
+        with path.open("rb") as stream:
+            head = stream.read(4096).lstrip()
+            first = head.partition(b"\n")[0].rstrip()
+        if kind == "table" and url.startswith("https://irsa.ipac.caltech.edu/ibe/search/ztf/"):
+            # A header-only CSV is a legitimate empty result. A VOTable
+            # QUERY_STATUS error must never pin the URL to an outage page.
+            if not first.startswith(b"in_row_id,"):
+                raise ArchiveUnavailable("IRSA did not return a ZTF table")
+        if kind == "text" and url.startswith("https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?"):
+            if first not in (b"# Flag: 0", b"# Flag: 1"):
+                raise ArchiveUnavailable("SkyBoT cone unavailable")
+        head = head.lower()
         if not head or head.startswith((b"<!doctype", b"<html")):
             raise ValueError(f"invalid {kind} response")
     elif kind == "kepler_tpf":
@@ -161,11 +176,10 @@ def archive_budget(url, *, lab=False):
             raise
 
 
-def get(url, kind="fits", refresh=False):
-    if kind in ("fits", "json", "csv"):
-        return _archive.get(url, kind, refresh=refresh)
+def cached_extra(url, kind):
+    """Validate a station cache entry without ever starting a transfer."""
     record = _archive.pointer(url)
-    if record.is_file() and not refresh:
+    if record.is_file():
         try:
             item = json.loads(record.read_text())
             digest = item.get("sha256", "")
@@ -181,6 +195,14 @@ def get(url, kind="fits", refresh=False):
                 return item
         except (OSError, ValueError, zipfile.BadZipFile):
             pass
+    return None
+
+
+def get(url, kind="fits", refresh=False):
+    if kind in ("fits", "json", "csv"):
+        return _archive.get(url, kind, refresh=refresh)
+    if not refresh and (item := cached_extra(url, kind)) is not None:
+        return item
     for attempt in range(3):
         if shutil.disk_usage(ROOT).free < 2 * 1024**3:
             raise OSError("Less than 2 GiB free. Download paused.")
@@ -207,6 +229,10 @@ def get(url, kind="fits", refresh=False):
                     raise OSError("Incomplete download")
             validated_kind = _validate_extra(path, kind, url)
             return _archive.ingest(path, url, validated_kind)
+        except ArchiveUnavailable:
+            # Defer to the queue. Repeating the same outage immediately
+            # would increase pressure on an already unavailable service.
+            raise
         except (OSError, ValueError, zipfile.BadZipFile):
             if attempt == 2:
                 raise

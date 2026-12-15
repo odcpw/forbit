@@ -136,6 +136,27 @@ class TestArchiveValidation(unittest.TestCase):
             self.assertEqual(read(), good)
             self.assertEqual((archive.RAW / old["sha256"]).read_bytes(), bad)
 
+        # These services also return outages with HTTP 200. A retry must
+        # bypass the bad pointer without deleting any raw evidence.
+        for url, kind, bad, good in (
+            ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?ct=csv",
+             "table", b'<VOTABLE><INFO name="QUERY_STATUS" value="ERROR"/></VOTABLE>',
+             b"in_row_id,obsjd,obsdate\n"),
+            ("https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-mime=text",
+             "text", b"# Flag: -1\nservice unavailable", b"# Flag: 0\n# Ticket: 2\n"),
+        ):
+            blob.write_bytes(bad)
+            old = archive.ingest(blob, url, kind)
+            with patch.object(common, "urlopen", side_effect=[response(bad), response(good)]):
+                self.assertIsNone(common.cached_extra(url, kind))
+                with self.assertRaises(common.ArchiveUnavailable):
+                    common.get(url, kind)
+                self.assertIsNone(common.cached_extra(url, kind))
+                new = common.get(url, kind)
+                self.assertEqual(common.get(url, kind), new)
+                self.assertEqual((archive.RAW / new["sha256"]).read_bytes(), good)
+                self.assertEqual((archive.RAW / old["sha256"]).read_bytes(), bad)
+
     def test_validate_rejects_html_and_bad_zip_and_bad_tpf(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "bad"
