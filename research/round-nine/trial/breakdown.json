@@ -1,0 +1,56 @@
+{
+  "binary": {
+    "activity_depth": 2,
+    "activity_kept": 12,
+    "activity_one_clock": 3,
+    "both_kept": 9,
+    "forecast_kept": 9,
+    "forecast_margin_eclipse": 1,
+    "forecast_margin_wave": 7,
+    "joint": 17
+  },
+  "correct": {
+    "activity_kept": 712,
+    "both_kept": 660,
+    "forecast_coverage": 24,
+    "forecast_kept": 660,
+    "forecast_margin_alternating": 11,
+    "forecast_margin_eclipse": 5,
+    "forecast_margin_once": 1,
+    "forecast_margin_single": 6,
+    "forecast_margin_wave": 5,
+    "joint": 712
+  },
+  "single": {
+    "activity_depth": 3,
+    "activity_kept": 13,
+    "activity_one_clock": 13,
+    "both_kept": 9,
+    "forecast_coverage": 1,
+    "forecast_kept": 10,
+    "forecast_margin_alternating": 1,
+    "forecast_margin_lost": 1,
+    "forecast_margin_once": 2,
+    "forecast_margin_single": 2,
+    "forecast_margin_wave": 12,
+    "joint": 29
+  },
+  "untouched": {
+    "activity_depth": 1,
+    "activity_kept": 1,
+    "both_kept": 0,
+    "forecast_margin_half": 1,
+    "forecast_margin_wave": 1,
+    "joint": 2
+  },
+  "wrong": {
+    "activity_depth": 3,
+    "activity_kept": 9,
+    "activity_one_clock": 5,
+    "both_kept": 7,
+    "forecast_kept": 7,
+    "forecast_margin_lost": 1,
+    "forecast_margin_wave": 9,
+    "joint": 17
+  }
+}
