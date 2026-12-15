@@ -529,6 +529,8 @@ def main():
         if sys.argv[1] == "verify":
             return verify(sys.argv[2])
         return process(c, sys.argv[1], True)
+    from archive_space import archive_has_room
+
     lock = (DATA / "watch.lock").open("w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     state = dict(
@@ -567,14 +569,8 @@ def main():
                     x["id"],
                 )
         if time.time() - last > 240:
-            import subprocess
-
             last = time.time()
-            if (
-                int(subprocess.check_output(["du", "-sb", str(ROOT)]).split()[0])
-                >= 179 * 2**30
-                or shutil.disk_usage(ROOT).free < 120 * 2**30
-            ):
+            if not archive_has_room(ROOT):
                 state.update(state="Storage pause", target="")
                 time.sleep(250)
                 continue

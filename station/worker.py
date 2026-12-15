@@ -5,12 +5,11 @@ import datetime
 import fcntl
 import io
 import math
-import shutil
-import subprocess
 import threading
 import traceback
 
 from common import *
+from archive_space import archive_has_room
 import motion, transit
 from archive import KOI, TCE, kbonus
 from astropy.io import fits
@@ -187,9 +186,7 @@ def worker(lane):
     while True:
         if lane in ("confirm", "ztf", "vet") and time.time() - last > 180:
             last = time.time()
-            used = int(subprocess.check_output(["du", "-sb", str(ROOT)]).split()[0])
-            free = shutil.disk_usage(ROOT).free
-            if min(180 * 2**30 - used, free - 120 * 2**30) < 2**30:
+            if not archive_has_room(ROOT):
                 state.update(state="Storage pause", target="Review disk budget")
                 time.sleep(190)
                 continue
