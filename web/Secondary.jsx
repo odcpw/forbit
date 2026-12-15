@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { fmt, get, stamp } from "./shared";
 
+const count = (number, noun) =>
+  fmt(number) + " " + noun + (number === 1 ? "" : "s");
+
 const names = {
   alternate: "Alternate periods",
   expanded: "Expanded pulse search",
@@ -24,7 +27,7 @@ function Signal({ item }) {
       ].map(([when, fit]) => (
         <div key={when} className="researchLine">
           <b>
-            {when} · {fmt(fit.n)} events
+            {when} · {fmt(m.pulse ? fit.support : fit.positive)} of {fmt(fit.n)}
           </b>
           <span>
             {m.pulse
@@ -34,6 +37,13 @@ function Signal({ item }) {
           </span>
         </div>
       ))}
+      <p>
+        {m.pulse
+          ? "Windows with a brightening in both flux measurements"
+          : "Windows with a dip"}{" "}
+        out of all usable predictions. Brightness changes are in parts per
+        million.
+      </p>
       {m.wide && <p>Original timing veto · {m.narrow.flags.join(", ")}</p>}
       {m.other_stage && (
         <p>
@@ -123,10 +133,17 @@ function Panel({ data }) {
     (archive.errors || 0) + (replay.errors || 0) + (replay.timing_errors || 0);
   const gaps = (replay.gaps || 0) + (replay.expired || 0);
   const skipped = (archive.unverified || 0) + (replay.unverified || 0);
+  const flagged = (channel) =>
+    data.leads.filter((row) =>
+      row.signals.some((item) => item.channel.startsWith(channel)),
+    ).length;
   return (
     <>
       <p>
-        {data.state} {data.stamp && "· " + stamp(data.stamp) + " UTC"}
+        {Date.now() - Date.parse(data.stamp) > 600000
+          ? "Last report is stale"
+          : data.state}{" "}
+        {data.stamp && "· " + stamp(data.stamp) + " UTC"}
       </p>
       <p>
         These methods can suggest stars to inspect. They cannot change the main
@@ -141,34 +158,39 @@ function Panel({ data }) {
           <b>{fmt(replay.compared)}</b>Pulse comparisons
         </div>
         <div>
-          <b>{fmt(data.leads.length)}</b>Stars to review
+          <b>{fmt(data.leads.length)}</b>Distinct stars flagged
         </div>
       </div>
       <p>
         We look for light pulses that repeat in later Kepler observations. We
-        also retry rejected dips with a wider timing range. The same star can
-        appear in both searches.
+        also retry rejected dips with a wider timing range. Each star appears
+        once in the list, even when several methods flag it.
       </p>
       <div className="activityRows">
         <div>
+          <span>Alternate periods</span>
+          <b>{count(flagged("alternate"), "star")}</b>
+        </div>
+        <div>
           <span>Box pulses</span>
-          <b>{fmt(replay.baseline)} flags</b>
+          <b>{count(flagged("box"), "star")}</b>
         </div>
         <div>
           <span>Expanded pulse search</span>
-          <b>{fmt(replay.candidate)} flags</b>
+          <b>{count(flagged("expanded"), "star")}</b>
         </div>
         <div>
           <span>Wider timing</span>
           <b>
-            {fmt(replay.timing_leads)} flags from {fmt(replay.timing_fits)} fits
+            {count(flagged("timing-"), "star")} from{" "}
+            {count(replay.timing_fits, "fit")}
           </b>
         </div>
       </div>
       <p>
-        {fmt(replay.coverage_skipped)} curves lacked pulse coverage ·{" "}
-        {fmt(errors)} processing errors · {fmt(gaps)} cache gaps ·{" "}
-        {fmt(skipped)} unverified inputs
+        {count(replay.coverage_skipped, "curve")} lacked pulse coverage ·{" "}
+        {count(errors, "processing error")} · {count(gaps, "cache gap")} ·{" "}
+        {count(skipped, "unverified input")}
       </p>
       <div className="colourLookup">
         <input
