@@ -6,6 +6,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Reproduce the latest experiments
 
+[**Does the second signal need a second orbit?**](research/round-eight/README.md) compares a [joint model](research/round-eight/joint/Math.md) with a sequential search, tests predicted absences and three-night tracks, and repeats the fixed-period experiment on TESS. The TESS measurement passed. The new K2 search still produced too many control alerts. Verify the two trials with `python -BI research/round-eight/joint/record.py` and `python -BI research/round-eight/transfer/experiment.py verify`.
+
 [**Can the search find both periods on its own?**](research/round-seven/README.md) reports the blind K2 trial, joint source modeling, curved moving-object searches and an independent CoRoT replication kit. Clean recoveries rose by 36, but the new fit exceeded the review limit. Verify all 4,200 decisions offline with `python -BI research/round-seven/transit/outcome.py`.
 
 [**Does the gain survive a different set of stars?**](research/round-six/README.md) reports a blind test on 1,050 CoRoT backgrounds, cross-instrument timing checks and wider moving-object images. The guarded fit recovered 124 more planted pairs with orbital clocks supplied. Verify the published votes offline with `python -BI research/round-six/transit/validate.py`.

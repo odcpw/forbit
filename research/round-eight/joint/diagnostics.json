@@ -1,0 +1,23 @@
+{
+  "paired": {
+    "control_added": 7,
+    "control_removed": 104,
+    "gain_both_correct": 64,
+    "gain_other_missed": 74,
+    "loss_both_correct": 5,
+    "loss_other_missed": 55,
+    "raw_gain": 75,
+    "raw_loss": 63
+  },
+  "post_selection": {
+    "binary_includes_half_primary": 4,
+    "both_periods_agree": 9,
+    "both_single_and_binary": 10,
+    "dip_adds_25_after_smooth": 10,
+    "positive_dip_over_25": 18,
+    "single_no_unique_match": 1,
+    "single_one_period_matches": 20,
+    "smooth_beats_dip": 11,
+    "width_at_least_ten_hours": 11
+  }
+}

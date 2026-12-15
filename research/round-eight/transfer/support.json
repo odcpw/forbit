@@ -1,0 +1,99 @@
+{
+  "per_sector": {
+    "guarded": {
+      "S001": {
+        "comparison_phases": 21,
+        "eligible": 111,
+        "second_clock": 18
+      },
+      "S002": {
+        "comparison_phases": 25,
+        "eligible": 113,
+        "second_clock": 12
+      },
+      "S005": {
+        "comparison_phases": 32,
+        "eligible": 93,
+        "second_clock": 25
+      },
+      "S007": {
+        "comparison_phases": 32,
+        "eligible": 98,
+        "second_clock": 20
+      },
+      "S009": {
+        "comparison_phases": 33,
+        "eligible": 83,
+        "second_clock": 34
+      },
+      "S011": {
+        "comparison_phases": 31,
+        "eligible": 51,
+        "primary": 1,
+        "second_clock": 67
+      },
+      "S013": {
+        "comparison_phases": 21,
+        "eligible": 97,
+        "second_clock": 32
+      }
+    },
+    "separated": {
+      "S001": {
+        "comparison_phases": 20,
+        "eligible": 113,
+        "second_clock": 17
+      },
+      "S002": {
+        "comparison_phases": 22,
+        "eligible": 116,
+        "second_clock": 12
+      },
+      "S005": {
+        "comparison_phases": 32,
+        "eligible": 95,
+        "second_clock": 23
+      },
+      "S007": {
+        "comparison_phases": 31,
+        "eligible": 99,
+        "second_clock": 20
+      },
+      "S009": {
+        "comparison_phases": 34,
+        "eligible": 84,
+        "second_clock": 32
+      },
+      "S011": {
+        "comparison_phases": 30,
+        "eligible": 53,
+        "primary": 1,
+        "second_clock": 66
+      },
+      "S013": {
+        "comparison_phases": 20,
+        "eligible": 98,
+        "second_clock": 32
+      }
+    }
+  },
+  "span_days_min_median_max": [
+    22.497,
+    25.296,
+    27.842
+  ],
+  "totals": {
+    "guarded": {
+      "comparison_phases": 195,
+      "eligible": 646,
+      "primary": 1,
+      "second_clock": 208
+    },
+    "separated": {
+      "comparison_phases": 189,
+      "eligible": 658,
+      "primary": 1,
+      "second_clock": 202
+    }
+  }
+}
