@@ -1,0 +1,10 @@
+{
+  "bytes": 27843840,
+  "majority_brighter_both": 6,
+  "psf_brighter_both": 6,
+  "psf_snr_above_3_both": 6,
+  "sap_brighter_both": 6,
+  "still_brighter_without_strongest_both": 6,
+  "unperturbed_harmonic": 2,
+  "verified": 6
+}

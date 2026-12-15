@@ -1,0 +1,24 @@
+{
+  "full": {
+    "b": 0.2,
+    "exterior_contact": 1.1221026666666667,
+    "k": 0.12210266666666666,
+    "largest_difference_ppm": 4435.44571,
+    "lower_bound": 0.30000000000000004,
+    "main_dip_ppm": 14695.93185,
+    "mismatches": 34,
+    "samples": 1028,
+    "shape": "full"
+  },
+  "miss": {
+    "b": 0.9,
+    "exterior_contact": 1.1221026666666667,
+    "k": 0.12210266666666666,
+    "largest_difference_ppm": 0.0,
+    "lower_bound": 1.35,
+    "main_dip_ppm": 7039.4735,
+    "mismatches": 0,
+    "samples": 1028,
+    "shape": "miss"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "clear_by_kind": {
+    "binary": {
+      "aperture_advisory": 0,
+      "aperture_total": 0,
+      "crosses": 55,
+      "either_total": 11,
+      "inspect": 7,
+      "inspect_given_miss": 0,
+      "miss_radius_assumed": 69,
+      "miss_radius_over": 79,
+      "n": 203,
+      "phase_near_given_crossing": 38,
+      "positive_excess_twice": 0,
+      "positive_secondary_twice": 127,
+      "radius_assumed": 114,
+      "radius_over": 89,
+      "secondary_advice_given_miss": 0,
+      "secondary_advisory": 7,
+      "secondary_total": 11
+    },
+    "blend": {
+      "aperture_advisory": 3,
+      "aperture_total": 9,
+      "crosses": 10,
+      "either_total": 9,
+      "inspect": 4,
+      "inspect_given_miss": 0,
+      "n": 11,
+      "phase_near_given_crossing": 6,
+      "positive_excess_twice": 11,
+      "positive_secondary_twice": 6,
+      "secondary_advice_given_miss": 0,
+      "secondary_advisory": 3,
+      "secondary_total": 4
+    },
+    "inverse": {
+      "aperture_advisory": 0,
+      "aperture_total": 0,
+      "either_total": 0,
+      "inspect": 0,
+      "n": 6,
+      "positive_excess_twice": 0,
+      "positive_secondary_twice": 3,
+      "secondary_advisory": 0,
+      "secondary_total": 0
+    },
+    "planet": {
+      "aperture_advisory": 0,
+      "aperture_total": 0,
+      "either_total": 0,
+      "inspect": 0,
+      "n": 6862,
+      "positive_excess_twice": 0,
+      "positive_secondary_twice": 3339,
+      "secondary_advisory": 0,
+      "secondary_total": 0
+    }
+  },
+  "common_support": {
+    "binary": {
+      "matched": 158,
+      "matched_inspect": 6,
+      "planet_hosts": 500,
+      "planet_inspect": 0,
+      "shared_cells": 14,
+      "unmatched": 45
+    },
+    "blend": {
+      "matched": 11,
+      "matched_inspect": 4,
+      "planet_hosts": 2325,
+      "planet_inspect": 0,
+      "shared_cells": 10
+    },
+    "inverse": {
+      "matched": 6,
+      "matched_inspect": 0,
+      "planet_hosts": 1172,
+      "planet_inspect": 0,
+      "shared_cells": 5
+    }
+  },
+  "geometry": {
+    "binary_clear": {
+      "full": 20,
+      "miss": 148,
+      "partial": 35
+    },
+    "binary_flagged": {
+      "full": 1724,
+      "partial": 426
+    },
+    "binary_incomplete": {
+      "full": 24,
+      "miss": 1,
+      "partial": 4
+    },
+    "blend_clear": {
+      "full": 7,
+      "miss": 1,
+      "partial": 3
+    },
+    "blend_flagged": {
+      "full": 1628,
+      "miss": 118,
+      "partial": 438
+    },
+    "blend_incomplete": {
+      "full": 14,
+      "miss": 1,
+      "partial": 3
+    }
+  }
+}

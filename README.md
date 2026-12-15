@@ -1,8 +1,18 @@
 # fOrbit
 
-**A local astronomical observatory for searching public archives.** The [CPU benchmark](station/benchmark/README.md) is the quickest way to evaluate the transit search without a GPU or access to a running station. The [research notes](research/README.md) describe the experimental methods. Study enrollment, observing records and specialist decisions stay with the operator.
+**A local astronomical observatory for searching public archives.** The [CPU benchmark](station/benchmark/README.md) is the quickest way to evaluate the transit search without a GPU or access to a running station. The [research notes](research/README.md) describe earlier GPU comparisons. Study enrollment, observing records and specialist decisions stay with the operator.
 
 The MIT license in `station/benchmark` applies to that benchmark. The wider repository has no blanket license. Archive terms and third-party notices continue to apply.
+
+## Reproduce the latest experiments
+
+[**When should a second signal count?**](research/round-three/README.md) explores transit contamination, missed binaries and faint moving objects. It includes a blind CoRoT challenge, a fixed-budget motion comparison, two Lean proofs, compact decision records and the failures that prevented adoption.
+
+From the repository root, check the published records offline with Python 3.10 or newer.
+
+```sh
+python3 -I research/round-three/verify.py
+```
 
 ## The observatory
 
