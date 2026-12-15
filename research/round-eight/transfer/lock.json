@@ -1,0 +1,48 @@
+{
+ "admission": {
+  "entered": {
+   "S001": 150,
+   "S002": 150,
+   "S005": 150,
+   "S007": 150,
+   "S009": 150,
+   "S011": 150,
+   "S013": 150
+  },
+  "held": {
+   "field": 81,
+   "history": 15,
+   "neighbor": 18,
+   "sampling": 4,
+   "surplus": 148
+  },
+  "mask": "0f5be6ffc5df3fba3116c32ec92830958ae839f1cc984063d09499273d33672a",
+  "receipts": "2886b19d3148ab550bc14f1a9d0025d9438e518462114a4cc5f87d425657fac9"
+ },
+ "cases": "962cae4127612440144892dc2624129a868c7a49dc0209a44f9391beb52274a5",
+ "files": {
+  "round-five/summary.json": "55958e7d58074e74b7db4ef0382f966ba6d87a1878e021840495a6efabeee720",
+  "round-five/transit/collect.py": "ef5c4ba82fd322ed2d7d444a2ac9f0784b459fae2a5c0f2e93bef760f691aa16",
+  "round-four/adaptive/standalone.py": "4bcac3c66e4ce348ae50a278f3af9b1853dbaa3d11ab0564d202f13f54a57b71",
+  "round-six/transit/Protocol.md": "4dab743f9ccf53bd124761d07691473ca196f94ab099fa1b75980a211e4c1273",
+  "round-six/transit/design.py": "dceed94a6f28bb0e8cf6f04e549012e625cba751d208fcf37b8ff872a5480f24",
+  "round-six/transit/enroll.py": "038776273e9124158e7be0e58423732d2dfe9bf69e7c9c7609dab55bd0ddfb5d",
+  "round-six/transit/expand.py": "bc793b4204215e3d8ab4aad198f9178c3c510925a36df5a929408b41cf5da558",
+  "round-six/transit/score.py": "40472a58dac5bf1920c5a5c4e0eee00c8f8a273cabf0f138379831dfd1258ccb",
+  "round-six/transit/trial.py": "d60e3ad68b5cf288d47ece2dd5ca7d1330566de5c52f8df64ec87608c2f2d119",
+  "round-six/transit/validate.py": "11c923362835459ed109914cadd32e2352f211f22a2defc9fc7b82f77902aed2",
+  "round-three/blind/estimator.py": "166d4e21d2d1ab58a74d1798b0a42393d899c966a479e5118d030749ff31b694",
+  "round-three/blind/population.py": "49de556bba1b932e022bfda204d3b3631fdb139262703f3d091816d5db020303",
+  "round-three/blind/recurrence.py": "df187d53c85f3b5a275993c6a2a40e0527f45e6b7e704b8089348b6c174c429e"
+ },
+ "labels": "56015149bfbea560db29055126678faf586f480e34af8213e9905e705af899ed",
+ "production_eligible": false,
+ "roster": "92ef236cfde84ee7b2e89a69d658bed51adc5c8e80b3e5876ec720a7a121708d",
+ "seeds": "3ac818d7431af77db21f819cfa53da2051db14e4dd19b3177ac13beb0cfb6bbd",
+ "transfer": {
+  "Protocol.md": "449c3e81c2ea85fcee77d262f8e6aa83278e590d112ff9ce277e3e596a0abd54",
+  "archive.py": "8c7bafac84ca19985bfa709641cf5c74cccacb56b55bfb10b94c1142d64b34f7",
+  "experiment.py": "8726013b8ec016853d801f21631d2c1645bf218dd8e3e50ec1fc11eb79b6a1de",
+  "spoc.py": "1dffb412d1aaa774873021067e895fb20b0cdbf5d55e0f461cece99422971a8c"
+ }
+}
