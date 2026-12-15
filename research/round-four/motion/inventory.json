@@ -1,0 +1,10 @@
+{
+  "spent_records": 963,
+  "unique_images": 2435,
+  "nights": 285,
+  "fields": 89,
+  "mixed_field_records": 474,
+  "repeated_fields": 78,
+  "disjoint_blocks_at_most": 78,
+  "fresh_blocks": 0
+}

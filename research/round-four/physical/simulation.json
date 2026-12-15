@@ -1,0 +1,138 @@
+{
+  "after_astrometric_check": {
+    "normal_binary": {
+      "ambiguous": 142,
+      "conflict": 7,
+      "inspect mass": 272,
+      "open": 155
+    },
+    "normal_blend": {
+      "ambiguous": 142,
+      "conflict": 7,
+      "inspect offset": 269,
+      "open": 158
+    },
+    "normal_planet": {
+      "ambiguous": 142,
+      "conflict": 7,
+      "open": 427
+    },
+    "swap": {
+      "ambiguous": 5,
+      "conflict": 571
+    },
+    "swap_both": {
+      "ambiguous": 142,
+      "conflict": 7,
+      "inspect offset": 277,
+      "open": 150
+    },
+    "swap_missing": {
+      "missing": 576
+    },
+    "swap_uncertain_motion": {
+      "ambiguous": 576
+    },
+    "wrong_reference_only": {
+      "ambiguous": 5,
+      "conflict": 571
+    }
+  },
+  "binary_K_km_s": 32.656,
+  "by_separation": {
+    "binary 0.12 px": {
+      "open": 144
+    },
+    "binary 0.4 px": {
+      "inspect mass": 49,
+      "open": 95
+    },
+    "binary 1.0 px": {
+      "inspect mass": 100,
+      "open": 44
+    },
+    "binary 2.0 px": {
+      "inspect mass": 125,
+      "open": 19
+    },
+    "blend 0.12 px": {
+      "open": 144
+    },
+    "blend 0.4 px": {
+      "inspect offset": 51,
+      "open": 93
+    },
+    "blend 1.0 px": {
+      "inspect offset": 100,
+      "open": 44
+    },
+    "blend 2.0 px": {
+      "inspect offset": 120,
+      "open": 24
+    },
+    "planet 0.12 px": {
+      "open": 144
+    },
+    "planet 0.4 px": {
+      "open": 144
+    },
+    "planet 1.0 px": {
+      "open": 144
+    },
+    "planet 2.0 px": {
+      "open": 144
+    }
+  },
+  "decisions": {
+    "binary": {
+      "inspect mass": 274,
+      "open": 302
+    },
+    "binary_missing_RV": {
+      "open": 576
+    },
+    "binary_no_image": {
+      "open": 576
+    },
+    "binary_wrong_phase": {
+      "conflict": 574,
+      "open": 2
+    },
+    "blend": {
+      "inspect offset": 271,
+      "open": 305
+    },
+    "blend_and_massive_target": {
+      "conflict": 453,
+      "open": 123
+    },
+    "blend_no_colour": {
+      "inspect offset": 271,
+      "open": 305
+    },
+    "blend_one_roll": {
+      "open": 576
+    },
+    "blend_wrong_colour": {
+      "conflict": 163,
+      "inspect offset": 134,
+      "open": 279
+    },
+    "contradictory_rolls": {
+      "conflict": 281,
+      "open": 295
+    },
+    "planet": {
+      "open": 576
+    },
+    "planet_identity_swap": {
+      "inspect offset": 279,
+      "open": 297
+    }
+  },
+  "evidence": "synthetic development only",
+  "limit_K_km_s": 20.21,
+  "scenes_per_scenario": 576,
+  "seed": 936442,
+  "white_depth_ppm": 7039.4735
+}

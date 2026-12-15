@@ -35,3 +35,11 @@ Run the following here. The first command uses only the Python 3.10+ standard li
 python -I check.py
 python -B motion.py | cmp - ledger.json
 ```
+
+## How much independent sky would the next test need?
+
+The [planning calculation](plan.json) uses a distinct sky field and two unused nights per block. Count one faint trajectory or one preassigned control per block. Split calibration off first. For a mechanism study we would require an exact paired advantage and separately test whether wrong links and control alerts each fall below 5%. These are proposed research tolerances. A survey deployment would need much tighter limits at its actual scale.
+
+For planning, suppose gains and losses are 15% and 5%, with 2.5% wrong links and 1.7% control alerts. Even with 256 faint blocks and 256 control blocks the power for wrong links alone is only 38.1%. Increasing both groups to 768 gives a joint power lower bound of 92.2% under those assumptions. Neither size is available here.
+
+The [metadata census](inventory.json) used existing archive records on 15 December 2026. It counted 963 records but only 78 distinct field numbers seen on multiple nights. This gives an optimistic upper bound of 78 disjoint blocks even if old fields were eligible. Overlapping footprints, shared nights and mask losses can only reduce it. [Inventory code](inventory.py) runs against the station index in read-only mode from its data directory. This changing private archive is optional for reproducing the fixed nine-frame experiment.
