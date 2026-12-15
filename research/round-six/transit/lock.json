@@ -1,0 +1,52 @@
+{
+  "admission": {
+    "available": {
+      "LRa03": 175,
+      "LRa04": 160,
+      "LRa05": 175,
+      "LRc04": 175,
+      "LRc05": 175,
+      "LRc07": 172,
+      "LRc08": 175
+    },
+    "entered": {
+      "LRa03": 150,
+      "LRa04": 150,
+      "LRa05": 150,
+      "LRc04": 150,
+      "LRc05": 150,
+      "LRc07": 150,
+      "LRc08": 150
+    },
+    "held": {
+      "field_or_history": 18
+    },
+    "history_sha256": "9c5e97e99f69875b85935bd99f18f5ac5610b7b693f712f8fcc780cac35527ef",
+    "inventory_sha256": "59d072fa4f26f3ca4d94562b308846356016df9f74f1bcc6154babf818654e09"
+  },
+  "cases": "0d612eba7897f1b2d8f138ced69268c34ed9e02de4e1cccb8f271ae9e7c38269",
+  "files": {
+    "round-five/summary.json": "55958e7d58074e74b7db4ef0382f966ba6d87a1878e021840495a6efabeee720",
+    "round-five/transit/collect.py": "ef5c4ba82fd322ed2d7d444a2ac9f0784b459fae2a5c0f2e93bef760f691aa16",
+    "round-four/adaptive/standalone.py": "4bcac3c66e4ce348ae50a278f3af9b1853dbaa3d11ab0564d202f13f54a57b71",
+    "round-six/transit/Protocol.md": "4dab743f9ccf53bd124761d07691473ca196f94ab099fa1b75980a211e4c1273",
+    "round-six/transit/design.py": "dceed94a6f28bb0e8cf6f04e549012e625cba751d208fcf37b8ff872a5480f24",
+    "round-six/transit/enroll.py": "038776273e9124158e7be0e58423732d2dfe9bf69e7c9c7609dab55bd0ddfb5d",
+    "round-six/transit/expand.py": "bc793b4204215e3d8ab4aad198f9178c3c510925a36df5a929408b41cf5da558",
+    "round-six/transit/score.py": "40472a58dac5bf1920c5a5c4e0eee00c8f8a273cabf0f138379831dfd1258ccb",
+    "round-six/transit/trial.py": "d60e3ad68b5cf288d47ece2dd5ca7d1330566de5c52f8df64ec87608c2f2d119",
+    "round-six/transit/validate.py": "11c923362835459ed109914cadd32e2352f211f22a2defc9fc7b82f77902aed2",
+    "round-three/blind/estimator.py": "166d4e21d2d1ab58a74d1798b0a42393d899c966a479e5118d030749ff31b694",
+    "round-three/blind/population.py": "49de556bba1b932e022bfda204d3b3631fdb139262703f3d091816d5db020303",
+    "round-three/blind/recurrence.py": "df187d53c85f3b5a275993c6a2a40e0527f45e6b7e704b8089348b6c174c429e"
+  },
+  "labels": "7379589f955380bf7a93e21984c9309d77d6ca3ccfd2936bd61133c86ecd60c8",
+  "roster": "43a9481ad26052b162f536c54776994276a8d5efb8a55abf20723bbf14e3785a",
+  "seeds": "01e8cb9b5c31525ed5c61522b8f0a335d481eade017b7099add50125023ad411",
+  "versions": [
+    "3.13.15",
+    "2.5.5",
+    "1.18.1",
+    "8.0.3"
+  ]
+}
