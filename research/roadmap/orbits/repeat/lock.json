@@ -1,0 +1,21 @@
+{
+  "code": {
+    "roadmap/orbits/repeat/Protocol.md": "69a6977f71481ccf489a50867c557bc2cd1a05a916fc3df18996c7745df7d4ee",
+    "roadmap/orbits/repeat/observe.py": "08b0ab5e57bf1827a8ab93a469b673f28a1fbc859f57044a75fbfa380860afb3",
+    "roadmap/orbits/repeat/score.py": "a94f5f0d5cc6fe17a57d3d0802e268e87c85cbce79b7b549914bf3fe184d4f3c",
+    "round-eleven/timing/seal.json": "a1378093a92889e5d2c168bee5de6433ecffe934b1297a3fe2cc3f4c7f39263d"
+  },
+  "early": "9f94a07401faf66a17b6baddc778bf006bca63e5ab674da703090fa79ad4d6e1",
+  "early_counts": {
+    "primary": 131,
+    "shift": 132,
+    "skipped": 173
+  },
+  "eligible": 167,
+  "list_counts": {
+    "EB": 58,
+    "KP_CP": 47,
+    "PC": 62
+  },
+  "plan": "861949dd83fb6d284082fccbf648a283536a8682cef56a7479f3b65858b16587"
+}
