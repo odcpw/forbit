@@ -1,10 +1,10 @@
 # fOrbit research decisions
 
-**16 December 2026 · No production promotion.** The question is whether the
-observatory can make more *correct, independently verified* discoveries at
-fixed cost and review burden. We have no demonstrated tenfold improvement
-on that measure. This is the decision register for the 18 questions in the
-15 December roadmap. Numbers identify questions, with no new round implied.
+**16 December 2026 · No production promotion.** Judge each method by
+the scientific decision it improves, the independent evidence for that
+improvement and the review work it creates. Keep the acceptance criteria
+fixed for each experiment. The 18 questions below come from the
+15 December roadmap.
 
 ## What the three main studies settled
 
@@ -12,18 +12,20 @@ on that measure. This is the decision register for the 18 questions in the
   omitted Kepler output. After calibration, predicting zero beat that model.
   Stop subtraction. A different mechanism would need opposing geometries
   and independent sources. [Measurements and failed control](copied/README.md)
-* **B · Orbital identity.** Even when both eclipse types were sampled, depth
-  contrast often left a half-period rival plausible. Joint timing scores
-  improved some simulated decisions by changing which cases they answered.
-  Keep the ambiguity checks. [Bound and proof](orbits/Contrast.md) ·
-  [Forecast scores](orbits/README.md)
+* **B · Orbital identity.** [Eight alternating patterns](orbits/repeat/README.md)
+  repeated on two later TESS visits. Only one matched a doubled catalogue
+  period. Two [velocity fits](orbits/velocity/README.md) passed a separate
+  test, both on known periods. No disputes were resolved. Keep the
+  [ambiguity proof](orbits/Contrast.md) and [scores](orbits/README.md)
+  as diagnostics.
 * **C · Earlier observations of moving objects.** At equal search area the
   orbit ensemble missed two more earlier positions than linear motion.
   No object passed the image check on both dates. Stop on this archive
   sample. [Locked comparison on real positions](precovery/README.md)
-* **Required audit.** The full count exposed a failure in the proposed
-  random audit of rare results. The sample often missed all residual
-  cases and estimated zero variance. Retain the census. [Experiment 17](audit/README.md)
+* **Required audit.** Retain a [census of rare outcomes](audit/README.md).
+  [Short-period controls](audit/controls/README.md) exposed a gap for
+  long periods. [Offline review](audit/extended/README.md) of 96 extended
+  fits was incomplete for 64. Preserve those unknown outcomes.
 
 ## Decision register
 
@@ -37,7 +39,7 @@ an error without conferring any right to change ranking or suppress data.
 | 02 · Add one cause | **Diagnostic only.** On 64 reused backgrounds, four scenes per background separated missing periods from weaker responses. Full masking recovered 33 pairs. [Identical flux from different causes](../round-three/controls/README.md) limits interpretation. | Require a pixel-level intervention with both sources, either alone and neither. Stop if one source alone generates the other claim or its position is unresolved. |
 | 03 · Missing periods | **Reject the tested shortcut.** The locally locked two-search hybrid reduced proposal CPU time by 55.3%, scoring 170 vs 168 of 448 pairs. Review slots rose from 196 to 199. A [different fresh test](../round-ten/trial/README.md) also failed its review ceiling, 25 vs 12. | Keep repeated masking as reference. No retrospective relaxation of review caps. A new method would need equal-budget controls and fresh success. |
 | 04 · Copied eclipses | **Stop the tested correction.** [One historical family](copied/README.md) gave 23.03 ppm raw error on the omitted orientation. Calibrated error was 46.28 vs 39.65 ppm for zero. All 51 geometries pointed one way. | Only revisit with opposite-side controls, unrelated donors and a calibrated prediction that beats zero and shifted controls on new channels. |
-| 05 · Identifiable orbits | **Restricted result established.** [Fixed clocks and free common depth](orbits/Contrast.md) give exact equality for twins and a worst-case deletion distance. In 897 of 1,050 simulations at 100 ppm contrast even a favourable two-model test faces >5% error for a permissible pair. | Retain ambiguous alternatives. Require independent orbital references, block isolation and fewer wrong calls at equal coverage by difficulty before any classifier claim. |
+| 05 · Identifiable orbits | **Restricted result established.** [Fixed clocks and free common depth](orbits/Contrast.md) give exact equality for twins and a worst-case deletion distance. [Measured repeatability](orbits/repeat/README.md) did not establish orbital identity. [Paired velocities](orbits/velocity/README.md) resolved 0 of 15 disputes, with just one eligible. | Retain ambiguous alternatives. Require independent orbital references, block isolation and fewer wrong calls at equal coverage by difficulty before any classifier claim. |
 | 06 · Faint tracks | **Stop this sample.** [Synthetic image gains](../round-eleven/motion/README.md) did not settle measured-track prediction. [Real earlier-night containment](precovery/README.md) was 84/106 vs 86/106 at equal area. | Require suitable measured arcs and images across dates before another pixel trial. Stop if false links, throughput or third-night checks fail at matched cost. |
 | 07 · Source attribution | **Blocked by 04 and signal loss.** [Neither estimator](copied/README.md#07--can-the-detector-also-preserve-a-neighbour) passed sensitivity and preservation on the same family in both quarters (0/7). [A later source study](../round-eleven/sources/README.md) supplied no specialist-ready case. | Require simultaneous recovery of the copy and a real neighbouring signal at the correct positions across orientations. Abstain on unresolved blends. |
 | 08 · Coupled timing | **Held.** [Real timing forecasts](../round-eleven/timing/README.md) improved five-minute matches from 21 to 39 of 179. That comparison did not identify a gravitational interaction. | Require coverage of a beat timescale and independent events for both clocks. Stop if constant or independent timing wander explains either equally well. |
@@ -49,7 +51,7 @@ an error without conferring any right to change ranking or suppress data.
 | 14 · Self-lensing | **Held.** [Brightening controls](../round-three/controls/README.md) show repeated brightening alone is ambiguous. | Require a physically selected sample and an independently observable prediction such as a velocity or occultation. Stop on simulation-only gains. |
 | 15 · Quasar echoes | **Deferred, untested.** No direction-and-delay control demonstrated in this programme. | Require known lenses and variable blends with centroid drift. Stop if the delay or direction fails under those controls. |
 | 16 · Observation planning | **Closed to further scheduling tests.** The earlier two-model benchmark cannot settle scheduling under multiple viable explanations. 05 and 09 leave key inputs unresolved. | Reopen only for a real instrument need and a prespecified equal-cost comparison including one lost block. |
-| 17 · Full-search calibration | **Reject these rare-outcome intervals.** [The census](audit/README.md) traced 1,203 confirmations. Geographic check coverage for nominal 95% intervals was 21% on clear extended fits. | Count all rare outcomes. Keep end-to-end physical error rates unresolved until complete histories, labelled impostors, injections and private dispositions exist across fields. |
+| 17 · Full-search calibration | **Reject these rare-outcome intervals.** [The census](audit/README.md) traced 1,203 confirmations. Geographic check coverage was 21% for nominal 95% intervals on rare fits. [Long-period controls](audit/extended/README.md) left 64/96 incomplete. | Count all rare outcomes. Keep end-to-end physical error rates unresolved until complete histories, labelled impostors, injections and private dispositions exist across fields. |
 | 18 · Forecast scoring | **Diagnostic only.** [Shared timing](orbits/README.md) helped when correctly specified and lost under drift in all seven groups. At 525 decisions it recovered 236 true pairs vs 251. | Stop global ranking by this score. Any comparison needs difficult-case coverage, independent readouts and the original two-clock and false-second safeguards. |
 
 ## What happens next

@@ -1,0 +1,72 @@
+{
+  "binary": {
+    "aperture": 0,
+    "flagged": 18,
+    "incomplete": 30,
+    "secondary": 18,
+    "total": 48,
+    "twin_flag": 8
+  },
+  "binary/full": {
+    "aperture": 0,
+    "flagged": 17,
+    "incomplete": 22,
+    "secondary": 17,
+    "total": 39,
+    "twin_flag": 8
+  },
+  "binary/multiple": {
+    "aperture": 0,
+    "flagged": 18,
+    "incomplete": 27,
+    "secondary": 18,
+    "total": 45,
+    "twin_flag": 8
+  },
+  "binary/one": {
+    "aperture": 0,
+    "incomplete": 3,
+    "secondary": 0,
+    "total": 3,
+    "twin_flag": 0
+  },
+  "binary/partial": {
+    "aperture": 0,
+    "flagged": 1,
+    "incomplete": 8,
+    "secondary": 1,
+    "total": 9,
+    "twin_flag": 0
+  },
+  "planet": {
+    "aperture": 0,
+    "clear": 14,
+    "incomplete": 34,
+    "secondary": 0,
+    "total": 48,
+    "twin_flag": 0
+  },
+  "planet/multiple": {
+    "aperture": 0,
+    "clear": 14,
+    "incomplete": 31,
+    "secondary": 0,
+    "total": 45,
+    "twin_flag": 0
+  },
+  "planet/one": {
+    "aperture": 0,
+    "incomplete": 3,
+    "secondary": 0,
+    "total": 3,
+    "twin_flag": 0
+  },
+  "planet/planet": {
+    "aperture": 0,
+    "clear": 14,
+    "incomplete": 34,
+    "secondary": 0,
+    "total": 48,
+    "twin_flag": 0
+  }
+}

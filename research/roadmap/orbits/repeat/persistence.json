@@ -1,0 +1,39 @@
+{
+  "new": {
+    "missing": 114,
+    "negative": 21,
+    "positive": 10,
+    "undecided": 34
+  },
+  "previous_positive": {
+    "missing": 1,
+    "negative": 4,
+    "positive": 8,
+    "undecided": 5
+  },
+  "repeated": {
+    "EB/1": 2,
+    "EB/2": 1,
+    "EB/other": 4,
+    "PC/1": 1
+  },
+  "reverse": {
+    "both": 0,
+    "control": 2,
+    "eligible": 60,
+    "primary": 8,
+    "worst_omission": 4
+  },
+  "shift": {
+    "both": 1,
+    "control": 3,
+    "eligible": 54,
+    "primary": 8,
+    "worst_omission": 3
+  },
+  "states": {
+    "observed": 157,
+    "unlisted": 22
+  },
+  "stop": false
+}

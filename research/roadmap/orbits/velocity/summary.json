@@ -1,0 +1,28 @@
+{
+  "all_disputes": 15,
+  "bands_agree": 11,
+  "eligible": 14,
+  "eligible_disputes": 1,
+  "hosts": 437,
+  "initial_matches": {
+    "other": 8,
+    "same": 6
+  },
+  "median_errors": [
+    47.395,
+    36.0285,
+    38.1295,
+    29.3755,
+    11.6465,
+    11.472
+  ],
+  "midpoint_wins": 5,
+  "separation_wins": 2,
+  "stable_three": 2,
+  "supported": {
+    "same": 2
+  },
+  "supported_disputes": {},
+  "transits": 211,
+  "visit_groups": 195
+}

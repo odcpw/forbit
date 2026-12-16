@@ -1,0 +1,384 @@
+[
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 758.5,
+          "events": 19,
+          "median_ppm": 72095.0,
+          "pairs": 9,
+          "robust": -1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 647.3,
+          "events": 19,
+          "median_ppm": 67939.9,
+          "pairs": 9,
+          "robust": -1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 441.8,
+          "events": 16,
+          "median_ppm": -90765.3,
+          "pairs": 7,
+          "robust": -1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 679.4,
+          "events": 16,
+          "median_ppm": -86808.6,
+          "pairs": 7,
+          "robust": -1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -4957.7,
+          "events": 19,
+          "median_ppm": 67063.3,
+          "pairs": 8,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -4978.4,
+          "events": 19,
+          "median_ppm": 67014.8,
+          "pairs": 8,
+          "robust": 1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -6592.3,
+          "events": 27,
+          "median_ppm": 20104.7,
+          "pairs": 13,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -6519.5,
+          "events": 27,
+          "median_ppm": 19924.7,
+          "pairs": 13,
+          "robust": 1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 411.1,
+          "events": 12,
+          "median_ppm": 112491.4,
+          "pairs": 5,
+          "robust": -1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -67.9,
+          "events": 12,
+          "median_ppm": 101837.5,
+          "pairs": 5,
+          "robust": -1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 198.0,
+          "events": 12,
+          "median_ppm": 113401.1,
+          "pairs": 6,
+          "robust": -1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 201.2,
+          "events": 12,
+          "median_ppm": 103714.0,
+          "pairs": 6,
+          "robust": -1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 15606.5,
+          "events": 18,
+          "median_ppm": 107060.5,
+          "pairs": 8,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 14681.7,
+          "events": 18,
+          "median_ppm": 100661.1,
+          "pairs": 8,
+          "robust": 1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 15985.0,
+          "events": 17,
+          "median_ppm": 113675.0,
+          "pairs": 8,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 15103.1,
+          "events": 17,
+          "median_ppm": 108083.5,
+          "pairs": 8,
+          "robust": 1
+        }
+      }
+    ]
+  },
+  {
+    "group": "PC",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 931.7,
+          "events": 12,
+          "median_ppm": 83.8,
+          "pairs": 5,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 926.2,
+          "events": 12,
+          "median_ppm": 57.3,
+          "pairs": 5,
+          "robust": 1
+        },
+        "catalogue_PDCSAP_FLUX": {
+          "contrast_ppm": -285.7,
+          "events": 12,
+          "median_ppm": 1323.3,
+          "pairs": 5,
+          "robust": -1
+        },
+        "catalogue_SAP_FLUX": {
+          "contrast_ppm": -283.7,
+          "events": 12,
+          "median_ppm": 1171.5,
+          "pairs": 5,
+          "robust": -1
+        },
+        "clock_only_PDCSAP_FLUX": {
+          "contrast_ppm": -464.5,
+          "events": 12,
+          "median_ppm": 1268.2,
+          "pairs": 5,
+          "robust": -1
+        },
+        "clock_only_SAP_FLUX": {
+          "contrast_ppm": -328.1,
+          "events": 12,
+          "median_ppm": 1195.6,
+          "pairs": 5,
+          "robust": -1
+        },
+        "median_forecast_minus_catalogue_min": -40.1,
+        "width_only_PDCSAP_FLUX": {
+          "contrast_ppm": 45.5,
+          "events": 12,
+          "median_ppm": 476.9,
+          "pairs": 5,
+          "robust": 0
+        },
+        "width_only_SAP_FLUX": {
+          "contrast_ppm": 99.8,
+          "events": 12,
+          "median_ppm": 353.6,
+          "pairs": 5,
+          "robust": 0
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": 1039.5,
+          "events": 11,
+          "median_ppm": 472.5,
+          "pairs": 5,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": 907.9,
+          "events": 11,
+          "median_ppm": 552.7,
+          "pairs": 5,
+          "robust": 1
+        },
+        "catalogue_PDCSAP_FLUX": {
+          "contrast_ppm": 1574.7,
+          "events": 11,
+          "median_ppm": 1245.3,
+          "pairs": 5,
+          "robust": 0
+        },
+        "catalogue_SAP_FLUX": {
+          "contrast_ppm": 1382.5,
+          "events": 11,
+          "median_ppm": 1037.6,
+          "pairs": 5,
+          "robust": 0
+        },
+        "clock_only_PDCSAP_FLUX": {
+          "contrast_ppm": 685.6,
+          "events": 11,
+          "median_ppm": 1365.5,
+          "pairs": 5,
+          "robust": 1
+        },
+        "clock_only_SAP_FLUX": {
+          "contrast_ppm": 692.0,
+          "events": 11,
+          "median_ppm": 1235.2,
+          "pairs": 5,
+          "robust": 1
+        },
+        "median_forecast_minus_catalogue_min": -44.2,
+        "width_only_PDCSAP_FLUX": {
+          "contrast_ppm": 553.9,
+          "events": 11,
+          "median_ppm": 780.7,
+          "pairs": 5,
+          "robust": 1
+        },
+        "width_only_SAP_FLUX": {
+          "contrast_ppm": 438.4,
+          "events": 11,
+          "median_ppm": 722.5,
+          "pairs": 5,
+          "robust": 1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -794.7,
+          "events": 23,
+          "median_ppm": 1067.4,
+          "pairs": 11,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -631.2,
+          "events": 23,
+          "median_ppm": 943.0,
+          "pairs": 11,
+          "robust": 1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -855.4,
+          "events": 23,
+          "median_ppm": 863.7,
+          "pairs": 10,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -849.9,
+          "events": 23,
+          "median_ppm": 822.1,
+          "pairs": 10,
+          "robust": 1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -130.1,
+          "events": 16,
+          "median_ppm": 2264.0,
+          "pairs": 7,
+          "robust": 0
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -257.7,
+          "events": 16,
+          "median_ppm": 2174.0,
+          "pairs": 7,
+          "robust": 0
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -524.9,
+          "events": 20,
+          "median_ppm": 2450.0,
+          "pairs": 9,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -471.2,
+          "events": 20,
+          "median_ppm": 2410.1,
+          "pairs": 9,
+          "robust": 1
+        }
+      }
+    ]
+  },
+  {
+    "group": "EB",
+    "visits": [
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -3948.0,
+          "events": 14,
+          "median_ppm": 54689.3,
+          "pairs": 7,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -3951.6,
+          "events": 14,
+          "median_ppm": 53594.3,
+          "pairs": 7,
+          "robust": 1
+        }
+      },
+      {
+        "PDCSAP_FLUX": {
+          "contrast_ppm": -3635.9,
+          "events": 11,
+          "median_ppm": 53146.6,
+          "pairs": 5,
+          "robust": 1
+        },
+        "SAP_FLUX": {
+          "contrast_ppm": -3449.0,
+          "events": 11,
+          "median_ppm": 52157.7,
+          "pairs": 5,
+          "robust": 1
+        }
+      }
+    ]
+  }
+]

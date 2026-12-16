@@ -1,0 +1,788 @@
+[
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 7,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 7,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 7,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 6,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 7,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 8,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 6,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "planet",
+    "geometry": "planet",
+    "late_events": 6,
+    "secondary": false,
+    "state": "clear"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 6,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 7,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 6,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 6,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 1,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 7,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": false
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "partial",
+    "late_events": 2,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 3,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 6,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 5,
+    "secondary": false,
+    "state": "incomplete"
+  },
+  {
+    "aperture": false,
+    "class": "binary",
+    "geometry": "full",
+    "late_events": 4,
+    "secondary": true,
+    "state": "flagged",
+    "twin_flag": true
+  }
+]

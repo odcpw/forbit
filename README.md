@@ -6,7 +6,7 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
-[**Track the 18 original experiments**](research/roadmap/README.md) to see which results held up, which methods failed and what evidence would justify another test. The [copied-eclipse analysis](research/roadmap/copied/README.md), [orbital ambiguity proof](research/roadmap/orbits/Contrast.md), [known-object forecasts](research/roadmap/precovery/README.md) and [survey audit](research/roadmap/audit/README.md) are research results. The observatory retains its existing search and manual review rules.
+[**Track the 18 original experiments**](research/roadmap/README.md) for the evidence and stopping conditions. [Eight alternating patterns](research/roadmap/orbits/repeat/README.md) repeated on two later TESS visits, but only one matched a doubled catalogue period. [Paired stellar velocities](research/roadmap/orbits/velocity/README.md) exposed competing periods. [A Kepler control audit](research/roadmap/audit/extended/README.md) shows how long-period detections can pass screening with too few events for vetting. These findings leave live search and manual review rules unchanged.
 
 ## Reproduce the latest experiments
 

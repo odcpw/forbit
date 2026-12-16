@@ -1,0 +1,238 @@
+{
+  "counts": {
+    "association": 2,
+    "eligible": 14,
+    "matched_counterparts": 21,
+    "missing_motion": 4,
+    "pair_flag": 1
+  },
+  "disagreements": 15,
+  "files": 14,
+  "hosts": 437,
+  "votes": [
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 3,
+      "groups": 20,
+      "mae": [
+        6.034,
+        36.14,
+        32.648,
+        32.444,
+        1.222,
+        1.559
+      ],
+      "period_agreement": "same",
+      "transits": 23
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 16,
+      "mae": [
+        56.073,
+        41.937,
+        63.639,
+        34.774,
+        2.513,
+        2.325
+      ],
+      "period_agreement": "other",
+      "transits": 17
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 14,
+      "mae": [
+        17.228,
+        16.719,
+        17.992,
+        19.329,
+        15.334,
+        14.276
+      ],
+      "period_agreement": "same",
+      "transits": 14
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 16,
+      "mae": [
+        48.675,
+        35.917,
+        22.832,
+        25.944,
+        9.797,
+        8.852
+      ],
+      "period_agreement": "same",
+      "transits": 17
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 10,
+      "mae": [
+        33.936,
+        29.518,
+        50.476,
+        26.307,
+        3.54,
+        3.752
+      ],
+      "period_agreement": "other",
+      "transits": 10
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 13,
+      "mae": [
+        35.842,
+        26.281,
+        35.837,
+        25.919,
+        10.48,
+        11.762
+      ],
+      "period_agreement": "same",
+      "transits": 17
+    },
+    {
+      "bands": false,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 9,
+      "mae": [
+        246.122,
+        140.825,
+        145.022,
+        64.865,
+        100.522,
+        39.365
+      ],
+      "period_agreement": "other",
+      "transits": 11
+    },
+    {
+      "bands": true,
+      "disputed": true,
+      "fold_matches": 0,
+      "groups": 14,
+      "mae": [
+        211.887,
+        98.177,
+        166.782,
+        44.274,
+        136.316,
+        21.212
+      ],
+      "period_agreement": "other",
+      "transits": 16
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 9,
+      "mae": [
+        51.693,
+        29.343,
+        27.937,
+        18.079,
+        45.802,
+        21.997
+      ],
+      "period_agreement": "other",
+      "transits": 10
+    },
+    {
+      "bands": false,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 13,
+      "mae": [
+        46.115,
+        33.55,
+        32.061,
+        23.225,
+        12.813,
+        10.908
+      ],
+      "period_agreement": "other",
+      "transits": 14
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 15,
+      "mae": [
+        130.232,
+        87.818,
+        118.25,
+        36.847,
+        80.342,
+        16.877
+      ],
+      "period_agreement": "other",
+      "transits": 15
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 16,
+      "mae": [
+        63.236,
+        41.346,
+        50.357,
+        48.993,
+        14.46,
+        15.418
+      ],
+      "period_agreement": "same",
+      "transits": 16
+    },
+    {
+      "bands": false,
+      "disputed": false,
+      "fold_matches": 0,
+      "groups": 11,
+      "mae": [
+        21.174,
+        20.256,
+        9.54,
+        12.896,
+        3.415,
+        3.259
+      ],
+      "period_agreement": "other",
+      "transits": 11
+    },
+    {
+      "bands": true,
+      "disputed": false,
+      "fold_matches": 3,
+      "groups": 19,
+      "mae": [
+        6.48,
+        39.556,
+        40.422,
+        39.069,
+        4.14,
+        11.182
+      ],
+      "period_agreement": "same",
+      "transits": 20
+    }
+  ]
+}

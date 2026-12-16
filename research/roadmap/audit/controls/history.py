@@ -9,7 +9,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[2] / "round-three/controls"))
 from audit import geometry
-
 from retain import UNTIL, VERSION
 
 
