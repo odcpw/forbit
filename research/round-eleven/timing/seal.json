@@ -1,0 +1,20 @@
+{
+ "early_usable": 179,
+ "enrolled": {
+  "EB": 62,
+  "KP_CP": 50,
+  "PC": 67
+ },
+ "predictions": "d6c04a4e34f20f7f852f673f02a0854cdb7aa536fbf48fa5bfa62a466bd7b32a",
+ "roster": "5e26aa4d6decbd89ce7d9ebb237472c2a7dc78e10bd41d7c7ce3695f2b370b50",
+ "sources": {
+  "round-eight/transfer/spoc.py": "1dffb412d1aaa774873021067e895fb20b0cdbf5d55e0f461cece99422971a8c",
+  "round-eleven/timing/Protocol.md": "492f54285f503a4c1d6da836c37668f77088df089a57868d6c60e2823f590728",
+  "round-eleven/timing/clocks.py": "ad0be9dd9cc0d93fe5881b4eff914a4ea14b18e9e9a69b557652b366b061a2d5",
+  "round-eleven/timing/study.py": "67f41b009a3e8c0fe9d18d9a3b8127c2e764f90a9f87c6cc8aa80b4bf10e7ff9",
+  "round-eleven/timing/visits.py": "5acd17461c62564649ef82a8d4a7f087d2c514beee102e941a735ace70341457",
+  "round-nine/trial/prepare.py": "2299572b8446bdaf48552cfc3769e34032b5e4285c372627f27de6289ca79b35",
+  "round-six/transit/enroll.py": "038776273e9124158e7be0e58423732d2dfe9bf69e7c9c7609dab55bd0ddfb5d",
+  "round-ten/seasons/orbit.py": "1623c5a208227ec1e29365eecfb9fb8f5c7fec0e8368e25cbf95782a40f81ac0"
+ }
+}
