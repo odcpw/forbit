@@ -1,0 +1,12 @@
+{
+ "predictions": "4e44cdfb482071ead634482e1bcb47123f29b47c8460969b18c4d54355713260",
+ "receipt": {
+  "answers": "846b739e7b10ad25bf2b2da4cb00813179b703f85f63dfa4a9903bd496fd6e41",
+  "lock": "5719fb41ad1d4c5721f996b036ea0638d1b10e84b2b7b6ea2a093b9d86642c7c",
+  "missing_files": 0,
+  "receipts": "37535fe31a36cfaa4b5ca2211c44df42d770d25d5831dbbdc760c3a257b43f2d",
+  "submitted": 836,
+  "tasks": "3d866123fa50b1edf237d7443764817007bc34b54e0fd3dd5fd28434e96230f1",
+  "unavailable": 3
+ }
+}
