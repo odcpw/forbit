@@ -1,0 +1,9 @@
+# Is there a second eclipse in S05?
+
+A post-selection follow-up. In the fourth-visit comparison S05 favored the original dip over both the selected wave and a flat prediction. We then found an existing [MAST](https://archive.stsci.edu/tess/bulk_downloads.html) SPOC multi-sector data validation report for sectors 1–65. Its first event agrees in period and phase and its second suggests extra structure at half the period. There is prior pipeline coverage.
+
+Before downloading the eight available two-minute light curves from sectors 87–96, fix the primary period, epoch and duration from the first all-transits fit in that report. Sectors 91 and 92 lack this target in the two-minute index. Use the eight other visits in order and retain any retrieval failures. No period refinement, depth tuning or phase search. Measure the primary, the prediction at phase 0.5 and two controls at phases 0.25 and 0.75.
+
+Use quality-zero native PDCSAP flux divided by each visit's median. For each prediction subtract the central median within 0.32 durations from the mean of the two side medians between 0.75 and 1.5 durations away. Require at least 14 samples in each interval and at least five qualifying events per phase for a sector median. A sector contributes to the summary only if all four phases are measurable.
+
+Report the half-phase median minus the mean of the control medians within each sector, the number positive, the number above both controls, and the median difference over complete sectors. This contrast can include ellipsoidal modulation, contamination or other variable light. Consistency helps distinguish an isolated dip from a repeating two-event pattern. The sectors share one source and instrument. Do not convert a sign count into an independent-host probability or use it as proof of binarity.
