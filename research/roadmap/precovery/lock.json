@@ -1,0 +1,54 @@
+{
+  "census": {
+    "all_three_nights_three_or_more": 32,
+    "any_anchor_after_dates": 131,
+    "any_anchor_before_dates": 132,
+    "any_in_band_after_dates": 131,
+    "any_in_band_before_dates": 132,
+    "any_pair_after_dates": 116,
+    "any_pair_before_dates": 119,
+    "any_triple_after_dates": 94,
+    "any_triple_before_dates": 101,
+    "assigned": 106,
+    "earlier_three_or_more": 62,
+    "in_band_pair_after_dates": 116,
+    "in_band_pair_before_dates": 119,
+    "in_band_triple_after_dates": 92,
+    "in_band_triple_before_dates": 100,
+    "roster": 160,
+    "with_third": 80
+  },
+  "excluded": {
+    "anchor_speed": 4,
+    "history_dates": 3,
+    "no_F51": 27,
+    "no_anchor_span": 1,
+    "no_earlier_measurement_in_window": 13,
+    "shared_dates": 6
+  },
+  "inputs": {
+    "answers.json": "4fa438aa6f9b85066b86e1709d92df3aa291a37b380761cbdadecbcf18ecf868",
+    "exclusions.json": "218fb6acb02d74380138c20d3eb0c10cb0f5ebbeab6afddaf7962c10dbf9f503",
+    "forecasts.json": "4d57ce02cc2766cbfad719a7a4c6633224f59b8f6275c7cb79fc0baa6c52b2d7",
+    "mpc_responses": "152de1f03e38d4671e596fa9984d01ba22632d01bc9f907fa5d92f531b42f2fe",
+    "questions.json": "545641a0c8028826fdd9a89a83ac7c51f7e29487bd3926112b8d6170b07dd559",
+    "roster.json": "f5a47ccb3ed2eba6a3dbfd8828fd1084d85fb61503dbbada33af76c7a73b0555",
+    "selection.json": "40b7190f0adf502982fa051262c0dda629c5670378928442889e301f3ae361b1",
+    "tno.json": "49ad0051893e9fc781739d6c36ae52f45a7ed35ac0ebed811db2dba473e7ff6b"
+  },
+  "measurements": {
+    "invalid": 1,
+    "kept": 16742,
+    "optical": 16970,
+    "outside": 227
+  },
+  "source": {
+    "roadmap/precovery/Protocol.md": "6b26e4f1d16a857499fd5dc00e65595b18be91f81c23d15b1294231bc2ce19c4",
+    "roadmap/precovery/archive.py": "a54645fa1453db99445367b0d0e6b36de0fb89fcc8e0331f70dfbd89b722d314",
+    "roadmap/precovery/collect.py": "d43364d7b6e741997e64769643d35614c4436adf0567ac55d9fb407517c6942f",
+    "roadmap/precovery/forecast.py": "5b2237f191d3c93338047150ce81996ca791a8a4af1069cadcf9fb31dff55b46",
+    "roadmap/precovery/holdout.py": "78d2c8fb226db36e5e0cf70d54927b6cf16a9840e7fb3decbb26cf0798e59032",
+    "round-five/motion/collect.py": "e9fbc054405f4302a79707295e00e60dfdaaedf4c2f3ccf557d75af945346319",
+    "round-seven/motion/orbits.py": "cc1041c0a0ac628f44567955cdfbf1a0902fcea7fce3c8ead03513280db9e659"
+  }
+}
