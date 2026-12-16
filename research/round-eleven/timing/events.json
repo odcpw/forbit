@@ -1,0 +1,1590 @@
+[
+ {
+  "box": [
+   0.00031748607470794,
+   802.0857045959565
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.7611627769728808,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00031748607470794,
+   802.0857045959565
+  ]
+ },
+ {
+  "box": [
+   0.28619214144529626,
+   43.080988540968974
+  ],
+  "early_events": 3,
+  "formal_minutes": 1.7947698107923085,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.2865295551816799,
+   29.77954192807374
+  ]
+ },
+ {
+  "box": [
+   8.57401438529859e-05,
+   492.34079145619035
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.8911036742131224,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   8.57401438529859e-05,
+   492.34079145619035
+  ]
+ },
+ {
+  "box": [
+   0.14251880405399886,
+   0.2080510756059084
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.5407742078150084,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.14251880405399886,
+   0.2080510756059084
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0022250869726457845,
+   10.742315329407575
+  ],
+  "early_events": 35,
+  "formal_minutes": 1.2972981149231553,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.001851380702265204,
+   16.79406236995419
+  ]
+ },
+ {
+  "box": [
+   0.0006091233136307217,
+   1298.3673146945512
+  ],
+  "early_events": 8,
+  "formal_minutes": 1.355735580651948,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0003245704228591606,
+   1287.788719559394
+  ]
+ },
+ {
+  "box": [
+   0.24981730662303203,
+   3.037083899289428
+  ],
+  "early_events": 26,
+  "formal_minutes": 1.0986939514373169,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.24975473567265405,
+   2.195102076366311
+  ]
+ },
+ {
+  "box": [
+   0.000513420234461881,
+   7.559489842897165
+  ],
+  "early_events": 5,
+  "formal_minutes": 1.4271484862393091,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0005665582604320596,
+   0.2123787432356039
+  ]
+ },
+ {
+  "box": [
+   0.0003535790052643373,
+   0.2797269940492697
+  ],
+  "early_events": 8,
+  "formal_minutes": 0.692667002597703,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0004709057756508983,
+   6.043874482056708
+  ]
+ },
+ {
+  "box": [
+   0.00018323159455591043,
+   0.17967429401323898
+  ],
+  "early_events": 31,
+  "formal_minutes": 0.393807433269147,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00014472563232592606,
+   0.5830289096411434
+  ]
+ },
+ {
+  "early_events": 24,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0006718486101130461,
+   1.6973760202381527
+  ],
+  "early_events": 11,
+  "formal_minutes": 0.33827629031768885,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0007118429483633504,
+   6.528077055118047
+  ]
+ },
+ {
+  "box": [
+   0.00023580888999519267,
+   6.611281710684125
+  ],
+  "early_events": 5,
+  "formal_minutes": 0.31244141120048485,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0001956793263673262,
+   0.2902065621310612
+  ]
+ },
+ {
+  "early_events": 5,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00017399149374930367,
+   589.9369315325021
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.7653993912069447,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00017399149374930367,
+   589.9369315325021
+  ]
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 3,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00011510864977570812,
+   1.5873122890479863
+  ],
+  "early_events": 10,
+  "formal_minutes": 0.45692893867042533,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00015986976445248047,
+   0.42087041096237954
+  ]
+ },
+ {
+  "box": [
+   6.270203990621503e-05,
+   1.9747666681359988
+  ],
+  "early_events": 4,
+  "formal_minutes": 0.31466713433400934,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   7.058792063419084e-05,
+   0.530132762141875
+  ]
+ },
+ {
+  "box": [
+   0.16660018666036724,
+   8.946323653035506
+  ],
+  "early_events": 12,
+  "formal_minutes": 0.8693746217155763,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.16670226263790422,
+   0.9097187524093897
+  ]
+ },
+ {
+  "box": [
+   0.00043957577449060814,
+   6.49860257653927
+  ],
+  "early_events": 7,
+  "formal_minutes": 0.46532346995693863,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00021859253230416265,
+   0.03318990842672065
+  ]
+ },
+ {
+  "box": [
+   0.0002885817808702118,
+   12.72631202948105
+  ],
+  "early_events": 7,
+  "formal_minutes": 1.8558661515089359,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0004396166139277735,
+   1.5468061342835426
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00042574663344796537,
+   13.782168501784327
+  ],
+  "early_events": 9,
+  "formal_minutes": 1.8039855659542254,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0005109583285213271,
+   5.884979118200135
+  ]
+ },
+ {
+  "box": [
+   0.001263080337172262,
+   2.545019916979072
+  ],
+  "early_events": 0,
+  "formal_minutes": 1.0127361234269476,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.001263080337172262,
+   2.545019916979072
+  ]
+ },
+ {
+  "box": [
+   0.1248948825237729,
+   3.6620180228419486
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.4448274144123101,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.1248948825237729,
+   3.6620180228419486
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0001711013604459577,
+   1.3325512490337132
+  ],
+  "early_events": 11,
+  "formal_minutes": 0.20114760661104558,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00014639503268920606,
+   0.21241965510853333
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 8,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00044473361280172874,
+   16.034846420116082
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.5950989573575666,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00044473361280172874,
+   16.034846420116082
+  ]
+ },
+ {
+  "box": [
+   0.00030896572769067987,
+   6.172129750411841
+  ],
+  "early_events": 30,
+  "formal_minutes": 1.2460873593263473,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.00019524042429774902,
+   0.585578915415681
+  ]
+ },
+ {
+  "box": [
+   7.093092903742715e-05,
+   603.5949260331108
+  ],
+  "early_events": 33,
+  "formal_minutes": 0.5210394350291698,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   5.995397117253276e-05,
+   603.1976432340889
+  ]
+ },
+ {
+  "box": [
+   8.058378475161998e-05,
+   0.6649400207970757
+  ],
+  "early_events": 14,
+  "formal_minutes": 1.7855870629042119,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   1.7204998465358834e-05,
+   0.7427548523264704
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.2141699410609037,
+   73.09021370048868
+  ],
+  "early_events": 2,
+  "formal_minutes": 1.8734460156349553,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.2141699410609037,
+   73.09021370048868
+  ]
+ },
+ {
+  "early_events": 4,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 10,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0001634123401734744,
+   0.8730168825422879
+  ],
+  "early_events": 15,
+  "formal_minutes": 0.24046504846316402,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0001390608776072888,
+   0.14105254922469612
+  ]
+ },
+ {
+  "box": [
+   0.00028899877978283417,
+   6.772187665555975
+  ],
+  "early_events": 7,
+  "formal_minutes": 0.8443760942597184,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   6.179692375374302e-06,
+   1.6995739726553438
+  ]
+ },
+ {
+  "box": [
+   0.0004277043815936743,
+   13.852513185411226
+  ],
+  "early_events": 16,
+  "formal_minutes": 0.3602985128893767,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00042251145624705444,
+   18.137533552289824
+  ]
+ },
+ {
+  "box": [
+   6.360828603935165e-05,
+   534.2950698986169
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.606713117485784,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   6.360828603935165e-05,
+   534.2950698986169
+  ]
+ },
+ {
+  "box": [
+   2.9781010304263944e-05,
+   2.8956997753994074
+  ],
+  "early_events": 33,
+  "formal_minutes": 1.759428584227223,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   2.2036439682571185e-05,
+   3.8021096029115142
+  ]
+ },
+ {
+  "box": [
+   0.12518325924683393,
+   0.7030397419657675
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.5355163548619853,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.12518325924683393,
+   0.7030397419657675
+  ]
+ },
+ {
+  "box": [
+   9.675442651491117e-05,
+   21.0097421845785
+  ],
+  "early_events": 9,
+  "formal_minutes": 1.7782190491460808,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00032196874632717254,
+   3.744761775888037
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.001115992347481054,
+   16.885360461237724
+  ],
+  "early_events": 6,
+  "formal_minutes": 0.7908592925871922,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0014319155850388565,
+   2.292755282105645
+  ]
+ },
+ {
+  "box": [
+   0.0003419287544812466,
+   785.6055833079881
+  ],
+  "early_events": 29,
+  "formal_minutes": 0.502272541921693,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.000169416085618046,
+   793.7979211118363
+  ]
+ },
+ {
+  "box": [
+   0.00016785955750364678,
+   1.450369617123215
+  ],
+  "early_events": 19,
+  "formal_minutes": 0.29458675143340046,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0001360987630162347,
+   1.8296203810314182
+  ]
+ },
+ {
+  "early_events": 3,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   7.122648042279245e-05,
+   455.8719114194537
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.5257157822673022,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   7.122648042279245e-05,
+   455.8719114194537
+  ]
+ },
+ {
+  "box": [
+   0.19018575694690498,
+   5703.4451532721505
+  ],
+  "early_events": 1,
+  "formal_minutes": 1.0607271298950645,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.19018575694690498,
+   5703.4451532721505
+  ]
+ },
+ {
+  "box": [
+   0.0004555059279035545,
+   7.976435788514209
+  ],
+  "early_events": 9,
+  "formal_minutes": 1.9049991608919339,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0006013720542188405,
+   0.7937253397540189
+  ]
+ },
+ {
+  "box": [
+   0.49992592170494043,
+   18.79214878699713
+  ],
+  "early_events": 7,
+  "formal_minutes": 1.2926930506015701,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.500038882018495,
+   0.19701593893842073
+  ]
+ },
+ {
+  "box": [
+   0.004052228725799356,
+   26.999633571285813
+  ],
+  "early_events": 4,
+  "formal_minutes": 1.7322051802512926,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.004780816427566892,
+   30.451803482683317
+  ]
+ },
+ {
+  "box": [
+   0.0009817289337334945,
+   22.40889046814118
+  ],
+  "early_events": 5,
+  "formal_minutes": 0.7972257403510122,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0005753821703534667,
+   0.9867530634073773
+  ]
+ },
+ {
+  "box": [
+   0.001625918342767707,
+   2.8635510525782593
+  ],
+  "early_events": 3,
+  "formal_minutes": 0.38605818408748754,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.001706231282346038,
+   1.7979281602310948
+  ]
+ },
+ {
+  "box": [
+   0.0003692825319103754,
+   3.1737185516612954
+  ],
+  "early_events": 32,
+  "formal_minutes": 0.23723779250837324,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0002958162142423504,
+   0.0964099982593325
+  ]
+ },
+ {
+  "early_events": 1,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0009812931262752622,
+   1.1539878417170257
+  ],
+  "early_events": 5,
+  "formal_minutes": 0.3373280964819332,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0010290691052255996,
+   1.2670938560404466
+  ]
+ },
+ {
+  "early_events": 11,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 12,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   8.565514287761644e-05,
+   1091.434724918472
+  ],
+  "early_events": 15,
+  "formal_minutes": 0.9873003514429619,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   4.339625100735489e-05,
+   1095.5299618159552
+  ]
+ },
+ {
+  "box": [
+   0.005103694102397638,
+   56.44196996316168
+  ],
+  "early_events": 3,
+  "formal_minutes": 1.9815582574429533,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.005788846542407522,
+   105.94381584578514
+  ]
+ },
+ {
+  "early_events": 8,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0004545741524084601,
+   56.305119370699686
+  ],
+  "early_events": 6,
+  "formal_minutes": 1.0732127746961078,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00015627864441214445,
+   4.138530271120544
+  ]
+ },
+ {
+  "box": [
+   0.00010766795203587254,
+   603.7951868133678
+  ],
+  "early_events": 30,
+  "formal_minutes": 1.561758762996825,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0002501822464687775,
+   611.3363036489318
+  ]
+ },
+ {
+  "box": [
+   0.0036268386056822477,
+   6.120069236749259
+  ],
+  "early_events": 3,
+  "formal_minutes": 0.6412953707268629,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0036289869097964056,
+   1.1735020572814392
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0001770155183606903,
+   4.122672392331879
+  ],
+  "early_events": 15,
+  "formal_minutes": 0.588260028722363,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   8.693703434636824e-05,
+   1.0614198354596738
+  ]
+ },
+ {
+  "box": [
+   0.00013736997550228836,
+   348.2712653146518
+  ],
+  "early_events": 4,
+  "formal_minutes": 0.5404098597052497,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00011931100100759373,
+   351.62624573993526
+  ]
+ },
+ {
+  "box": [
+   0.00019802524821921352,
+   6.833997393441678
+  ],
+  "early_events": 9,
+  "formal_minutes": 0.2825251358346891,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   5.936336386680452e-05,
+   0.2976741188467713
+  ]
+ },
+ {
+  "box": [
+   0.000179762713218512,
+   4.907160039874725
+  ],
+  "early_events": 29,
+  "formal_minutes": 0.8721008999363626,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0001824532542725743,
+   0.11167712607857538
+  ]
+ },
+ {
+  "box": [
+   0.0008803526013555496,
+   1317.1606830186647
+  ],
+  "early_events": 24,
+  "formal_minutes": 0.6771338613585165,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0007069407005310113,
+   1324.9711131992808
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0005103149777445637,
+   12.79569140599051
+  ],
+  "early_events": 12,
+  "formal_minutes": 1.3636553157214175,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0006813901963992341,
+   0.5031228066945914
+  ]
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0001893135979749161,
+   657.4862365367517
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.8734837413844951,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0001893135979749161,
+   657.4862365367517
+  ]
+ },
+ {
+  "box": [
+   0.0002497447054121693,
+   3.081978074333165
+  ],
+  "early_events": 22,
+  "formal_minutes": 0.3358538497820569,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.000279014055463378,
+   3.501647461380344
+  ]
+ },
+ {
+  "early_events": 14,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 5,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.2922254714127257,
+   41.07669326614996
+  ],
+  "early_events": 3,
+  "formal_minutes": 0.19310475145513778,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.29178277551487286,
+   1.3413760261028074
+  ]
+ },
+ {
+  "box": [
+   0.0005192607265802618,
+   194.06356116727693
+  ],
+  "early_events": 3,
+  "formal_minutes": 1.8893657705712958,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.0010126112886186256,
+   153.79771878167958
+  ]
+ },
+ {
+  "box": [
+   0.0006455513315777317,
+   8.255186750538996
+  ],
+  "early_events": 10,
+  "formal_minutes": 1.6358220744155505,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0004018541301107348,
+   0.5616352376091527
+  ]
+ },
+ {
+  "box": [
+   0.0013095761892716329,
+   51.97249135853781
+  ],
+  "early_events": 35,
+  "formal_minutes": 1.3880371753123366,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   0.00019275490935388717,
+   7.283416195641621
+  ]
+ },
+ {
+  "box": [
+   3.015550187124294e-05,
+   3.7642405838050763
+  ],
+  "early_events": 0,
+  "formal_minutes": 0.3449430006977962,
+  "group": "EB",
+  "reference": "measured",
+  "refit": [
+   3.015550187124294e-05,
+   3.7642405838050763
+  ]
+ },
+ {
+  "early_events": 2,
+  "group": "EB",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 9,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 3,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00031457349077534946,
+   4.903337495197775
+  ],
+  "early_events": 22,
+  "formal_minutes": 1.7257665564703084,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.00027965569781240873,
+   5.347247211975628
+  ]
+ },
+ {
+  "box": [
+   8.25938128057313e-05,
+   6.102791285447893
+  ],
+  "early_events": 12,
+  "formal_minutes": 1.977280407665419,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   6.833345479240194e-05,
+   2.4466123907041037
+  ]
+ },
+ {
+  "box": [
+   0.0018760303954825641,
+   0.49078120340709575
+  ],
+  "early_events": 4,
+  "formal_minutes": 0.8320218703620664,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.001834535780492863,
+   0.7907909087953158
+  ]
+ },
+ {
+  "early_events": 2,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0010556171628421929,
+   17.760560636379523
+  ],
+  "early_events": 13,
+  "formal_minutes": 1.465226572619656,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0007822418965458544,
+   0.08764549558691215
+  ]
+ },
+ {
+  "early_events": 13,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 12,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 7,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.003123471786215859,
+   42.403051986402716
+  ],
+  "early_events": 4,
+  "formal_minutes": 1.719181878171018,
+  "group": "PC",
+  "reference": "measured",
+  "refit": [
+   0.0026005648787399416,
+   5.5683044264878845
+  ]
+ },
+ {
+  "early_events": 7,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 5,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 6,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "PC",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 4,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0005549161460045582,
+   10.13667580933543
+  ],
+  "early_events": 7,
+  "formal_minutes": 0.8839390366141429,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0004184290979261096,
+   1.7562276474563987
+  ]
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 3,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0001647325841052094,
+   1.716284896392608
+  ],
+  "early_events": 6,
+  "formal_minutes": 1.5291011162892392,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.00012037119702579258,
+   0.393128313953639
+  ]
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0007059709453736129,
+   34.60559242834279
+  ],
+  "early_events": 7,
+  "formal_minutes": 0.6855543347599182,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.00013011148942299045,
+   0.7912673505779821
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.08297134285446428,
+   4363.9689071193425
+  ],
+  "early_events": 2,
+  "formal_minutes": 1.14825523191225,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.08297134285446428,
+   4363.9689071193425
+  ]
+ },
+ {
+  "early_events": 5,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 23,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.00010381580768703547,
+   6.894657299380924
+  ],
+  "early_events": 8,
+  "formal_minutes": 1.9398777046406839,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0002236918263694987,
+   0.9344974897612701
+  ]
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.12050322000898595,
+   2985.864202311859
+  ],
+  "early_events": 1,
+  "formal_minutes": 1.1292259586750995,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.12050322000898595,
+   2985.864202311859
+  ]
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 28,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0003184995134034585,
+   16.591469317281735
+  ],
+  "early_events": 3,
+  "formal_minutes": 1.1138189825341056,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0008357632287767647,
+   6.674243078341533
+  ]
+ },
+ {
+  "early_events": 2,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "box": [
+   0.0013082451748367419,
+   34.63024919918098
+  ],
+  "early_events": 3,
+  "formal_minutes": 1.0279513899153052,
+  "group": "KP_CP",
+  "reference": "measured",
+  "refit": [
+   0.0008190053056897906,
+   0.14029149140696973
+  ]
+ },
+ {
+  "early_events": 4,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 1,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ },
+ {
+  "early_events": 0,
+  "group": "KP_CP",
+  "reference": "no_event"
+ }
+]

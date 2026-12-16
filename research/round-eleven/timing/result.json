@@ -1,0 +1,86 @@
+{
+ "counts": {
+  "all": {
+   "box": 21,
+   "early_usable": 179,
+   "gains": 21,
+   "late": {
+    "measured": 77,
+    "no_event": 102
+   },
+   "losses": 3,
+   "median_minutes": {
+    "box": 10.13667580933543,
+    "refit": 2.4466123907041037
+   },
+   "n": 179,
+   "paired_p": 0.0002771615982055664,
+   "period_agreement": 65,
+   "refit": 39,
+   "refitted": 87
+  },
+  "groups": {
+   "EB": {
+    "box": 17,
+    "early_usable": 62,
+    "gains": 8,
+    "late": {
+     "measured": 55,
+     "no_event": 7
+    },
+    "losses": 2,
+    "median_minutes": {
+     "box": 10.742315329407575,
+     "refit": 4.138530271120544
+    },
+    "n": 62,
+    "paired_p": 0.109375,
+    "period_agreement": 45,
+    "refit": 23,
+    "refitted": 46
+   },
+   "KP_CP": {
+    "box": 1,
+    "early_usable": 50,
+    "gains": 6,
+    "late": {
+     "measured": 10,
+     "no_event": 40
+    },
+    "losses": 0,
+    "median_minutes": {
+     "box": 9.195931279937213,
+     "refit": 0.6764512940935674
+    },
+    "n": 50,
+    "paired_p": 0.03125,
+    "period_agreement": 8,
+    "refit": 7,
+    "refitted": 15
+   },
+   "PC": {
+    "box": 3,
+    "early_usable": 67,
+    "gains": 7,
+    "late": {
+     "measured": 12,
+     "no_event": 55
+    },
+    "losses": 1,
+    "median_minutes": {
+     "box": 10.35137390899763,
+     "refit": 1.1702657370187808
+    },
+    "n": 67,
+    "paired_p": 0.0703125,
+    "period_agreement": 12,
+    "refit": 9,
+    "refitted": 26
+   }
+  },
+  "production_eligible": false,
+  "rows": "b619de1b1903d36f5e57c96e5961bb1bbf60656ca36b1293d7d36a4a9c77aacc"
+ },
+ "files": "b56442a406c89b4c190513605a6f079bec560d126d7b78a1c7f0b2d6f639c2cd",
+ "references": "e2723c809b04326fad26d52ee48e7491004ff0670b559efdc897696a4038ad2e"
+}
