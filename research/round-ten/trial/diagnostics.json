@@ -1,0 +1,12 @@
+{
+  "binary_with_half_primary": 1,
+  "dip_adds_25_after_smooth": 21,
+  "low_order_alias": 0,
+  "positive_dip_over_25": 23,
+  "review_hosts": 25,
+  "single_and_binary": 13,
+  "single_with_primary": 23,
+  "smooth_beats_dip": 2,
+  "two_periods_agree": 13,
+  "width_at_least_ten_hours": 4
+}

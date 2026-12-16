@@ -1,0 +1,21 @@
+{
+ "five_minutes": {
+  "early": 653,
+  "gains": 449,
+  "losses": 16,
+  "raw": 220
+ },
+ "half_duration": {
+  "early": 757,
+  "gains": 0,
+  "losses": 0,
+  "raw": 757
+ },
+ "hosts": 1050,
+ "production_eligible": false,
+ "proposals_by_fitted_clocks": [
+  2,
+  66,
+  723
+ ]
+}
