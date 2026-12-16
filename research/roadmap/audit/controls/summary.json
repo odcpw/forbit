@@ -1,0 +1,315 @@
+{
+  "by_geometry": {
+    "legacy_long_full": {
+      "eligible": 545,
+      "matching_extended": 246,
+      "matching_masked": 18,
+      "matching_path_no_cpu": 425,
+      "matching_primary": 161,
+      "passed_with_matching_path": 425,
+      "screen": 456
+    },
+    "legacy_long_miss": {
+      "eligible": 40,
+      "matching_extended": 8,
+      "matching_masked": 1,
+      "matching_path_no_cpu": 17,
+      "matching_primary": 8,
+      "passed_with_matching_path": 17,
+      "screen": 17
+    },
+    "legacy_long_partial": {
+      "cpu": 1,
+      "eligible": 124,
+      "matching_extended": 53,
+      "matching_masked": 7,
+      "matching_path_no_cpu": 101,
+      "matching_primary": 41,
+      "passed_with_matching_path": 101,
+      "screen": 105
+    },
+    "legacy_short_full": {
+      "cpu": 453,
+      "eligible": 717,
+      "matched_review": 337,
+      "matched_unmeasured": 337,
+      "matching_masked": 66,
+      "matching_primary": 348,
+      "passed_with_matching_path": 414,
+      "review": 340,
+      "screen": 591
+    },
+    "legacy_short_miss": {
+      "cpu": 34,
+      "eligible": 46,
+      "matched_review": 33,
+      "matched_unmeasured": 33,
+      "matching_primary": 34,
+      "passed_with_matching_path": 34,
+      "review": 33,
+      "screen": 34
+    },
+    "legacy_short_partial": {
+      "cpu": 133,
+      "eligible": 190,
+      "matched_review": 107,
+      "matched_unmeasured": 107,
+      "matching_masked": 23,
+      "matching_primary": 106,
+      "passed_with_matching_path": 129,
+      "review": 107,
+      "screen": 158
+    },
+    "vetted_long_full": {
+      "cpu": 15,
+      "eligible": 2429,
+      "matching_extended": 1045,
+      "matching_masked": 83,
+      "matching_path_no_cpu": 1858,
+      "matching_primary": 732,
+      "passed_with_matching_path": 1860,
+      "review": 6,
+      "screen": 2013
+    },
+    "vetted_long_miss": {
+      "cpu": 1,
+      "eligible": 164,
+      "matching_extended": 34,
+      "matching_path_no_cpu": 85,
+      "matching_primary": 51,
+      "passed_with_matching_path": 85,
+      "screen": 88
+    },
+    "vetted_long_partial": {
+      "cpu": 3,
+      "eligible": 636,
+      "matching_extended": 254,
+      "matching_masked": 30,
+      "matching_path_no_cpu": 466,
+      "matching_primary": 182,
+      "passed_with_matching_path": 466,
+      "screen": 502
+    },
+    "vetted_short_full": {
+      "cpu": 2372,
+      "eligible": 3635,
+      "matched_clear": 20,
+      "matched_flagged": 1724,
+      "matched_incomplete": 24,
+      "matched_review": 1768,
+      "matching_masked": 364,
+      "matching_primary": 1885,
+      "passed_with_matching_path": 2249,
+      "review": 1775,
+      "screen": 3113
+    },
+    "vetted_short_miss": {
+      "cpu": 154,
+      "eligible": 212,
+      "matched_clear": 148,
+      "matched_incomplete": 1,
+      "matched_review": 149,
+      "matching_primary": 154,
+      "passed_with_matching_path": 154,
+      "review": 149,
+      "screen": 158
+    },
+    "vetted_short_partial": {
+      "cpu": 618,
+      "eligible": 914,
+      "matched_clear": 35,
+      "matched_flagged": 426,
+      "matched_incomplete": 4,
+      "matched_review": 465,
+      "matching_masked": 127,
+      "matching_primary": 465,
+      "passed_with_matching_path": 592,
+      "review": 467,
+      "screen": 765
+    }
+  },
+  "cases": {
+    "after_mask_in_both": 54,
+    "all_masked_cadences": 1165,
+    "both_retimed_gates": 0,
+    "either_retimed_gate": 7,
+    "far": 17,
+    "full": 20,
+    "near": 38,
+    "partial": 35,
+    "with_secondary_samples_in_both": 55
+  },
+  "gates": {
+    "ephemeris": {
+      "early_only": 3,
+      "late_only": 16,
+      "neither": 32,
+      "primary_only_neither": 53,
+      "primary_only_unmeasured": 2,
+      "repeat": 2,
+      "repeat_full": 1,
+      "repeat_near": 2,
+      "repeat_partial": 1,
+      "unmeasured": 2
+    },
+    "ephemeris_width": {
+      "early_only": 2,
+      "late_only": 13,
+      "neither": 30,
+      "primary_only_neither": 50,
+      "primary_only_unmeasured": 5,
+      "repeat": 5,
+      "repeat_full": 3,
+      "repeat_near": 5,
+      "repeat_partial": 2,
+      "unmeasured": 5
+    },
+    "original": {
+      "early_only": 4,
+      "late_only": 14,
+      "neither": 37,
+      "primary_only_neither": 55
+    }
+  },
+  "pooled_counts": {
+    "legacy_long": {
+      "cpu": 1,
+      "eligible": 709,
+      "matching_extended": 307,
+      "matching_masked": 26,
+      "matching_path_no_cpu": 543,
+      "matching_primary": 210,
+      "passed_with_matching_path": 543,
+      "screen": 578
+    },
+    "legacy_short": {
+      "cpu": 620,
+      "eligible": 953,
+      "matched_review": 477,
+      "matched_unmeasured": 477,
+      "matching_masked": 89,
+      "matching_primary": 488,
+      "passed_with_matching_path": 577,
+      "review": 480,
+      "screen": 783
+    },
+    "vetted_long": {
+      "cpu": 19,
+      "eligible": 3229,
+      "matching_extended": 1333,
+      "matching_masked": 113,
+      "matching_path_no_cpu": 2409,
+      "matching_primary": 965,
+      "passed_with_matching_path": 2411,
+      "review": 6,
+      "screen": 2603
+    },
+    "vetted_short": {
+      "cpu": 3144,
+      "eligible": 4761,
+      "matched_clear": 203,
+      "matched_flagged": 2150,
+      "matched_incomplete": 29,
+      "matched_review": 2382,
+      "matching_masked": 491,
+      "matching_primary": 2504,
+      "passed_with_matching_path": 2995,
+      "review": 2391,
+      "screen": 4036
+    }
+  },
+  "versions": {
+    "0c9bfd8162d53d5c9e7628815964fb8d2cd6a0cf08a8005362a54d89cbb6cef2": {
+      "cpu": 6,
+      "eligible": 24,
+      "enrolled": 24,
+      "matched_review": 5,
+      "matched_unmeasured": 5,
+      "matching_extended": 6,
+      "matching_masked": 1,
+      "matching_path_no_cpu": 14,
+      "matching_primary": 13,
+      "passed_with_matching_path": 20,
+      "review": 5,
+      "screen": 21
+    },
+    "1480556b4fc5465a45b258d09536481b2d944d145712e2bf7b579413faeb8817": {
+      "cpu": 3,
+      "eligible": 7,
+      "enrolled": 7,
+      "matched_review": 2,
+      "matched_unmeasured": 2,
+      "matching_extended": 2,
+      "matching_path_no_cpu": 3,
+      "matching_primary": 4,
+      "passed_with_matching_path": 6,
+      "review": 2,
+      "screen": 6
+    },
+    "67678130547a3e0e7dfce6b4799c70242c9f2de6c87a04a380bc3082ca16ed3b": {
+      "eligible": 1,
+      "enrolled": 1
+    },
+    "6c1c67d50ae816cb391232c8f230d64f22a28e95d32915f58bad62fb25787e8a": {
+      "cpu": 8,
+      "eligible": 21,
+      "enrolled": 22,
+      "matched_review": 3,
+      "matched_unmeasured": 3,
+      "matching_extended": 6,
+      "matching_masked": 4,
+      "matching_path_no_cpu": 9,
+      "matching_primary": 6,
+      "passed_with_matching_path": 16,
+      "review": 3,
+      "screen": 20,
+      "skipped": 1
+    },
+    "6dee329b1bc24d487cb6bb3d137030e3887bb9e0f716055df1d6a5279639627d": {
+      "cpu": 18,
+      "eligible": 32,
+      "enrolled": 32,
+      "matched_review": 13,
+      "matched_unmeasured": 13,
+      "matching_extended": 6,
+      "matching_masked": 4,
+      "matching_path_no_cpu": 10,
+      "matching_primary": 18,
+      "passed_with_matching_path": 28,
+      "review": 13,
+      "screen": 29
+    },
+    "9ef5db4ed5ca0b09a0bb6c0db19c508f899b7c0b2fdc860f7d5d64f98dfb6ea1": {
+      "cpu": 586,
+      "eligible": 1577,
+      "enrolled": 1648,
+      "matched_review": 454,
+      "matched_unmeasured": 454,
+      "matching_extended": 287,
+      "matching_masked": 106,
+      "matching_path_no_cpu": 507,
+      "matching_primary": 657,
+      "passed_with_matching_path": 1050,
+      "review": 457,
+      "screen": 1285,
+      "skipped": 71
+    },
+    "a0b46f4837adf3c338f74a5b993016e4001264ab665e7ecb86437d53b30ab84f": {
+      "cpu": 3163,
+      "eligible": 7990,
+      "enrolled": 8307,
+      "matched_clear": 203,
+      "matched_flagged": 2150,
+      "matched_incomplete": 29,
+      "matched_review": 2382,
+      "matching_extended": 1333,
+      "matching_masked": 604,
+      "matching_path_no_cpu": 2409,
+      "matching_primary": 3469,
+      "passed_with_matching_path": 5406,
+      "review": 2397,
+      "screen": 6639,
+      "skipped": 317
+    }
+  }
+}
