@@ -1,0 +1,47 @@
+{
+  "attempted": 19,
+  "bytes": 796723200,
+  "crops": 44,
+  "draws_per_field": 32,
+  "fields_with_three_triplets": 5,
+  "inputs": {
+    "cells.json": "15e4b1d0b99d2657968f1023d26646a6ebc19894db77bfabc1eb19dd2f441c49",
+    "exclusions.json": "218fb6acb02d74380138c20d3eb0c10cb0f5ebbeab6afddaf7962c10dbf9f503",
+    "receipts.json": "a84f32a5106ff16f821427ab1c9cbca6947e085179ba6e7429076a9b6fb4d0a5",
+    "seed": "538881035995d154e4b91db66ca08c1f61c9f9a00daa6f3811969b289b342078",
+    "selection.json": "40b7190f0adf502982fa051262c0dda629c5670378928442889e301f3ae361b1"
+  },
+  "packet": "edb13782ec9fc2a7dc87dcf289fc38d7dd79a518e31e4a3f1427b52becd3ae00",
+  "positions": 640,
+  "received": 247,
+  "rejected_images": {
+    "clock": 11,
+    "masked": 112,
+    "profile": 6
+  },
+  "requested": 247,
+  "selected": 19,
+  "source": {
+    "round-eight/motion/gather.py": "e1a5e3b308c36d7e4b19959651b0db782c2e61b338edf6742d5fd2ee0c7ddecb",
+    "round-eight/motion/linkage.py": "0616d6d24ba6e438043d58e2d556af2b0330e5ca1f093ba11da86592ae470c3a",
+    "round-eleven/motion/Protocol.md": "0201fab68ebd1e5163db578888e8411af7956434d76b0664925eb0385ebd6750",
+    "round-eleven/motion/fields.py": "4611092cdc9241db066bc684056bf5e4257ffd228ade8a05c8811df174c69ed4",
+    "round-eleven/motion/transfer.py": "a3ca9c995d0b944f23c43bf9f0ed6fea5d3d07973882cff55afd5e20f214d1d1",
+    "round-five/motion/collect.py": "e9fbc054405f4302a79707295e00e60dfdaaedf4c2f3ccf557d75af945346319",
+    "round-five/motion/support.py": "36cd82181c35a348e1ae4fa8ca726272e4a77e414b2a781955122a9ae3408608",
+    "round-nine/motion/coverage_map.py": "21e3a69f628f114d327106c111fd8ed90eaeb027ca5e09a315a37916f857808c",
+    "round-nine/motion/survey.py": "611b62b9bb180aa31c1ab35f05d39b6a52170d50687931fa9415a200f055a911",
+    "round-seven/motion/collect_fields.py": "ce55263f554b8444ff97de4fff860d0a798616f00f3190271ab293ab2f5e61de",
+    "round-seven/motion/orbits.py": "cc1041c0a0ac628f44567955cdfbf1a0902fcea7fce3c8ead03513280db9e659",
+    "round-seven/motion/pilot.py": "ebb8a664234aaad0023da739474d482ad0356262c86f344da7bb75f0c9295f26",
+    "round-seven/motion/reduction.py": "43041efcf07cbaffd7a191773a97695a99bf5426e24c7d7046979c422e35b5d9",
+    "round-six/motion/plan.py": "7788a569e518cca8c28bb1cc57c12f434d9c778dc12f39e35ebf14c3cee3cc5a",
+    "round-ten/motion/acquire.py": "d3292bbce6e827c0d46cb00fe01e6829a3b2c08307369b40c0d0504125cbb9dd",
+    "round-ten/motion/posterior.py": "5d8fcf1d38b3ac12ab825b618bd8325801ee392526ebf4a800113396a1fe613d",
+    "round-ten/motion/study.py": "33e77eb023d648efe2bee595cee41a3f668e45a0671ceb800292794e0cc4b4b2"
+  },
+  "status": {
+    "complete_schedule": 5,
+    "positive_support": 5
+  }
+}
