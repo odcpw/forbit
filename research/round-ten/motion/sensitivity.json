@@ -1,0 +1,103 @@
+{
+  "additional_draws_per_schedule": 128,
+  "bright_faint_pairs_low_high": [
+    [
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ]
+  ],
+  "development_only": true,
+  "higher_order_changes": {
+    "grid": 0,
+    "marginal": 0,
+    "mean": 0
+  },
+  "schedules": 1,
+  "stress": {
+    "bright": {
+      "alerts": 128,
+      "cases": 128,
+      "covered": 128,
+      "gain_over_grid": 101,
+      "gain_over_mean": 44,
+      "grid_accepted": 22,
+      "grid_clean": 22,
+      "grid_on_target": 52,
+      "grid_recovered": 22,
+      "grid_tested": 128,
+      "grid_wrong": 0,
+      "inside_90": 117,
+      "loss_to_grid": 0,
+      "loss_to_mean": 0,
+      "marginal_accepted": 128,
+      "marginal_clean": 123,
+      "marginal_on_target": 123,
+      "marginal_recovered": 123,
+      "marginal_tested": 128,
+      "marginal_wrong": 5,
+      "mean_accepted": 79,
+      "mean_clean": 79,
+      "mean_on_target": 123,
+      "mean_recovered": 79,
+      "mean_tested": 128,
+      "mean_wrong": 0,
+      "radius_sum_mas": 117491,
+      "radius_trials": 128
+    },
+    "faint": {
+      "alerts": 18,
+      "cases": 128,
+      "covered": 128,
+      "gain_over_grid": 5,
+      "gain_over_mean": 6,
+      "grid_accepted": 1,
+      "grid_on_target": 11,
+      "grid_recovered": 1,
+      "grid_tested": 18,
+      "grid_wrong": 0,
+      "inside_90": 16,
+      "loss_to_grid": 0,
+      "loss_to_mean": 0,
+      "marginal_accepted": 7,
+      "marginal_on_target": 12,
+      "marginal_recovered": 6,
+      "marginal_tested": 18,
+      "marginal_wrong": 1,
+      "mean_accepted": 0,
+      "mean_on_target": 12,
+      "mean_recovered": 0,
+      "mean_tested": 18,
+      "mean_wrong": 0,
+      "radius_sum_mas": 21482,
+      "radius_trials": 18
+    },
+    "impostor": {
+      "alerts": 128,
+      "cases": 128,
+      "covered": 128,
+      "grid_accepted": 0,
+      "grid_tested": 128,
+      "marginal_accepted": 0,
+      "marginal_tested": 128,
+      "mean_accepted": 0,
+      "mean_tested": 128
+    },
+    "lost": {
+      "alerts": 128,
+      "cases": 128,
+      "covered": 128,
+      "grid_accepted": 0,
+      "grid_tested": 128,
+      "marginal_accepted": 0,
+      "marginal_tested": 128,
+      "mean_accepted": 0,
+      "mean_tested": 128
+    }
+  }
+}

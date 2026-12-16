@@ -1,0 +1,113 @@
+{
+ "assessed_clocks": 1204,
+ "common_sample": {
+  "early": {
+   "120": {
+    "median_minutes": 1.598,
+    "median_radius90_minutes": 3.766,
+    "within_time90": 1046
+   },
+   "65": {
+    "median_minutes": 0.675,
+    "median_period_radius90_seconds": 9.171,
+    "median_period_seconds": 3.384,
+    "median_radius90_minutes": 1.668,
+    "within_period90": 1050,
+    "within_time90": 1046
+   }
+  },
+  "proposal": {
+   "120": {
+    "median_minutes": 11.437
+   },
+   "65": {
+    "median_minutes": 4.974,
+    "median_period_seconds": 24.654
+   }
+  },
+  "updated": {
+   "120": {
+    "median_minutes": 0.702,
+    "median_radius90_minutes": 1.722,
+    "within_time90": 1023
+   },
+   "65": {
+    "median_minutes": 0.293,
+    "median_period_radius90_seconds": 4.634,
+    "median_period_seconds": 1.739,
+    "median_radius90_minutes": 0.693,
+    "within_period90": 1034,
+    "within_time90": 1009
+   }
+  }
+ },
+ "correct_original": 712,
+ "early": {
+  "correct": 712,
+  "gains": 0,
+  "losses": 0
+ },
+ "five_minutes": {
+  "early": {
+   "correct": 566,
+   "gains": 397,
+   "losses": 14
+  },
+  "proposal": 183,
+  "updated": {
+   "correct": 665,
+   "gains": 486,
+   "losses": 4
+  }
+ },
+ "interval_transfer": {
+  "checked": 327,
+  "early_120": {
+   "raw": 243,
+   "scaled": 299
+  },
+  "early_65": {
+   "raw": 233,
+   "scaled": 297
+  },
+  "multiplier": 1.464461,
+  "rank": 249,
+  "trained": 275,
+  "updated_120": {
+   "raw": 228,
+   "scaled": 296
+  }
+ },
+ "new_event_coverage": [
+  4842,
+  5220
+ ],
+ "sets": {
+  "binary": {
+   "both_early": 6,
+   "both_updated": 9,
+   "proposals": 17
+  },
+  "pair": {
+   "both_early": 602,
+   "both_updated": 678,
+   "proposals": 729
+  },
+  "single": {
+   "both_early": 14,
+   "both_updated": 20,
+   "proposals": 29
+  },
+  "untouched": {
+   "both_early": 0,
+   "both_updated": 0,
+   "proposals": 2
+  }
+ },
+ "study": "development only",
+ "updated": {
+  "correct": 712,
+  "gains": 0,
+  "losses": 0
+ }
+}
