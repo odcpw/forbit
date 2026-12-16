@@ -2,6 +2,8 @@
 
 **Development replay on the spent [Round 9 TESS archive](../../round-nine/trial/README.md).** Refining the periods with the early photometry alone put both predicted transit centers within five minutes of their planted times on **566 of 1,050 stars**, up from 183. The wider original discovery criterion stayed at 712 correct pairs. The precision improvement is relevant to follow-up scheduling. There is no new detection, blind validation or production change here.
 
+[Southern timing transfer on new stars](Transfer.md)
+
 [Private ledger tool](ledger.py) · [Timing model](orbit.py) · [Study](study.py) · [Anonymous measurements](results.tsv) · [Counts](summary.json)
 
 ## What changed

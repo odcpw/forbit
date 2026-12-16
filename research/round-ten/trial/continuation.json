@@ -1,0 +1,15 @@
+{
+ "counts": {
+  "also_beats_aliases": 0,
+  "covered": 23,
+  "enrolled": 23,
+  "over_noise": 19,
+  "over_vanish": 19,
+  "received": 23,
+  "recurring": 17,
+  "two_dips": 22,
+  "usable": 23
+ },
+ "production_eligible": false,
+ "receipts": "870328197da9b2efacc08d8cbd634ada11ad29e71df558a2dad5f1defecc2998"
+}
