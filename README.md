@@ -4,6 +4,10 @@
 
 The MIT license in `station/benchmark` applies to that benchmark. The wider repository has no blanket license. Archive terms and third-party notices continue to apply.
 
+## Research decisions
+
+[**Track the 18 original experiments**](research/roadmap/README.md) to see which results held up, which methods failed and what evidence would justify another test. The [copied-eclipse analysis](research/roadmap/copied/README.md), [orbital ambiguity proof](research/roadmap/orbits/Contrast.md), [known-object forecasts](research/roadmap/precovery/README.md) and [survey audit](research/roadmap/audit/README.md) are research results. The observatory retains its existing search and manual review rules.
+
 ## Reproduce the latest experiments
 
 [**Does the signal belong to the star?**](research/round-eleven/README.md) follows ten TESS signals into later observations, tests real transit timing and compares moving-object forecasts across five new Pan-STARRS fields. Five-minute timing matches improved from 21 to 39 on 179 stars. [The most persistent dip](research/round-eleven/sources/README.md) also showed a second dimming in eight later visits. All ten remain below specialist review.

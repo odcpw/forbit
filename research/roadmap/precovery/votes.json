@@ -1,0 +1,1330 @@
+[
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": true,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": true,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": false,
+      "orbit": false,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": false
+    },
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ],
+  [
+    {
+      "empty": false,
+      "linear": true,
+      "orbit": true,
+      "three": true
+    }
+  ]
+]

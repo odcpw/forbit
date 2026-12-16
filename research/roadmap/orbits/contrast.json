@@ -1,0 +1,89 @@
+{
+  "bins": 1088124,
+  "cases": [
+    {
+      "bad_per_model": 0,
+      "contrast_ppm": 0,
+      "count_pass_but_above_5pct": 1050,
+      "count_rule": 1050,
+      "median_distance": 0.0,
+      "nonzero": 0,
+      "oracle_error_above_5pct": 1050
+    },
+    {
+      "bad_per_model": 0,
+      "contrast_ppm": 100,
+      "count_pass_but_above_5pct": 897,
+      "count_rule": 1050,
+      "median_distance": 2.49939,
+      "nonzero": 1050,
+      "oracle_error_above_5pct": 897
+    },
+    {
+      "bad_per_model": 0,
+      "contrast_ppm": 200,
+      "count_pass_but_above_5pct": 32,
+      "count_rule": 1050,
+      "median_distance": 4.99877,
+      "nonzero": 1050,
+      "oracle_error_above_5pct": 32
+    },
+    {
+      "bad_per_model": 1,
+      "contrast_ppm": 0,
+      "count_pass_but_above_5pct": 1048,
+      "count_rule": 1048,
+      "median_distance": 0.0,
+      "nonzero": 0,
+      "oracle_error_above_5pct": 1050
+    },
+    {
+      "bad_per_model": 1,
+      "contrast_ppm": 100,
+      "count_pass_but_above_5pct": 940,
+      "count_rule": 1048,
+      "median_distance": 2.2247,
+      "nonzero": 1050,
+      "oracle_error_above_5pct": 942
+    },
+    {
+      "bad_per_model": 1,
+      "contrast_ppm": 200,
+      "count_pass_but_above_5pct": 175,
+      "count_rule": 1048,
+      "median_distance": 4.4494,
+      "nonzero": 1050,
+      "oracle_error_above_5pct": 177
+    },
+    {
+      "bad_per_model": 2,
+      "contrast_ppm": 0,
+      "count_pass_but_above_5pct": 915,
+      "count_rule": 915,
+      "median_distance": 0.0,
+      "nonzero": 0,
+      "oracle_error_above_5pct": 1050
+    },
+    {
+      "bad_per_model": 2,
+      "contrast_ppm": 100,
+      "count_pass_but_above_5pct": 860,
+      "count_rule": 915,
+      "median_distance": 1.80026,
+      "nonzero": 994,
+      "oracle_error_above_5pct": 995
+    },
+    {
+      "bad_per_model": 2,
+      "contrast_ppm": 200,
+      "count_pass_but_above_5pct": 319,
+      "count_rule": 915,
+      "median_distance": 3.60053,
+      "nonzero": 994,
+      "oracle_error_above_5pct": 454
+    }
+  ],
+  "exhaustive_instances": 3125,
+  "hosts": 1050,
+  "simulated": true
+}

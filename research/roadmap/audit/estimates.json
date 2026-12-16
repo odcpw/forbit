@@ -1,0 +1,104 @@
+{
+  "coverage_failures": [
+    "clear"
+  ],
+  "input": "609387a63782dc3394a5e47913456cf49979dce693d48b8b0e2d12740ac4b677",
+  "regions": {
+    "check": {
+      "audited_screens": 9068,
+      "certainty_cells": 993,
+      "eligible_cells": 2835,
+      "estimates": {
+        "clear": {
+          "census": 75,
+          "coverage": 0.21,
+          "covers": true,
+          "design_sd": 4.203,
+          "first": 82.731,
+          "mean_error": 0.201,
+          "se": 9.217,
+          "zero_se_misses": 790
+        },
+        "extended": {
+          "census": 30028,
+          "coverage": 0.935,
+          "covers": true,
+          "design_sd": 1590.49,
+          "first": 29850.755,
+          "mean_error": -9.436,
+          "se": 1718.164,
+          "zero_se_misses": 0
+        },
+        "masked": {
+          "census": 30121,
+          "coverage": 0.934,
+          "covers": true,
+          "design_sd": 1590.096,
+          "first": 29951.527,
+          "mean_error": -10.26,
+          "se": 1721.456,
+          "zero_se_misses": 0
+        },
+        "screens": {
+          "census": 31169,
+          "coverage": 0.936,
+          "covers": true,
+          "design_sd": 1596.959,
+          "first": 31330.577,
+          "mean_error": -12.436,
+          "se": 1731.15,
+          "zero_se_misses": 0
+        }
+      },
+      "random_cells": 294
+    },
+    "other": {
+      "audited_screens": 18314,
+      "certainty_cells": 2074,
+      "eligible_cells": 6130,
+      "estimates": {
+        "clear": {
+          "census": 147,
+          "coverage": 0.367,
+          "covers": false,
+          "design_sd": 5.966,
+          "first": 143.0,
+          "mean_error": 0.345,
+          "se": 0.0,
+          "zero_se_misses": 633
+        },
+        "extended": {
+          "census": 65547,
+          "coverage": 0.949,
+          "covers": true,
+          "design_sd": 2364.44,
+          "first": 67831.64,
+          "mean_error": -35.977,
+          "se": 2545.999,
+          "zero_se_misses": 0
+        },
+        "masked": {
+          "census": 65797,
+          "coverage": 0.947,
+          "covers": true,
+          "design_sd": 2366.674,
+          "first": 68106.347,
+          "mean_error": -37.509,
+          "se": 2548.035,
+          "zero_se_misses": 0
+        },
+        "screens": {
+          "census": 68543,
+          "coverage": 0.94,
+          "covers": true,
+          "design_sd": 2544.535,
+          "first": 70107.823,
+          "mean_error": 13.86,
+          "se": 2550.763,
+          "zero_se_misses": 0
+        }
+      },
+      "random_cells": 623
+    }
+  }
+}

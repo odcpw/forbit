@@ -1,0 +1,22 @@
+{
+  "earlier": {
+    "both": 79,
+    "cases": 106,
+    "empty_orbit": 1,
+    "linear": 86,
+    "neither": 15,
+    "orbit": 84
+  },
+  "joint": {
+    "linear": 41,
+    "orbit": 41
+  },
+  "third": {
+    "both": 49,
+    "cases": 80,
+    "empty_orbit": 1,
+    "linear": 52,
+    "neither": 23,
+    "orbit": 54
+  }
+}
