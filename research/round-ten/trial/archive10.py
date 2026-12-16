@@ -15,7 +15,6 @@ HERE = Path(__file__).resolve().parent
 NINE = HERE.parents[1] / "round-nine"
 sys.path.insert(0, str(NINE / "trial"))
 import triples
-from cohort import vectors
 from common9 import load, require, save, sha
 from spoc import retrieve
 
@@ -82,6 +81,8 @@ MASK = "e38e50f8a8c0a075ecbdc88c7a1dbd50e88ce0131085452ccd0fd061a6defde8"
 
 
 def select(work, fetch=False):
+    from cohort import vectors
+
     require(
         sha((work / "selection.json").read_bytes()) == ORDER
         and sha((work / "exclude.json").read_bytes()) == MASK,
