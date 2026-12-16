@@ -1,10 +1,16 @@
 # fOrbit
 
+A star dims every two days. Does a planet orbit it every two days, or do two stars eclipse each other over four? [Download the interactive example](https://github.com/odcpw/forbit/archive/refs/heads/site.zip), unzip it and open `index.html`. It works offline. [View the page source](docs/).
+
+[![Interactive illustration of a pair of eclipsing stars with alternating deep and shallow dips](docs/preview.jpg)](https://github.com/odcpw/forbit/archive/refs/heads/site.zip)
+
 **A local astronomical observatory for searching public archives.** The [CPU benchmark](station/benchmark/README.md) is the quickest way to evaluate the transit search without a GPU or access to a running station. The [research notes](research/README.md) describe earlier GPU comparisons. Study enrollment, observing records and specialist decisions stay with the operator.
 
 The MIT license in `station/benchmark` applies to that benchmark. The wider repository has no blanket license. Archive terms and third-party notices continue to apply.
 
 ## Research decisions
+
+[**Which orbit would you trust?**](research/roadmap/blind/README.md) We hid 260 spectroscopic periods and searched TESS observations. At the same review budget the new ranking made one more mistake against the primary references. It also lost on both injection tests. Three perfectly symmetric simulations gave strong support to the wrong orbit even after our extra check. The live search stays unchanged.
 
 [**Track the 18 original experiments**](research/roadmap/README.md) for the evidence and stopping conditions. [Eight alternating patterns](research/roadmap/orbits/repeat/README.md) repeated on two later TESS visits, but only one matched a doubled catalogue period. [Paired stellar velocities](research/roadmap/orbits/velocity/README.md) exposed competing periods. [A Kepler control audit](research/roadmap/audit/extended/README.md) shows how long-period detections can pass screening with too few events for vetting. These findings leave live search and manual review rules unchanged.
 

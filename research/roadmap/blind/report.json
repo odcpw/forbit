@@ -1,0 +1,295 @@
+{
+  "SB2": {
+    "all": [
+      0,
+      0
+    ],
+    "available": 6,
+    "clean": [
+      0,
+      0
+    ],
+    "comparison": {
+      "baseline_wrong": 11,
+      "changed": 0,
+      "decisions": 12,
+      "groups": 11,
+      "guarded_wrong": 11,
+      "losses": 0,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": 0
+    },
+    "enrolled": 18,
+    "half": 2,
+    "hit": 2,
+    "measured": 18,
+    "robust": [
+      0,
+      0
+    ],
+    "secondary": 0,
+    "strong": 0,
+    "twice": 0
+  },
+  "SB9": {
+    "comparison": {
+      "groups": 0,
+      "losses": 0,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": 0
+    },
+    "enrolled": 0,
+    "measured": 0,
+    "secondary": 0,
+    "strong": 0
+  },
+  "at_least_five": {
+    "all": [
+      15,
+      3
+    ],
+    "available": 37,
+    "clean": [
+      14,
+      3
+    ],
+    "comparison": {
+      "baseline_wrong": 27,
+      "changed": 0,
+      "decisions": 43,
+      "groups": 22,
+      "guarded_wrong": 27,
+      "losses": 0,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": 0
+    },
+    "enrolled": 133,
+    "half": 3,
+    "hit": 22,
+    "measured": 133,
+    "robust": [
+      6,
+      2
+    ],
+    "secondary": 9,
+    "strong": 15,
+    "twice": 0
+  },
+  "base": {
+    "enrolled": 192,
+    "measured": 189,
+    "secondary": 15,
+    "strong": 10
+  },
+  "cu7": {
+    "all": [
+      17,
+      3
+    ],
+    "available": 18,
+    "clean": [
+      17,
+      3
+    ],
+    "comparison": {
+      "baseline_wrong": 3,
+      "changed": 0,
+      "decisions": 14,
+      "groups": 12,
+      "guarded_wrong": 3,
+      "losses": 0,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": 0
+    },
+    "enrolled": 18,
+    "half": 2,
+    "hit": 15,
+    "measured": 18,
+    "robust": [
+      13,
+      2
+    ],
+    "secondary": 15,
+    "strong": 17,
+    "twice": 1
+  },
+  "double": {
+    "all": [
+      55,
+      16
+    ],
+    "available": 128,
+    "clean": [
+      54,
+      15
+    ],
+    "comparison": {
+      "baseline_wrong": 26,
+      "changed": 4,
+      "decisions": 67,
+      "groups": 24,
+      "guarded_wrong": 28,
+      "losses": 2,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": -2
+    },
+    "enrolled": 192,
+    "half": 30,
+    "hit": 80,
+    "measured": 189,
+    "robust": [
+      37,
+      14
+    ],
+    "secondary": 53,
+    "strong": 55,
+    "twice": 4
+  },
+  "incomplete_triplets": 3,
+  "main": {
+    "all": [
+      39,
+      13
+    ],
+    "available": 72,
+    "clean": [
+      36,
+      12
+    ],
+    "comparison": {
+      "baseline_wrong": 44,
+      "changed": 1,
+      "decisions": 75,
+      "groups": 22,
+      "guarded_wrong": 45,
+      "losses": 1,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": -1
+    },
+    "enrolled": 228,
+    "half": 4,
+    "hit": 40,
+    "measured": 227,
+    "robust": [
+      20,
+      6
+    ],
+    "secondary": 38,
+    "strong": 39,
+    "twice": 5
+  },
+  "paired_flags": {
+    "000": 127,
+    "001": 38,
+    "010": 4,
+    "011": 5,
+    "100": 3,
+    "110": 2,
+    "111": 10
+  },
+  "short": {
+    "all": [
+      7,
+      0
+    ],
+    "available": 13,
+    "clean": [
+      7,
+      0
+    ],
+    "comparison": {
+      "baseline_wrong": 2,
+      "changed": 0,
+      "decisions": 8,
+      "groups": 8,
+      "guarded_wrong": 2,
+      "losses": 0,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": 0
+    },
+    "enrolled": 14,
+    "half": 1,
+    "hit": 8,
+    "measured": 14,
+    "robust": [
+      6,
+      0
+    ],
+    "secondary": 9,
+    "strong": 7,
+    "twice": 0
+  },
+  "single": {
+    "all": [
+      39,
+      11
+    ],
+    "available": 122,
+    "clean": [
+      37,
+      10
+    ],
+    "comparison": {
+      "baseline_wrong": 20,
+      "changed": 8,
+      "decisions": 67,
+      "groups": 24,
+      "guarded_wrong": 23,
+      "losses": 4,
+      "one_sided": 0.96875,
+      "wins": 1,
+      "worst_without_one": -4
+    },
+    "enrolled": 192,
+    "half": 0,
+    "hit": 97,
+    "measured": 189,
+    "robust": [
+      15,
+      9
+    ],
+    "secondary": 21,
+    "strong": 39,
+    "twice": 9
+  },
+  "under_five": {
+    "all": [
+      24,
+      10
+    ],
+    "available": 35,
+    "clean": [
+      22,
+      9
+    ],
+    "comparison": {
+      "baseline_wrong": 17,
+      "changed": 1,
+      "decisions": 32,
+      "groups": 19,
+      "guarded_wrong": 18,
+      "losses": 1,
+      "one_sided": 1.0,
+      "wins": 0,
+      "worst_without_one": -1
+    },
+    "enrolled": 95,
+    "half": 1,
+    "hit": 18,
+    "measured": 94,
+    "robust": [
+      14,
+      4
+    ],
+    "secondary": 29,
+    "strong": 24,
+    "twice": 5
+  }
+}
