@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fOrbit · Searching public telescope archives</title>
+  <meta name="description" content="Why can two days between dips mean a four-day orbit? Try a small eclipse model, see what TESS measured and run fOrbit’s Kepler search on your computer.">
+  <meta name="theme-color" content="#06070e">
+  <meta property="og:title" content="fOrbit · A star dims. What passed by?">
+  <meta property="og:description" content="Compare a planet with two eclipsing stars, then try the search on real telescope data.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://odcpw.github.io/forbit/star.jpg">
+  <meta property="og:image:alt" content="An illustrated amber star">
+  <link rel="icon" href="orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="eclipse.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="orbit.svg" width="60" height="44" alt="">fOrbit</div>
+    <nav aria-label="Project">
+      <a href="https://github.com/odcpw/forbit/tree/main/research/roadmap">Research</a>
+      <a href="https://github.com/odcpw/forbit">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-label="Illustrated eclipse">
+      <div class="intro">
+        <h1>A star dims.<br><em>What passed by?</em></h1>
+        <p>fOrbit searches public telescope data for planets, eclipsing stars and moving objects. If a star dims every other day, how long is one orbit?</p>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <div class="pair">
+          <div class="sun"></div>
+          <div id="companion" hidden></div>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <div class="switch" role="group" aria-label="Compare orbits">
+          <button type="button" aria-pressed="true" id="planet">
+            <svg viewBox="0 0 44 32" fill="currentColor" aria-hidden="true">
+              <circle cx="22" cy="16" r="11"/>
+              <ellipse cx="22" cy="16" rx="20" ry="4.5" transform="rotate(-18 22 16)" fill="none" stroke="var(--button-bg)" stroke-width="4"/>
+              <ellipse cx="22" cy="16" rx="20" ry="4.5" transform="rotate(-18 22 16)" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            Planet
+          </button>
+          <button type="button" aria-pressed="false" id="binary">
+            <svg viewBox="0 0 44 32" fill="currentColor" aria-hidden="true">
+              <path d="M12 3l2 9 6-4-4 6 7 2-7 2 4 6-6-4-2 9-2-9-6 4 4-6-7-2 7-2-4-6 6 4z"/>
+              <path d="M33 6l1.5 7 5-3-3 5 6 1.5-6 1.5 3 5-5-3-1.5 7-1.5-7-5 3 3-5-6-1.5 6-1.5-3-5 5 3z"/>
+            </svg>
+            Two stars
+          </button>
+        </div>
+        <p aria-live="polite" id="answer">One dip every two days. One orbit every two days.</p>
+      </div>
+      <noscript>A planet can cross its star every two days. Two stars can eclipse each other just as often on a four-day orbit. Turn on JavaScript to compare them.</noscript>
+    </section>
+
+    <figure hidden>
+      <figcaption>
+        <span>Star brightness</span>
+        <span>Illustration · <span id="reading"></span></span>
+      </figcaption>
+      <div class="chart">
+        <button id="play" aria-label="Play illustration" type="button">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M4 1v18l15-9z"/>
+            <path d="M3 2h5v16H3zM12 2h5v16h-5z"/>
+          </svg>
+        </button>
+        <div class="plot">
+          <svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="curve" fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div id="cursor"></div>
+          <div class="ticks" aria-hidden="true">
+            <span data-day="0"></span><span data-day="1"></span><span data-day="2"></span><span data-day="3"></span><span data-day="4"></span><span data-day="5"></span><span data-day="6"></span>
+          </div>
+          <input type="range" id="time" min="0" max="6" step="0.005" value="3.05" aria-label="Day in the illustration" aria-describedby="scale">
+        </div>
+      </div>
+      <small id="scale">Drag along the graph to move through time. Each model has its own brightness scale.</small>
+    </figure>
+  </main>
+  <footer>
+    <h2>From the archive</h2>
+    <p>Eight stars repeated a pattern of deep and shallow dips on two later visits by TESS. Seven were known eclipsing pairs. The pattern alone can’t tell us the orbital period.</p>
+    <div class="links">
+      <a href="https://github.com/odcpw/forbit/tree/main/research/roadmap/orbits/repeat">Read the experiment</a>
+      <a href="https://github.com/odcpw/forbit/tree/main/station/benchmark">Try it on Kepler data</a>
+    </div>
+  </footer>
+</body>
+</html>
