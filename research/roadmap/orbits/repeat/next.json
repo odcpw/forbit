@@ -1,0 +1,11 @@
+{
+  "code": {
+    "Persistence.md": "11f241da21c6c831880a06cb0b7271f91a321c2a872311bf56b3fa7a3e5fa17f",
+    "catalogue.json": "eab0f4119a8524dddc13b24927e15797eb92e3eb700d9e393da4dec2a10d2a4c",
+    "lock.json": "826b1c942a69e3e44f11d090a898cb186a772a9b66bd1b100255f34076eff56e",
+    "persist.py": "68e87c6bbe74617680b6c0503cde4c2432e1b4537d34299e8baa24d9602f0c77",
+    "votes.json": "3ad1db50368f2a019bce290f013ec41648b7fd03b3b07de77756536b8fa8a8fc"
+  },
+  "listed": 157,
+  "plan": "91e1ad0473dd207df34a08a928489deff64f295b939e56e18f0558c5a7c2752f"
+}
