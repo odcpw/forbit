@@ -1,0 +1,18 @@
+{
+  "esa": {
+    "NSSEclipsingSpectroSBxComponentSwap.zip": "3c800b08fa51ea36aed8f3700fbf0cc76fad381eb42790f5a7250aeb57e767ff",
+    "NSSEclipsingSpectroSBxExcludedSrcs.zip": "d4e2ed4f684a913a68e8c5452df22e8e940cc010d72658933cfb2a9695b8d79a",
+    "NSSSpuriousSrcRVStwobodyorbit.zip": "de14a99ca7d9d8578623f9208b23c5371f87ec180bbbbd3cef9d2e1f0dd93e2c",
+    "tab.md5": "55bf9cc2c394fc0bb72d678fa70fffbed5c0568662b9528b2fd06a39ac7660cd"
+  },
+  "prediction": "a660882b3b78a80f49f1ea1bf9a9daba2f14a1c22d299483a837c85b73d48c06",
+  "private_inputs": {
+    "lines.json": "2805390d898327c2d44a78f6225fbccd42193727cef567efadd5d8e9e9c44bb7",
+    "periods.json": "2a85e7dfe37a0f09e18af4554199e51d71f02e6533efec4f343e7bad1f4bb340"
+  },
+  "source": {
+    "Protocol.md": "53f25213f0789cb2019f3d7a38eaca90eebc6b443f9d88cc8b506cb78a34f99d",
+    "prepare.py": "3eea9e3c83223d0d0938ebc1251e865a981e3426f3894901690701e80316f005",
+    "scan.py": "a919f3212f3e6a2d4255da64fb28e70de15d8fba5d20cf751c4b130820cbc2af"
+  }
+}
