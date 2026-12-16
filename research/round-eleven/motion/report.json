@@ -1,0 +1,186 @@
+{
+  "clean_difference_bounds": [
+    35,
+    35
+  ],
+  "fields": [
+    {
+      "bright": [
+        26,
+        32,
+        32
+      ],
+      "faint": [
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "bright": [
+        30,
+        32,
+        32
+      ],
+      "faint": [
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "bright": [
+        4,
+        10,
+        12
+      ],
+      "faint": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "bright": [
+        16,
+        30,
+        30
+      ],
+      "faint": [
+        4,
+        11,
+        18
+      ]
+    },
+    {
+      "bright": [
+        22,
+        27,
+        27
+      ],
+      "faint": [
+        1,
+        4,
+        6
+      ]
+    }
+  ],
+  "inputs": "7954a83564f442dd8bd003aa61c2d85a4a3cdc2260d67a5e396f529712e2fbf4",
+  "omit_one_field_net_vs_grid": {
+    "bright": [
+      21,
+      33
+    ],
+    "faint": [
+      14,
+      27
+    ]
+  },
+  "production_eligible": false,
+  "totals": {
+    "blank": {
+      "covered": 5,
+      "grid_accepted": 0,
+      "grid_tested": 0,
+      "marginal_accepted": 0,
+      "marginal_tested": 0,
+      "mean_accepted": 0,
+      "mean_tested": 0,
+      "nominated": 0,
+      "trials": 5
+    },
+    "bright": {
+      "common_gain_over_grid": 34,
+      "common_gain_over_mean": 2,
+      "common_loss_to_grid": 0,
+      "common_loss_to_mean": 0,
+      "common_with_grid": 132,
+      "common_with_mean": 133,
+      "covered": 133,
+      "gain_over_grid": 35,
+      "gain_over_mean": 2,
+      "grid_accepted": 99,
+      "grid_clean_lower": 98,
+      "grid_clean_upper": 98,
+      "grid_misplaced": 1,
+      "grid_recovered": 98,
+      "grid_tested": 133,
+      "grid_unsupported": 0,
+      "inside_90": 127,
+      "loss_to_grid": 0,
+      "loss_to_mean": 0,
+      "marginal_accepted": 134,
+      "marginal_clean_lower": 133,
+      "marginal_clean_upper": 133,
+      "marginal_misplaced": 0,
+      "marginal_recovered": 133,
+      "marginal_tested": 134,
+      "marginal_unsupported": 1,
+      "mean_accepted": 131,
+      "mean_clean_lower": 131,
+      "mean_clean_upper": 131,
+      "mean_misplaced": 0,
+      "mean_recovered": 131,
+      "mean_tested": 134,
+      "mean_unsupported": 0,
+      "nominated": 143,
+      "trials": 160,
+      "uncertainty_trials": 133
+    },
+    "faint": {
+      "common_gain_over_grid": 28,
+      "common_gain_over_mean": 16,
+      "common_loss_to_grid": 0,
+      "common_loss_to_mean": 3,
+      "common_with_grid": 62,
+      "common_with_mean": 62,
+      "covered": 133,
+      "gain_over_grid": 28,
+      "gain_over_mean": 16,
+      "grid_accepted": 17,
+      "grid_misplaced": 0,
+      "grid_recovered": 17,
+      "grid_tested": 62,
+      "grid_unsupported": 0,
+      "inside_90": 55,
+      "loss_to_grid": 0,
+      "loss_to_mean": 3,
+      "marginal_accepted": 45,
+      "marginal_misplaced": 0,
+      "marginal_recovered": 45,
+      "marginal_tested": 62,
+      "marginal_unsupported": 0,
+      "mean_accepted": 32,
+      "mean_misplaced": 0,
+      "mean_recovered": 32,
+      "mean_tested": 62,
+      "mean_unsupported": 0,
+      "nominated": 65,
+      "trials": 160,
+      "uncertainty_trials": 62
+    },
+    "impostor": {
+      "covered": 109,
+      "grid_accepted": 0,
+      "grid_tested": 132,
+      "marginal_accepted": 0,
+      "marginal_tested": 134,
+      "mean_accepted": 0,
+      "mean_tested": 134,
+      "nominated": 143,
+      "trials": 160
+    },
+    "lost": {
+      "covered": 141,
+      "grid_accepted": 0,
+      "grid_tested": 133,
+      "marginal_accepted": 0,
+      "marginal_tested": 134,
+      "mean_accepted": 0,
+      "mean_tested": 134,
+      "nominated": 143,
+      "trials": 160
+    }
+  },
+  "votes": "020c625181173e594e76751168c5a7142015e6dc89127377980ed8e05e2019f1"
+}

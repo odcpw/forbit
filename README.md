@@ -6,6 +6,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Reproduce the latest experiments
 
+[**Does the signal belong to the star?**](research/round-eleven/README.md) follows ten TESS signals into later observations, tests real transit timing and compares moving-object forecasts across five new Pan-STARRS fields. Five-minute timing matches improved from 21 to 39 on 179 stars. [The most persistent dip](research/round-eleven/sources/README.md) also showed a second dimming in eight later visits. All ten remain below specialist review.
+
 [**Which signals keep coming back?**](research/round-ten/README.md) reports a fresh blind test on 1,050 southern TESS stars. The activity check cut reviews from 49 to 25, above the limit of 12. A separate timing fit put both planted events within five minutes of their predicted times on 653 stars, up from 220. [Seventeen control signals repeated in later observations](research/round-ten/trial/Later.md). Verify the blind test offline with `python -BI research/round-ten/trial/record10.py`.
 
 [**Can two periods predict a later sector?**](research/round-nine/README.md) reports a blind test on 1,050 TESS stars, a stellar activity model, repeat observations and a three-night moving-object study. The combined search gained 31 clean recoveries but failed both requirements. Verify the decisions offline with `python -BI research/round-nine/trial/results.py`.

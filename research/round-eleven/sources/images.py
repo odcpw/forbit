@@ -119,7 +119,7 @@ def gaia(viz, r, year):
     return sorted(sources, key=lambda s: s[0])
 
 
-def measure(path, r, viz):
+def measure(path, r, viz, packet=None):
     with fits.open(path, memmap=True) as doc:
         d = doc[1].data
         w = WCS(doc[2].header)
@@ -135,10 +135,37 @@ def measure(path, r, viz):
         require(len(t) > 1000 and mask.any(), "too few pixels")
         ga = gaia(viz, r, 2000 + (2457000 + np.mean(t) - 2451545) / 365.25)
         require(ga[0][0] < 3, "unmatched Gaia target")
-        target = ga[0][1]
         base = r["ra"], r["dec"]
-        nominal = w.all_world2pix(*base, 0)
+        header = doc[2].header.tostring()
         delta, refs, cycles = events(t, images, r["clock"])
+    if packet is not None:
+        with packet.open("xb") as handle:
+            np.savez_compressed(
+                handle,
+                header=header,
+                base=base,
+                mask=mask,
+                delta=delta,
+                refs=refs,
+                cycles=cycles,
+                positions=np.array([g[1] for g in ga]),
+                mags=[g[2] for g in ga],
+            )
+    return localize(
+        w,
+        base,
+        mask,
+        delta,
+        refs,
+        cycles,
+        np.array([g[1] for g in ga]),
+        np.array([g[2] for g in ga]),
+    )
+
+
+def localize(w, base, mask, delta, refs, cycles, positions, mags):
+    nominal = w.all_world2pix(*base, 0)
+    target = positions[0]
     if len(delta) < 3:
         return {"events": len(delta)}
     avg = np.median(delta, axis=0)
@@ -154,9 +181,8 @@ def measure(path, r, viz):
             continue
         pos, _, _ = patch(np.median(delta[take], axis=0))
         halves.append(offset(w, pos, base) - target)
-    nearby = [
-        s for s in ga[1:] if np.linalg.norm(s[1] - target) < 21 and s[2] - ga[0][2] < 5
-    ]
+    sep = np.linalg.norm(positions[1:] - target, axis=1)
+    nearby = sep[(sep < 21) & (mags[1:] - mags[0] < 5)]
     ratio = delta[:, mask].sum(1) / refs[:, mask].sum(1)
     return {
         "events": len(delta),
@@ -173,11 +199,11 @@ def measure(path, r, viz):
         if len(halves) == 2
         else None,
         "close": len(nearby),
-        "closest_arcsec": round(min(np.linalg.norm(s[1] - target) for s in ga[1:]), 2),
+        "closest_arcsec": round(float(np.min(sep)), 2),
     }
 
 
-def run(root):
+def run(root, packet=None):
     receipts = load(root / "pixels.json")
     results = {}
     for r in load(root / "targets.json"):
@@ -186,7 +212,8 @@ def run(root):
         for name in r["names"]:
             path = root / "pixels" / name
             require(receipts[name] == filehash(path), "changed image")
-            rows.append(measure(path, r, data["viz"]))
+            dest = packet / f"{r['code']}-{len(rows)}.npz" if packet else None
+            rows.append(measure(path, r, data["viz"], dest))
         results[r["code"]] = rows
         print(
             r["code"],
