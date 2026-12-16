@@ -14,7 +14,8 @@ fixed for each experiment. The 18 questions below come from the
   and independent sources. [Measurements and failed control](copied/README.md)
 * **B · Orbital identity.** [Eight alternating patterns](orbits/repeat/README.md)
   repeated on two later TESS visits. Only one matched a doubled catalogue
-  period. Two [velocity fits](orbits/velocity/README.md) passed a separate
+  period. All eight were close to integer multiples of catalogue periods
+  in a broader post-result check. Two [velocity fits](orbits/velocity/README.md) passed a separate
   test, both on known periods. No disputes were resolved. Keep the
   [ambiguity proof](orbits/Contrast.md) and [scores](orbits/README.md)
   as diagnostics.

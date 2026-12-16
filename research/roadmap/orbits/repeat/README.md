@@ -84,6 +84,18 @@ are comparisons against published periods. They do not identify the source
 of the measured light. A signal can be a higher harmonic or a different
 object in the aperture.
 
+**Where did the four apparent mismatches go?** After inspecting the
+period ratios we widened the lookup to [one through eight catalogue cycles](multiples.json).
+For each listed period Q and early clock P we checked |2P/(nQ) − 1| ≤ 0.01.
+Among the eight repeating stars, n was one on one star, two on three stars,
+five on two stars, six on one star and eight on one star. All eight have
+a plausible known-period explanation. The broader check also found a match
+on **49 of 60** stars with adequate paired coverage on both visits. The
+range was chosen after inspection. A match is common under this generous
+lookup and proves neither a specific alias nor a physical identification.
+For example, an observing window centered every five true cycles can
+reproduce the shape while failing to explain the four events in between.
+
 We repeated the local depth measurements at two-minute cadence with both
 ordinary and corrected aperture flux. We required at least 26 baseline
 points on each side and the equivalent of 1.5 long bins of template
@@ -139,6 +151,7 @@ python -BI observe.py "$WORK" | cmp - votes.json
 python -BI persist.py "$WORK" | cmp - follow.json
 python -BI native.py "$WORK" "$ROW" | cmp - native.json
 python -BI context.py "$PRIOR" | cmp - catalogue.json
+python -BI context.py "$PRIOR" --multiples | cmp - multiples.json
 ```
 
 The acquisition order was `observe.py "$WORK" --freeze "$PRIOR"`, commit

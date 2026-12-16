@@ -16,7 +16,7 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def link(prior):
+def link(prior, multiples=False):
     seal = load(HERE.parents[2] / "round-eleven/timing/seal.json")
     roster = prior / "roster.json"
     if hashlib.sha256(roster.read_bytes()).hexdigest() != seal["roster"]:
@@ -54,6 +54,24 @@ def link(prior):
     for (group, _, tic, _), forecast in zip(doc["chosen"], forecasts, strict=True):
         p = forecast[1][0]
         ratios = [p / q for q in known[group, int(tic)]]
+        if multiples:
+            # Post-result stress check. Does folding twice as long simply skip
+            # an integer number of already catalogued cycles?
+            near = {
+                n
+                for n in range(1, 9)
+                if any(abs(2 * z / n - 1) <= 0.01 for z in ratios)
+            }
+            out.append(
+                str(min(near))
+                if len(near) == 1
+                else "multiple"
+                if near
+                else "other"
+                if ratios
+                else "unknown"
+            )
+            continue
         matches = [
             k for k in (0.5, 1, 2) if any(abs(z * k - 1) <= 0.01 for z in ratios)
         ]
@@ -79,13 +97,27 @@ def recount():
             continue
         for g in ("all", r["group"]):
             result[g][("supported" if status[1] == 1 else "other") + "/" + label] += 1
-    return result
+    counts = defaultdict(Counter)
+    for row, nxt, n in zip(
+        records,
+        load(HERE / "follow.json")["rows"],
+        load(HERE / "multiples.json"),
+        strict=True,
+    ):
+        pair = [vote(v, "primary") for v in (row, nxt)]
+        if all(x is not None for x in pair):
+            counts["both_eligible"][n] += 1
+            if all(x[1] == 1 for x in pair):
+                counts["repeated"][n] += 1
+    return {"first": result, "cycle_counts": counts}
 
 
 if __name__ == "__main__":
     print(
         json.dumps(
-            link(Path(sys.argv[1])) if len(sys.argv) > 1 else recount(),
+            link(Path(sys.argv[1]), sys.argv[2:] == ["--multiples"])
+            if len(sys.argv) > 1
+            else recount(),
             sort_keys=True,
             indent=2,
         )
