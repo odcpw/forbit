@@ -1,0 +1,407 @@
+{
+  "archive": "af01c09e834ae88aec8b445ebeb6de884e1528870524e143db2ccdf5eab582dd",
+  "inputs": 57,
+  "metadata": "011d1a01532d0e5304a1662be9d3f4ee944394b92d7c876c9bd90d8dd87be8e3",
+  "rows": {
+    "13": {
+      "kepler_depth_ppm": 669,
+      "sparse": {
+        "asassn": {
+          "all_clocks": 1,
+          "any_clock": 34,
+          "cycle_median_depth_ppm": -869,
+          "cycles": 8,
+          "in_window": 23,
+          "points": 5914,
+          "scatter_ppm": 45722
+        },
+        "gaia": {
+          "all_clocks": 0,
+          "any_clock": 0,
+          "cycle_median_depth_ppm": null,
+          "cycles": 0,
+          "in_window": 0,
+          "points": 94,
+          "scatter_ppm": 1761
+        },
+        "ztf": {
+          "all_clocks": 0,
+          "any_clock": 6,
+          "cycle_median_depth_ppm": 7719,
+          "cycles": 1,
+          "in_window": 1,
+          "points": 1799,
+          "scatter_ppm": 12113
+        }
+      },
+      "star": {
+        "central_duration_hours": 16.9,
+        "changed_id": false,
+        "delta_g_le_one_within_21_arcsec": 1,
+        "double_brightness_rj": 0.18,
+        "duration_test": {
+          "max_depth_ppm_at_template_support": null,
+          "max_depth_ppm_if_search_width_is_contact": null,
+          "max_depth_ppm_if_twice_search_width": null,
+          "max_mass_solar": 1.4291,
+          "minimum_contact_hours": 1.4,
+          "span_at_width": 1.26748682
+        },
+        "ruwe_dr3": 1.18,
+        "search_width_hours": 10.5,
+        "smallest_uniform_rj": 0.25,
+        "stellar_radii_solar": [
+          1.01,
+          1.93,
+          1.93
+        ]
+      },
+      "tess": {
+        "cadences": 56568,
+        "opportunities": [
+          {
+            "aperture_share": [
+              0.105,
+              0.144
+            ],
+            "clock_response": [
+              1.0,
+              -0.046,
+              0.634,
+              0.855,
+              1.0,
+              0.919,
+              1.0,
+              0.89,
+              0.513,
+              0.521
+            ],
+            "control_975_ppm": 2019,
+            "control_median_ppm": -291,
+            "control_windows": 87,
+            "core_points": 21,
+            "depth_ppm": [
+              1488,
+              1570,
+              905,
+              49,
+              1486,
+              1692,
+              1468,
+              99,
+              1278,
+              -955
+            ],
+            "expected_core": 21,
+            "omit_shift_hours": 3.07,
+            "original_shift_hours": -7.45,
+            "recovered_fraction": [
+              0.08,
+              0.092,
+              0.115
+            ],
+            "sigma_hours": 1.93,
+            "throughput": [
+              0.874,
+              0.64
+            ]
+          },
+          {
+            "aperture_share": [
+              0.134,
+              0.173
+            ],
+            "clock_response": [
+              1.0,
+              -0.483,
+              0.317,
+              0.66,
+              1.0,
+              0.834,
+              0.999,
+              0.771,
+              0.162,
+              0.162
+            ],
+            "control_975_ppm": 2975,
+            "control_median_ppm": 156,
+            "control_windows": 221,
+            "core_points": 189,
+            "depth_ppm": [
+              45,
+              -1093,
+              1756,
+              -1669,
+              55,
+              467,
+              -79,
+              -1279,
+              1965,
+              -1211
+            ],
+            "expected_core": 189,
+            "omit_shift_hours": 5.16,
+            "original_shift_hours": -11.59,
+            "recovered_fraction": [
+              0.068,
+              0.081,
+              0.081
+            ],
+            "sigma_hours": 3.08,
+            "throughput": [
+              0.927,
+              0.718
+            ]
+          }
+        ],
+        "sectors": 8
+      }
+    },
+    "16": {
+      "kepler_depth_ppm": 691,
+      "sparse": {
+        "asassn": {
+          "all_clocks": 0,
+          "any_clock": 17,
+          "cycle_median_depth_ppm": -29378,
+          "cycles": 3,
+          "in_window": 8,
+          "points": 3083,
+          "scatter_ppm": 29479
+        },
+        "gaia": {
+          "all_clocks": 0,
+          "any_clock": 0,
+          "cycle_median_depth_ppm": null,
+          "cycles": 0,
+          "in_window": 0,
+          "points": 84,
+          "scatter_ppm": 943
+        },
+        "ztf": {
+          "all_clocks": 0,
+          "any_clock": 16,
+          "cycle_median_depth_ppm": -2387,
+          "cycles": 2,
+          "in_window": 2,
+          "points": 3034,
+          "scatter_ppm": 10237
+        }
+      },
+      "star": {
+        "central_duration_hours": 82.6,
+        "changed_id": false,
+        "delta_g_le_one_within_21_arcsec": 1,
+        "double_brightness_rj": 2.1,
+        "duration_test": {
+          "max_depth_ppm_at_template_support": 207.85,
+          "max_depth_ppm_if_search_width_is_contact": 120.1,
+          "max_depth_ppm_if_twice_search_width": 970.83,
+          "max_mass_solar": 3.185,
+          "minimum_contact_hours": 12.34,
+          "span_at_width": 0.09540559
+        },
+        "ruwe_dr3": 1.03,
+        "search_width_hours": 6.9,
+        "smallest_uniform_rj": 2.96,
+        "stellar_radii_solar": [
+          15.89,
+          13.11,
+          11.58
+        ]
+      },
+      "tess": {
+        "cadences": 62034,
+        "opportunities": [
+          {
+            "aperture_share": [
+              0.395,
+              0.509
+            ],
+            "clock_response": null,
+            "control_975_ppm": 2385,
+            "control_median_ppm": 53,
+            "control_windows": 255,
+            "core_points": 35,
+            "depth_ppm": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "expected_core": 124,
+            "omit_shift_hours": 5.81,
+            "original_shift_hours": -2.22,
+            "recovered_fraction": [
+              0.035,
+              0.043,
+              0.043
+            ],
+            "sigma_hours": 2.4,
+            "throughput": [
+              0.927,
+              0.719
+            ]
+          }
+        ],
+        "sectors": 10
+      }
+    },
+    "7": {
+      "kepler_depth_ppm": 6563,
+      "sparse": {
+        "asassn": {
+          "all_clocks": 0,
+          "any_clock": 19,
+          "cycle_median_depth_ppm": -3859,
+          "cycles": 2,
+          "in_window": 6,
+          "points": 2817,
+          "scatter_ppm": 29915
+        },
+        "gaia": {
+          "all_clocks": 0,
+          "any_clock": 0,
+          "cycle_median_depth_ppm": null,
+          "cycles": 0,
+          "in_window": 0,
+          "points": 86,
+          "scatter_ppm": 7984
+        },
+        "ztf": {
+          "all_clocks": 0,
+          "any_clock": 8,
+          "cycle_median_depth_ppm": null,
+          "cycles": 0,
+          "in_window": 0,
+          "points": 775,
+          "scatter_ppm": 10873
+        }
+      },
+      "star": {
+        "central_duration_hours": 17.8,
+        "changed_id": true,
+        "delta_g_le_one_within_21_arcsec": 0,
+        "double_brightness_rj": 0.56,
+        "duration_test": {
+          "max_depth_ppm_at_template_support": null,
+          "max_depth_ppm_if_search_width_is_contact": null,
+          "max_depth_ppm_if_twice_search_width": null,
+          "max_mass_solar": 1.1263,
+          "minimum_contact_hours": 4.03,
+          "span_at_width": 1.27308995
+        },
+        "ruwe_dr3": 9.94,
+        "search_width_hours": 14.4,
+        "smallest_uniform_rj": 0.79,
+        "stellar_radii_solar": [
+          1.0,
+          1.76,
+          1.43
+        ]
+      },
+      "tess": {
+        "cadences": 39136,
+        "opportunities": [
+          {
+            "aperture_share": [
+              0.263,
+              0.325
+            ],
+            "clock_response": [
+              1.0,
+              -0.352,
+              0.182,
+              1.0,
+              0.31,
+              -0.478,
+              0.325,
+              0.278
+            ],
+            "control_975_ppm": 3980,
+            "control_median_ppm": 373,
+            "control_windows": 223,
+            "core_points": 82,
+            "depth_ppm": [
+              2059,
+              1653,
+              864,
+              2133,
+              1837,
+              29,
+              1922,
+              -1943
+            ],
+            "expected_core": 86,
+            "omit_shift_hours": 16.35,
+            "original_shift_hours": 20.14,
+            "recovered_fraction": [
+              0.682,
+              0.776,
+              0.812
+            ],
+            "sigma_hours": 3.61,
+            "throughput": [
+              0.947,
+              0.766
+            ]
+          },
+          {
+            "aperture_share": [
+              0.231,
+              0.298
+            ],
+            "clock_response": [
+              1.0,
+              -0.169,
+              -0.138,
+              0.999,
+              0.081,
+              -0.334,
+              0.069,
+              0.068
+            ],
+            "control_975_ppm": 4222,
+            "control_median_ppm": 173,
+            "control_windows": 202,
+            "core_points": 260,
+            "depth_ppm": [
+              1680,
+              -4637,
+              2820,
+              1743,
+              2915,
+              -2374,
+              2880,
+              -1220
+            ],
+            "expected_core": 259,
+            "omit_shift_hours": 20.7,
+            "original_shift_hours": 25.41,
+            "recovered_fraction": [
+              0.683,
+              0.851,
+              0.871
+            ],
+            "sigma_hours": 4.65,
+            "throughput": [
+              0.929,
+              0.72
+            ]
+          }
+        ],
+        "sectors": 8
+      }
+    }
+  }
+}
