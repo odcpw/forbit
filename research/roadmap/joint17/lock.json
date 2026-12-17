@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "../harmonic/diagnostic.py": "b3367c7266d307a06b9c9ea619727bd253564f9154d8f957859b12260d47545d",
+    "../harmonic/prepare.py": "20335c61d1f73f5011ef0709b09585b0389763067d0041f7810622deeea4ac92",
+    "../harmonic/score.py": "9e02bb3c773dba87e00e8b71285dee96918b7a11273ff4d2471571586a48110e",
+    "Methods.md": "0e65494cd0ebc40cb3fac8b98eb260812fe06f73990e48db67440ce3a36e5906",
+    "Protocol.md": "e7b707139f5d550a5bc4436dec5fb4cc33e1283f1e70569e01ff52be7cc270ea",
+    "enroll.py": "cd566ba6e14ff8529d4de28f5d37e256ed12c8fe11aad67740b05eba7c5bd2db",
+    "enrollment.json": "29aeaf3e361d610a3267d349e5941aa5fe72b8fe4730a58ef0b7e065671774f1",
+    "inject.py": "b59113e800e747a5cdb83927726ef2c7f1d4b40d75ff87ff7fe8fc67160df446",
+    "integrity.py": "ee605d068cc53a084403f2dab25b36238f4b736d708bdcf453c8e0529f0ab500",
+    "judge.py": "f57f96de593a04d996626e5bce3ef0f7c6ee4caf0ef35b82c802d40dbf1f3c1c",
+    "measure.py": "488135401ecd7fb39da7bc763bfaa41cd809c9e82275255869d0ab9540fdfd3e",
+    "model.py": "add9bed07b1902240cb67e7dd9764063ec04669dbaf7091aea3a6c2d72c16fda",
+    "power.py": "5e4a110fada4f34b89e3156f14256cc35b855dac17d0b139e9425fa424264cd7"
+  },
+  "station": {
+    "engine/transit.py": "ae521b85c5588d82a706e71cef06ecdeb431ea0c598288d7ff840d0e5519471e",
+    "fnp/fnp_python/*.so": "0b74f4a883ab10fdec600291a1b87f9e1f534685c7de3a51c316d4c94567c941",
+    "fnp/fnp_python/__init__.py": "6c2ddf3deb6089379669dd9383bff4f87249705b6b5215016f6e6c91cd8348bb",
+    "station/common.py": "4d1677e917e821b0021554bd0d763a1a2ea6b9d4c184d5674cce474e6052c974",
+    "station/fold.cu": "b9101f685483e8f5c4ff98adc5790d194b234127c5a4c8dc39e7f1ee3b18c406",
+    "station/gpu.py": "b0d21ca29d472bb2b5d9cf0f7a308f947cafd38f75ae3eef43cee200ab052d6a",
+    "station/screen.py": "1ddc3aac159f035e7173f5b52c4d1da2e3181574f6dfd650631ef323ca8faebe"
+  },
+  "versions": {
+    "astropy": "8.0.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}
