@@ -1,10 +1,26 @@
 # fOrbit research decisions
 
-**16 December 2026 · No production promotion.** Judge each method by
+**17 December 2026 · No production promotion.** Judge each method by
 the scientific decision it improves, the independent evidence for that
 improvement and the review work it creates. Keep the acceptance criteria
 fixed for each experiment. The 18 questions below come from the
 15 December roadmap.
+
+## 05 and 17 · When a faint dip lines up with a stronger eclipse
+
+The [first depth check](harmonic/) would have mistaken many faint
+additions for repeats. On 384 fresh Kepler backgrounds the [joint
+fit](joint17/) passed its conditional test, recovering 263 paired
+injections versus seven earlier when given the long clock. Searching
+for the clock from scratch yielded 46 correct individual faint signals
+and 14 strict pairs. Test competing periods at a fixed review budget
+on new data before considering a live change.
+
+Of [22 long-period alerts](extended/), three needed a closer look with
+[other telescopes](independent17/). None showed a convincing repeat.
+Timing uncertainty, dilution and gaps limit that result. A
+[duration-free bound](independent17/Contrast.md) puts the giant host
+under particular scrutiny. All three remain unresolved.
 
 ## What the three main studies settled
 

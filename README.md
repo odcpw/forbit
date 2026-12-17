@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Can a weak dip hide inside a stronger one?**](research/roadmap/joint17/) We enrolled 384 Kepler stars to test simulated dips. Given the long period and timing, the new fit distinguished 263 pairs. Starting from the observations alone, the search recovered 46 individual weak signals. The difference tells us where to look next. [Follow-up with other telescopes](research/roadmap/independent17/) left three real alerts unresolved.
+
 [**Which orbit would you trust?**](research/roadmap/blind/README.md) We hid 260 spectroscopic periods and searched TESS observations. At the same review budget the new ranking made one more mistake against the primary references. It also lost on both injection tests. Three perfectly symmetric simulations gave strong support to the wrong orbit even after our extra check. The live search stays unchanged.
 
 [**Track the 18 original experiments**](research/roadmap/README.md) for the evidence and stopping conditions. [Eight alternating patterns](research/roadmap/orbits/repeat/README.md) repeated on two later TESS visits, but only one matched a doubled catalogue period. [Paired stellar velocities](research/roadmap/orbits/velocity/README.md) exposed competing periods. [A Kepler control audit](research/roadmap/audit/extended/README.md) shows how long-period detections can pass screening with too few events for vetting. These findings leave live search and manual review rules unchanged.

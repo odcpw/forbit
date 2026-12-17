@@ -1,0 +1,690 @@
+{
+  "arms": {
+    "faint": {
+      "accepted": 259,
+      "accepted_clock": 57,
+      "clock": 69,
+      "flags": {
+        "Deep or inconsistent events": 7,
+        "Weak early events": 78,
+        "Weak later events": 94
+      },
+      "input": 379,
+      "other_multiple": 231,
+      "peak": 218,
+      "period": 86,
+      "period_trials": 5450774,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 47,
+            "right_divisor": 57,
+            "right_extra": 46,
+            "right_short": 57,
+            "short": 259,
+            "support": 259
+          },
+          "prior": {
+            "extra": 2,
+            "right_divisor": 53,
+            "right_extra": 2,
+            "right_short": 53,
+            "short": 251,
+            "support": 253
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 263,
+            "right_divisor": 369,
+            "right_extra": 263,
+            "right_short": 352,
+            "short": 352,
+            "support": 374
+          },
+          "prior": {
+            "extra": 7,
+            "right_divisor": 332,
+            "right_extra": 7,
+            "right_short": 314,
+            "short": 319,
+            "support": 343
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 56,
+            "right_divisor": 69,
+            "right_extra": 53,
+            "right_short": 69,
+            "short": 325,
+            "support": 352
+          },
+          "prior": {
+            "extra": 3,
+            "right_divisor": 64,
+            "right_extra": 2,
+            "right_short": 64,
+            "short": 316,
+            "support": 339
+          }
+        }
+      },
+      "searched": 378
+    },
+    "long": {
+      "accepted": 226,
+      "accepted_clock": 224,
+      "clock": 293,
+      "flags": {
+        "Deep or inconsistent events": 6,
+        "Weak early events": 115,
+        "Weak later events": 110
+      },
+      "input": 379,
+      "peak": 311,
+      "period": 297,
+      "period_trials": 5450898,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 0,
+            "short": 2,
+            "support": 225
+          },
+          "prior": {
+            "extra": 0,
+            "short": 2,
+            "support": 225
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 0,
+            "short": 0,
+            "support": 374
+          },
+          "prior": {
+            "extra": 0,
+            "short": 0,
+            "support": 352
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 2,
+            "short": 17,
+            "support": 338
+          },
+          "prior": {
+            "extra": 1,
+            "short": 20,
+            "support": 330
+          }
+        }
+      },
+      "searched": 378
+    },
+    "offset": {
+      "accepted": 265,
+      "accepted_clock": 39,
+      "clock": 47,
+      "flags": {
+        "Deep or inconsistent events": 5,
+        "Weak early events": 77,
+        "Weak later events": 96
+      },
+      "input": 379,
+      "other_multiple": 224,
+      "peak": 224,
+      "period": 91,
+      "period_trials": 5450919,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 0,
+            "short": 225,
+            "support": 264
+          },
+          "prior": {
+            "extra": 0,
+            "short": 220,
+            "support": 259
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 0,
+            "short": 0,
+            "support": 374
+          },
+          "prior": {
+            "extra": 0,
+            "short": 1,
+            "support": 353
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 3,
+            "short": 273,
+            "support": 348
+          },
+          "prior": {
+            "extra": 1,
+            "short": 267,
+            "support": 336
+          }
+        }
+      },
+      "searched": 378
+    },
+    "pure": {
+      "accepted": 262,
+      "accepted_clock": 15,
+      "clock": 20,
+      "flags": {
+        "Deep or inconsistent events": 8,
+        "Weak early events": 77,
+        "Weak later events": 93
+      },
+      "input": 379,
+      "other_multiple": 245,
+      "peak": 210,
+      "period": 71,
+      "period_trials": 5450774,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 1,
+            "right_divisor": 15,
+            "right_extra": 0,
+            "right_short": 15,
+            "short": 262,
+            "support": 262
+          },
+          "prior": {
+            "extra": 1,
+            "right_divisor": 13,
+            "right_extra": 0,
+            "right_short": 13,
+            "short": 253,
+            "support": 255
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 0,
+            "right_divisor": 369,
+            "right_extra": 0,
+            "right_short": 345,
+            "short": 345,
+            "support": 374
+          },
+          "prior": {
+            "extra": 0,
+            "right_divisor": 332,
+            "right_extra": 0,
+            "right_short": 312,
+            "short": 317,
+            "support": 343
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 4,
+            "right_divisor": 20,
+            "right_extra": 0,
+            "right_short": 20,
+            "short": 324,
+            "support": 352
+          },
+          "prior": {
+            "extra": 2,
+            "right_divisor": 17,
+            "right_extra": 0,
+            "right_short": 17,
+            "short": 312,
+            "support": 337
+          }
+        }
+      },
+      "searched": 378
+    },
+    "strong": {
+      "accepted": 253,
+      "accepted_clock": 226,
+      "clock": 286,
+      "flags": {
+        "Deep or inconsistent events": 7,
+        "Weak early events": 89,
+        "Weak later events": 84
+      },
+      "input": 379,
+      "other_multiple": 40,
+      "peak": 325,
+      "period": 287,
+      "period_trials": 5450774,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 225,
+            "right_divisor": 225,
+            "right_extra": 224,
+            "right_short": 225,
+            "short": 251,
+            "support": 251
+          },
+          "prior": {
+            "extra": 211,
+            "right_divisor": 218,
+            "right_extra": 208,
+            "right_short": 218,
+            "short": 247,
+            "support": 247
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 346,
+            "right_divisor": 369,
+            "right_extra": 346,
+            "right_short": 357,
+            "short": 357,
+            "support": 374
+          },
+          "prior": {
+            "extra": 280,
+            "right_divisor": 332,
+            "right_extra": 276,
+            "right_short": 317,
+            "short": 322,
+            "support": 343
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 283,
+            "right_divisor": 284,
+            "right_extra": 280,
+            "right_short": 281,
+            "short": 331,
+            "support": 354
+          },
+          "prior": {
+            "extra": 253,
+            "right_divisor": 271,
+            "right_extra": 247,
+            "right_short": 269,
+            "short": 324,
+            "support": 343
+          }
+        }
+      },
+      "searched": 378
+    },
+    "untouched": {
+      "accepted": 3,
+      "flags": {
+        "Deep or inconsistent events": 1,
+        "Weak early events": 356,
+        "Weak later events": 370
+      },
+      "input": 379,
+      "period_trials": 5450749,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 0,
+            "short": 3,
+            "support": 3
+          },
+          "prior": {
+            "extra": 0,
+            "short": 3,
+            "support": 3
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 0,
+            "short": 0,
+            "support": 374
+          },
+          "prior": {
+            "extra": 0,
+            "short": 0,
+            "support": 352
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 2,
+            "short": 20,
+            "support": 176
+          },
+          "prior": {
+            "extra": 1,
+            "short": 23,
+            "support": 148
+          }
+        }
+      },
+      "searched": 378
+    },
+    "variable": {
+      "accepted": 259,
+      "accepted_clock": 12,
+      "clock": 18,
+      "flags": {
+        "Deep or inconsistent events": 7,
+        "Weak early events": 76,
+        "Weak later events": 96
+      },
+      "input": 379,
+      "other_multiple": 245,
+      "peak": 211,
+      "period": 71,
+      "period_trials": 5450774,
+      "routes": {
+        "accepted": {
+          "joint": {
+            "extra": 1,
+            "right_divisor": 12,
+            "right_extra": 0,
+            "right_short": 12,
+            "short": 259,
+            "support": 259
+          },
+          "prior": {
+            "extra": 1,
+            "right_divisor": 11,
+            "right_extra": 0,
+            "right_short": 11,
+            "short": 251,
+            "support": 253
+          }
+        },
+        "known": {
+          "joint": {
+            "extra": 0,
+            "right_divisor": 369,
+            "right_extra": 0,
+            "right_short": 347,
+            "short": 347,
+            "support": 374
+          },
+          "prior": {
+            "extra": 0,
+            "right_divisor": 329,
+            "right_extra": 0,
+            "right_short": 304,
+            "short": 308,
+            "support": 339
+          }
+        },
+        "scan": {
+          "joint": {
+            "extra": 4,
+            "right_divisor": 18,
+            "right_extra": 0,
+            "right_short": 18,
+            "short": 324,
+            "support": 351
+          },
+          "prior": {
+            "extra": 2,
+            "right_divisor": 16,
+            "right_extra": 0,
+            "right_short": 15,
+            "short": 314,
+            "support": 338
+          }
+        }
+      },
+      "searched": 378
+    }
+  },
+  "decision": {
+    "feasible": true,
+    "gates": {
+      "discordance": true,
+      "gain": true,
+      "pure": true,
+      "recovery": true,
+      "support": true
+    },
+    "log_e": 103.79906767569008,
+    "promoted": false,
+    "risk_reference": 4.662602347812703e-09,
+    "sign_tail": 8.636168555094445e-78,
+    "yield_tail": 1.139472406388991e-93
+  },
+  "primary": {
+    "N": 384,
+    "both": 7,
+    "losses": 0,
+    "methods": {
+      "joint": {
+        "accepted": 14,
+        "faint": 263,
+        "pure_false": 0,
+        "scan": 14,
+        "strong": 344,
+        "supported": 374
+      },
+      "prior": {
+        "accepted": 0,
+        "faint": 7,
+        "pure_false": 0,
+        "scan": 0,
+        "strong": 276,
+        "supported": 343
+      }
+    },
+    "neither": 121,
+    "wins": 256
+  },
+  "strata": {
+    "16-32-timing0": {
+      "N": 48,
+      "both": 2,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 0,
+          "faint": 32,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 43,
+          "supported": 47
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 2,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 36,
+          "supported": 43
+        }
+      },
+      "neither": 16,
+      "wins": 30
+    },
+    "16-32-timing1": {
+      "N": 48,
+      "both": 1,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 0,
+          "faint": 30,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 40,
+          "supported": 48
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 1,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 32,
+          "supported": 47
+        }
+      },
+      "neither": 18,
+      "wins": 29
+    },
+    "2-4-timing0": {
+      "N": 48,
+      "both": 0,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 7,
+          "faint": 30,
+          "pure_false": 0,
+          "scan": 7,
+          "strong": 45,
+          "supported": 47
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 0,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 32,
+          "supported": 39
+        }
+      },
+      "neither": 18,
+      "wins": 30
+    },
+    "2-4-timing1": {
+      "N": 48,
+      "both": 2,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 6,
+          "faint": 33,
+          "pure_false": 0,
+          "scan": 6,
+          "strong": 41,
+          "supported": 45
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 2,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 26,
+          "supported": 33
+        }
+      },
+      "neither": 15,
+      "wins": 31
+    },
+    "33-64-timing0": {
+      "N": 48,
+      "both": 1,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 0,
+          "faint": 32,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 41,
+          "supported": 46
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 1,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 37,
+          "supported": 44
+        }
+      },
+      "neither": 16,
+      "wins": 31
+    },
+    "33-64-timing1": {
+      "N": 48,
+      "both": 0,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 0,
+          "faint": 32,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 44,
+          "supported": 46
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 0,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 37,
+          "supported": 46
+        }
+      },
+      "neither": 16,
+      "wins": 32
+    },
+    "5-15-timing0": {
+      "N": 48,
+      "both": 0,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 1,
+          "faint": 35,
+          "pure_false": 0,
+          "scan": 1,
+          "strong": 44,
+          "supported": 48
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 0,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 36,
+          "supported": 45
+        }
+      },
+      "neither": 13,
+      "wins": 35
+    },
+    "5-15-timing1": {
+      "N": 48,
+      "both": 1,
+      "losses": 0,
+      "methods": {
+        "joint": {
+          "accepted": 0,
+          "faint": 39,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 46,
+          "supported": 47
+        },
+        "prior": {
+          "accepted": 0,
+          "faint": 1,
+          "pure_false": 0,
+          "scan": 0,
+          "strong": 40,
+          "supported": 46
+        }
+      },
+      "neither": 9,
+      "wins": 38
+    }
+  }
+}
