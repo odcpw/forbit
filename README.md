@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Which of six periods deserves follow-up?**](research/roadmap/competing/) On 384 new Kepler stars, comparing rival periods recovered 81 simulated faint signals versus 50 with the strongest peak. When we matched the number of reviews, both lists retained 29. The live search is unchanged.
+
 [**Can a weak dip hide inside a stronger one?**](research/roadmap/joint17/) We enrolled 384 Kepler stars to test simulated dips. Given the long period and timing, the new fit distinguished 263 pairs. Starting from the observations alone, the search recovered 46 individual weak signals. The difference tells us where to look next. [Follow-up with other telescopes](research/roadmap/independent17/) left three real alerts unresolved.
 
 [**Which orbit would you trust?**](research/roadmap/blind/README.md) We hid 260 spectroscopic periods and searched TESS observations. At the same review budget the new ranking made one more mistake against the primary references. It also lost on both injection tests. Three perfectly symmetric simulations gave strong support to the wrong orbit even after our extra check. The live search stays unchanged.

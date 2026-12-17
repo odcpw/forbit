@@ -13,8 +13,16 @@ additions for repeats. On 384 fresh Kepler backgrounds the [joint
 fit](joint17/) passed its conditional test, recovering 263 paired
 injections versus seven earlier when given the long clock. Searching
 for the clock from scratch yielded 46 correct individual faint signals
-and 14 strict pairs. Test competing periods at a fixed review budget
-on new data before considering a live change.
+and 14 strict pairs.
+
+The [competing-period test](competing/) on another 384 stars recovered
+81 faint additions versus 50 before review. All prespecified checks
+passed. The primary cap allowed five more occupied slots for the
+challenger. At matched volume both lists retained 29 faint signals,
+and the tighter cap favored the original choice. Keep the new rule
+experimental. Require new evidence of better yield at equal reviewer
+effort and cases where it changes the choice on physically verified
+signals.
 
 Of [22 long-period alerts](extended/), three needed a closer look with
 [other telescopes](independent17/). None showed a convincing repeat.

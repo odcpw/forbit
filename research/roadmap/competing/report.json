@@ -1,0 +1,848 @@
+{
+  "arms": {
+    "faint": {
+      "any_peak": 227,
+      "any_refined_clock": 135,
+      "any_refined_period": 227,
+      "clock_compared": 124,
+      "compared": 310,
+      "cone": {
+        "accepted": 257,
+        "accepted_clock": 98,
+        "clock": 116,
+        "correct": 81,
+        "flags": {
+          "Deep or inconsistent events": 9,
+          "Weak early events": 63,
+          "Weak later events": 83
+        },
+        "other_multiple": 185,
+        "period": 134,
+        "raw_extra": 99,
+        "sent": 84
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 261,
+        "accepted_clock": 61,
+        "clock": 74,
+        "correct": 50,
+        "flags": {
+          "Deep or inconsistent events": 11,
+          "Weak early events": 63,
+          "Weak later events": 77
+        },
+        "other_multiple": 224,
+        "period": 95,
+        "raw_extra": 63,
+        "sent": 53
+      },
+      "searched": 370,
+      "switches": 53,
+      "trials": 5336080
+    },
+    "long": {
+      "any_peak": 313,
+      "any_refined_clock": 312,
+      "any_refined_period": 313,
+      "clock_compared": 0,
+      "compared": 11,
+      "cone": {
+        "accepted": 246,
+        "accepted_clock": 239,
+        "clock": 296,
+        "flags": {
+          "Deep or inconsistent events": 10,
+          "Weak early events": 75,
+          "Weak later events": 95
+        },
+        "period": 297,
+        "raw_extra": 5,
+        "sent": 3
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 246,
+        "accepted_clock": 239,
+        "clock": 296,
+        "flags": {
+          "Deep or inconsistent events": 10,
+          "Weak early events": 75,
+          "Weak later events": 95
+        },
+        "period": 297,
+        "raw_extra": 5,
+        "sent": 3
+      },
+      "searched": 370,
+      "switches": 0,
+      "trials": 5336312
+    },
+    "offset": {
+      "any_peak": 227,
+      "any_refined_clock": 86,
+      "any_refined_period": 227,
+      "clock_compared": 0,
+      "compared": 257,
+      "cone": {
+        "accepted": 276,
+        "accepted_clock": 46,
+        "clock": 52,
+        "flags": {
+          "Deep or inconsistent events": 6,
+          "Weak early events": 54,
+          "Weak later events": 76
+        },
+        "other_multiple": 214,
+        "period": 104,
+        "raw_extra": 6,
+        "sent": 5
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 276,
+        "accepted_clock": 46,
+        "clock": 52,
+        "flags": {
+          "Deep or inconsistent events": 6,
+          "Weak early events": 54,
+          "Weak later events": 76
+        },
+        "other_multiple": 214,
+        "period": 104,
+        "raw_extra": 6,
+        "sent": 5
+      },
+      "searched": 370,
+      "switches": 4,
+      "trials": 5336154
+    },
+    "pure": {
+      "any_peak": 213,
+      "any_refined_clock": 44,
+      "any_refined_period": 213,
+      "clock_compared": 39,
+      "compared": 310,
+      "cone": {
+        "accepted": 260,
+        "accepted_clock": 27,
+        "clock": 29,
+        "flags": {
+          "Deep or inconsistent events": 10,
+          "Weak early events": 63,
+          "Weak later events": 84
+        },
+        "other_multiple": 232,
+        "period": 84,
+        "raw_extra": 4,
+        "sent": 2
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 261,
+        "accepted_clock": 27,
+        "clock": 29,
+        "flags": {
+          "Deep or inconsistent events": 10,
+          "Weak early events": 64,
+          "Weak later events": 82
+        },
+        "other_multiple": 233,
+        "period": 83,
+        "raw_extra": 4,
+        "sent": 2
+      },
+      "searched": 370,
+      "switches": 9,
+      "trials": 5335930
+    },
+    "strong": {
+      "any_peak": 321,
+      "any_refined_clock": 316,
+      "any_refined_period": 321,
+      "clock_compared": 290,
+      "compared": 313,
+      "cone": {
+        "accepted": 262,
+        "accepted_clock": 249,
+        "clock": 306,
+        "correct": 248,
+        "flags": {
+          "Deep or inconsistent events": 5,
+          "Weak early events": 57,
+          "Weak later events": 79
+        },
+        "other_multiple": 19,
+        "period": 308,
+        "raw_extra": 306,
+        "sent": 250
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 261,
+        "accepted_clock": 236,
+        "clock": 289,
+        "correct": 235,
+        "flags": {
+          "Deep or inconsistent events": 5,
+          "Weak early events": 58,
+          "Weak later events": 78
+        },
+        "other_multiple": 36,
+        "period": 291,
+        "raw_extra": 288,
+        "sent": 237
+      },
+      "searched": 370,
+      "switches": 21,
+      "trials": 5336080
+    },
+    "untouched": {
+      "compared": 12,
+      "cone": {
+        "accepted": 13,
+        "flags": {
+          "Deep or inconsistent events": 3,
+          "Weak early events": 335,
+          "Weak later events": 349
+        },
+        "raw_extra": 7,
+        "sent": 5
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 13,
+        "flags": {
+          "Deep or inconsistent events": 3,
+          "Weak early events": 335,
+          "Weak later events": 349
+        },
+        "raw_extra": 7,
+        "sent": 5
+      },
+      "searched": 370,
+      "switches": 0,
+      "trials": 5335576
+    },
+    "variable": {
+      "any_peak": 216,
+      "any_refined_clock": 44,
+      "any_refined_period": 216,
+      "clock_compared": 39,
+      "compared": 304,
+      "cone": {
+        "accepted": 270,
+        "accepted_clock": 29,
+        "clock": 31,
+        "flags": {
+          "Deep or inconsistent events": 5,
+          "Weak early events": 63,
+          "Weak later events": 78
+        },
+        "other_multiple": 232,
+        "period": 85,
+        "raw_extra": 4,
+        "sent": 2
+      },
+      "inputs": 372,
+      "peak": {
+        "accepted": 272,
+        "accepted_clock": 29,
+        "clock": 31,
+        "flags": {
+          "Deep or inconsistent events": 5,
+          "Weak early events": 62,
+          "Weak later events": 77
+        },
+        "other_multiple": 232,
+        "period": 85,
+        "raw_extra": 4,
+        "sent": 2
+      },
+      "searched": 370,
+      "switches": 3,
+      "trials": 5335930
+    }
+  },
+  "budget": {
+    "cone": {
+      "correct_faint": 33,
+      "correct_strong": 234,
+      "off_faint": 2,
+      "off_long": 3,
+      "off_pure": 2,
+      "off_strong": 1,
+      "off_target": 10,
+      "off_variable": 2,
+      "overflow_faint": 49,
+      "overflow_offset": 4,
+      "overflow_strong": 15,
+      "overflow_untouched": 3,
+      "rounds": [
+        {
+          "correct_faint": 1,
+          "correct_strong": 37,
+          "overflow_faint": 7,
+          "unlabelled_offset": 1,
+          "unlabelled_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 7,
+          "correct_strong": 30,
+          "off_long": 1,
+          "off_pure": 1,
+          "off_target": 2,
+          "overflow_faint": 4,
+          "overflow_strong": 3,
+          "overflow_untouched": 1,
+          "unlabelled_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 6,
+          "correct_strong": 32,
+          "off_faint": 1,
+          "off_pure": 1,
+          "off_target": 2,
+          "overflow_faint": 4,
+          "overflow_offset": 1,
+          "overflow_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 2,
+          "correct_strong": 37,
+          "off_faint": 1,
+          "off_target": 1,
+          "overflow_faint": 11,
+          "overflow_strong": 7,
+          "overflow_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 9,
+          "correct_strong": 29,
+          "off_strong": 1,
+          "off_target": 2,
+          "off_variable": 1,
+          "overflow_faint": 3,
+          "overflow_offset": 2,
+          "overflow_strong": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 5,
+          "correct_strong": 33,
+          "off_long": 1,
+          "off_target": 2,
+          "off_variable": 1,
+          "overflow_faint": 7,
+          "overflow_strong": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 3,
+          "correct_strong": 36,
+          "off_long": 1,
+          "off_target": 1,
+          "overflow_faint": 13,
+          "overflow_offset": 1,
+          "overflow_strong": 3,
+          "used": 40
+        }
+      ],
+      "slots": 280,
+      "unlabelled_offset": 1,
+      "unlabelled_untouched": 2,
+      "used": 280
+    },
+    "peak": {
+      "correct_faint": 29,
+      "correct_strong": 229,
+      "off_faint": 2,
+      "off_long": 3,
+      "off_pure": 2,
+      "off_strong": 1,
+      "off_target": 10,
+      "off_variable": 2,
+      "overflow_faint": 22,
+      "overflow_offset": 1,
+      "overflow_strong": 7,
+      "overflow_untouched": 2,
+      "rounds": [
+        {
+          "correct_faint": 3,
+          "correct_strong": 35,
+          "overflow_faint": 2,
+          "unlabelled_offset": 1,
+          "unlabelled_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 7,
+          "correct_strong": 30,
+          "off_long": 1,
+          "off_pure": 1,
+          "off_target": 2,
+          "overflow_faint": 3,
+          "overflow_strong": 1,
+          "overflow_untouched": 1,
+          "unlabelled_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 6,
+          "correct_strong": 30,
+          "off_faint": 1,
+          "off_pure": 1,
+          "off_target": 2,
+          "overflow_faint": 2,
+          "unlabelled_offset": 1,
+          "unlabelled_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 2,
+          "correct_strong": 37,
+          "off_faint": 1,
+          "off_target": 1,
+          "overflow_faint": 7,
+          "overflow_strong": 5,
+          "overflow_untouched": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 4,
+          "correct_strong": 27,
+          "off_strong": 1,
+          "off_target": 2,
+          "off_variable": 1,
+          "unlabelled_offset": 2,
+          "used": 35
+        },
+        {
+          "correct_faint": 5,
+          "correct_strong": 33,
+          "off_long": 1,
+          "off_target": 2,
+          "off_variable": 1,
+          "used": 40
+        },
+        {
+          "correct_faint": 2,
+          "correct_strong": 37,
+          "off_long": 1,
+          "off_target": 1,
+          "overflow_faint": 8,
+          "overflow_offset": 1,
+          "overflow_strong": 1,
+          "used": 40
+        }
+      ],
+      "slots": 280,
+      "unlabelled_offset": 4,
+      "unlabelled_untouched": 3,
+      "used": 275
+    }
+  },
+  "decision": {
+    "gain": 0.08072916666666667,
+    "gain_lower": 0.04679178413953712,
+    "gates": {
+      "baseline_long": true,
+      "gain": true,
+      "harm": true,
+      "long_extra": true,
+      "long_preservation": true,
+      "mean_evidence": true,
+      "queue_faint": true,
+      "queue_total": true,
+      "queue_wrong": true,
+      "references": true,
+      "searched_controls": true,
+      "sign_check": true,
+      "strong": true
+    },
+    "harm_boundary_tail": 0.01686606908991465,
+    "log_e": 12.569418351353097,
+    "long_loss_boundary_tail": 8.324266166692543e-06,
+    "passes": true,
+    "promoted": false,
+    "sign_tail": 4.656612873077393e-10
+  },
+  "paired": {
+    "N": 384,
+    "baseline_harm": 2,
+    "baseline_long": 239,
+    "both": 50,
+    "complete_controls": 370,
+    "harm": 2,
+    "long_extra_change": 0,
+    "long_gain": 0,
+    "long_loss": 0,
+    "losses": 0,
+    "neither": 303,
+    "strong_change": 13,
+    "wins": 31
+  },
+  "references": {
+    "gaia": {
+      "any_period": 2,
+      "cone": {
+        "accepted_match": 0,
+        "extra": 0,
+        "matched": 1
+      },
+      "enrolled": 7,
+      "gained": 0,
+      "inputs": 7,
+      "lost": 0,
+      "peak": {
+        "accepted_match": 0,
+        "extra": 0,
+        "matched": 1
+      },
+      "preservation_tested": false,
+      "searched": 7,
+      "switched": 0
+    },
+    "rv": {
+      "any_period": 7,
+      "cone": {
+        "accepted_match": 4,
+        "extra": 0,
+        "matched": 4
+      },
+      "enrolled": 11,
+      "gained": 0,
+      "inputs": 11,
+      "lost": 0,
+      "peak": {
+        "accepted_match": 4,
+        "extra": 0,
+        "matched": 4
+      },
+      "preservation_tested": true,
+      "searched": 11,
+      "switched": 0
+    },
+    "ttv": {
+      "any_period": 15,
+      "cone": {
+        "accepted_match": 8,
+        "extra": 0,
+        "matched": 12
+      },
+      "enrolled": 24,
+      "gained": 0,
+      "inputs": 24,
+      "lost": 0,
+      "peak": {
+        "accepted_match": 8,
+        "extra": 0,
+        "matched": 12
+      },
+      "preservation_tested": true,
+      "searched": 24,
+      "switched": 0
+    }
+  },
+  "strata": {
+    "16-32-timing0": {
+      "N": 48,
+      "baseline_harm": 1,
+      "baseline_long": 25,
+      "both": 1,
+      "complete_controls": 46,
+      "harm": 1,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 44,
+      "strong_change": 2,
+      "wins": 3
+    },
+    "16-32-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 33,
+      "both": 1,
+      "complete_controls": 45,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 40,
+      "strong_change": 3,
+      "wins": 7
+    },
+    "2-4-timing0": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 29,
+      "both": 16,
+      "complete_controls": 45,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 30,
+      "strong_change": 2,
+      "wins": 2
+    },
+    "2-4-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 28,
+      "both": 15,
+      "complete_controls": 48,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 31,
+      "strong_change": 1,
+      "wins": 2
+    },
+    "33-64-timing0": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 30,
+      "both": 1,
+      "complete_controls": 47,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 45,
+      "strong_change": 0,
+      "wins": 2
+    },
+    "33-64-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 33,
+      "both": 0,
+      "complete_controls": 47,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 47,
+      "strong_change": 2,
+      "wins": 1
+    },
+    "5-15-timing0": {
+      "N": 48,
+      "baseline_harm": 1,
+      "baseline_long": 31,
+      "both": 9,
+      "complete_controls": 47,
+      "harm": 1,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 29,
+      "strong_change": 3,
+      "wins": 10
+    },
+    "5-15-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 30,
+      "both": 7,
+      "complete_controls": 45,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 37,
+      "strong_change": 0,
+      "wins": 4
+    }
+  },
+  "stress": {
+    "cone": {
+      "correct_faint": 5,
+      "correct_strong": 214,
+      "off_long": 1,
+      "off_pure": 1,
+      "off_strong": 1,
+      "off_target": 4,
+      "off_variable": 1,
+      "overflow_faint": 79,
+      "overflow_long": 2,
+      "overflow_offset": 5,
+      "overflow_pure": 1,
+      "overflow_strong": 35,
+      "overflow_untouched": 4,
+      "overflow_variable": 1,
+      "rounds": [
+        {
+          "correct_strong": 32,
+          "overflow_faint": 8,
+          "overflow_offset": 1,
+          "overflow_strong": 5,
+          "overflow_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 2,
+          "correct_strong": 29,
+          "overflow_faint": 9,
+          "overflow_long": 1,
+          "overflow_pure": 1,
+          "overflow_strong": 4,
+          "overflow_untouched": 1,
+          "unlabelled_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_strong": 31,
+          "off_pure": 1,
+          "off_target": 1,
+          "overflow_faint": 11,
+          "overflow_offset": 1,
+          "overflow_strong": 1,
+          "overflow_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_strong": 32,
+          "overflow_faint": 14,
+          "overflow_strong": 12,
+          "overflow_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 2,
+          "correct_strong": 29,
+          "off_strong": 1,
+          "off_target": 1,
+          "overflow_faint": 10,
+          "overflow_offset": 2,
+          "overflow_strong": 1,
+          "overflow_variable": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 1,
+          "correct_strong": 30,
+          "off_target": 1,
+          "off_variable": 1,
+          "overflow_faint": 11,
+          "overflow_long": 1,
+          "overflow_strong": 4,
+          "used": 32
+        },
+        {
+          "correct_strong": 31,
+          "off_long": 1,
+          "off_target": 1,
+          "overflow_faint": 16,
+          "overflow_offset": 1,
+          "overflow_strong": 8,
+          "used": 32
+        }
+      ],
+      "slots": 224,
+      "unlabelled_untouched": 1,
+      "used": 224
+    },
+    "peak": {
+      "correct_faint": 9,
+      "correct_strong": 208,
+      "off_long": 1,
+      "off_pure": 1,
+      "off_strong": 1,
+      "off_target": 5,
+      "off_variable": 2,
+      "overflow_faint": 44,
+      "overflow_long": 2,
+      "overflow_offset": 4,
+      "overflow_pure": 1,
+      "overflow_strong": 28,
+      "overflow_untouched": 4,
+      "rounds": [
+        {
+          "correct_strong": 31,
+          "overflow_faint": 5,
+          "overflow_strong": 4,
+          "overflow_untouched": 1,
+          "unlabelled_offset": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 3,
+          "correct_strong": 28,
+          "overflow_faint": 7,
+          "overflow_long": 1,
+          "overflow_pure": 1,
+          "overflow_strong": 3,
+          "overflow_untouched": 1,
+          "unlabelled_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 1,
+          "correct_strong": 30,
+          "off_pure": 1,
+          "off_target": 1,
+          "overflow_faint": 8,
+          "overflow_offset": 1,
+          "overflow_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 1,
+          "correct_strong": 31,
+          "overflow_faint": 9,
+          "overflow_strong": 11,
+          "overflow_untouched": 1,
+          "used": 32
+        },
+        {
+          "correct_faint": 4,
+          "correct_strong": 26,
+          "off_strong": 1,
+          "off_target": 2,
+          "off_variable": 1,
+          "overflow_offset": 2,
+          "overflow_strong": 1,
+          "used": 32
+        },
+        {
+          "correct_strong": 31,
+          "off_target": 1,
+          "off_variable": 1,
+          "overflow_faint": 5,
+          "overflow_long": 1,
+          "overflow_strong": 2,
+          "used": 32
+        },
+        {
+          "correct_strong": 31,
+          "off_long": 1,
+          "off_target": 1,
+          "overflow_faint": 10,
+          "overflow_offset": 1,
+          "overflow_strong": 7,
+          "used": 32
+        }
+      ],
+      "slots": 224,
+      "unlabelled_offset": 1,
+      "unlabelled_untouched": 1,
+      "used": 224
+    }
+  }
+}
