@@ -1,0 +1,78 @@
+{
+  "bands": [
+    [
+      2,
+      4,
+      14,
+      0
+    ],
+    [
+      5,
+      15,
+      22,
+      0
+    ],
+    [
+      16,
+      32,
+      20,
+      0
+    ],
+    [
+      33,
+      64,
+      24,
+      0
+    ]
+  ],
+  "complete": 103,
+  "counts": {
+    "both": {
+      "anchor weak": 2,
+      "coverage": 24,
+      "extra": 95,
+      "simple": 102,
+      "unresolved": 7
+    },
+    "faint": {
+      "anchor weak": 2,
+      "coverage": 24,
+      "extra": 6,
+      "repeat": 62,
+      "simple": 102,
+      "unresolved": 34
+    },
+    "long": {
+      "anchor weak": 2,
+      "coverage": 22,
+      "intermediate weak": 104,
+      "simple": 0
+    },
+    "offset": {
+      "anchor weak": 2,
+      "coverage": 20,
+      "intermediate weak": 106,
+      "simple": 0
+    },
+    "short": {
+      "anchor weak": 2,
+      "coverage": 24,
+      "extra": 1,
+      "repeat": 80,
+      "simple": 102,
+      "unresolved": 21
+    },
+    "untouched": {
+      "anchor weak": 106,
+      "coverage": 22,
+      "simple": 0
+    }
+  },
+  "diagnostic_targets_met": false,
+  "enrolled": 128,
+  "harm": 0,
+  "promoted": false,
+  "recovered": 80,
+  "recovery_tail": 0.0029626033033715686,
+  "risk_tail": 0.005076113740283884
+}
