@@ -8,8 +8,8 @@ HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent / "rivals"
 sys.path.insert(0, str(PRIOR))
 import bind
-from bind import enroll, read, sha
 from binaries import physical
+from bind import enroll, read, sha
 
 
 def roster(action, work):
