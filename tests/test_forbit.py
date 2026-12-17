@@ -88,6 +88,52 @@ def _make_synthetic_kbonus_table(n_per_quarter=200, quarters=(1, 2, 12, 13)):
 
 
 class TestArchiveValidation(unittest.TestCase):
+    def test_watch_zip_survives_rotation_and_corruption_blocks_eviction(self):
+        import time
+        import zlib
+        import cutouts
+
+        url = ("https://mast.stsci.edu/tesscut/api/v0.1/astrocut?"
+               "ra=290.123456&dec=43.123456&x=9&y=9&units=px&sector=32")
+        blob = archive.RAW / "test-cutout"
+        with zipfile.ZipFile(blob, "w") as z:
+            z.writestr("target.fits", b"x" * 65536)
+        original = blob.read_bytes()
+        item = archive.ingest(blob, url, "zip")
+        inputs = {"cut0032": item}
+        doc = {"inputs": inputs}
+        report = common.DATA / "watch" / (common.fb.identity(doc) + ".json")
+        report.parent.mkdir(exist_ok=True)
+        archive.write_json(report, doc)
+        raw = archive.RAW / item["sha256"]
+        cold = archive.ROOT / "packed-tess" / raw.name
+        cutouts.rotate(archive.ROOT, False, 1)
+        self.assertTrue(raw.exists())
+        self.assertFalse(cold.exists())
+        self.assertIn(raw.name, cutouts.inputs(archive.ROOT)[0])
+        cold.parent.mkdir(exist_ok=True)
+        self.assertEqual(cutouts.pack(archive.RAW, item, time.time() - cutouts.HOT), 0)
+        def evict():
+            return cutouts.pack(archive.RAW, item, time.time() + 1)
+
+        self.assertGreater(evict(), 0)
+        self.assertFalse(raw.exists())
+        self.assertEqual(common.cached_extra(url, "zip"), item)
+        self.assertEqual(raw.read_bytes(), original)
+        self.assertGreater(evict(), 0)
+        encoded = cold.read_bytes()
+        cold.write_bytes(zlib.compress(b"wrong"))
+        with self.assertRaises(ValueError):
+            common.cached_extra(url, "zip")
+        self.assertFalse(raw.exists())
+        cold.write_bytes(encoded)
+        self.assertEqual(common.evidence_files(inputs)["cut0032"].read_bytes(), original)
+        cold.write_bytes(encoded[:-1])
+        with self.assertRaises(ValueError):
+            evict()
+        self.assertEqual(raw.read_bytes(), original)
+        cold.write_bytes(encoded)
+
     def test_cached_archive_error_requires_a_valid_replacement(self):
         from contextlib import nullcontext
         from unittest.mock import patch

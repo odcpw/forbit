@@ -148,7 +148,7 @@ def verify(key):
         require(rec["run"] == id and rec["kind"] == kind, "Mismatched check")
         verify_source(rec)
         options = rec["inputs"]
-        paths = fb.files({k: v for k, v in options.items() if k != "gpu"})
+        paths = evidence_files({k: v for k, v in options.items() if k != "gpu"})
         expected = rec["result"]
         if kind == "gpu":
             data = gpu.load_data(doc)

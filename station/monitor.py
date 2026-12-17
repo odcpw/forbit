@@ -245,7 +245,7 @@ def evaluate(info, paths):
 
 
 def source():
-    names = ["science.py", "monitor.py", "evidence.py"]
+    names = ["science.py", "monitor.py", "evidence.py", "cutouts.py", "common.py"]
     files = [HERE / n for n in names] + fb.SOURCES
     return archive_sources(files)
 
@@ -257,7 +257,7 @@ def verify(digest):
     for name, x in d["source"].items():
         if sha(DATA / "versions" / fb.identity(d["source"]) / name) != x:
             raise ValueError("archived code changed")
-    actual = evaluate(d["info"], fb.files(d["inputs"]))
+    actual = evaluate(d["info"], evidence_files(d["inputs"]))
     if fb.identity(actual) != fb.identity(d["result"]):
         raise ValueError("changed watch results")
     print("Recomputed watch report", d["info"]["kic"], digest)
@@ -411,7 +411,7 @@ def process(c, k, force=False):
         # Input order is part of the scientific replay. Never publish partial visits.
         with ThreadPoolExecutor(max_workers=2) as pool:
             inputs.update(pool.map(cutout, sectors))
-    result = evaluate(info, fb.files(inputs))
+    result = evaluate(info, evidence_files(inputs))
     doc = dict(
         created=utc(),
         source=source(),

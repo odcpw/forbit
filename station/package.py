@@ -4,7 +4,7 @@ import hashlib
 import shutil
 from pathlib import Path
 import zipfile
-from common import DATA, ROOT, HERE, connect, fb, json, sha
+from common import DATA, ROOT, HERE, connect, evidence_files, fb, json, sha
 
 GUIDE = """# Independent checks
 
@@ -94,7 +94,7 @@ def package(key):
                         raise ValueError("Damaged original input or source")
             z.writestr("REVIEW.md", GUIDE)
             z.writestr("review.py", REPLAY)
-            for name in ("follow.py", "common.py"):
+            for name in ("follow.py", "common.py", "cutouts.py"):
                 arc = "station/" + name
                 if arc not in names:
                     z.write(HERE / name, arc)
@@ -104,7 +104,7 @@ def package(key):
                 file = DATA / (row[0] + ".json")
                 rec = fb.read(file)
                 z.write(file, "checks/" + file.name)
-                for raw in fb.files(
+                for raw in evidence_files(
                     {k: v for k, v in rec["inputs"].items() if k != "gpu"}
                 ).values():
                     arc = "raw/" + raw.name
@@ -135,7 +135,7 @@ def package(key):
                             if arc not in names:
                                 z.write(HERE / name, arc)
                                 names.add(arc)
-                        for raw in fb.files(rec["inputs"]).values():
+                        for raw in evidence_files(rec["inputs"]).values():
                             arc = "raw/" + raw.name
                             if arc not in names:
                                 z.write(raw, arc)

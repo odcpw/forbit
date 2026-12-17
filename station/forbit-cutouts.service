@@ -1,0 +1,13 @@
+[Unit]
+Description=fOrbit verified TESS cutout rotation
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/cutouts.py --apply --workers 4
+Nice=15
+IOSchedulingClass=idle
+MemoryMax=3G
+UMask=0077
+NoNewPrivileges=true

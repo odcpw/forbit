@@ -176,6 +176,15 @@ def archive_budget(url, *, lab=False):
             raise
 
 
+def evidence_files(inputs):
+    """Rehydrate watch ZIPs before applying the engine's usual digest checks."""
+    from cutouts import ensure
+
+    for item in inputs.values():
+        ensure(RAW, item)
+    return fb.files(inputs)
+
+
 def cached_extra(url, kind):
     """Validate a station cache entry without ever starting a transfer."""
     record = _archive.pointer(url)
@@ -183,6 +192,14 @@ def cached_extra(url, kind):
         try:
             item = json.loads(record.read_text())
             digest = item.get("sha256", "")
+        except (OSError, ValueError, AttributeError):
+            return None
+        if kind == "zip" and item.get("url") == url:
+            from cutouts import ensure
+
+            # A corrupt cold master must not trigger a replacement download.
+            ensure(RAW, item)
+        try:
             path = RAW / digest
             if (
                 isinstance(digest, str)
