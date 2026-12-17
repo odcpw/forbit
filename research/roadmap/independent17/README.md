@@ -153,6 +153,12 @@ Longer contacts, eccentric motion, stellar parameter errors and a
 different source remain possible. Resolving the host and measuring
 ingress and egress would be more informative than more sparse visits.
 
+A [second bound](Contrast.md) uses the observed rate of dimming without
+assuming a duration. A circular transit by a body of radius three Jupiter
+radii could account for at most 273 ppm of the observed 618 ppm mean
+contrast under the four-hour timing scenario. The individual events
+range from −235 to +1,649 ppm. This is an exploratory model check.
+
 ## Replay and data credits
 
 Run `python -BI audit.py` here with NumPy, SciPy and Astropy to recount
