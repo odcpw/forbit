@@ -1,0 +1,706 @@
+{
+ "archive_files": 30,
+ "archive_hash": "d1a9373f37a1ff7bbe0a000eb486ca263c0a842a9c0a059aca10fa24daf6c052",
+ "rows": [
+  {
+   "early": 15,
+   "eb": true,
+   "intervening": {
+    "controls": [
+     -7.154,
+     3.56
+    ],
+    "divisor": 54,
+    "late": [
+     366,
+     82.878,
+     true
+    ],
+    "train": [
+     745,
+     112.582,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 7,
+   "vetting": "flagged"
+  },
+  {
+   "early": 11,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -24.37,
+     5.578
+    ],
+    "divisor": 55,
+    "late": [
+     230,
+     39.429,
+     true
+    ],
+    "train": [
+     488,
+     72.299,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 4,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 13,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     8.538,
+     -5.707
+    ],
+    "divisor": 129,
+    "late": [
+     801,
+     22.508,
+     true
+    ],
+    "train": [
+     1624,
+     33.054,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 8,
+   "vetting": "flagged"
+  },
+  {
+   "early": 16,
+   "eb": true,
+   "intervening": {
+    "controls": [
+     -1.716,
+     -0.679
+    ],
+    "divisor": 11,
+    "late": [
+     67,
+     113.792,
+     true
+    ],
+    "train": [
+     128,
+     144.918,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 8,
+   "vetting": "flagged"
+  },
+  {
+   "early": 15,
+   "eb": true,
+   "intervening": {
+    "controls": [
+     -0.979,
+     2.855
+    ],
+    "divisor": 8,
+    "late": [
+     47,
+     17.974,
+     true
+    ],
+    "train": [
+     91,
+     149.862,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 6,
+   "vetting": "flagged"
+  },
+  {
+   "early": 8,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -11.227,
+     12.798
+    ],
+    "divisor": 98,
+    "late": [
+     301,
+     15.671,
+     true
+    ],
+    "train": [
+     638,
+     27.212,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 2,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 3,
+   "eb": false,
+   "follow": {
+    "max_power": 0.1647,
+    "observed": [
+     {
+      "pdc": true,
+      "pixel_cosine": 0.999,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.998,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.998,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.999,
+      "sap": true
+     }
+    ],
+    "placements": [
+     [
+      0,
+      264
+     ],
+     [
+      2,
+      195
+     ],
+     [
+      2,
+      257
+     ],
+     [
+      7,
+      273
+     ]
+    ]
+   },
+   "intervening": {
+    "controls": [
+     -3.82,
+     3.407
+    ],
+    "divisor": 237,
+    "late": [
+     272,
+     -3.808,
+     false
+    ],
+    "train": [
+     583,
+     7.239,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 1,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 14,
+   "eb": true,
+   "intervening": {
+    "controls": [
+     1.656,
+     -0.775
+    ],
+    "divisor": 41,
+    "late": [
+     263,
+     161.939,
+     true
+    ],
+    "train": [
+     520,
+     236.859,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 5,
+   "vetting": "flagged"
+  },
+  {
+   "early": 11,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -3.113,
+     -16.256
+    ],
+    "divisor": 39,
+    "late": [
+     178,
+     35.595,
+     true
+    ],
+    "train": [
+     369,
+     59.664,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 3,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 12,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -5.694,
+     5.752
+    ],
+    "divisor": 84,
+    "late": [
+     403,
+     16.861,
+     true
+    ],
+    "train": [
+     802,
+     17.282,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 4,
+   "vetting": "flagged"
+  },
+  {
+   "early": 15,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -6.077,
+     4.458
+    ],
+    "divisor": 103,
+    "late": [
+     660,
+     13.084,
+     true
+    ],
+    "train": [
+     1336,
+     17.606,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 5,
+   "vetting": "flagged"
+  },
+  {
+   "early": 7,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -12.798,
+     -13.348
+    ],
+    "divisor": 121,
+    "late": [
+     327,
+     14.261,
+     true
+    ],
+    "train": [
+     761,
+     17.999,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 3,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 4,
+   "eb": false,
+   "follow": {
+    "max_power": 0.0052,
+    "observed": [
+     {
+      "pdc": true,
+      "pixel_cosine": 0.725,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.884,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.067,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.27,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.943,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.966,
+      "sap": true
+     }
+    ],
+    "placements": [
+     [
+      1,
+      127
+     ],
+     [
+      0,
+      365
+     ],
+     [
+      34,
+      367
+     ],
+     [
+      4,
+      357
+     ],
+     [
+      20,
+      368
+     ],
+     [
+      16,
+      387
+     ]
+    ]
+   },
+   "intervening": {
+    "controls": [
+     0.031,
+     1.04
+    ],
+    "divisor": 188,
+    "late": [
+     472,
+     2.375,
+     true
+    ],
+    "train": [
+     904,
+     2.616,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 2,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 6,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     null,
+     null
+    ],
+    "divisor": 37,
+    "late": null,
+    "train": [
+     139,
+     48.396,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 2,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 12,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     5.606,
+     -5.755
+    ],
+    "divisor": 58,
+    "late": [
+     306,
+     55.145,
+     true
+    ],
+    "train": [
+     638,
+     97.75,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 6,
+   "vetting": "flagged"
+  },
+  {
+   "early": 6,
+   "eb": false,
+   "follow": {
+    "max_power": 0.0041,
+    "observed": [
+     {
+      "pdc": true,
+      "pixel_cosine": 0.812,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.802,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.99,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.995,
+      "sap": true
+     },
+     {
+      "pdc": true,
+      "pixel_cosine": 0.802,
+      "sap": true
+     }
+    ],
+    "placements": [
+     [
+      5,
+      202
+     ],
+     [
+      96,
+      465
+     ],
+     [
+      9,
+      609
+     ],
+     [
+      4,
+      556
+     ],
+     [
+      1,
+      461
+     ],
+     [
+      7,
+      546
+     ],
+     [
+      19,
+      560
+     ],
+     [
+      44,
+      387
+     ],
+     [
+      138,
+      598
+     ],
+     [
+      24,
+      164
+     ]
+    ]
+   },
+   "intervening": {
+    "controls": [
+     0.902,
+     -1.18
+    ],
+    "divisor": 176,
+    "late": [
+     334,
+     0.351,
+     true
+    ],
+    "train": [
+     896,
+     3.046,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 4,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 9,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -6.186,
+     6.604
+    ],
+    "divisor": 82,
+    "late": [
+     301,
+     6.433,
+     true
+    ],
+    "train": [
+     629,
+     17.362,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 3,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 13,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -1.694,
+     4.232
+    ],
+    "divisor": 47,
+    "late": [
+     272,
+     22.246,
+     true
+    ],
+    "train": [
+     559,
+     28.963,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 4,
+   "vetting": "flagged"
+  },
+  {
+   "early": 14,
+   "eb": true,
+   "intervening": {
+    "controls": [
+     -3.572,
+     -4.929
+    ],
+    "divisor": 15,
+    "late": [
+     91,
+     91.986,
+     true
+    ],
+    "train": [
+     189,
+     127.232,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 7,
+   "vetting": "flagged"
+  },
+  {
+   "early": 15,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     16.556,
+     -8.02
+    ],
+    "divisor": 61,
+    "late": [
+     390,
+     37.698,
+     true
+    ],
+    "train": [
+     803,
+     54.529,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 8,
+   "vetting": "flagged"
+  },
+  {
+   "early": 3,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -2.672,
+     3.494
+    ],
+    "divisor": 95,
+    "late": [
+     86,
+     7.769,
+     true
+    ],
+    "train": [
+     269,
+     16.648,
+     true
+    ]
+   },
+   "koi": false,
+   "late": 1,
+   "vetting": "incomplete"
+  },
+  {
+   "early": 16,
+   "eb": false,
+   "intervening": {
+    "controls": [
+     -6.766,
+     -5.677
+    ],
+    "divisor": 19,
+    "late": [
+     119,
+     28.944,
+     true
+    ],
+    "train": [
+     242,
+     44.837,
+     true
+    ]
+   },
+   "koi": true,
+   "late": 8,
+   "vetting": "flagged"
+  }
+ ]
+}
