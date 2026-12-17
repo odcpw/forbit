@@ -1,0 +1,94 @@
+[
+  {
+    "arm": "faint",
+    "before": "pure",
+    "early": [
+      119.3,
+      498.7
+    ],
+    "late": [
+      229.5,
+      442.5
+    ],
+    "n": 2,
+    "row": 72
+  },
+  {
+    "arm": "faint",
+    "before": "pure",
+    "early": [
+      94.4,
+      639.6
+    ],
+    "late": [
+      -173.2,
+      653.7
+    ],
+    "n": 2,
+    "row": 140
+  },
+  {
+    "arm": "pure",
+    "before": "untouched",
+    "early": [
+      217.1,
+      583.7
+    ],
+    "early_scores": {
+      "18": {
+        "events": 10,
+        "z": 2.424319163578424
+      },
+      "38": {
+        "events": 7,
+        "z": 8.759952596622398
+      }
+    },
+    "known_short": true,
+    "late": [
+      244.4,
+      568.2
+    ],
+    "late_scores": {
+      "18": null,
+      "38": null
+    },
+    "n": 41,
+    "nearest": 18,
+    "row": 338,
+    "slip_widths": -0.18725409507089377,
+    "width_ratio": 5.031573190339238
+  },
+  {
+    "arm": "variable",
+    "before": "untouched",
+    "early": [
+      214.8,
+      575.5
+    ],
+    "early_scores": {
+      "18": {
+        "events": 10,
+        "z": 2.348150156262777
+      },
+      "38": {
+        "events": 7,
+        "z": 7.860322425183765
+      }
+    },
+    "known_short": true,
+    "late": [
+      244.3,
+      593.4
+    ],
+    "late_scores": {
+      "18": null,
+      "38": null
+    },
+    "n": 41,
+    "nearest": 18,
+    "row": 338,
+    "slip_widths": -0.18725409507089377,
+    "width_ratio": 5.031573190339238
+  }
+]

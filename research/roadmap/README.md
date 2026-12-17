@@ -8,6 +8,15 @@ fixed for each experiment. The 18 questions below come from the
 
 ## 05 and 17 · When a faint dip lines up with a stronger eclipse
 
+The [uncertainty study](uncertainty/) passed all 26 checks on 384
+fresh backgrounds. It recovered 177 faint additions against 97 for
+the six-period search. The preceding method already recovered 179.
+Fitting competing explanations together cleared 27 of 29 remaining
+stress cases. Timing and quarter sensitivity each cost a correct
+faint recovery. Neither prevented an additional ordinary failure.
+There is still no independent real extra-source comparison. Keep
+the checks experimental.
+
 The [first depth check](harmonic/) would have mistaken many faint
 additions for repeats. On 384 fresh Kepler backgrounds the [joint
 fit](joint17/) passed its conditional test, recovering 263 paired
