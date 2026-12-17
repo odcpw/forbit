@@ -1,0 +1,1691 @@
+{
+  "arms": {
+    "faint": {
+      "combinations": {
+        "none": 162,
+        "parity": 1,
+        "short": 2
+      },
+      "cone": 79,
+      "cone_correct": 74,
+      "expanded": 165,
+      "expanded_correct": 161,
+      "gains": {
+        "available": 1,
+        "missing_period": 47,
+        "missing_phase": 39
+      },
+      "held_by": {
+        "background": 0,
+        "parity": 1,
+        "short": 2
+      },
+      "inputs": 378,
+      "retained_correct": 161,
+      "searched": 376,
+      "slots": 384,
+      "survived": 162
+    },
+    "long": {
+      "combinations": {
+        "none": 1,
+        "parity": 1
+      },
+      "cone": 2,
+      "cone_correct": 222,
+      "expanded": 2,
+      "expanded_correct": 222,
+      "held_by": {
+        "background": 0,
+        "parity": 1,
+        "short": 0
+      },
+      "inputs": 378,
+      "retained_correct": 222,
+      "searched": 376,
+      "slots": 384,
+      "survived": 1
+    },
+    "offset": {
+      "combinations": {
+        "background": 1,
+        "none": 2,
+        "parity": 1,
+        "short": 2,
+        "short+background": 1
+      },
+      "cone": 7,
+      "expanded": 7,
+      "held_by": {
+        "background": 2,
+        "parity": 1,
+        "short": 3
+      },
+      "inputs": 378,
+      "searched": 376,
+      "slots": 384,
+      "survived": 2
+    },
+    "pure": {
+      "combinations": {
+        "none": 3,
+        "parity": 1,
+        "short": 1
+      },
+      "cone": 5,
+      "expanded": 5,
+      "held_by": {
+        "background": 0,
+        "parity": 1,
+        "short": 1
+      },
+      "inputs": 378,
+      "searched": 376,
+      "slots": 384,
+      "survived": 3
+    },
+    "strong": {
+      "combinations": {
+        "none": 244,
+        "parity": 1,
+        "short": 1
+      },
+      "cone": 240,
+      "cone_correct": 237,
+      "expanded": 246,
+      "expanded_correct": 243,
+      "gains": {
+        "missing_period": 6
+      },
+      "held_by": {
+        "background": 0,
+        "parity": 1,
+        "short": 1
+      },
+      "inputs": 378,
+      "retained_correct": 243,
+      "searched": 376,
+      "slots": 384,
+      "survived": 244
+    },
+    "untouched": {
+      "combinations": {
+        "none": 1,
+        "parity": 1
+      },
+      "cone": 2,
+      "expanded": 2,
+      "held_by": {
+        "background": 0,
+        "parity": 1,
+        "short": 0
+      },
+      "inputs": 378,
+      "searched": 376,
+      "slots": 384,
+      "survived": 1
+    },
+    "variable": {
+      "combinations": {
+        "none": 1,
+        "parity": 1,
+        "short+background": 1
+      },
+      "cone": 3,
+      "expanded": 3,
+      "held_by": {
+        "background": 1,
+        "parity": 1,
+        "short": 1
+      },
+      "inputs": 378,
+      "searched": 376,
+      "slots": 384,
+      "survived": 1
+    }
+  },
+  "budget": {
+    "cap": 40,
+    "cells": {
+      "cone_margin": {
+        "correct": 266,
+        "distinct_hosts": 234,
+        "faint": 38,
+        "occupied": 280,
+        "off_target": 10,
+        "off_target_by_arm": {
+          "faint": 2,
+          "long": 1,
+          "pure": 2,
+          "strong": 3,
+          "variable": 2
+        },
+        "off_target_hosts": 3,
+        "strong": 228,
+        "unknown": 4,
+        "unknown_by_arm": {
+          "offset": 3,
+          "untouched": 1
+        },
+        "waiting": 58
+      },
+      "cone_value": {
+        "correct": 267,
+        "distinct_hosts": 232,
+        "faint": 43,
+        "occupied": 280,
+        "off_target": 10,
+        "off_target_by_arm": {
+          "faint": 3,
+          "long": 1,
+          "pure": 2,
+          "strong": 2,
+          "variable": 2
+        },
+        "off_target_hosts": 3,
+        "strong": 224,
+        "unknown": 3,
+        "unknown_by_arm": {
+          "offset": 2,
+          "untouched": 1
+        },
+        "waiting": 58
+      },
+      "expanded_margin": {
+        "correct": 279,
+        "distinct_hosts": 227,
+        "faint": 54,
+        "occupied": 280,
+        "off_target": 1,
+        "off_target_by_arm": {
+          "strong": 1
+        },
+        "off_target_hosts": 1,
+        "strong": 225,
+        "unknown": 0,
+        "unknown_by_arm": {},
+        "waiting": 134
+      },
+      "expanded_value": {
+        "correct": 280,
+        "distinct_hosts": 225,
+        "faint": 61,
+        "occupied": 280,
+        "off_target": 0,
+        "off_target_by_arm": {},
+        "off_target_hosts": 0,
+        "strong": 219,
+        "unknown": 0,
+        "unknown_by_arm": {},
+        "waiting": 134
+      }
+    },
+    "delete_one_range": {
+      "correct": [
+        7,
+        14
+      ],
+      "faint": [
+        18,
+        25
+      ],
+      "off_target": [
+        -10,
+        -5
+      ],
+      "strong": [
+        -11,
+        -7
+      ],
+      "unknown": [
+        -4,
+        -2
+      ]
+    },
+    "effects": {
+      "correct": {
+        "generation": 13.0,
+        "interaction": 0,
+        "net": 14,
+        "ranking": 1.0
+      },
+      "faint": {
+        "generation": 17.0,
+        "interaction": 2,
+        "net": 23,
+        "ranking": 6.0
+      },
+      "off_target": {
+        "generation": -9.5,
+        "interaction": -1,
+        "net": -10,
+        "ranking": -0.5
+      },
+      "strong": {
+        "generation": -4.0,
+        "interaction": -2,
+        "net": -9,
+        "ranking": -5.0
+      },
+      "unknown": {
+        "generation": -3.5,
+        "interaction": 1,
+        "net": -4,
+        "ranking": -0.5
+      }
+    },
+    "lost_slots": 0,
+    "rounds": [
+      {
+        "counts": [
+          {
+            "correct": 38,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 35,
+            "unknown": 1
+          },
+          {
+            "correct": 38,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 35,
+            "unknown": 1
+          },
+          {
+            "correct": 40,
+            "faint": 6,
+            "off_target": 0,
+            "strong": 34,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 7,
+            "off_target": 0,
+            "strong": 33,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          60
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 38,
+            "faint": 5,
+            "off_target": 1,
+            "strong": 33,
+            "unknown": 1
+          },
+          {
+            "correct": 38,
+            "faint": 6,
+            "off_target": 1,
+            "strong": 32,
+            "unknown": 1
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 39,
+            "faint": 6,
+            "off_target": 1,
+            "strong": 33,
+            "unknown": 0
+          },
+          {
+            "correct": 39,
+            "faint": 7,
+            "off_target": 1,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 8,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 9,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          48,
+          62
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 39,
+            "faint": 7,
+            "off_target": 1,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 39,
+            "faint": 8,
+            "off_target": 1,
+            "strong": 31,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 63
+      },
+      {
+        "counts": [
+          {
+            "correct": 38,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 35,
+            "unknown": 1
+          },
+          {
+            "correct": 38,
+            "faint": 4,
+            "off_target": 1,
+            "strong": 34,
+            "unknown": 1
+          },
+          {
+            "correct": 40,
+            "faint": 5,
+            "off_target": 0,
+            "strong": 35,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 7,
+            "off_target": 0,
+            "strong": 33,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          61
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 38,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 35,
+            "unknown": 1
+          },
+          {
+            "correct": 38,
+            "faint": 5,
+            "off_target": 1,
+            "strong": 33,
+            "unknown": 1
+          }
+        ],
+        "raw_eligible": 63
+      },
+      {
+        "counts": [
+          {
+            "correct": 39,
+            "faint": 6,
+            "off_target": 1,
+            "strong": 33,
+            "unknown": 0
+          },
+          {
+            "correct": 39,
+            "faint": 8,
+            "off_target": 1,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 6,
+            "off_target": 0,
+            "strong": 34,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 7,
+            "off_target": 0,
+            "strong": 33,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          60
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 39,
+            "faint": 5,
+            "off_target": 1,
+            "strong": 34,
+            "unknown": 0
+          },
+          {
+            "correct": 39,
+            "faint": 6,
+            "off_target": 1,
+            "strong": 33,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 37,
+            "faint": 8,
+            "off_target": 3,
+            "strong": 29,
+            "unknown": 0
+          },
+          {
+            "correct": 38,
+            "faint": 9,
+            "off_target": 2,
+            "strong": 29,
+            "unknown": 0
+          },
+          {
+            "correct": 39,
+            "faint": 11,
+            "off_target": 1,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 12,
+            "off_target": 0,
+            "strong": 28,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          52,
+          60
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 37,
+            "faint": 9,
+            "off_target": 3,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 38,
+            "faint": 11,
+            "off_target": 2,
+            "strong": 27,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 37,
+            "faint": 6,
+            "off_target": 2,
+            "strong": 31,
+            "unknown": 1
+          },
+          {
+            "correct": 37,
+            "faint": 6,
+            "off_target": 2,
+            "strong": 31,
+            "unknown": 1
+          },
+          {
+            "correct": 40,
+            "faint": 8,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 8,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          46,
+          55
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 37,
+            "faint": 6,
+            "off_target": 2,
+            "strong": 31,
+            "unknown": 1
+          },
+          {
+            "correct": 37,
+            "faint": 6,
+            "off_target": 2,
+            "strong": 31,
+            "unknown": 1
+          }
+        ],
+        "raw_eligible": 58
+      },
+      {
+        "counts": [
+          {
+            "correct": 38,
+            "faint": 6,
+            "off_target": 1,
+            "strong": 32,
+            "unknown": 1
+          },
+          {
+            "correct": 38,
+            "faint": 6,
+            "off_target": 2,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 10,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 40,
+            "faint": 11,
+            "off_target": 0,
+            "strong": 29,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          45,
+          56
+        ],
+        "occupied": 40,
+        "priority_swaps": [
+          2,
+          2
+        ],
+        "raw_counts": [
+          {
+            "correct": 38,
+            "faint": 8,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 1
+          },
+          {
+            "correct": 39,
+            "faint": 9,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 60
+      }
+    ],
+    "unguarded": {
+      "margin": {
+        "correct": 266,
+        "faint": 43,
+        "off_target": 10,
+        "strong": 223,
+        "unknown": 4
+      },
+      "value": {
+        "correct": 268,
+        "faint": 51,
+        "off_target": 9,
+        "strong": 217,
+        "unknown": 3
+      }
+    },
+    "unrestricted": {
+      "cone": {
+        "correct": 266,
+        "faint": 50,
+        "off_target": 10,
+        "strong": 216,
+        "unknown": 4
+      },
+      "expanded": {
+        "correct": 280,
+        "faint": 111,
+        "off_target": 0,
+        "strong": 169,
+        "unknown": 0
+      }
+    }
+  },
+  "challenges": {
+    "after": 40,
+    "before": 312,
+    "cleared": 272,
+    "complete": 376,
+    "credit": {
+      "background": 41.666666666666664,
+      "parity": 98.66666666666667,
+      "short": 131.66666666666666
+    },
+    "log_e": 82.5606221830229,
+    "subsets": {
+      "background": 23,
+      "parity": 19,
+      "parity+background": 65,
+      "short": 65,
+      "short+background": 85,
+      "short+parity": 203,
+      "short+parity+background": 272
+    },
+    "tracks": {
+      "alternating": {
+        "combinations": {
+          "none": 37,
+          "parity": 189,
+          "short": 1,
+          "short+background": 1
+        },
+        "cone": 228,
+        "expanded": 228,
+        "held_by": {
+          "background": 1,
+          "parity": 189,
+          "short": 2
+        },
+        "inputs": 378,
+        "searched": 376,
+        "slots": 384,
+        "survived": 37
+      },
+      "overlap": {
+        "combinations": {
+          "none": 3,
+          "parity": 1,
+          "short": 229,
+          "short+background": 4
+        },
+        "cone": 233,
+        "expanded": 237,
+        "held_by": {
+          "background": 4,
+          "parity": 1,
+          "short": 233
+        },
+        "inputs": 378,
+        "searched": 376,
+        "slots": 384,
+        "survived": 3
+      },
+      "wave": {
+        "combinations": {
+          "background": 78,
+          "short+background": 110
+        },
+        "cone": 188,
+        "expanded": 188,
+        "held_by": {
+          "background": 188,
+          "parity": 0,
+          "short": 110
+        },
+        "inputs": 378,
+        "searched": 376,
+        "slots": 384,
+        "survived": 0
+      }
+    }
+  },
+  "controls": {
+    "after": 3,
+    "before": 5,
+    "cleared": 2,
+    "credit": {
+      "background": 0.0,
+      "parity": 1.0,
+      "short": 1.0
+    },
+    "subsets": {
+      "background": 0,
+      "parity": 1,
+      "parity+background": 1,
+      "short": 1,
+      "short+background": 1,
+      "short+parity": 2,
+      "short+parity+background": 2
+    }
+  },
+  "damage": {
+    "boundary_tail": 8.324266166692543e-06,
+    "held_by": {
+      "background": 0,
+      "parity": 0,
+      "short": 0
+    },
+    "hosts": 0,
+    "tracks": 0
+  },
+  "decision": {
+    "gaia_exact_discordances": 0,
+    "gaia_has_directional_comparison": false,
+    "gaia_switches": 0,
+    "gain": 0.2265625,
+    "gain_lower": 0.1714690329179435,
+    "gates": {
+      "accepted_references": true,
+      "alternative_evidence": true,
+      "baseline_long": true,
+      "coverage": true,
+      "gain": true,
+      "guard_faint": true,
+      "guard_total": true,
+      "guard_wrong": true,
+      "harm": false,
+      "long_extra": true,
+      "long_preservation": true,
+      "mean_evidence": true,
+      "no_lost_slots": true,
+      "outside_six": true,
+      "paired_damage": true,
+      "priority_faint": true,
+      "priority_total": true,
+      "priority_wrong": true,
+      "queue_faint": true,
+      "queue_total": true,
+      "queue_wrong": true,
+      "references": true,
+      "review_strong": true,
+      "searched_controls": true,
+      "sign_check": true,
+      "strong": true
+    },
+    "harm_boundary_tail": 0.05088079193929498,
+    "log_e": 35.275464405410304,
+    "long_loss_boundary_tail": 8.324266166692543e-06,
+    "passes": false,
+    "promoted": false,
+    "sign_tail": 6.462348535570529e-27
+  },
+  "paired": {
+    "N": 384,
+    "baseline_harm": 5,
+    "baseline_long": 222,
+    "both": 74,
+    "complete_controls": 376,
+    "harm": 3,
+    "long_extra_change": -1,
+    "long_gain": 0,
+    "long_loss": 0,
+    "losses": 0,
+    "neither": 223,
+    "strong_change": 6,
+    "wins": 87
+  },
+  "references": {
+    "eclipse": {
+      "accepted_lost": 0,
+      "calls": {
+        "combinations": {},
+        "cone": 0,
+        "expanded": 0,
+        "held_by": {
+          "background": 0,
+          "parity": 0,
+          "short": 0
+        },
+        "inputs": 44,
+        "searched": 44,
+        "slots": 44,
+        "survived": 0
+      },
+      "cone": {
+        "accepted_exact": 0,
+        "double": 0,
+        "exact": 35,
+        "half": 0,
+        "kepler_exact": 35,
+        "multiple": 39,
+        "supported_exact": 35
+      },
+      "expanded": {
+        "accepted_exact": 0,
+        "double": 0,
+        "exact": 35,
+        "half": 0,
+        "kepler_exact": 35,
+        "multiple": 39,
+        "supported_exact": 35
+      },
+      "gained": 0,
+      "lost": 0,
+      "switched": 0
+    },
+    "kepler": {
+      "accepted_lost": 0,
+      "calls": {
+        "combinations": {
+          "none": 1
+        },
+        "cone": 1,
+        "expanded": 1,
+        "held_by": {
+          "background": 0,
+          "parity": 0,
+          "short": 0
+        },
+        "inputs": 24,
+        "searched": 24,
+        "slots": 24,
+        "survived": 1
+      },
+      "cone": {
+        "accepted_exact": 8,
+        "double": 0,
+        "exact": 16,
+        "half": 2,
+        "kepler_exact": 16,
+        "multiple": 20,
+        "supported_exact": 15
+      },
+      "expanded": {
+        "accepted_exact": 8,
+        "double": 0,
+        "exact": 16,
+        "half": 2,
+        "kepler_exact": 16,
+        "multiple": 20,
+        "supported_exact": 15
+      },
+      "gained": 0,
+      "lost": 0,
+      "switched": 0
+    },
+    "rv": {
+      "accepted_lost": 0,
+      "calls": {
+        "combinations": {},
+        "cone": 0,
+        "expanded": 0,
+        "held_by": {
+          "background": 0,
+          "parity": 0,
+          "short": 0
+        },
+        "inputs": 3,
+        "searched": 3,
+        "slots": 3,
+        "survived": 0
+      },
+      "cone": {
+        "accepted_exact": 0,
+        "double": 0,
+        "exact": 2,
+        "half": 0,
+        "kepler_exact": 2,
+        "multiple": 3,
+        "supported_exact": 2
+      },
+      "expanded": {
+        "accepted_exact": 0,
+        "double": 0,
+        "exact": 2,
+        "half": 0,
+        "kepler_exact": 2,
+        "multiple": 3,
+        "supported_exact": 2
+      },
+      "gained": 0,
+      "lost": 0,
+      "switched": 0
+    }
+  },
+  "strata": {
+    "16-32-timing0": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 30,
+      "both": 10,
+      "complete_controls": 46,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 25,
+      "strong_change": 0,
+      "wins": 13
+    },
+    "16-32-timing1": {
+      "N": 48,
+      "baseline_harm": 2,
+      "baseline_long": 20,
+      "both": 5,
+      "complete_controls": 48,
+      "harm": 1,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 29,
+      "strong_change": 1,
+      "wins": 14
+    },
+    "2-4-timing0": {
+      "N": 48,
+      "baseline_harm": 1,
+      "baseline_long": 28,
+      "both": 16,
+      "complete_controls": 48,
+      "harm": 1,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 31,
+      "strong_change": 0,
+      "wins": 1
+    },
+    "2-4-timing1": {
+      "N": 48,
+      "baseline_harm": 1,
+      "baseline_long": 23,
+      "both": 10,
+      "complete_controls": 45,
+      "harm": 1,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 36,
+      "strong_change": 0,
+      "wins": 2
+    },
+    "33-64-timing0": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 38,
+      "both": 9,
+      "complete_controls": 48,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 15,
+      "strong_change": 2,
+      "wins": 24
+    },
+    "33-64-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 25,
+      "both": 3,
+      "complete_controls": 47,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 29,
+      "strong_change": 3,
+      "wins": 16
+    },
+    "5-15-timing0": {
+      "N": 48,
+      "baseline_harm": 1,
+      "baseline_long": 31,
+      "both": 10,
+      "complete_controls": 47,
+      "harm": 0,
+      "long_extra_change": -1,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 28,
+      "strong_change": 0,
+      "wins": 10
+    },
+    "5-15-timing1": {
+      "N": 48,
+      "baseline_harm": 0,
+      "baseline_long": 27,
+      "both": 11,
+      "complete_controls": 47,
+      "harm": 0,
+      "long_extra_change": 0,
+      "long_gain": 0,
+      "long_loss": 0,
+      "losses": 0,
+      "neither": 30,
+      "strong_change": 0,
+      "wins": 7
+    }
+  },
+  "stress": {
+    "cap": 32,
+    "cells": {
+      "cone_margin": {
+        "correct": 217,
+        "distinct_hosts": 216,
+        "faint": 6,
+        "occupied": 224,
+        "off_target": 5,
+        "off_target_by_arm": {
+          "faint": 1,
+          "long": 1,
+          "pure": 1,
+          "strong": 2
+        },
+        "off_target_hosts": 3,
+        "strong": 211,
+        "unknown": 2,
+        "unknown_by_arm": {
+          "offset": 2
+        },
+        "waiting": 114
+      },
+      "cone_value": {
+        "correct": 214,
+        "distinct_hosts": 211,
+        "faint": 8,
+        "occupied": 224,
+        "off_target": 8,
+        "off_target_by_arm": {
+          "faint": 2,
+          "long": 1,
+          "pure": 2,
+          "strong": 2,
+          "variable": 1
+        },
+        "off_target_hosts": 2,
+        "strong": 206,
+        "unknown": 2,
+        "unknown_by_arm": {
+          "offset": 2
+        },
+        "waiting": 114
+      },
+      "expanded_margin": {
+        "correct": 223,
+        "distinct_hosts": 214,
+        "faint": 11,
+        "occupied": 224,
+        "off_target": 1,
+        "off_target_by_arm": {
+          "strong": 1
+        },
+        "off_target_hosts": 1,
+        "strong": 212,
+        "unknown": 0,
+        "unknown_by_arm": {},
+        "waiting": 190
+      },
+      "expanded_value": {
+        "correct": 224,
+        "distinct_hosts": 210,
+        "faint": 16,
+        "occupied": 224,
+        "off_target": 0,
+        "off_target_by_arm": {},
+        "off_target_hosts": 0,
+        "strong": 208,
+        "unknown": 0,
+        "unknown_by_arm": {},
+        "waiting": 190
+      }
+    },
+    "delete_one_range": {
+      "correct": [
+        4,
+        9
+      ],
+      "faint": [
+        10,
+        12
+      ],
+      "off_target": [
+        -7,
+        -3
+      ],
+      "strong": [
+        -6,
+        -2
+      ],
+      "unknown": [
+        -3,
+        -1
+      ]
+    },
+    "effects": {
+      "correct": {
+        "generation": 8.0,
+        "interaction": 4,
+        "net": 7,
+        "ranking": -1.0
+      },
+      "faint": {
+        "generation": 6.5,
+        "interaction": 3,
+        "net": 10,
+        "ranking": 3.5
+      },
+      "off_target": {
+        "generation": -6.0,
+        "interaction": -4,
+        "net": -5,
+        "ranking": 1.0
+      },
+      "strong": {
+        "generation": 1.5,
+        "interaction": 1,
+        "net": -3,
+        "ranking": -4.5
+      },
+      "unknown": {
+        "generation": -2.0,
+        "interaction": 0,
+        "net": -2,
+        "ranking": 0.0
+      }
+    },
+    "lost_slots": 0,
+    "rounds": [
+      {
+        "counts": [
+          {
+            "correct": 32,
+            "faint": 0,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 0,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          60
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 1,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 3,
+            "off_target": 0,
+            "strong": 29,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          48,
+          62
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 2,
+            "off_target": 1,
+            "strong": 29,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 63
+      },
+      {
+        "counts": [
+          {
+            "correct": 31,
+            "faint": 0,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 1
+          },
+          {
+            "correct": 30,
+            "faint": 0,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 1
+          },
+          {
+            "correct": 32,
+            "faint": 0,
+            "off_target": 0,
+            "strong": 32,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          61
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 31,
+            "faint": 0,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 1
+          },
+          {
+            "correct": 30,
+            "faint": 0,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 1
+          }
+        ],
+        "raw_eligible": 63
+      },
+      {
+        "counts": [
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 1,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          49,
+          60
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 1,
+            "off_target": 1,
+            "strong": 30,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 30,
+            "faint": 2,
+            "off_target": 2,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 30,
+            "faint": 2,
+            "off_target": 2,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 4,
+            "off_target": 0,
+            "strong": 28,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          52,
+          60
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 31,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 30,
+            "faint": 3,
+            "off_target": 2,
+            "strong": 27,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 62
+      },
+      {
+        "counts": [
+          {
+            "correct": 29,
+            "faint": 0,
+            "off_target": 2,
+            "strong": 29,
+            "unknown": 1
+          },
+          {
+            "correct": 29,
+            "faint": 1,
+            "off_target": 2,
+            "strong": 28,
+            "unknown": 1
+          },
+          {
+            "correct": 32,
+            "faint": 1,
+            "off_target": 0,
+            "strong": 31,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          46,
+          55
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 30,
+            "faint": 1,
+            "off_target": 2,
+            "strong": 29,
+            "unknown": 0
+          },
+          {
+            "correct": 30,
+            "faint": 2,
+            "off_target": 2,
+            "strong": 28,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 58
+      },
+      {
+        "counts": [
+          {
+            "correct": 31,
+            "faint": 2,
+            "off_target": 1,
+            "strong": 29,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 28,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 2,
+            "off_target": 0,
+            "strong": 30,
+            "unknown": 0
+          },
+          {
+            "correct": 32,
+            "faint": 3,
+            "off_target": 0,
+            "strong": 29,
+            "unknown": 0
+          }
+        ],
+        "eligible": [
+          45,
+          56
+        ],
+        "occupied": 32,
+        "priority_swaps": [
+          1,
+          1
+        ],
+        "raw_counts": [
+          {
+            "correct": 31,
+            "faint": 2,
+            "off_target": 1,
+            "strong": 29,
+            "unknown": 0
+          },
+          {
+            "correct": 31,
+            "faint": 3,
+            "off_target": 1,
+            "strong": 28,
+            "unknown": 0
+          }
+        ],
+        "raw_eligible": 60
+      }
+    ],
+    "unguarded": {
+      "margin": {
+        "correct": 219,
+        "faint": 11,
+        "off_target": 4,
+        "strong": 208,
+        "unknown": 1
+      },
+      "value": {
+        "correct": 215,
+        "faint": 12,
+        "off_target": 8,
+        "strong": 203,
+        "unknown": 1
+      }
+    },
+    "unrestricted": {
+      "cone": {
+        "correct": 212,
+        "faint": 49,
+        "off_target": 9,
+        "strong": 163,
+        "unknown": 3
+      },
+      "expanded": {
+        "correct": 224,
+        "faint": 106,
+        "off_target": 0,
+        "strong": 118,
+        "unknown": 0
+      }
+    }
+  }
+}

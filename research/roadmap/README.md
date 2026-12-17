@@ -34,6 +34,15 @@ implicates both short-period confusion and unrelated background
 variation. No periods changed on the 77 usable real binaries. Keep
 both methods experimental.
 
+The [competing explanations study](rivals/) tested overlapping short
+periods, alternating eclipses and continuous oscillations on another
+384 backgrounds. It withheld 613 of 653 extra calls in constructed
+stress cases and kept all 161 faint and 243 strong correct recoveries.
+On ordinary controls the count fell from five affected stars to three,
+above the limit of two. [The remaining failures](rivals/Residuals.md)
+include a small period error that accumulated to almost half an hour.
+No promotion.
+
 Of [22 long-period alerts](extended/), three needed a closer look with
 [other telescopes](independent17/). None showed a convincing repeat.
 Timing uncertainty, dilution and gaps limit that result. A

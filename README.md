@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**What else could explain a deeper eclipse?**](research/roadmap/rivals/) On 384 new Kepler backgrounds, three checks preserved all 404 correct simulated recoveries and reduced ordinary control failures from five stars to three. The limit was two. The live search stays unchanged.
+
 [**Can we recover a period missing from the six best peaks?**](research/roadmap/lattice/) On 384 fresh Kepler stars, the expanded search recovered 160 simulated faint signals versus 89. At 280 reviews it retained 48 versus 31. Both methods flagged the same five control stars against a limit of two. The experiment failed and the live search stays unchanged.
 
 [**Which of six periods deserves follow-up?**](research/roadmap/competing/) On 384 new Kepler stars, comparing rival periods recovered 81 simulated faint signals versus 50 with the strongest peak. When we matched the number of reviews, both lists retained 29. The live search is unchanged.
