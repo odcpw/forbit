@@ -248,7 +248,30 @@ if __name__ == "__main__":
     from common import ROOT
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--apply", action="store_true")
+    action.add_argument(
+        "--restore-watch",
+        metavar="DIGEST",
+        help="restore and hash-check a watch report's inputs, then print its source directory",
+    )
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
     args = parser.parse_args()
-    rotate(ROOT, args.apply, args.workers)
+    if args.restore_watch is None:
+        rotate(ROOT, args.apply, args.workers)
+    else:
+        from common import DATA, evidence_files, fb, sha
+
+        if not re.fullmatch("[a-f0-9]{64}", args.restore_watch):
+            parser.error("Use the full 64-character watch digest")
+        report = fb.read(DATA / "watch" / (args.restore_watch + ".json"))
+        sources = report["source"]
+        directory = DATA / "versions" / fb.identity(sources)
+        if "monitor.py" not in sources or any(
+            not re.fullmatch(r"[a-zA-Z0-9_-]+[.](py|txt)", name)
+            or sha(directory / name) != digest
+            for name, digest in sources.items()
+        ):
+            raise ValueError("Missing or changed archived source")
+        evidence_files(report["inputs"])
+        print(directory)

@@ -243,6 +243,18 @@ The code lives under `~/.local/opt/forbit` and all station data under `~/.local/
 
 Back up **both** `packed-tess/` and `raw/`. Each can hold the only copy of an observation. Older station readers require the raw ZIPs. Stop the timer before downgrading and first restore any packed inputs you need with the current reader. Check `journalctl --user -u forbit-cutouts.service` for held objects, missing files and invalid reports. Unique evidence still accumulates and the same storage limits apply.
 
+**Replaying an older watch report.** The current extraction can differ from the version used to create the report. For example, the way missing aperture pixels contribute to background subtraction changed in December 2026. Keep the original report. From the installation directory, set `digest` to its full 64-character watch digest. The first command verifies the report, source files and restored inputs and prints the archived source directory. It never runs archived code.
+
+```bash
+version=$(.venv/bin/python -B station/cutouts.py --restore-watch "$digest") && echo "$version"
+# After reviewing and trusting that archived code, with the recorded dependencies
+if [ -n "$version" ]; then
+  PYTHONPATH="$version:station:engine" .venv/bin/python -B -c 'import monitor, sys; monitor.verify(sys.argv[1])' "$digest"
+fi
+```
+
+Use only your own trusted station archives. Source checks bind the recorded files to the report. Older reports may rely on helpers from the installation. A replay succeeds only if the recomputed result matches the recorded one.
+
 ```bash
 systemctl --user status forbit-{watch,buffer,screen,survey,calibrate,stack,evidence,tica,tiles,alerts,lab,investigate,brighten,coincidence} forbit@{confirm,gpu,ztf,orbits,vet} forbit-web
 journalctl --user -u forbit-buffer -u forbit-screen -n 25
