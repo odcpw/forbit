@@ -1,0 +1,1 @@
+{"elapsed":589.4913496769732,"measured":2716,"median_seconds":{"both_selectors_cpu":0.05775016900000196,"both_selectors_wall":0.059121767495526,"checks_wall":0.103564834484132,"search_wall":0.19295779449748807},"sum_seconds":{"both_selectors_cpu":167.55790753400126,"both_selectors_wall":173.70964168099454,"checks_wall":310.18013049516594,"search_wall":578.271263436065}}

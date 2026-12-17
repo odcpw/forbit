@@ -24,6 +24,16 @@ experimental. Require new evidence of better yield at equal reviewer
 effort and cases where it changes the choice on physically verified
 signals.
 
+The [expanded search](lattice/) found 71 more faint additions on 384
+new stars. Of these, the first six proposals had missed the period
+in 45 cases and the starting phase in 26. At exactly 280 reviews the
+combined changes gained 17 faint signals and displaced five strong
+ones. Both selectors failed on the same five control stars, above the
+limit of two. [Separating the measured losses](lattice/Failures.md)
+implicates both short-period confusion and unrelated background
+variation. No periods changed on the 77 usable real binaries. Keep
+both methods experimental.
+
 Of [22 long-period alerts](extended/), three needed a closer look with
 [other telescopes](independent17/). None showed a convincing repeat.
 Timing uncertainty, dilution and gaps limit that result. A

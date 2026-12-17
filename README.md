@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Can we recover a period missing from the six best peaks?**](research/roadmap/lattice/) On 384 fresh Kepler stars, the expanded search recovered 160 simulated faint signals versus 89. At 280 reviews it retained 48 versus 31. Both methods flagged the same five control stars against a limit of two. The experiment failed and the live search stays unchanged.
+
 [**Which of six periods deserves follow-up?**](research/roadmap/competing/) On 384 new Kepler stars, comparing rival periods recovered 81 simulated faint signals versus 50 with the strongest peak. When we matched the number of reviews, both lists retained 29. The live search is unchanged.
 
 [**Can a weak dip hide inside a stronger one?**](research/roadmap/joint17/) We enrolled 384 Kepler stars to test simulated dips. Given the long period and timing, the new fit distinguished 263 pairs. Starting from the observations alone, the search recovered 46 individual weak signals. The difference tells us where to look next. [Follow-up with other telescopes](research/roadmap/independent17/) left three real alerts unresolved.
