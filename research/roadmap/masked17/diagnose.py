@@ -66,7 +66,7 @@ def explain(folder):
             )
             if tag not in records or arm not in ("long", "both"):
                 continue
-            f, before, after = records[tag]
+            short, before, after = records[tag]
             path = folder / "early" / (tag + ".npz")
             require(digest(path.read_bytes()) == hashes[tag], "early data")
             with np.load(path, allow_pickle=False) as f:
@@ -80,12 +80,13 @@ def explain(folder):
                     "PSF_FLAT_FLUX_ERR": f["e"],
                     "SAP_FLUX": f["sap"],
                 }
-                t = transit.series(data, "observed")[0]
+                table = np.rec.fromarrays(list(data.values()), names=list(data))
+                t = transit.series(table, "observed")[0]
             require(digest(t.astype("<f8").tobytes()) == before, "time samples")
             p, h, d = target
-            period = f["period"]
-            mask = abs((t - f["epoch"] + period / 2) % period - period / 2) <= min(
-                0.68 * f["duration"], 0.12 * period
+            period = short["period"]
+            mask = abs((t - short["epoch"] + period / 2) % period - period / 2) <= min(
+                0.68 * short["duration"], 0.12 * period
             )
             require(digest(t[~mask].astype("<f8").tobytes()) == after, "station mask")
             inside = abs((t - h + p / 2) % p - p / 2) < d / 2
