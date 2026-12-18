@@ -212,10 +212,12 @@ cause and prior identification remain unresolved.
 ## What would justify changing the search?
 
 The next decision concerns the **simple short-period check**. Stop
-adjusting it on these stars. First count genuinely unexposed host
-groups. Exclude previous development targets and likely copies,
-including shared fields. If too few groups remain to distinguish a
-useful gain from a loss, [reserve the sample](Methods.md#planning-a-new-validation).
+adjusting it on these stars. [The Kepler inventory](Methods.md#how-many-kepler-positions-are-left)
+allows at most 3,510 separated positions under our current cuts.
+Even a perfect run with that many independent negatives could not
+establish an alert rate below one in a thousand at 97.5% confidence.
+Keep the remaining sample untouched until a paired comparison has
+enough power for its own question.
 
 * Compare the original, unconditional second search and simple check
   at the same review capacity. Set thresholds on separate controls.

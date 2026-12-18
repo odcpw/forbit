@@ -153,6 +153,57 @@ Plan an enriched challenge sample using retired data first. Estimate
 ordinary burden separately on a representative sample. Freeze the
 selection procedure before looking at the next outcomes.
 
+### How many Kepler positions are left?
+
+**At most 3,510 under the following cuts.** This is a planning count
+at 14:25:28 UTC on 18 December 2026. No fresh photometry, search scores
+or recovery labels entered the calculation.
+
+Start with the station's 331,315 catalogue entries. Use magnitudes
+11–15, at least 15 listed quarters and an empty planet list, as in
+[the previous enrollment](../roadmap/joint17/enroll.py). Exclude
+known prior uses, including screens, trials, attempted jobs, follow-up
+records, earlier panels, the twelve NASA examples and the archived
+Kepler binary catalogue. This leaves 18,088. Keep only positions more
+than 60 arcseconds from all recorded exclusions with positions and
+the older field list. Of the remaining 4,003, require that same
+separation between every two positions selected.
+
+Each pair of letters below marks a conflict within one connected
+group. For example, AB AC allows B and C together. Different groups
+have no conflicts. Every group has at most five positions, so trying
+every subset verifies the maximum.
+
+| Conflicting pairs | Groups | Positions per group | Most usable per group |
+|---|---:|---:|---:|
+| None | 3,042 | 1 | 1 |
+| AB | 359 | 2 | 1 |
+| AB AC | 27 | 3 | 2 |
+| AB AC BC | 43 | 3 | 1 |
+| AB AC BD | 2 | 4 | 2 |
+| AB AC AD BC BD | 1 | 4 | 2 |
+| AB AC AD BC BD CD | 4 | 4 | 1 |
+| AB AC AD BC DE | 1 | 5 | 2 |
+
+The 3,042 completely isolated positions include 2,426 on-target,
+460 off-target and 99 binary targets on [NASA's injection lists](https://exoplanetarchive.ipac.caltech.edu/docs/KeplerSimulated.html).
+Another 57 are outside those lists. Membership alone cannot establish
+usable files, detectable periods or true negatives. At 180 arcseconds
+from both earlier observations and each other the maximum falls to 16.
+
+Even treating all 3,510 as independent negatives with zero alerts
+would give a one-sided 97.5% upper limit of **0.105%**. This rules
+out the 0.1% precision example above on this pool alone. It does
+not rule out a paired recovery study. Plan that study separately.
+Do not spend new targets to estimate a rate the sample cannot resolve.
+
+Two calculations using unit vectors and angular distances agreed
+on eligibility. The table permits an arithmetic check. Verifying
+membership requires the private metadata snapshot
+(`SHA-256 9ef99dfd5ad738772bb6bbb35b91454df40ee31467deef9456f8fb0600f14481`).
+Survey history can change after this snapshot. Unrecorded exposures,
+shared detector effects and distant copies can reduce independence.
+
 ### Which follow-up could change the answer?
 
 A useful connection between [orbital ambiguity](../roadmap/orbits/Contrast.md)
