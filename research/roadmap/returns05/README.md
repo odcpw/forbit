@@ -88,13 +88,84 @@ matches without a cap and 23 within the original 25 slots.
 These bounds apply only to the recorded choices. They say nothing
 about new periods, different acceptance rules or other stars.
 
-**Where the misses start.** In the main group of 102, the reference
-period appeared only as winner in 24 systems and only as rival in
-six. Neither proposal matched in 72. That accounts for 72 of the
-73 missing proposals across all 117 systems. Before collecting
-more follow-up for this method, check where the reference period
-first drops out of the initial search. A negative projection does
-not establish that the rival is correct.
+## Where do the missing proposals go?
+
+**60 of the 73 misses start with the first four peaks.** The early
+box search keeps four separated peaks in its score. It also checks
+multiples and fractions of those periods on a fine local grid.
+In 60 of 117 real systems, even the complete set of these grids
+could not reach within 1% of the reference period. The reference
+is an orbit inferred from spectroscopy. A matching eclipse may be
+too weak, absent or associated with a different source.
+
+We [replayed the original search](Proposals.md) on every early
+input. Each cell counts the stars still containing a match at that
+stage, before looking at later observations.
+
+| Stage | All 117 systems | Main 102 | Single eclipse | Two eclipses | Unchanged |
+|---|---:|---:|---:|---:|---:|
+| Four peaks with all ratio grids | 57 | 42 | 81 | 82 | 25 |
+| After removing similar grids | 56 | 41 | 81 | 82 | 25 |
+| Best point on each grid | 54 | 39 | 78 | 79 | 19 |
+| Successful model fits | 54 | 39 | 78 | 79 | 19 |
+| Winner or retained rival | 44 | 30 | 69 | 70 | 2 |
+| Winner | 37 | 24 | 59 | 47 | 2 |
+
+Beyond the first 60 misses, one match disappeared when removing
+similar grids, two at local optimization and ten when keeping only
+two proposals. The rival alone held seven more matches. An observed
+disagreement with the winner does not establish the rival.
+
+The last three columns reuse the same 110 stars. We checked the
+unchanged curves against the assigned injection periods even though
+nothing had been added. This shows how often a period can appear
+in a broad search by coincidence.
+
+**The two-eclipse problem is different.** Adding a second eclipse
+to the same primary took the winner from 59 matches to 47, while
+the number with a match among the final two rose from 69 to 70.
+In a paired recount of [the existing votes](votes.json), 18 correct
+winners became correct rivals. Five moved the other way. One former
+winner disappeared from the pair and two missing periods became
+winners. This is a reason to study ambiguity between competing
+periods. Some symmetric eclipses are [indistinguishable in principle](../blind/README.md#why-a-strong-score-still-failed).
+
+## Would simply keeping more peaks solve this?
+
+We continued the same peak-spacing rule, without fitting additional
+models. We compared the grids with the host's own period and with
+each other main-group host's period in turn.
+
+| Peaks | Own period within reach, out of 102 | Expected count with another host's period |
+|---|---:|---:|
+| 4 | 42 | 18.8 |
+| 8 | 54 | 33.4 |
+| 16 | 72 | 56.5 |
+| 32 | 92 | 81.9 |
+
+The 32-peak grids reach 50 of the 60 periods the four peaks
+missed. They also reach 75.9% of the previously missed cross-host
+pairings, compared with 83.3% for the real pairings. The cross-host
+calculation reuses the same stars and can break correlations with
+sampling or stellar properties. It checks how easy it is to cover
+a period by chance. It cannot establish physical recovery.
+
+The next experiment should ask whether the data contain a
+repeatable signal at the missing reference periods. Use the
+known period only as a diagnostic, fit phase on early data
+and score the frozen prediction on later exposures against
+matched alternate periods. Keep the candidate search blind to
+those reference labels. Widening the period list alone would
+make coverage easy to improve without earning another review.
+
+The [input commitment](https://github.com/odcpw/forbit/commit/8606005)
+preceded the replay. The [trace commitment](https://github.com/odcpw/forbit/commit/4b9b703)
+preceded the reference comparison. The [stage counts](path-results.json)
+store pairs of own-host hits and total hits across all other-host
+pairings. Divide the latter by the group size minus one for the
+expected count. All 447 traces matched between machines. A separate
+calculation using every local grid point reproduced all nine stages
+for all seven groups. These are retrospective results.
 
 ## After the test · What happens between offsets?
 
@@ -123,9 +194,8 @@ agreed within $1.1\times10^{-10}$ in projected units.
 The [interval counts](interval.json) apply to one fixed direction per
 case. A different direction might separate overlapping projections.
 Even a perfect check here would cover only the assumed box shapes
-and linear ephemeris over this interval. Future tests should first
-measure how often the correct period enters the early proposals.
-Any use of the continuous check for selection requires new data.
+and linear ephemeris over this interval. The early coverage check above
+addresses a different question. Any use of the continuous check for selection requires new data.
 
 ## Recount
 

@@ -29,8 +29,11 @@ The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus
 21 and four at the first nominal visit. [Even with the answers](returns05/#could-a-better-visit-selector-have-passed),
 the five-offset selector could have supported at most 24 matches.
-The pilot needed 26. The main group gained no
-matches. An [alternate Kepler seed](residual17/) gained eight faint
+The pilot needed 26. Of 73 systems without the reference period in
+the final pair, [60 were already out of reach](returns05/#where-do-the-missing-proposals-go)
+of the initial four peaks and their multiples and fractions.
+
+An [alternate Kepler seed](residual17/) gained eight faint
 recoveries on 1,820 retired hosts. At fixed capacity the four
 complete cohorts gained one correct review and lost 12 faint slots.
 Neither procedure advances.
