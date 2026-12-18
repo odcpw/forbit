@@ -14,7 +14,12 @@ the long dip appeared alone. In 34 losses a shorter alias removed
 most of the target samples. This version stops here. The next
 [16-alert comparison](recent17/) found shorter repeats in 14 cases.
 One had insufficient coverage. One had a weak combined
-score and a separate secondary eclipse flag.
+score and a separate secondary eclipse flag. Its nine TESS visits
+showed no convincing repeat. [Injected dips](recent17/Sensitivity.md)
+explain the limit. The bright neighbour supplies about 2,858 times
+the faint star's expected TESS light. The data could test a large
+eclipse of the neighbour but barely respond to the faint star's
+predicted signal.
 
 The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus

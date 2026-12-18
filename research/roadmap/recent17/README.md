@@ -96,7 +96,7 @@ five cover a predicted secondary. Two miss both events. All nine
 [windows](windows.json) pass the [sampling requirements](Windows.md),
 although one secondary has only 207 of 283 expected samples.
 These are opportunities to check the same system with a different
-instrument. We have used only TESS coordinates and times so far.
+instrument. This first step used only TESS coordinates and times.
 
 The original search and the Kepler timing fit disagree by up to
 10.09 hours by the last visit. We injected unit dips into the time
@@ -110,11 +110,62 @@ The [direct fits](response.json) reproduce the response ranges from
 the original projection. These are conditional sensitivity checks,
 not measurements of TESS brightness or probabilities for the clocks.
 
-Before interpreting a missing eclipse we need to know how much of
-each star's light enters the measurement, and whether a signal of
-that size would survive the noise and the timing offset.
+## What TESS actually saw
+
+**No convincing independent repeat.** The [off-event injections](Sensitivity.md)
+show why the faint star remains unresolved. In 952 control windows,
+adding a main dip at the expected faint-star scale moved only two
+more windows above the comparison level. The same fractional dip
+on the much brighter star, arriving on time, cleared it in all 952.
+
+The [measured depths](measurements.json) are in electrons per second,
+**faint / bright**. Positive means dimming. The last column is the
+same-sector 97.5th percentile from shifted windows, using the refitted
+clock's filter. The original search column is a timing sensitivity
+check using that same comparison level.
+
+| TESS sector | Event | Kepler refit | Original search | Comparison level |
+|---|---|---:|---:|---:|
+| 15 | primary | −3.34 / 5.21 | 0.80 / −0.23 | 32.47 / 56.79 |
+| 41 | primary | −0.79 / 5.16 | 0.98 / −2.73 | 12.82 / 30.84 |
+| 55 | primary | 3.55 / −1.64 | −3.74 / 5.76 | 11.46 / 31.48 |
+| 75 | primary | 1.53 / −5.62 | −3.45 / 1.63 | 14.99 / 29.72 |
+| 14 | secondary | 0.19 / −35.03 | 30.21 / −55.48 | 20.92 / 52.33 |
+| 40 | secondary | −4.52 / 1.49 | 27.94 / −42.10 | 27.26 / 35.84 |
+| 54 | secondary | −4.04 / 4.87 | −3.48 / 5.75 | 52.95 / 118.71 |
+| 74 | secondary | 5.58 / 3.19 | −35.05 / 22.10 | 20.80 / 30.47 |
+| 80 | secondary | −1.94 / 5.14 | 4.76 / 1.85 | 54.31 / 109.69 |
+
+No refitted prediction exceeded its comparison level at either
+position. The bright star lacks the large dips that equal fractional
+depths would predict. Smaller or diluted eclipses remain possible.
+
+**Two apparent exceptions at the original search times fail a light
+budget check.** In sectors 14 and 40 the faint estimate exceeds its
+comparison level while the bright estimate moves the other way.
+These are also the two visits with a one-column discrepancy in the
+off-event peak. This suggests checking the light attributed to each
+position. It does not establish the cause.
+
+The faint star supplies about 7.76 electrons/s in the catalogue model.
+After seeing the results, we bounded the contribution it could make
+even if it disappeared. For signed temporal weights `w`, any loss in
+each exposure between zero and total flux `F` contributes at most
+`F × sum(max(w, 0))`. This accounts for the fitted baseline and slope.
+Both [bounds](budget.json) are about 8.05 electrons/s, well below
+30.21 and 27.94. The faint star alone cannot account for those fitted
+values under this model. Noise, neighbours and imperfect image models
+can add to them. This diagnostic changes no detection rule.
 
 ## Check the calculation
+
+The TESS sequence preserves the [plan](https://github.com/odcpw/forbit/commit/fc21ef0),
+[model and forecast hashes](https://github.com/odcpw/forbit/commit/4da18c0),
+[off-event calibration](https://github.com/odcpw/forbit/commit/9012dbe)
+and [sealed measurements](https://github.com/odcpw/forbit/commit/99514c5).
+A second calculation fitted the time series for each pixel first.
+It reproduced both positions for 18 event fits and the comparison
+levels from 1,995 control pairs. These use the same exposures.
 
 The public trail includes the [roster and criteria](https://github.com/odcpw/forbit/commit/eaebb4a),
 [analysis and overlap](https://github.com/odcpw/forbit/commit/4a3bd8d),
@@ -130,6 +181,8 @@ comparisons. Run this public recount from this directory.
 python -BI repeat.py | cmp - report.json
 python -BI source.py | cmp - aperture-summary.json
 python -BI windows.py | cmp - coverage.json
+python -BI calibrate.py | cmp - noise-summary.json
+python -BI budget.py
 ```
 
 The [anonymous votes](votes.json) support the [tally](report.json).
