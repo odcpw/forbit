@@ -11,8 +11,10 @@ fixed for each experiment. The 18 questions below come from the
 The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus
 21 and four at the first nominal visit. The main group gained no
-matches. A [single alternate search](residual17/Design.md) is under
-development on retired Kepler observations.
+matches. An [alternate Kepler seed](residual17/) gained eight faint
+recoveries on 1,820 retired hosts. At fixed capacity the four
+complete cohorts gained one correct review and lost 12 faint slots.
+Neither procedure advances.
 
 The [blind shape test](geometry/) recovered 263 of 384 planted
 displaced dips versus 21 for the previous procedure. It passed all

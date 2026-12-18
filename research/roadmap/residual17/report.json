@@ -1,0 +1,943 @@
+{
+  "detuning": {
+    "guarded_reviews": {
+      "32": {
+        "after": {
+          "correct": 224,
+          "faint": 19,
+          "off_target": 0,
+          "strong": 205,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 224,
+          "faint": 20,
+          "off_target": 0,
+          "strong": 204,
+          "unknown": 0
+        },
+        "slots": 224,
+        "substituted": 2
+      },
+      "40": {
+        "after": {
+          "correct": 280,
+          "faint": 52,
+          "off_target": 0,
+          "strong": 228,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 280,
+          "faint": 54,
+          "off_target": 0,
+          "strong": 226,
+          "unknown": 0
+        },
+        "slots": 280,
+        "substituted": 4
+      }
+    },
+    "paired": {
+      "faint": {
+        "after": 169,
+        "before": 169,
+        "gains": 0,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 4,
+        "before": 4,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 236,
+        "before": 236,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 2,
+        "before": 2,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 256,
+        "before": 252,
+        "gains": 4,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "reviews": {
+      "32": {
+        "after": {
+          "correct": 224,
+          "faint": 19,
+          "off_target": 0,
+          "strong": 205,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 224,
+          "faint": 20,
+          "off_target": 0,
+          "strong": 204,
+          "unknown": 0
+        },
+        "slots": 224,
+        "substituted": 2
+      },
+      "40": {
+        "after": {
+          "correct": 280,
+          "faint": 51,
+          "off_target": 0,
+          "strong": 229,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 280,
+          "faint": 52,
+          "off_target": 0,
+          "strong": 228,
+          "unknown": 0
+        },
+        "slots": 280,
+        "substituted": 4
+      }
+    },
+    "six_checks": {
+      "faint": {
+        "after": 169,
+        "before": 169,
+        "gains": 0,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 236,
+        "before": 236,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 256,
+        "before": 252,
+        "gains": 4,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "geometry": {
+    "paired": {
+      "faint": {
+        "after": 115,
+        "before": 113,
+        "gains": 2,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 167,
+        "before": 167,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 284,
+      "offset": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 188,
+        "before": 178,
+        "gains": 10,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 2,
+        "before": 2,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "six_checks": {
+      "faint": {
+        "after": 115,
+        "before": 113,
+        "gains": 2,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 167,
+        "before": 167,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 284,
+      "offset": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 188,
+        "before": 178,
+        "gains": 10,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "lattice": {
+    "paired": {
+      "faint": {
+        "after": 163,
+        "before": 160,
+        "gains": 3,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 6,
+        "before": 6,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 224,
+        "before": 224,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 5,
+        "before": 5,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 5,
+        "before": 5,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 242,
+        "before": 241,
+        "gains": 1,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 5,
+        "before": 5,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "reviews": {
+      "32": {
+        "after": {
+          "correct": 219,
+          "faint": 19,
+          "off_target": 5,
+          "strong": 200,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 219,
+          "faint": 19,
+          "off_target": 5,
+          "strong": 200,
+          "unknown": 0
+        },
+        "slots": 224,
+        "substituted": 2
+      },
+      "40": {
+        "after": {
+          "correct": 268,
+          "faint": 47,
+          "off_target": 11,
+          "strong": 221,
+          "unknown": 1
+        },
+        "before": {
+          "correct": 268,
+          "faint": 48,
+          "off_target": 11,
+          "strong": 220,
+          "unknown": 1
+        },
+        "slots": 280,
+        "substituted": 2
+      }
+    }
+  },
+  "planning": {
+    "1152": {
+      "added_loss": 0.004483,
+      "half_gain": 0.000299,
+      "observed": 0.033869
+    },
+    "1536": {
+      "added_loss": 0.012906,
+      "half_gain": 0.002543,
+      "observed": 0.144773
+    },
+    "2304": {
+      "added_loss": 0.036211,
+      "half_gain": 0.034034,
+      "observed": 0.55822
+    },
+    "3072": {
+      "added_loss": 0.060552,
+      "half_gain": 0.145006,
+      "observed": 0.865478
+    },
+    "384": {
+      "added_loss": 4e-06,
+      "half_gain": 0.0,
+      "observed": 1e-05
+    },
+    "4608": {
+      "added_loss": 0.101266,
+      "half_gain": 0.558066,
+      "observed": 0.995758
+    },
+    "768": {
+      "added_loss": 0.000561,
+      "half_gain": 1.1e-05,
+      "observed": 0.00251
+    }
+  },
+  "pooled": {
+    "faint": {
+      "after": 790,
+      "before": 782,
+      "gains": 8,
+      "losses": 0
+    },
+    "faint_wrong": {
+      "after": 17,
+      "before": 17,
+      "gains": 0,
+      "losses": 0
+    },
+    "long": {
+      "after": 1084,
+      "before": 1084,
+      "gains": 0,
+      "losses": 0
+    },
+    "long_extra": {
+      "after": 4,
+      "before": 4,
+      "gains": 0,
+      "losses": 0
+    },
+    "n": 1820,
+    "offset": {
+      "after": 18,
+      "before": 18,
+      "gains": 0,
+      "losses": 0
+    },
+    "ordinary": {
+      "after": 16,
+      "before": 16,
+      "gains": 0,
+      "losses": 0
+    },
+    "strong": {
+      "after": 1195,
+      "before": 1164,
+      "gains": 31,
+      "losses": 0
+    },
+    "strong_wrong": {
+      "after": 11,
+      "before": 11,
+      "gains": 0,
+      "losses": 0
+    },
+    "untouched": {
+      "after": 5,
+      "before": 5,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "reviews": {
+    "32": {
+      "after": {
+        "correct": 883,
+        "faint": 61,
+        "off_target": 12,
+        "strong": 822,
+        "unknown": 1
+      },
+      "before": {
+        "correct": 881,
+        "faint": 68,
+        "off_target": 14,
+        "strong": 813,
+        "unknown": 1
+      },
+      "slots": 896,
+      "substituted": 17
+    },
+    "40": {
+      "after": {
+        "correct": 1094,
+        "faint": 190,
+        "off_target": 22,
+        "strong": 904,
+        "unknown": 4
+      },
+      "before": {
+        "correct": 1093,
+        "faint": 202,
+        "off_target": 23,
+        "strong": 891,
+        "unknown": 4
+      },
+      "slots": 1120,
+      "substituted": 23
+    }
+  },
+  "rivals": {
+    "paired": {
+      "faint": {
+        "after": 162,
+        "before": 161,
+        "gains": 1,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 4,
+        "before": 4,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 222,
+        "before": 222,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 2,
+        "before": 2,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 7,
+        "before": 7,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 5,
+        "before": 5,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 251,
+        "before": 243,
+        "gains": 8,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 3,
+        "before": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 2,
+        "before": 2,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "reviews": {
+      "32": {
+        "after": {
+          "correct": 216,
+          "faint": 9,
+          "off_target": 7,
+          "strong": 207,
+          "unknown": 1
+        },
+        "before": {
+          "correct": 215,
+          "faint": 12,
+          "off_target": 8,
+          "strong": 203,
+          "unknown": 1
+        },
+        "slots": 224,
+        "substituted": 6
+      },
+      "40": {
+        "after": {
+          "correct": 268,
+          "faint": 45,
+          "off_target": 9,
+          "strong": 223,
+          "unknown": 3
+        },
+        "before": {
+          "correct": 268,
+          "faint": 51,
+          "off_target": 9,
+          "strong": 217,
+          "unknown": 3
+        },
+        "slots": 280,
+        "substituted": 8
+      }
+    }
+  },
+  "stress": {
+    "alternating": {
+      "after": 2,
+      "before": 2,
+      "gains": 0,
+      "losses": 0,
+      "n": 1152
+    },
+    "drift": {
+      "after": 3,
+      "before": 3,
+      "gains": 0,
+      "losses": 0,
+      "n": 768
+    },
+    "drift_plus": {
+      "after": 449,
+      "before": 447,
+      "gains": 3,
+      "losses": 1,
+      "n": 768
+    },
+    "overlap": {
+      "after": 1,
+      "before": 1,
+      "gains": 0,
+      "losses": 0,
+      "n": 1152
+    },
+    "shifted": {
+      "after": 156,
+      "before": 155,
+      "gains": 1,
+      "losses": 0,
+      "n": 384
+    },
+    "shoulder": {
+      "after": 272,
+      "before": 270,
+      "gains": 2,
+      "losses": 0,
+      "n": 768
+    },
+    "twins": {
+      "after": 565,
+      "before": 562,
+      "gains": 3,
+      "losses": 0,
+      "n": 768
+    },
+    "wave": {
+      "after": 1,
+      "before": 1,
+      "gains": 0,
+      "losses": 0,
+      "n": 1152
+    }
+  },
+  "training": {
+    "faint": {
+      "after": 54,
+      "before": 52,
+      "gains": 2,
+      "losses": 0
+    },
+    "faint_wrong": {
+      "after": 1,
+      "before": 1,
+      "gains": 0,
+      "losses": 0
+    },
+    "long": {
+      "after": 72,
+      "before": 72,
+      "gains": 0,
+      "losses": 0
+    },
+    "long_extra": {
+      "after": 0,
+      "before": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "n": 100,
+    "offset": {
+      "after": 1,
+      "before": 1,
+      "gains": 0,
+      "losses": 0
+    },
+    "ordinary": {
+      "after": 1,
+      "before": 1,
+      "gains": 0,
+      "losses": 0
+    },
+    "strong": {
+      "after": 80,
+      "before": 75,
+      "gains": 5,
+      "losses": 0
+    },
+    "strong_wrong": {
+      "after": 0,
+      "before": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "untouched": {
+      "after": 0,
+      "before": 0,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "uncertainty": {
+    "guarded_reviews": {
+      "32": {
+        "after": {
+          "correct": 224,
+          "faint": 14,
+          "off_target": 0,
+          "strong": 210,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 223,
+          "faint": 17,
+          "off_target": 1,
+          "strong": 206,
+          "unknown": 0
+        },
+        "slots": 224,
+        "substituted": 7
+      },
+      "40": {
+        "after": {
+          "correct": 279,
+          "faint": 49,
+          "off_target": 1,
+          "strong": 230,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 278,
+          "faint": 54,
+          "off_target": 2,
+          "strong": 224,
+          "unknown": 0
+        },
+        "slots": 280,
+        "substituted": 9
+      }
+    },
+    "paired": {
+      "faint": {
+        "after": 181,
+        "before": 179,
+        "gains": 2,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 3,
+        "before": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 235,
+        "before": 235,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 4,
+        "before": 4,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 4,
+        "before": 4,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 258,
+        "before": 250,
+        "gains": 8,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "reviews": {
+      "32": {
+        "after": {
+          "correct": 224,
+          "faint": 14,
+          "off_target": 0,
+          "strong": 210,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 223,
+          "faint": 17,
+          "off_target": 1,
+          "strong": 206,
+          "unknown": 0
+        },
+        "slots": 224,
+        "substituted": 7
+      },
+      "40": {
+        "after": {
+          "correct": 278,
+          "faint": 47,
+          "off_target": 2,
+          "strong": 231,
+          "unknown": 0
+        },
+        "before": {
+          "correct": 277,
+          "faint": 51,
+          "off_target": 3,
+          "strong": 226,
+          "unknown": 0
+        },
+        "slots": 280,
+        "substituted": 9
+      }
+    },
+    "six_checks": {
+      "faint": {
+        "after": 179,
+        "before": 177,
+        "gains": 2,
+        "losses": 0
+      },
+      "faint_wrong": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "long": {
+        "after": 235,
+        "before": 235,
+        "gains": 0,
+        "losses": 0
+      },
+      "long_extra": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "n": 384,
+      "offset": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "ordinary": {
+        "after": 1,
+        "before": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      "strong": {
+        "after": 258,
+        "before": 250,
+        "gains": 8,
+        "losses": 0
+      },
+      "strong_wrong": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "untouched": {
+        "after": 0,
+        "before": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  }
+}
