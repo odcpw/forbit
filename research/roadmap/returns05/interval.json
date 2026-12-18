@@ -1,0 +1,38 @@
+{
+  "one_dip": {
+    "both_margins": 61,
+    "decided": 81,
+    "enrolled": 110,
+    "gap_at_least_limit": 63,
+    "overlap": 14,
+    "rival_reversal": 9,
+    "winner_reversal": 16
+  },
+  "real": {
+    "both_margins": 91,
+    "decided": 110,
+    "enrolled": 117,
+    "gap_at_least_limit": 96,
+    "overlap": 10,
+    "rival_reversal": 3,
+    "winner_reversal": 13
+  },
+  "two_dips": {
+    "both_margins": 69,
+    "decided": 88,
+    "enrolled": 110,
+    "gap_at_least_limit": 71,
+    "overlap": 14,
+    "rival_reversal": 8,
+    "winner_reversal": 16
+  },
+  "unchanged": {
+    "both_margins": 81,
+    "decided": 91,
+    "enrolled": 110,
+    "gap_at_least_limit": 83,
+    "overlap": 5,
+    "rival_reversal": 1,
+    "winner_reversal": 7
+  }
+}

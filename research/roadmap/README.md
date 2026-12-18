@@ -8,6 +8,12 @@ fixed for each experiment. The 18 questions below come from the
 
 ## 05 and 17 · When a faint dip lines up with a stronger eclipse
 
+The [later TESS test](returns05/) passed only coverage. Selecting a
+visit supported 23 catalogue matches and seven disagreements versus
+21 and four at the first nominal visit. The main group gained no
+matches. A [single alternate search](residual17/Design.md) is under
+development on retired Kepler observations.
+
 The [blind shape test](geometry/) recovered 263 of 384 planted
 displaced dips versus 21 for the previous procedure. It passed all
 eight research requirements. The separate drift correction removed
