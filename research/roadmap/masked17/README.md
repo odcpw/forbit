@@ -66,13 +66,58 @@ An in-event sample here has its center strictly inside the injected
 duration, without weighting by integrated flux. The attribution
 does not isolate the effect of detrending or explain every failure.
 
-The next decision is whether there is independent evidence of
+The failure led us to ask whether there is evidence of
 **intervening** dips. For example, a short clock a third as long as
 the true one predicts two extra eclipses between successive real
 events. A high score driven entirely by the shared events is
-insufficient grounds to mask them. Verify those intervening predictions
-before proposing any new policy. A new rule would need its own
-fresh validation.
+insufficient grounds to mask them.
+
+## Can a simpler check protect the long signal?
+
+**Keep the simpler check for a new experiment.** On 23 of the 26
+backgrounds where masking helped with two signals, it lost the same
+long injection when the short one was absent. We already knew this
+when we [designed this comparison](Intervening.md).
+
+Before accepting the second search, check that the short dip repeats
+in both flux measurements and beats two shifted timings. Use only early
+data to make this decision. As a comparison, repeat the check excluding
+observations near the original long dips. This asks whether removing
+shared events earns its extra calculation.
+
+| Early rule | Long only, correct | Both, correct | Both, wrong alert | Short only, long alert | Unchanged, alert |
+|---|---:|---:|---:|---:|---:|
+| Original | 41 | 1 | 81 | 82 | 0 |
+| Switch whenever available | 4 | 27 | 2 | 2 | 0 |
+| Require short-period support | 40 | 27 | 2 | 2 | 0 |
+| Also exclude shared windows | 40 | 27 | 2 | 2 | 0 |
+
+Each column has 98 measured backgrounds and two missing. The two
+columns for both signals describe the same decisions. Every row uses
+the existing later checks. No new observation entered this comparison.
+
+* The simpler rule **retained 39 of 41** isolated recoveries, lost two
+  and gained one. With both signals it retained one and gained 26.
+  It made the desired choice in both versions on 22 of the 23
+  backgrounds with opposing results.
+* The extra exclusion changed **zero of 339** available switch
+  decisions. Both rules switched 240 times and kept the original
+  99 times. We drop the extra step. Both clear the six requirements
+  for **designing** a larger trial, exactly at the permitted net
+  loss of one isolated recovery.
+* Short injections were strong (2,000–16,000 ppm). The check switched
+  on all 98 complete short-only and all 98 combined examples. The
+  same imposed dip was applied to both flux measurements. This
+  cannot test source attribution, independent weak signals, or how
+  often unrelated stars would reach a human reviewer. Twenty-four
+  unchanged cases also switched, though none passed later checks.
+
+The [design and input hashes](https://github.com/odcpw/forbit/commit/dd39058)
+preceded the early measurements. We [sealed](https://github.com/odcpw/forbit/commit/6bd85e9)
+the choices before joining them to the already public outcomes.
+Two machines returned identical choices. A separate calculation
+walking individual cycles agreed on all 678 choices. This is a
+retrospective comparison on the same development stars.
 
 ## Recount
 
@@ -86,8 +131,12 @@ reproduce the anonymous tally with the research dependencies.
 
 ```sh
 python -BI count.py | cmp - report.json
+python -BI intervening.py | cmp - intervening-report.json
 ```
 
-The public records establish the published tally and commitment order.
+The [original votes](votes.json) and [switch decisions](switches.json)
+use the same row order. The first switch entry uses all early data,
+the second excludes shared windows. A null entry means no second search.
+These records establish the published tally and commitment order.
 Verifying the private join, rebuilding the masks and repeating the raw
 fits require the operator inputs.

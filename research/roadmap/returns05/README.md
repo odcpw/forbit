@@ -1,9 +1,10 @@
 # 05 · Can we pick a better time to check a period?
 
-**18 December 2026 · Stop this version.** Choosing a visit using five
-possible period offsets supported two more catalogue matches and three
-more disagreements. It also required two extra reviews of unchanged
-stars and lost seven correct single-eclipse injections. Only coverage
+**18 December 2026 · Stop this version.** Changing the timing
+rule on the first visit added three catalogue matches and four
+disagreements. Choosing another visit then removed one of each.
+Together the changes required two extra reviews of unchanged stars
+and lost seven correct single-eclipse injections. Only coverage
 passed the [six predeclared checks](Protocol.md). The live survey is unchanged.
 
 ## What repeated in later TESS observations?

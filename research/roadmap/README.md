@@ -11,8 +11,11 @@ fixed for each experiment. The 18 questions below come from the
 The [masked long-period search](masked17/) recovered 27 versus one
 injection with two unrelated signals but only four versus 41 when
 the long dip appeared alone. In 34 losses a shorter alias removed
-most of the target samples. This version stops here. The next
-[16-alert comparison](recent17/) found shorter repeats in 14 cases.
+most of the target samples. [Checking the short signal first](masked17/#can-a-simpler-check-protect-the-long-signal)
+restored the isolated count to 40 and still recovered 27 with both.
+This result uses the same development data. The extra exclusion
+changed no decisions. The [16-alert comparison](recent17/) found
+shorter repeats in 14 cases.
 One had insufficient coverage. One had a weak combined
 score and a separate secondary eclipse flag. Its nine TESS visits
 showed no convincing repeat. [Injected dips](recent17/Sensitivity.md)
@@ -25,9 +28,9 @@ of five cycles near the faint position. The main dip survived
 Fits to the same images favour the faint position over its two
 closest catalogued neighbours. The physical cause is unresolved.
 
-The [later TESS test](returns05/) passed only coverage. Selecting a
-visit supported 23 catalogue matches and seven disagreements versus
-21 and four at the first nominal visit. [Even with the answers](returns05/#could-a-better-visit-selector-have-passed),
+The [later TESS test](returns05/) passed only coverage. Allowing five
+offsets on the first visit moved 21 catalogue matches and four
+disagreements to 24 and eight. Changing visits then lost one of each. [Even with the answers](returns05/#could-a-better-visit-selector-have-passed),
 the five-offset selector could have supported at most 24 matches.
 The pilot needed 26. Of 73 systems without the reference period in
 the final pair, [60 were already out of reach](returns05/#where-do-the-missing-proposals-go)

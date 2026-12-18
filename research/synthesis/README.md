@@ -1,18 +1,19 @@
 # Where fOrbit gains and loses detections
 
-**18 December 2026 · The best next investment is a test on independent
-observations.** Keep the broad survey running. Our most repeatable gain
-comes from giving the search the right period and starting time to test.
-The hard part is showing that the extra signal comes from a distinct
-source and deserves one of a limited number of reviews.
+**18 December 2026 · Keep the survey unchanged.** The strongest
+repeatable improvement is in finding a planted dip when it coincides
+with a brighter one. We recovered 385 more faint injections before
+later checks. At the same review capacity, changing period generation
+alone earned **six more correct slots in 1,400** in the simulated
+queues. Those counts answer different questions. We have yet to show
+more independently supported sources per hour of human review.
 
-This review covers the [earlier search experiments](Archive.md),
-[all 18 roadmap questions and station evidence](Scope.md), a
-[reanalysis of search calibration](Calibration.md) and the new
-[blind eclipse study](../roadmap/geometry/). We combined counts only
-where both methods saw the same stars and answered the same question.
-The exercise is retrospective. It does not authorize any live change or
-establish a discovery.
+This review covers the [earlier experiments](Archive.md), [all 18
+roadmap questions and station evidence](Scope.md), [noise
+calibration](Calibration.md) and the [latest follow-up](#what-changed-after-the-follow-up).
+We combine counts only where both methods saw the same stars and
+answered the same question. This retrospective synthesis establishes
+neither a discovery nor an improvement over published pipelines.
 
 ## Two gains with different explanations
 
@@ -33,8 +34,9 @@ light loss if it starts on the wrong dip.
   246 gains and four losses. All eight research requirements passed.
   Of the 263 successes, **259 came from the original six periods**
   directly or by halving one. Here it paid to revisit the shape and
-  orbital interpretation of existing proposals. The older diagnostic
-  could inspect far fewer proposals. A separate drift correction again
+  orbital interpretation of existing proposals. The [older diagnostic](../roadmap/geometry/Protocol.md)
+  could inspect far fewer proposals. We cannot attribute the entire
+  gain to the shape calculation. A separate drift correction again
   failed to improve its own paired control test.
 
 These are different injections. The first adds one tenth of the main
@@ -166,37 +168,80 @@ covers the remaining studies, including pixel contamination, infrared
 excess, velocities, astrometry, multi-band records, brightening and the
 ideas that have yet to be tested.
 
-## Recommended next experiment
+## What changed after the follow-up?
 
-1. **Reserve independent observations first.** Before scoring, count usable
-   later epochs or independently measured periods and [check whether the data](Methods.md#which-follow-up-could-change-the-answer)
-   can distinguish the alternatives. Group likely copies by position,
-   detector, period and phase before splitting. Keep an untouched,
-   representative set for ordinary alert burden and a separate set
-   enriched for known difficult alternatives. Count missing outcomes.
-   If there are too few informative cases, collect observations and
-   reserve the test.
-2. **Test one change to period generation.** Reuse the same early
-   exposures and vetting. Compare the expanded search with one additional
-   search after masking the dominant train and refitting the local
-   background. Preserve a repeat-search reference. Let the early data
-   choose, then predict later events and quiet windows. Include the
-   target alone, a contaminant alone, both and neither. Test the shape
-   flag separately on real binaries with unequal eclipses. A displaced
-   dip can share a source with the main eclipse.
-3. **Judge the entire decision at equal work.** Measure additional
-   correct, independently supported sources at fixed occupied review
-   slots and record elapsed review time. Require evidence for the
-   source and period. Count strong-signal losses, ordinary alerts and
-   unresolved cases separately. Freeze thresholds and power for the
-   remaining disagreements before enrollment. Keep the broad survey
-   unchanged during the trial and specialist review manual.
+**05 · Visit selection did not gain a match.** We retrieved 372 later
+TESS light curves on 227 previously studied stars. Among 117 systems
+with a spectroscopic period, the [first visit](../roadmap/returns05/)
+supported 21 matches and four disagreements. Allowing five timing
+offsets on that same visit produced 24 and eight. Choosing a different
+visit then removed one of each. Even with answers in hand, the
+five-offset selector could support at most 24 matches. The pilot
+needed 26.
 
-A change that could only fix two remaining mistakes cannot
-win a test that needs ten wins even with no losses. A sample of 384
-with zero errors cannot establish an error rate below one in a
-thousand. The [planning calculations](Methods.md#planning-a-new-validation)
-show how to check those limits before spending another sample.
+[Tracing the initial search](../roadmap/returns05/#where-do-the-missing-proposals-go)
+showed why later observations alone cannot solve this. Of 73 systems
+without a matching final proposal, 60 were outside the first four
+peaks and their ratio grids. Some spectroscopic binaries may never
+eclipse in view. Increasing four peaks to 32 put 92 of 102 main
+reference periods within reach, but also put **91 of 110 arbitrary
+periods** in reach on unchanged comparison stars. Geometric coverage
+cannot tell us whether the light contains a repeating dip.
+
+**17 · Compare the simplest alternative.** An [alternate initial
+period](../roadmap/residual17/) earned one extra correct slot out of
+1,120 and cost 12 faint slots. A [second search](../roadmap/masked17/)
+after hiding a shorter signal recovered 27 versus one planted long
+signal when both were present. It also reduced isolated long recoveries
+from 41 to four. On the same 98 measured backgrounds, requiring
+[short-period support](../roadmap/masked17/#can-a-simpler-check-protect-the-long-signal)
+first gave 27 with both and 40 in isolation. Excluding shared windows
+changed none of 339 choices. Keep the simple check for an independent
+test. The short injections were strong, and the previous failures
+inspired the check. These are development counts.
+
+**Real evidence.** Fourteen of [16 recent Kepler alerts](../roadmap/recent17/)
+had shorter repeats. A second signal could still coexist. In one
+[selected field](../roadmap/recent17/Sparse.md), ZTF dimmed in four
+of five sampled cycles, with one compatible Gaia measurement in a
+sixth. The corrected ZTF depth was 10.78% at the Kepler refit and
+2.71% at the initial search timing. Reanalyzing ZTF pixels strengthens
+the location evidence but reuses the same exposures. The source,
+cause and prior identification remain unresolved.
+
+## What would justify changing the search?
+
+The next decision concerns the **simple short-period check**. Stop
+adjusting it on these stars. First count genuinely unexposed host
+groups. Exclude previous development targets and likely copies,
+including shared fields. If too few groups remain to distinguish a
+useful gain from a loss, [reserve the sample](Methods.md#planning-a-new-validation).
+
+* Compare the original, unconditional second search and simple check
+  at the same review capacity. Set thresholds on separate controls.
+  Require the complete search to recover more correct sources at the
+  same false-alert burden. Count isolated losses, weak second signals,
+  incorrect source assignments, missing cases and actual review time.
+* Use independently generated, sometimes shallower short signals,
+  overlapping periods and realistic blends. [NASA's pixel injections](https://exoplanetarchive.ipac.caltech.edu/docs/KeplerSimulated.html)
+  provide separate on-target, off-target and binary challenges. Our
+  [previous four per group](../../station/IMPLEMENTATION.md#3--accuracy)
+  were a small stress test. The groups use different detector channels,
+  and the binary group shares one period. They cannot alone establish
+  recovery of two independent periods.
+* For 05, establish whether a known period predicts later dimming
+  better than matched alternate periods before revisiting the search.
+  Use known periods only for this visibility diagnostic. Keep reference
+  labels out of the discovery comparison. No change enters the live
+  survey without a successful new blind test. Specialist review stays manual.
+
+**Published comparisons.** [Robnik et al.](https://doi.org/10.1093/mnras/stag419)
+mask selected transits and rescore remaining peaks, evaluating
+completeness at a fixed false-alarm rate. [Dallas et al.](https://doi.org/10.1088/1538-3873/aeab34)
+compare TESS events against Kepler references and explicitly identify
+thresholds evaluated on the calibration sample as in-sample results.
+Our experiments have different targets and operating points. Neither
+paper provides a score we can claim to beat without a common test.
 
 ## Reproduce the synthesis
 
@@ -207,6 +252,8 @@ The first command may take several seconds to read the sealed studies.
 python -BI combine.py | cmp - summary.json
 python -BI figure.py | cmp - recovery.svg
 python -BI nulls.py | cmp - calibration-report.json
+python -BI ../roadmap/masked17/intervening.py | cmp - ../roadmap/masked17/intervening-report.json
+python -BI ../roadmap/returns05/report.py | cmp - ../roadmap/returns05/report.json
 ```
 
 [Analysis and assumptions](Methods.md) · [Paired counts and estimates](summary.json)
