@@ -1,0 +1,21 @@
+{
+  "catalogue_stars": 33,
+  "cone": "1b9167c0e2c741f4f09a0ea6ab526fd31eadd7307c75fa43fef5ffa7c91f7e72",
+  "matches": 62772,
+  "methods": {
+    "Field.md": "a676764225e39ac48baea677da21ea2bd1ed920c6e5132ae7b699af71934b2eb",
+    "neighbours.py": "0e2df5d2c46ac96291ba0a1422224fc2c73312eb9e4a88adc61e90ea2bc3824b",
+    "shifts-lock.json": "95fb7d1981da30336d66a4a8fbba5778a313f2b3aec427d4c5315cfd5bc0c6cd",
+    "shifts.py": "1fa77b8e24799b21b064c63b9873d8c62fcff1566aaa72f4d8577e45683fe166",
+    "sparse-lock.json": "bdd3168172d6c0ada55eba8ac890ac34cdd230f67c402a245440f54d74b660f7",
+    "sparse-results.json": "22bd6316984ba4b2d569c9a5404874ef5c85b8c85bbdaff742de1b979fe12efa"
+  },
+  "pairs": 62762,
+  "rows": 94299,
+  "same_frame_rows": 87800,
+  "selection": "aef07897cf5e54719e712347c8567f108c6738bba8d352d2c8798c5abf8d38eb",
+  "similar_stars": 15,
+  "stars": 26,
+  "target": 2848,
+  "vsx": "7e3e293112dde0e4c6da923a4d4f0881fea929c763779bed419b040ec23c3ab9"
+}
