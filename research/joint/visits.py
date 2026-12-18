@@ -38,7 +38,11 @@ def leverage(times, precision, choice, rival):
 
 def schedule(first, periods, inventory):
     """Rank manifest entries using the original Kepler proposals and time windows only."""
-    options = clocks.compare([first], periods)[0]
+    return from_options(first, clocks.compare([first], periods)[0], inventory)
+
+
+def from_options(first, options, inventory):
+    """Use the same frozen K proposals for paired scheduling experiments."""
     if not options or options[0]["alternatives"]:
         return None
     lead = options[0]
