@@ -1,0 +1,361 @@
+{
+  "coverage": {
+    "bright": {
+      "asas": {
+        "exposures": 5337,
+        "prediction": "061860e12b1a0223263db624ca661306090c95322e0a9a28a245bae745efda63",
+        "primary": {
+          "all": [
+            17,
+            4,
+            4
+          ],
+          "any": [
+            57,
+            16,
+            16
+          ],
+          "original": [
+            31,
+            8,
+            8
+          ],
+          "refit": [
+            40,
+            11,
+            11
+          ]
+        },
+        "records": 5883,
+        "reference": 5048,
+        "secondary": {
+          "all": [
+            29,
+            10,
+            9
+          ],
+          "any": [
+            68,
+            21,
+            20
+          ],
+          "original": [
+            50,
+            16,
+            15
+          ],
+          "refit": [
+            50,
+            16,
+            15
+          ]
+        }
+      },
+      "gaia": {
+        "exposures": 92,
+        "prediction": "888686c2386512f63808f5331f8d0f38b8ff634be1dce1ca60d87581095173d0",
+        "primary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            1,
+            1,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            1,
+            1,
+            0
+          ]
+        },
+        "records": 92,
+        "reference": 90,
+        "secondary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "ztf": {
+        "exposures": 0,
+        "prediction": "94852866fdc86422ecac5aedd90838d6e97e8d6697a8225d2bd3cfbefdca2f85",
+        "primary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "records": 0,
+        "reference": 0,
+        "secondary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "faint": {
+      "asas": {
+        "exposures": 0,
+        "prediction": "94852866fdc86422ecac5aedd90838d6e97e8d6697a8225d2bd3cfbefdca2f85",
+        "primary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "records": null,
+        "reference": 0,
+        "secondary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "gaia": {
+        "exposures": 89,
+        "prediction": "1dcb972bf2f6fb9557c9d3202d5b4b4be53b7e5fe6b092e3f2b95f6d518aa73a",
+        "primary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            1,
+            1,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            1,
+            1,
+            0
+          ]
+        },
+        "records": 89,
+        "reference": 87,
+        "secondary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            0,
+            0
+          ],
+          "original": [
+            0,
+            0,
+            0
+          ],
+          "refit": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "ztf": {
+        "exposures": 2848,
+        "prediction": "7d8ca8a86d2dfa5cb615d492391aeefa48573bc618991a79c33a2e7b5c9fc658",
+        "primary": {
+          "all": [
+            0,
+            0,
+            0
+          ],
+          "any": [
+            19,
+            10,
+            6
+          ],
+          "original": [
+            7,
+            5,
+            2
+          ],
+          "refit": [
+            11,
+            5,
+            4
+          ]
+        },
+        "records": 3179,
+        "reference": 2721,
+        "secondary": {
+          "all": [
+            6,
+            4,
+            2
+          ],
+          "any": [
+            26,
+            12,
+            8
+          ],
+          "original": [
+            11,
+            7,
+            4
+          ],
+          "refit": [
+            22,
+            10,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "distinct_cycles": {
+    "bright": {
+      "primary": {
+        "all": 4,
+        "any": 16,
+        "original": 8,
+        "refit": 11
+      },
+      "secondary": {
+        "all": 10,
+        "any": 21,
+        "original": 16,
+        "refit": 16
+      }
+    },
+    "faint": {
+      "primary": {
+        "all": 0,
+        "any": 11,
+        "original": 5,
+        "refit": 6
+      },
+      "secondary": {
+        "all": 4,
+        "any": 12,
+        "original": 7,
+        "refit": 10
+      }
+    }
+  },
+  "inputs": {
+    "bright.asas.csv": "cf9fb6b960283088e3d3759c873d662a5c72a1a76ffef7f5c23f61f8ea596d70",
+    "bright.cone.json": "55624ed7bdfc162ac3bd54a6f3db5baf5c675a103b58bd220bc33843699bf4f6",
+    "bright.epoch": "b7660ff873f8009c519bc6db003ae6877b3c3874617b5a734a182634ccf77030",
+    "bright.gaia.csv": "8a010bb81bed38a32f0b7d4d41f95620779defc8d74de3e8ca4578f646e9e0ec",
+    "bright.ztf.csv": "d35b7925f47f608072ad81c389b36e208216ae1a595ed8ba811c945cf77d7a34",
+    "f.csv": "31fcef584e595833c7897991d9f8238ccef8b98972ae3a333721b3a04d96c692",
+    "faint.cone.json": "cbdb1a451c070750433826d4ba311b8f6c89ef1c41d39c1cacff64656987f02b",
+    "faint.epoch": "81c81851e55c76f0e331ecd7fbd45fbd374cd4d9af9046c9f2ef26272cdd09d5",
+    "faint.gaia.csv": "0c53f37c2fd7d7bdcbc8ea9d9ec5ebbd1f415a93b61bf6545f27f4c3aa83e909",
+    "faint.ztf.csv": "7eb0db6b6e4fe8d9ce570f3f0b041306e953fa839c441cc78031681ecc9c8d41",
+    "t.tsv": "66ee775baca26d15a76cdafded55ab507cff2e57676dab80152a68b192cf16dc"
+  },
+  "methods": {
+    "../../../station/science.py": "1d9fd87226c92684b16e0e6ac52871616acbb9171b339207720d3e54fa828bd1",
+    "../independent17/audit.py": "d1e817bd89e1181790a1e182875601ece278771640ae453588e84824ab73a501",
+    "External.md": "e5a86e6d20766c61841ee50c97c485a5172f9aad635972430703a9670a5b80b8",
+    "apertures.json": "1ae1ad6ae73a49d0ce7cfc086e46b207fed8959a951e0bd230a106a9f1f8b5dd",
+    "sparse.py": "06778397ebba29293394a623d135e38deec26373c050c8486958779a62af55a0",
+    "spatial-lock.json": "fef48e5d91090ae4294abe3f625621631c561bae499b4c69baa7b8203f359cf3",
+    "spatial.py": "cc30434e6d712cb08207c4776afb68b069066257cf148d1eec5d92d7cf3066dc",
+    "windows-lock.json": "010c6bf6fb51c2125c63103714462aff2d0e5f719657cf4b994ffb04d5eecbda"
+  }
+}
