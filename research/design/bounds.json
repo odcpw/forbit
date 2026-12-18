@@ -1,0 +1,36 @@
+{
+  "correct_slots": {
+    "K_physical_only": 478,
+    "always_correct": 469,
+    "combined": 484,
+    "correct_nomination_but_never_wins": 61,
+    "depends_on_visit": 25,
+    "legacy": 480,
+    "no_correct_nomination": 469,
+    "physics": 485,
+    "possible": 494
+  },
+  "diagnostic_only": true,
+  "oracle_gain_over_earliest": 9,
+  "queues": 1024,
+  "vs_physical_K": {
+    "combined": {
+      "both": 474,
+      "gain": 10,
+      "loss": 4,
+      "neither": 536
+    },
+    "legacy": {
+      "both": 468,
+      "gain": 12,
+      "loss": 10,
+      "neither": 534
+    },
+    "physics": {
+      "both": 475,
+      "gain": 10,
+      "loss": 3,
+      "neither": 536
+    }
+  }
+}

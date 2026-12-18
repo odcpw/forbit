@@ -1,0 +1,204 @@
+{
+  "arms": {
+    "K": {
+      "artifact": 117,
+      "binary": 140,
+      "blend": 93,
+      "bytes": 0,
+      "controls": 353,
+      "correct": 447,
+      "empty": 198,
+      "faint_correct": 12,
+      "false_reviews": 379,
+      "null": 3,
+      "weak_correct": 307,
+      "wrong_period": 26
+    },
+    "chosen": {
+      "artifact": 115,
+      "binary": 140,
+      "blend": 92,
+      "bytes": 5179326309,
+      "controls": 350,
+      "correct": 450,
+      "empty": 198,
+      "faint_correct": 12,
+      "false_reviews": 376,
+      "null": 3,
+      "weak_correct": 306,
+      "wrong_period": 26
+    },
+    "combined": {
+      "artifact": 113,
+      "binary": 116,
+      "blend": 83,
+      "bytes": 5179326309,
+      "controls": 314,
+      "correct": 484,
+      "empty": 198,
+      "faint_correct": 14,
+      "false_reviews": 342,
+      "null": 2,
+      "weak_correct": 339,
+      "wrong_period": 28
+    },
+    "early": {
+      "artifact": 114,
+      "binary": 141,
+      "blend": 92,
+      "bytes": 5639456907,
+      "controls": 350,
+      "correct": 450,
+      "empty": 198,
+      "faint_correct": 12,
+      "false_reviews": 376,
+      "null": 3,
+      "weak_correct": 304,
+      "wrong_period": 26
+    },
+    "legacy": {
+      "artifact": 112,
+      "binary": 118,
+      "blend": 84,
+      "bytes": 4820515352,
+      "controls": 316,
+      "correct": 480,
+      "empty": 198,
+      "faint_correct": 14,
+      "false_reviews": 346,
+      "null": 2,
+      "weak_correct": 338,
+      "wrong_period": 30
+    },
+    "physics": {
+      "artifact": 113,
+      "binary": 116,
+      "blend": 82,
+      "bytes": 5639456907,
+      "controls": 313,
+      "correct": 485,
+      "empty": 198,
+      "faint_correct": 14,
+      "false_reviews": 341,
+      "null": 2,
+      "weak_correct": 338,
+      "wrong_period": 28
+    }
+  },
+  "cohorts": {
+    "artifact": 424,
+    "binary": 443,
+    "blend": 452,
+    "null": 717,
+    "target": 1744,
+    "wave": 316
+  },
+  "combined_vs": {
+    "K": {
+      "both": 434,
+      "changed": 123,
+      "conservative_interval_95": [
+        0.011895487513599083,
+        0.059973253001905556
+      ],
+      "gain_fraction": 0.0361328125,
+      "losses": 13,
+      "neither": 527,
+      "net": 37,
+      "one_sided": 1.5079760423211688e-06,
+      "wins": 50
+    },
+    "chosen": {
+      "both": 436,
+      "changed": 122,
+      "conservative_interval_95": [
+        0.008983514167281114,
+        0.05705962206145507
+      ],
+      "gain_fraction": 0.033203125,
+      "losses": 14,
+      "neither": 526,
+      "net": 34,
+      "one_sided": 8.714261300815998e-06,
+      "wins": 48
+    },
+    "early": {
+      "both": 435,
+      "changed": 125,
+      "conservative_interval_95": [
+        0.008565303271768014,
+        0.05748485652420389
+      ],
+      "gain_fraction": 0.033203125,
+      "losses": 15,
+      "neither": 525,
+      "net": 34,
+      "one_sided": 1.2182286081466635e-05,
+      "wins": 49
+    },
+    "legacy": {
+      "both": 476,
+      "changed": 18,
+      "conservative_interval_95": [
+        -0.008013799104968791,
+        0.01568119528019849
+      ],
+      "gain_fraction": 0.00390625,
+      "losses": 4,
+      "neither": 536,
+      "net": 4,
+      "one_sided": 0.19384765625,
+      "wins": 8
+    },
+    "physics": {
+      "both": 482,
+      "changed": 14,
+      "conservative_interval_95": [
+        -0.009316461230764425,
+        0.007444887413813432
+      ],
+      "gain_fraction": -0.0009765625,
+      "losses": 3,
+      "neither": 537,
+      "net": -1,
+      "one_sided": 0.8125,
+      "wins": 2
+    }
+  },
+  "gates": {
+    "K_controls": true,
+    "K_empty": true,
+    "K_faint_correct": true,
+    "K_false_reviews": true,
+    "K_gain": true,
+    "K_paired": true,
+    "K_weak_correct": true,
+    "K_wrong_period": false,
+    "chosen_gain": true,
+    "chosen_paired": true,
+    "early_controls": true,
+    "early_empty": true,
+    "early_faint_correct": true,
+    "early_false_reviews": true,
+    "early_gain": true,
+    "early_paired": true,
+    "early_weak_correct": true,
+    "early_wrong_period": false,
+    "legacy_gain": true,
+    "legacy_paired": false,
+    "physics_gain": false,
+    "physics_paired": false
+  },
+  "interaction_slots": -1,
+  "per_queue": 4,
+  "promoted": false,
+  "queues": 1024,
+  "selection": {
+    "changed_vs_first": 558,
+    "changed_vs_legacy": 770,
+    "correct_nominations": 754,
+    "nominees": 1420
+  },
+  "simulation_pass": false,
+  "synthetic": true
+}

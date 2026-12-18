@@ -1,0 +1,100 @@
+{
+  "changed_sectors_vs": {
+    "first": 207,
+    "legacy": 90
+  },
+  "costs_and_sensitivity": {
+    "first": {
+      "bytes": 2239879998,
+      "nominal_three_sigma": 47,
+      "with_informative_samples": 560
+    },
+    "legacy": {
+      "bytes": 2205134976,
+      "nominal_three_sigma": 50,
+      "with_informative_samples": 622
+    },
+    "selected": {
+      "bytes": 2207718336,
+      "nominal_three_sigma": 47,
+      "with_informative_samples": 621
+    }
+  },
+  "historical": true,
+  "nominees": 741,
+  "physical": {
+    "first": {
+      "relative_to_same_model_without_T": {
+        "lowered": 13,
+        "raised": 71,
+        "unchanged": 657
+      },
+      "strongest": {
+        "activity": 56,
+        "artifact": 2,
+        "binary": 357,
+        "noise": 39,
+        "target-like": 287
+      }
+    },
+    "legacy": {
+      "relative_to_same_model_without_T": {
+        "lowered": 15,
+        "raised": 76,
+        "unchanged": 650
+      },
+      "strongest": {
+        "activity": 56,
+        "artifact": 2,
+        "binary": 357,
+        "noise": 39,
+        "target-like": 287
+      }
+    },
+    "selected": {
+      "relative_to_same_model_without_T": {
+        "lowered": 15,
+        "raised": 73,
+        "unchanged": 653
+      },
+      "strongest": {
+        "activity": 56,
+        "artifact": 2,
+        "binary": 358,
+        "noise": 39,
+        "target-like": 286
+      }
+    }
+  },
+  "positions": 942,
+  "private_results_sha256": "9d09d388ea0b9dce61aa0898649bec20d06423a039e0f04fc93b54f3edab62b7",
+  "promoted": false,
+  "selected_vs": {
+    "first": {
+      "nominal_three_sigma": {
+        "both": 43,
+        "gain": 4,
+        "loss": 4,
+        "neither": 690
+      },
+      "with_informative_samples": {
+        "both": 559,
+        "gain": 62,
+        "loss": 1,
+        "neither": 119
+      }
+    },
+    "legacy": {
+      "nominal_three_sigma": {
+        "both": 47,
+        "loss": 3,
+        "neither": 691
+      },
+      "with_informative_samples": {
+        "both": 621,
+        "loss": 1,
+        "neither": 119
+      }
+    }
+  }
+}
