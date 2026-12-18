@@ -1,0 +1,65 @@
+{
+  "colours": {
+    "dated_rows": 98086,
+    "dr3_ids": 14515,
+    "dr3_searched_overlap": 0,
+    "linked_entries": 46364,
+    "open_entries": 150990,
+    "rows_with_flux_and_error": 248,
+    "spherex_and_wise": 4
+  },
+  "context": {
+    "k2": {
+      "distinct_nearest_kepler": 0,
+      "rows": 4913,
+      "with_nearby_kepler": 0
+    },
+    "rubin": {
+      "distinct_nearest_kepler": 0,
+      "rows": 607,
+      "with_nearby_kepler": 0
+    },
+    "station_ztf_rubin_pairs": 18,
+    "ztf": {
+      "distinct_nearest_kepler": 0,
+      "rows": 206367,
+      "with_nearby_kepler": 0
+    }
+  },
+  "dr3_ids": 146771,
+  "end_utc": "2026-12-18T20:04:09+00:00",
+  "lab": {
+    "Fading_reports": 1190,
+    "Infrared_reports": 3912,
+    "both_15_nights": 890,
+    "both_light_curves": 925,
+    "dr4_common": 0,
+    "ir_counterparts": 512,
+    "ir_three_months": 503,
+    "overlapping_baselines": 890
+  },
+  "positions": 146771,
+  "post_lock_sampled": 0,
+  "prediction_targets": 408,
+  "search_rows": 146771,
+  "searched": 146771,
+  "start_utc": "2026-12-18T20:04:02+00:00",
+  "tess": {
+    "additional_aperture_only": 2,
+    "at_least_one_cycle": 275,
+    "disjoint": {
+      "absent": 139364,
+      "listed_without_points": 6150,
+      "multi_under_year": 13,
+      "multi_year": 877,
+      "no_unflagged_target_fit": 315,
+      "one": 52
+    },
+    "other_aperture_checks": 126,
+    "paired_any": 1259,
+    "two_distinct_cycles": 250,
+    "unflagged_target": 942,
+    "watch_any": 1257,
+    "watch_set_sha256": "afbae21203516cf828594b8f0c9ec074de2e33228cdd9b4c8fbb49ef20ab20e9"
+  }
+}
