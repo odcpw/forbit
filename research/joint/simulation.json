@@ -1,0 +1,61 @@
+{
+  "cohorts": {
+    "artifact": 193,
+    "binary": 212,
+    "blend": 243,
+    "null": 320,
+    "target": 922,
+    "wave": 158
+  },
+  "counts": {
+    "joint": {
+      "artifact": 46,
+      "binary": 60,
+      "blend": 41,
+      "control_reviews": 147,
+      "correct": 225,
+      "false_reviews": 151,
+      "nominations": 567,
+      "null": 0,
+      "unused": 136,
+      "wave": 0,
+      "wrong_clock": 4
+    },
+    "single": {
+      "artifact": 55,
+      "binary": 66,
+      "blend": 38,
+      "control_reviews": 162,
+      "correct": 235,
+      "false_reviews": 173,
+      "nominations": 658,
+      "null": 2,
+      "unused": 104,
+      "wave": 1,
+      "wrong_clock": 11
+    }
+  },
+  "exact_one_sided": 0.9786130273714662,
+  "gates": {
+    "control_reviews": true,
+    "false_reviews": true,
+    "minimum_net": false,
+    "paired": false,
+    "wrong_clock": true
+  },
+  "net": -10,
+  "paired": {
+    "both": 215,
+    "losses": 20,
+    "neither": 267,
+    "wins": 10
+  },
+  "per_queue": 4,
+  "planning_power_primary": 0.8120067530072212,
+  "predictions_sha256": "85092291d461110f12d3d7bb9541d48f12aeefcc759a4169f0ac3ed28f3210f5",
+  "promoted": false,
+  "queues": 512,
+  "seed_sha256": "749223fc71083e130dff0b34413e61c9be8444f7b2a9aa05be94a1a0853d5ad0",
+  "simulated": true,
+  "simulation_pass": false
+}

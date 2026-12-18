@@ -1,6 +1,9 @@
 """Choose an archive visit before opening its photometry, then replay the decision."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from itertools import islice
+from multiprocessing import get_context
 import io
 from collections import Counter
 import json
@@ -102,12 +105,28 @@ def rows(path):
             raise ValueError("Development store incomplete")
 
 
-def plan(path, dest):
-    assignments = {}
-    for key, curves, periods, inventory, checksum in rows(path):
-        assignments[key] = dict(
-            checksum=checksum, plan=schedule(curves[0], periods, inventory)
-        )
+def fitted(row):
+    key, curves, periods, inventory, checksum = row
+    return row, clocks.compare(curves, periods)
+
+
+def scheduled(row):
+    key, curves, periods, inventory, checksum = row
+    return key, dict(checksum=checksum, plan=schedule(curves[0], periods, inventory))
+
+
+def batches(function, path, workers):
+    source = rows(path)
+    if workers == 1:
+        yield from map(function, source)
+        return
+    with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
+        while chunk := list(islice(source, workers * 2)):
+            yield from pool.map(function, chunk)
+
+
+def plan(path, dest, workers):
+    assignments = dict(batches(scheduled, path, workers))
     payload = store.encoded(assignments).encode()
     with dest.open("xb") as out:
         out.write(payload)
@@ -160,7 +179,7 @@ def retrieve(path, source, digest):
     )
 
 
-def replay(path, source, digest):
+def replay(path, source, digest, workers):
     raw = source.read_bytes()
     if store.sha(raw) != digest:
         raise ValueError("Plan changed")
@@ -168,13 +187,15 @@ def replay(path, source, digest):
     counts = Counter()
     stats = {k: Counter() for k in ("first", "selected")}
     suspects = Counter()
-    for key, curves, periods, inventory, checksum in rows(path):
+    for (key, curves, periods, inventory, checksum), result in batches(
+        fitted, path, workers
+    ):
         item = assignments.pop(key)
         if item["checksum"] != checksum:
             raise ValueError("Measurements changed")
         counts["objects"] += 1
         # Historical proposals only. A new nomination is not a recovered planet.
-        single, joint = clocks.compare(curves, periods)
+        single, joint = result
         a, b = [clocks.prediction(group)[0] for group in (single, joint)]
         counts["single_nominations"] += a is not None
         counts["joint_nominations"] += b is not None
@@ -230,10 +251,11 @@ if __name__ == "__main__":
     parser.add_argument("store", type=Path)
     parser.add_argument("private_plan", type=Path)
     parser.add_argument("--sha256")
+    parser.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     args = parser.parse_args()
     if args.mode == "plan":
-        plan(args.store, args.private_plan)
+        plan(args.store, args.private_plan, args.workers)
     elif args.mode == "retrieve":
         retrieve(args.store, args.private_plan, args.sha256)
     else:
-        replay(args.store, args.private_plan, args.sha256)
+        replay(args.store, args.private_plan, args.sha256, args.workers)
