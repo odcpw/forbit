@@ -82,3 +82,58 @@ overlap. Future use of these positions must account for this access.
 The hashes allow a later source check. They do not guarantee that the
 archive will continue serving identical bytes. This importer does not
 run detection, change live rankings or promote targets.
+
+## Pairing and replay on the original station
+
+The pilot has two fixed batches. For QLP we paired the first 16 stored
+curves with the original Kepler measurements. [pair.py](pair.py) requires
+the exact SHA-256 and length of the original screen's FITS prefix, the
+original period bank, the correct KEPLERID and valid FITS checksums.
+It reuses the station extractor and stores compressed measurements in
+a separate 48 MiB database. It does not reconstruct the discarded
+individual quarters or retain another raw copy.
+
+For [TESSCut](pixels.py), the one-time command
+`pixels.py plan "$data"` made a private manifest. The pilot used a
+hash ordering of nonurgent historical Kepler screens, required retained
+Kepler files and listed sectors in both observing intervals, and kept
+the planned positions at least about six arcminutes apart. Each cutout
+uses the station's simultaneous target and neighbour model. We accept
+the time reference in the FITS header. No extra correction to the
+individual star's sky position is inferred. Both the compressed ZIP
+and its digest are kept, with a 256 MiB database cap and a 512 MiB
+transfer budget. Each failed or interrupted attempt costs the maximum
+24 MiB in that budget. A retry skips completed cutouts.
+
+The commands below assume the original manifest and completed QLP
+ingest. The fetch and pairing steps can access the public archives.
+The other commands read the retained inputs. Replaying a stored
+review requires byte-for-byte identical output. The replay refuses
+an incomplete acquisition or a newly reserved pilot target. Keep
+separate batches for later projects. The station's changing eligibility
+and archive contents may preclude exact reconstruction on another host.
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+data="$HOME/.local/share/forbit"
+r=research/selective
+seal=$(awk '$2 == "pixel-roster" {print $1}' "$r/seals.sha256")
+.venv/bin/python -BI "$r/pixels.py" fetch "$data" --seal "$seal"
+.venv/bin/python -BI "$r/pixels.py" verify "$data" --seal "$seal"
+.venv/bin/python -BI "$r/pair.py" "$data"
+.venv/bin/python -BI "$r/neighbours.py" "$data"
+for cohort in historical cutouts qlp
+do
+    .venv/bin/python -BI "$r/review.py" "$cohort" "$data" --workers 3
+done
+```
+
+The three new main database caps sum to 432 MiB. Journals, small
+reports and the previously built paired archive are additional. The
+station defers bulk intake above 214 GiB to leave space for live work
+under the 220 GiB ceiling. The pilot runs on demand and does not
+schedule more downloads. The [pilot results](pilot.json) include
+aggregate counts and hashes. Stored QLP verification checks the
+reduced arrays, their metadata and digests. It cannot independently
+repeat the reduction without retrieving the original FITS again.

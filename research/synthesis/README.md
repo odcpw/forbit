@@ -20,6 +20,11 @@ instrument improved period selection. It reduced false reviews but cost ten
 correct selections on a new synthetic draw. Historical visit selection improved
 coverage. Both methods remain experimental.
 
+The [selective follow-up](../selective/) kept the initial period and used
+later data to adjust priority. It gained three correct selections in
+1,024 new simulated review slots, below the required 32. The public
+full-frame pilot added measurements on previously screened stars.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly

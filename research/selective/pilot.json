@@ -1,0 +1,108 @@
+{
+  "cutouts": {
+    "requested_positions": 24,
+    "review": {
+      "cohort": "cutouts",
+      "extractions": {
+        "T_samples": 85620,
+        "no_target_fit": 7,
+        "paired": 19,
+        "two_visits": 16,
+        "unresolved": 6,
+        "usable": 35
+      },
+      "hosts": 19,
+      "original": 14,
+      "private_results_sha256": "2a0fdb3940a36c993aa8ceca3191435e886e9c4f7cd86b9a1f944b7df99bb2cd",
+      "reasons": {
+        "low sensitivity": 11,
+        "no samples": 3,
+        "unselected": 5
+      },
+      "selective": 14
+    },
+    "verified": {
+      "T_samples": 85620,
+      "db_bytes": 72617984,
+      "no_target_fit": 7,
+      "paired": 19,
+      "transfer_debit": 204702528,
+      "two_visits": 16,
+      "unresolved": 6,
+      "usable": 35
+    }
+  },
+  "historical_development_only": true,
+  "main_database_bytes": 84246528,
+  "neighbour_audit": {
+    "distinct_kic": {
+      "cutouts": 24,
+      "historical": 942,
+      "qlp": 16
+    },
+    "nearby": {
+      "cutouts/historical": {
+        "also_same_sector": 2,
+        "nearest_same_sector_arcsec": 189.7,
+        "pairs_within_360_arcsec": 3,
+        "same_sector_within_21_arcsec": 0
+      },
+      "historical/historical": {
+        "also_same_sector": 177,
+        "nearest_same_sector_arcsec": 5.61,
+        "pairs_within_360_arcsec": 184,
+        "same_sector_within_21_arcsec": 4
+      },
+      "qlp/historical": {
+        "also_same_sector": 2,
+        "nearest_same_sector_arcsec": 125.49,
+        "pairs_within_360_arcsec": 2,
+        "same_sector_within_21_arcsec": 0
+      }
+    }
+  },
+  "promoted": false,
+  "qlp": {
+    "inventory": {
+      "db_bytes": 163840,
+      "sectors": {
+        "14": {
+          "alternative_only": 127,
+          "bytes": 56556491,
+          "eligible": 180,
+          "list_sha256": "9e8f611cc93b5c4d9948781aab645cda6e49a1307603a441120d934b471731b3",
+          "source": "https://archive.stsci.edu/hlsps/qlp/target_lists/s0014.csv",
+          "stamp": "2026-12-18T20:53:52+00:00",
+          "stars": 1266322
+        }
+      }
+    },
+    "kepler": {
+      "K": 773053,
+      "T": 18052,
+      "db_bytes": 11243520,
+      "fetched_bytes": 69197760,
+      "pairs": 16,
+      "written": 16
+    },
+    "review": {
+      "cohort": "qlp",
+      "extractions": {},
+      "hosts": 16,
+      "original": 13,
+      "private_results_sha256": "81e03319891cc745bec744a2d9a557fa5cb1f69a39fb265fc1f675a04c3cceff",
+      "reasons": {
+        "low sensitivity": 12,
+        "no samples": 1,
+        "unselected": 3
+      },
+      "selective": 13
+    },
+    "verified": {
+      "db_bytes": 385024,
+      "measurements": 18052,
+      "original_bytes": 1290240,
+      "targets": 16
+    }
+  }
+}
