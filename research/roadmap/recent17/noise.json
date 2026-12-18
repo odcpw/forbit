@@ -1,0 +1,506 @@
+{
+  "14": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 10,
+    "level_eps": [
+      20.91994,
+      52.32805
+    ],
+    "median_eps": [
+      2.15615,
+      -2.59406
+    ],
+    "missing": 0,
+    "points": 1123,
+    "trials": {
+      "bright": [
+        {
+          "only": 207,
+          "other": 6,
+          "recovered": 213
+        },
+        {
+          "only": 206,
+          "other": 6,
+          "recovered": 211
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 213
+  },
+  "15": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 14,
+    "level_eps": [
+      32.46566,
+      56.79208
+    ],
+    "median_eps": [
+      1.57869,
+      -2.72804
+    ],
+    "missing": 0,
+    "points": 1110,
+    "trials": {
+      "bright": [
+        {
+          "only": 229,
+          "other": 6,
+          "recovered": 235
+        },
+        {
+          "only": 229,
+          "other": 6,
+          "recovered": 235
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        },
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        }
+      ]
+    },
+    "windows": 235
+  },
+  "40": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 10,
+    "level_eps": [
+      27.26193,
+      35.84265
+    ],
+    "median_eps": [
+      0.66025,
+      -0.22578
+    ],
+    "missing": 0,
+    "points": 3564,
+    "trials": {
+      "bright": [
+        {
+          "only": 210,
+          "other": 6,
+          "recovered": 216
+        },
+        {
+          "only": 206,
+          "other": 6,
+          "recovered": 206
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 216
+  },
+  "41": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 15,
+    "level_eps": [
+      12.82324,
+      30.84412
+    ],
+    "median_eps": [
+      0.18503,
+      0.20085
+    ],
+    "missing": 0,
+    "points": 3405,
+    "trials": {
+      "bright": [
+        {
+          "only": 232,
+          "other": 6,
+          "recovered": 238
+        },
+        {
+          "only": 0,
+          "other": 6,
+          "recovered": 0
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 238
+  },
+  "54": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 8,
+    "level_eps": [
+      52.94879,
+      118.70815
+    ],
+    "median_eps": [
+      3.64577,
+      -3.92611
+    ],
+    "missing": 0,
+    "points": 3212,
+    "trials": {
+      "bright": [
+        {
+          "only": 198,
+          "other": 6,
+          "recovered": 198
+        },
+        {
+          "only": 8,
+          "other": 6,
+          "recovered": 8
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 206
+  },
+  "55": {
+    "above": [
+      7,
+      7
+    ],
+    "disjoint": 15,
+    "level_eps": [
+      11.4568,
+      31.48486
+    ],
+    "median_eps": [
+      1.05656,
+      -1.50824
+    ],
+    "missing": 0,
+    "points": 3512,
+    "trials": {
+      "bright": [
+        {
+          "only": 238,
+          "other": 7,
+          "recovered": 245
+        },
+        {
+          "only": 0,
+          "other": 7,
+          "recovered": 0
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 7,
+          "other": 7,
+          "recovered": 7
+        },
+        {
+          "only": 7,
+          "other": 7,
+          "recovered": 7
+        }
+      ],
+      "faint": [
+        {
+          "only": 7,
+          "other": 7,
+          "recovered": 7
+        },
+        {
+          "only": 6,
+          "other": 7,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 245
+  },
+  "74": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 10,
+    "level_eps": [
+      20.79924,
+      30.47213
+    ],
+    "median_eps": [
+      0.31362,
+      -0.00539
+    ],
+    "missing": 0,
+    "points": 10242,
+    "trials": {
+      "bright": [
+        {
+          "only": 204,
+          "other": 6,
+          "recovered": 210
+        },
+        {
+          "only": 17,
+          "other": 6,
+          "recovered": 17
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 210
+  },
+  "75": {
+    "above": [
+      6,
+      6
+    ],
+    "disjoint": 17,
+    "level_eps": [
+      14.98567,
+      29.7247
+    ],
+    "median_eps": [
+      -0.73545,
+      0.90433
+    ],
+    "missing": 0,
+    "points": 10905,
+    "trials": {
+      "bright": [
+        {
+          "only": 228,
+          "other": 6,
+          "recovered": 234
+        },
+        {
+          "only": 0,
+          "other": 6,
+          "recovered": 0
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 7,
+          "other": 6,
+          "recovered": 7
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ],
+      "faint": [
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        },
+        {
+          "only": 6,
+          "other": 6,
+          "recovered": 6
+        }
+      ]
+    },
+    "windows": 234
+  },
+  "80": {
+    "above": [
+      5,
+      5
+    ],
+    "disjoint": 10,
+    "level_eps": [
+      54.31169,
+      109.68618
+    ],
+    "median_eps": [
+      1.50415,
+      -1.01749
+    ],
+    "missing": 0,
+    "points": 10012,
+    "trials": {
+      "bright": [
+        {
+          "only": 193,
+          "other": 5,
+          "recovered": 194
+        },
+        {
+          "only": 6,
+          "other": 5,
+          "recovered": 6
+        }
+      ],
+      "equal_light": [
+        {
+          "only": 5,
+          "other": 5,
+          "recovered": 5
+        },
+        {
+          "only": 5,
+          "other": 5,
+          "recovered": 5
+        }
+      ],
+      "faint": [
+        {
+          "only": 5,
+          "other": 5,
+          "recovered": 5
+        },
+        {
+          "only": 5,
+          "other": 5,
+          "recovered": 5
+        }
+      ]
+    },
+    "windows": 198
+  }
+}
