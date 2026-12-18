@@ -1,0 +1,38 @@
+{
+  "both": {
+    "alias": 1,
+    "alias_and_majority": 0,
+    "available": 6391,
+    "full": 0,
+    "majority": 0,
+    "removed": 220,
+    "searched": 98
+  },
+  "gained_both": {
+    "alias": 0,
+    "alias_and_majority": 0,
+    "available": 1759,
+    "full": 0,
+    "majority": 0,
+    "removed": 25,
+    "searched": 26
+  },
+  "long": {
+    "alias": 45,
+    "alias_and_majority": 45,
+    "available": 5549,
+    "full": 15,
+    "majority": 45,
+    "removed": 3209,
+    "searched": 85
+  },
+  "lost_long": {
+    "alias": 34,
+    "alias_and_majority": 34,
+    "available": 2837,
+    "full": 11,
+    "majority": 34,
+    "removed": 2386,
+    "searched": 38
+  }
+}

@@ -8,6 +8,13 @@ fixed for each experiment. The 18 questions below come from the
 
 ## 05 and 17 · When a faint dip lines up with a stronger eclipse
 
+The [masked long-period search](masked17/) recovered 27 versus one
+injection with two unrelated signals but only four versus 41 when
+the long dip appeared alone. In 34 losses a shorter alias removed
+most of the target samples. This version stops here. The next
+[16-alert comparison](recent17/Protocol.md) uses the previous test
+for intervening dips.
+
 The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus
 21 and four at the first nominal visit. The main group gained no

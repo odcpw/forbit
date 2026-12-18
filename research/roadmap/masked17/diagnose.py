@@ -99,6 +99,11 @@ def explain(folder):
             n = round(p / period)
             for group in groups:
                 results[group].update(
+                    alias_and_majority=int(
+                        n >= 2
+                        and abs(p / (n * period) - 1) <= 0.0002
+                        and np.count_nonzero(inside & mask) > inside.sum() / 2
+                    ),
                     searched=1,
                     full=int(inside.any() and mask[inside].all()),
                     majority=int(np.count_nonzero(inside & mask) > inside.sum() / 2),
