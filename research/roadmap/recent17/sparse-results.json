@@ -1,0 +1,240 @@
+{
+  "bright": {
+    "distinct_cycles": {
+      "primary": {
+        "all": 4,
+        "any": 16,
+        "original": 8,
+        "refit": 11
+      },
+      "secondary": {
+        "all": 10,
+        "any": 21,
+        "original": 16,
+        "refit": 16
+      }
+    },
+    "surveys": {
+      "asas": {
+        "excluded": 0,
+        "primary": {
+          "cycle_ppm": {
+            "original": [
+              -5000,
+              -6487,
+              3371,
+              -4233,
+              -805,
+              39272,
+              -4301,
+              -3016
+            ],
+            "refit": [
+              -5000,
+              3371,
+              6685,
+              206,
+              -4233,
+              -6594,
+              13168,
+              39272,
+              5414,
+              -4140,
+              -12232
+            ]
+          },
+          "cycles": 11,
+          "ideal_snr": [
+            26.87,
+            14.091
+          ],
+          "points": 40
+        },
+        "scatter_ppm": 10637,
+        "secondary": {
+          "cycle_ppm": {
+            "original": [
+              -408,
+              -3343,
+              315,
+              5176,
+              1076,
+              -3232,
+              22867,
+              -13019,
+              -5339,
+              -5526,
+              -1180,
+              -478,
+              1892,
+              32790,
+              -386,
+              -53234
+            ],
+            "refit": [
+              -408,
+              -3343,
+              315,
+              5176,
+              629,
+              1076,
+              -4404,
+              -13019,
+              -3782,
+              -1180,
+              -18773,
+              32790,
+              -386,
+              -2978,
+              6912,
+              -53234
+            ]
+          },
+          "cycles": 16,
+          "ideal_snr": [
+            5.534,
+            3.13
+          ],
+          "points": 50
+        }
+      },
+      "gaia": {
+        "excluded": 0,
+        "primary": {
+          "cycle_ppm": {
+            "original": [],
+            "refit": [
+              -759
+            ]
+          },
+          "cycles": 1,
+          "ideal_snr": [
+            55.092,
+            55.092
+          ],
+          "points": 1
+        },
+        "scatter_ppm": 820,
+        "secondary": {
+          "cycle_ppm": {
+            "original": [],
+            "refit": []
+          },
+          "cycles": 0,
+          "ideal_snr": [
+            0.0,
+            0.0
+          ],
+          "points": 0
+        }
+      }
+    }
+  },
+  "faint": {
+    "distinct_cycles": {
+      "primary": {
+        "all": 0,
+        "any": 11,
+        "original": 5,
+        "refit": 6
+      },
+      "secondary": {
+        "all": 4,
+        "any": 12,
+        "original": 7,
+        "refit": 10
+      }
+    },
+    "surveys": {
+      "gaia": {
+        "excluded": 0,
+        "primary": {
+          "cycle_ppm": {
+            "original": [],
+            "refit": [
+              98302
+            ]
+          },
+          "cycles": 1,
+          "ideal_snr": [
+            3.76,
+            3.76
+          ],
+          "points": 1
+        },
+        "scatter_ppm": 12019,
+        "secondary": {
+          "cycle_ppm": {
+            "original": [],
+            "refit": []
+          },
+          "cycles": 0,
+          "ideal_snr": [
+            0.0,
+            0.0
+          ],
+          "points": 0
+        }
+      },
+      "ztf": {
+        "excluded": 0,
+        "primary": {
+          "cycle_ppm": {
+            "original": [
+              -3920,
+              81258,
+              -45913,
+              53106,
+              35283
+            ],
+            "refit": [
+              117298,
+              112510,
+              -5196,
+              118717,
+              64028
+            ]
+          },
+          "cycles": 5,
+          "ideal_snr": [
+            3.473,
+            2.342
+          ],
+          "points": 11
+        },
+        "scatter_ppm": 43151,
+        "secondary": {
+          "cycle_ppm": {
+            "original": [
+              -25245,
+              -25290,
+              21332,
+              -7494,
+              78022,
+              7226,
+              30206
+            ],
+            "refit": [
+              -25290,
+              21332,
+              22309,
+              -72313,
+              1325,
+              78022,
+              25492,
+              -29848,
+              30206,
+              30094
+            ]
+          },
+          "cycles": 10,
+          "ideal_snr": [
+            0.905,
+            0.61
+          ],
+          "points": 22
+        }
+      }
+    }
+  }
+}
