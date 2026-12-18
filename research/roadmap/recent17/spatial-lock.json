@@ -1,0 +1,177 @@
+{
+  "field": {
+    "flux_ratio": 2857.6,
+    "gaia": 126,
+    "other_within_4_arcsec": [
+      2,
+      1
+    ],
+    "tic": 121
+  },
+  "files": "f898751d7dd232c8f0f29044f29f7d087cf6ba4bd94a8c401ab8c4954a7185f4",
+  "models": 34,
+  "sources": {
+    "Separation.md": "7b5ed54d67811ff83776701fd2f370569822a6a764ee015cacc5055701fba41c",
+    "apertures.json": "1ae1ad6ae73a49d0ce7cfc086e46b207fed8959a951e0bd230a106a9f1f8b5dd",
+    "calibrate.py": "bdb0757e993d10044de9bece89d9626556044178d0a78da71d05d02b2eb961ea",
+    "repeat.py": "36549c9fe447f3486bafd733e0bbc5678c9a1f5180dc5826e34ce724c427a90b",
+    "spatial.py": "cc30434e6d712cb08207c4776afb68b069066257cf148d1eec5d92d7cf3066dc",
+    "windows-lock.json": "010c6bf6fb51c2125c63103714462aff2d0e5f719657cf4b994ffb04d5eecbda",
+    "windows.json": "bb63be3b93a025cd3cc36940dd9cb31a65cda406229e47565bdc77039b6d152c"
+  },
+  "visits": {
+    "14": {
+      "kind": "secondary",
+      "leak_max": [
+        0.1094,
+        0.0112
+      ],
+      "loss_eps": [
+        0.06456,
+        184.48155
+      ],
+      "noise_factor": [
+        1.416,
+        1.153
+      ],
+      "pixels": 1.062,
+      "prediction": "76a3afbf5afb8e805dfd4959fe746dfc455537467a0450062c25a0f8a745262b"
+    },
+    "15": {
+      "kind": "primary",
+      "leak_max": [
+        0.1121,
+        0.0079
+      ],
+      "loss_eps": [
+        0.35046,
+        1001.46551
+      ],
+      "noise_factor": [
+        1.554,
+        1.272
+      ],
+      "pixels": 1.118,
+      "prediction": "41129b25050e393e1d2a4955ef52c887cf5c566aefa6610957054bc5862cdf3a"
+    },
+    "40": {
+      "kind": "secondary",
+      "leak_max": [
+        0.1411,
+        0.0059
+      ],
+      "loss_eps": [
+        0.06456,
+        184.48155
+      ],
+      "noise_factor": [
+        1.364,
+        1.183
+      ],
+      "pixels": 1.066,
+      "prediction": "b6f7c210f415c96dca78e84a2674ced6b90e4226fe615ba1c6e14159c1e8eef3"
+    },
+    "41": {
+      "kind": "primary",
+      "leak_max": [
+        0.0881,
+        0.0056
+      ],
+      "loss_eps": [
+        0.35046,
+        1001.46551
+      ],
+      "noise_factor": [
+        1.521,
+        1.329
+      ],
+      "pixels": 1.069,
+      "prediction": "37c3d8564caebf72451142607d3647ed2964c682dd7c96b4d585f0c4c70cb3c3"
+    },
+    "54": {
+      "kind": "secondary",
+      "leak_max": [
+        0.108,
+        0.01
+      ],
+      "loss_eps": [
+        0.06456,
+        184.48155
+      ],
+      "noise_factor": [
+        1.247,
+        1.114
+      ],
+      "pixels": 1.051,
+      "prediction": "7566e40ed115cfad36dae010d465bb1d0fcc7e059bcead3e571bdbfe52639e1f"
+    },
+    "55": {
+      "kind": "primary",
+      "leak_max": [
+        0.083,
+        0.0083
+      ],
+      "loss_eps": [
+        0.35046,
+        1001.46551
+      ],
+      "noise_factor": [
+        1.434,
+        1.204
+      ],
+      "pixels": 1.069,
+      "prediction": "d758f64cde3059e1f65049e9b80c03fa5b59b176aa3cfd5e12defc0f7c472ab6"
+    },
+    "74": {
+      "kind": "secondary",
+      "leak_max": [
+        0.0892,
+        0.0112
+      ],
+      "loss_eps": [
+        0.06456,
+        184.48155
+      ],
+      "noise_factor": [
+        1.605,
+        1.305
+      ],
+      "pixels": 1.085,
+      "prediction": "fc9546119eb5f942eec20c5a91b6ca3bd7d879d72cf80dd1bcebb92e12147baf"
+    },
+    "75": {
+      "kind": "primary",
+      "leak_max": [
+        0.0901,
+        0.0073
+      ],
+      "loss_eps": [
+        0.35046,
+        1001.46551
+      ],
+      "noise_factor": [
+        1.507,
+        1.212
+      ],
+      "pixels": 1.077,
+      "prediction": "af77a20f21574cca13c790d02cfdc5281537f1f99faee77337d25bf7e285a9cf"
+    },
+    "80": {
+      "kind": "secondary",
+      "leak_max": [
+        0.1531,
+        0.0058
+      ],
+      "loss_eps": [
+        0.06456,
+        184.48155
+      ],
+      "noise_factor": [
+        1.73,
+        1.405
+      ],
+      "pixels": 1.078,
+      "prediction": "40ef4ce982a511582bb41369cb3a530ef96f440a2006ae9e4a0b154ac86c4f4b"
+    }
+  }
+}
