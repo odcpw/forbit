@@ -1,0 +1,19 @@
+{
+  "images": 55,
+  "planned": 55,
+  "reference_stars": 9,
+  "roster": "6737cb409de487207e0b59921024a8db41a9aa524a3784a8fbdb87d074803554",
+  "seeing_pixels": [
+    1.331,
+    1.836,
+    2.444
+  ],
+  "sources": {
+    "Field.md": "a676764225e39ac48baea677da21ea2bd1ed920c6e5132ae7b699af71934b2eb",
+    "Images.md": "ad29ec96f148978c487ccd9a68475bed322bfbad379ea8a28045753391c28813",
+    "images.py": "d350fea872fda3915b9d4645d04b30aa9a632c93ac039ea8fb9e3efa533c53c5",
+    "shifts-lock.json": "95fb7d1981da30336d66a4a8fbba5778a313f2b3aec427d4c5315cfd5bc0c6cd",
+    "shifts.py": "1fa77b8e24799b21b064c63b9873d8c62fcff1566aaa72f4d8577e45683fe166",
+    "sparse-lock.json": "bdd3168172d6c0ada55eba8ac890ac34cdd230f67c402a245440f54d74b660f7"
+  }
+}
