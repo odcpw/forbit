@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 from astropy.io import fits
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "joint"), str(HERE.parents[1] / "station")]
+sys.path[:0] = [str(HERE), str(HERE.parent / "joint"), str(HERE.parents[1] / "station")]
 from archive_space import archive_has_room
 import frames
 import pixels
@@ -93,13 +93,16 @@ def source(root, meta):
 
 
 def join(folder):
+    held = pixels.excluded(folder.parents[1])
     with (
         store.snapshot(folder / "qlp.sqlite") as db,
         store.snapshot(folder / "prefixes.sqlite") as primary,
     ):
-        for key, text, data, checksum in db.execute(
-            "select object_key,metadata,data,checksum from measurements order by object_key"
+        for kic, key, text, data, checksum in db.execute(
+            "select kic,object_key,metadata,data,checksum from measurements order by object_key"
         ):
+            if kic in held:
+                raise ValueError("Reservation changed since QLP selection")
             t, periods = store.decode(text, data, checksum)
             row = primary.execute(
                 "select metadata,data,checksum from measurements where object_key=?",
@@ -156,6 +159,9 @@ def main(root):
                     break
                 continue
             stats["fetched_bytes"] += cost
+            if not archive_has_room(root, bulk=True):
+                stats["storage_pause"] += 1
+                break
             with output:
                 output.execute(
                     "insert into measurements values(?,?,?,?,?,?)",

@@ -135,6 +135,10 @@ def validate(blob, info, sec):
                 int(h[0].header["SECTOR"]) != sec
                 or int(hdr["BJDREFI"]) != 2457000
                 or hdr.get("BJDREFF", 0) != 0
+                or hdr.get("BJDREFR", 0) != 0
+                or hdr.get("TIMEZERO", 0) != 0
+                or hdr.get("TIMEUNIT") != "d"
+                or hdr.get("TIMEREF") != "SOLARSYSTEM"
                 or hdr.get("TIMESYS") != "TDB"
                 or h[1].data["FLUX"].shape[1:] != (9, 9)
             ):
@@ -194,7 +198,9 @@ def fetch(db, root, roster):
                     blob = reply.read(MAX_PRODUCT)
                     if len(blob) >= MAX_PRODUCT or reply.status != 200:
                         raise ValueError("transfer limit or response")
-                status, curve = validate(blob, info, sec)
+                status, _ = validate(blob, info, sec)
+                if not archive_has_room(root, bulk=True):
+                    return dict(stats, stop="archive pressure")
                 digest = store.sha(blob)
                 with db:
                     db.execute(
@@ -214,8 +220,11 @@ def fetch(db, root, roster):
 
 def records(db, root, roster, stats):
     """Recheck source bytes before pairing. Keep missing and unresolved visits in the counts."""
+    blocked = excluded(root)
     for entry in roster:
         sid, info = entry["screen"], entry["info"]
+        if info["kic"] in blocked:
+            raise ValueError("Reservation changed since cutout selection")
         visits = []
         for sec in entry["sectors"]:
             row = db.execute(
@@ -254,16 +263,16 @@ def records(db, root, roster, stats):
             or str(doc["result"]["kic"]) != info["kic"]
         ):
             raise ValueError("changed primary")
-        import transit
+        import monitor
 
         with fits.open(io.BytesIO(raw)) as h:
-            first = store.measured([transit.series(h[1].data, "observed")])
+            first = store.measured([monitor.transit.series(h[1].data, "observed")])
         second = store.measured(visits)
         stats["paired"] += 1
         stats["two_visits"] += int(len(visits) > 1)
         stats["T_samples"] += len(second[0])
         yield (
-            sid,
+            store.sha(("watch-v1/" + sid).encode()),
             [(name, *a, None, None) for name, a in [("K", first), ("T", second)]],
             doc["result"]["primary"]["peaks"],
         )
@@ -278,8 +287,6 @@ def main():
     os.umask(0o077)
     root = args.root.resolve(strict=True)
     os.environ["FORBIT_HOME"] = str(root)
-    import common
-
     folder = root / "station/joint"
     dest = folder / "pixels18.json"
     if args.action == "plan":

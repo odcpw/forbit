@@ -36,7 +36,6 @@ def sources(root, label, extra):
         }
         if store.sha(payload) != seals["pixel-roster"]:
             raise ValueError("Changed pilot")
-        import common
 
         with store.snapshot(folder / "pixels18.sqlite") as db:
             yield from pixels.records(db, root, json.loads(payload), extra)
@@ -53,6 +52,12 @@ def review(root, label, workers):
         if key in output:
             raise ValueError("Duplicate host")
         output[key] = dict(original=first, selective=later, reason=reason)
+    if label == "qlp":
+        with store.snapshot(folder.parent / "qlp.sqlite") as db:
+            if len(output) != pair.frames.verify(db)["targets"]:
+                raise ValueError("Wait for the remaining Kepler measurements")
+    if extra["missing"]:
+        raise ValueError("Unfinished cutout acquisition")
     if not output:
         raise ValueError("No usable pairs")
     for other in ("historical", "cutouts", "qlp"):
@@ -70,6 +75,7 @@ def review(root, label, workers):
     else:
         if len(data) > 4 * store.MIB or not archive_has_room(root, bulk=True):
             raise ValueError("Storage pressure")
+        folder.mkdir(mode=0o700, exist_ok=True)
         with path.open("xb") as f:
             f.write(data)
     return dict(

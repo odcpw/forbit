@@ -11,13 +11,12 @@ from datetime import UTC, datetime
 import fcntl
 import io
 import json
-import math
 import os
 from pathlib import Path
 import sqlite3
 import sys
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import numpy as np
