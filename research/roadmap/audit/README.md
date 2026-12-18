@@ -5,6 +5,8 @@ count of rare routed cases and their unresolved follow-ups. At the specified
 sampling rate the mean estimate was close to the census, yet the intervals
 failed badly. Nothing here measures a planet false-alarm rate.
 
+[18 December follow-up](Window.md#what-reached-review-on-18-december) · The next 4,393 searches led to one incomplete internal review. Two controls were still pending.
+
 ## What the station recorded
 
 The [design](Protocol.md) was published in `72b9dce`. One read-only
