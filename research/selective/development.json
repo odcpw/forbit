@@ -1,0 +1,71 @@
+{
+  "reason": {
+    "competing explanation": 5,
+    "inconclusive": 96,
+    "inconsistent": 1,
+    "low sensitivity": 475,
+    "no samples": 7,
+    "repeated": 74,
+    "unselected": 1390
+  },
+  "retired": true,
+  "summary": {
+    "cohorts": {
+      "artifact": 193,
+      "binary": 212,
+      "blend": 243,
+      "null": 320,
+      "target": 922,
+      "wave": 158
+    },
+    "counts": {
+      "joint": {
+        "artifact": 53,
+        "binary": 63,
+        "blend": 38,
+        "control_reviews": 157,
+        "correct": 240,
+        "false_reviews": 168,
+        "nominations": 658,
+        "null": 2,
+        "unused": 104,
+        "wave": 1,
+        "wrong_clock": 11
+      },
+      "single": {
+        "artifact": 55,
+        "binary": 66,
+        "blend": 38,
+        "control_reviews": 162,
+        "correct": 235,
+        "false_reviews": 173,
+        "nominations": 658,
+        "null": 2,
+        "unused": 104,
+        "wave": 1,
+        "wrong_clock": 11
+      }
+    },
+    "exact_one_sided": 0.03125,
+    "gates": {
+      "control_reviews": true,
+      "false_reviews": true,
+      "minimum_net": false,
+      "paired": false,
+      "wrong_clock": true
+    },
+    "net": 5,
+    "paired": {
+      "both": 235,
+      "losses": 0,
+      "neither": 272,
+      "wins": 5
+    },
+    "per_queue": 4,
+    "planning_power_primary": 0.8120067530072212,
+    "promoted": false,
+    "queues": 512,
+    "simulated": true,
+    "simulation_pass": false
+  }
+}
