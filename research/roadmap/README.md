@@ -12,8 +12,9 @@ The [masked long-period search](masked17/) recovered 27 versus one
 injection with two unrelated signals but only four versus 41 when
 the long dip appeared alone. In 34 losses a shorter alias removed
 most of the target samples. This version stops here. The next
-[16-alert comparison](recent17/Protocol.md) uses the previous test
-for intervening dips.
+[16-alert comparison](recent17/) found shorter repeats in 14 cases.
+One had insufficient coverage. One had a weak combined
+score and a separate secondary eclipse flag.
 
 The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus

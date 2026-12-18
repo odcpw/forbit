@@ -1,0 +1,26 @@
+{
+  "directory": "c033177909857983beed9272918b30b4ffe5cf9950a13f5978ab6f68db252176",
+  "files": {
+    "origin": {
+      "lightcurves": [
+        200,
+        18
+      ],
+      "target_pixel_files": [
+        200,
+        18
+      ]
+    },
+    "target": {
+      "lightcurves": [
+        404,
+        0
+      ],
+      "target_pixel_files": [
+        404,
+        0
+      ]
+    }
+  },
+  "inspected": 1
+}

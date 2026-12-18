@@ -1,0 +1,64 @@
+{
+  "all": {
+    "counts": {
+      "catalogue_binary": 6,
+      "coverage_missing": 1,
+      "early_events": 201,
+      "late_events": 86,
+      "legacy_flagged": 10,
+      "legacy_incomplete": 6,
+      "other_koi_false_positive": 1,
+      "other_repeat": 7,
+      "repeat": 14,
+      "weak_or_reversed": 1
+    },
+    "eligible": 1,
+    "stars": 16
+  },
+  "follow": [
+    1
+  ],
+  "outside_60": {
+    "counts": {
+      "catalogue_binary": 3,
+      "coverage_missing": 1,
+      "early_events": 145,
+      "late_events": 63,
+      "legacy_flagged": 7,
+      "legacy_incomplete": 5,
+      "other_koi_false_positive": 1,
+      "other_repeat": 6,
+      "repeat": 10,
+      "weak_or_reversed": 1
+    },
+    "eligible": 1,
+    "stars": 12
+  },
+  "outside_prior": {
+    "counts": {
+      "catalogue_binary": 4,
+      "coverage_missing": 1,
+      "early_events": 172,
+      "late_events": 74,
+      "legacy_flagged": 8,
+      "legacy_incomplete": 6,
+      "other_koi_false_positive": 1,
+      "other_repeat": 7,
+      "repeat": 12,
+      "weak_or_reversed": 1
+    },
+    "eligible": 1,
+    "stars": 14
+  },
+  "prior": {
+    "counts": {
+      "catalogue_binary": 2,
+      "early_events": 29,
+      "late_events": 12,
+      "legacy_flagged": 2,
+      "repeat": 2
+    },
+    "eligible": 0,
+    "stars": 2
+  }
+}
