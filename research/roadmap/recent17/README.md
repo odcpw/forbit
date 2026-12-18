@@ -53,6 +53,43 @@ does not make this a planet candidate.
 Row 7 lacked a measurable later comparison. We keep this case
 unresolved. Missing data cannot support the long period.
 
+## Splitting the two intervening phases
+
+A clock at a third of the proposed period predicts two dips between
+each pair of original events. We [examined these separately](Apertures.md)
+after the combined test closed. The columns give depth in parts per
+million from the point-source fit, followed by its signal-to-noise ratio.
+Use the same width at the two exact phases.
+
+| Phase | Early | Later |
+|---|---:|---:|
+| Main dip | 47,248 / 37.67 | 45,189 / 17.82 |
+| One third | 90 / 0.25 | −409 / −0.91 |
+| Two thirds | 10,276 / 10.97 | 5,091 / 4.28 |
+| Early fitted secondary, own width | 8,609 / 7.33 | 8,324 / 11.99 |
+
+Only one of the two intervening dips repeats convincingly.
+The [aperture study](apertures.json) is consistent with unequal
+eclipses. It cannot tell us which star produced them. This is
+a useful failure case for any rule that pools all intervening events
+before deciding whether to remove a short period.
+
+**The standard Kepler files belong to another star.** The original
+pixel target is 22.09 arcseconds from the faint source. We verified
+18 light curves and their 18 corresponding pixel files. Just seven
+of 17 original events dimmed in both standard aperture reductions
+of that other target. Across the quarters with coverage and a
+measurable difference image, its brightest local difference was
+closer to the original pixel target in all 14 primary and 13
+secondary comparisons. Median distances to the faint source were
+23.20 and 27.09 arcseconds respectively.
+
+The difference image method picks the strongest local change even
+when it is noise. These offsets cannot by themselves place the
+eclipses on the brighter star. The aperture and pixel checks use the
+same Kepler exposures. They leave source identity unresolved.
+The [next instrument check](Windows.md) begins with observing times.
+
 ## Check the calculation
 
 The public trail includes the [roster and criteria](https://github.com/odcpw/forbit/commit/eaebb4a),

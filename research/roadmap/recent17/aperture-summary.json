@@ -1,0 +1,25 @@
+{
+  "primary": {
+    "covered_quarters": 17,
+    "events": 18,
+    "measured_quarters": 14,
+    "nearer_faint": 0,
+    "offset": 23.2,
+    "origin_offset": 6.12,
+    "separation": 22.09
+  },
+  "secondary": {
+    "covered_quarters": 17,
+    "events": 17,
+    "measured_quarters": 13,
+    "nearer_faint": 0,
+    "offset": 27.09,
+    "origin_offset": 6.3,
+    "separation": 22.09
+  },
+  "standard": {
+    "both_dim": 7,
+    "measured": 17,
+    "planned": 17
+  }
+}
