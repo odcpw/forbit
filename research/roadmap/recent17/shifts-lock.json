@@ -1,0 +1,18 @@
+{
+  "catalogues": {
+    "eb.csv": "65f4ba45da00207955382f405b2315230be6007ca5b03805965134751372a084",
+    "nss.csv": "a05eea0b19dca18fc123b0ec9e24c4b096429bef7d9bf8d80636da1174d6d304"
+  },
+  "methods": {
+    "Shifts.md": "da1f09747317312eacd0f4845698a15fa82af97cfc618cfa1c8fdeaf65c3d06e",
+    "shifts.py": "1fa77b8e24799b21b064c63b9873d8c62fcff1566aaa72f4d8577e45683fe166",
+    "sparse-lock.json": "bdd3168172d6c0ada55eba8ac890ac34cdd230f67c402a245440f54d74b660f7",
+    "sparse-seal.json": "50028a2b62d743f191f7df431cbdbcefd76c8f0436d7c42906aa64d85819771b"
+  },
+  "placements": {
+    "primary_original": "c3518c81c2aa207fbd46da44d2ad18cd604ea1aa318c5c01a48c1c1442feaa1b",
+    "primary_refit": "a491f0b14774ef0f6cfa4d022c18dbf54172822ba79b984b1e2a236e84648f7d",
+    "secondary_original": "5345f226079456ad29a01a6b15ebde9d31986f811ddc5dfd229da1220eb077dc",
+    "secondary_refit": "d39f3a0ba3632b2297fcd136c6d86904e3fe8cc423634153162b3f12834d43a0"
+  }
+}
