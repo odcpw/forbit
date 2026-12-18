@@ -3,9 +3,9 @@
 **Four of five ZTF cycles dimmed at the main Kepler prediction.**
 One Gaia measurement also dimmed in a sixth cycle. At the brighter
 position, ASAS-SN sampled 11 cycles and the median change was close
-to zero. The faint position deserves a check for blends, bad exposures
-and accidental timing matches. There is no confirmed object or secure
-source identification.
+to zero. The [local comparison](#did-nearby-stars-dim-too) also favours
+the faint position. The physical cause and prior identification
+remain open.
 
 This is one selected system. The three instruments supplied **8,366
 usable measurements** after matching and quality cuts. The raw counts
@@ -131,3 +131,98 @@ the faint position. The depth and unequal dips make an eclipsing
 system worth testing. The source, physical cause, exact period
 and prior identification are unresolved. No automated outreach
 or promotion follows.
+
+## Did nearby stars dim too?
+
+**The main dip survived correction for changes shared by the field.**
+We matched 26 comparison stars to exposures of the faint source.
+Each of the 11 main exposures had 18–26 usable comparisons, or
+9–14 when restricted to stars of similar brightness. All predicted
+measurements were retained in both comparisons.
+
+| ZTF timing | Original dip | Field median | Corrected | Corrected with similar stars |
+|---|---:|---:|---:|---:|
+| Main, refitted | 11.25% | 0.09% | 10.78% | 10.39% |
+| Main, original search | 3.53% | 0.84% | 2.71% | 2.49% |
+| Secondary, refitted | 2.18% | −0.06% | 1.50% | 0.92% |
+| Secondary, original search | 0.72% | −0.04% | 1.05% | 0.87% |
+
+We divided fluxes within each exposure before taking cycle medians.
+Subtracting the published medians would give a different answer.
+Dropping one comparison star at a time left the refitted main depth
+between 10.71% and 10.79%. The corrected medians in g, r and i were
+8.08%, 7.89% and 9.26%. None of the same 91 shifted control phases
+was as deep with either comparison set. The secondary depends more
+on which stars supply the calibration.
+
+## Which position lost light?
+
+The faint source has two Gaia neighbours only 2.96 and 3.46 arcseconds
+away. We fitted all three together on [ZTF science cutouts](https://irsa.ipac.caltech.edu/ibe/cutouts.html).
+Each of the 11 exposures had four comparison images of the same field,
+filter and ZTF object, two before and two after. All 55 images and all
+nine isolated reference stars per image were usable. The header seeing
+ranged from 1.33 to 2.44 pixels.
+
+| Cycle | Main exposures | Locally corrected catalogue dip | Faint position | Nearer neighbour | Farther neighbour |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1 | 11.62% | 5.07% | −3.49% | 0.25% |
+| 2 | 3 | 10.78% | 7.83% | 3.08% | −4.49% |
+| 3 | 3 | −0.87% | 3.37% | −3.17% | 2.13% |
+| 4 | 2 | 11.79% | 8.44% | 0.67% | 1.84% |
+| 5 | 2 | 6.40% | 6.67% | −0.61% | 1.42% |
+
+The catalogue percentage uses the catalogue object's own baseline.
+The last three columns show fitted losses relative to the **combined
+light of all three stars**. They use local comparison images and can
+be negative. The faint position had the largest loss in 9 of 11
+exposures and in all five cycle medians. Cycle 3 is a caution.
+The catalogue and image measurements disagree even on the sign.
+
+To check whether the method simply assigns every dip to the faint
+position, we injected the same loss at each position in turn.
+The table counts where the largest fitted loss landed.
+
+| Injection site | Faint position | Nearer neighbour | Farther neighbour |
+|---|---:|---:|---:|
+| Faint position | 347 | 22 | 27 |
+| Nearer neighbour | 2 | 357 | 37 |
+| Farther neighbour | 0 | 18 | 378 |
+
+These are 44 comparison images times nine fitted profiles per site.
+The 1,188 fits reuse those images. The injection was 10% of combined
+light, larger than the median 6.67% fitted loss at the faint position.
+Six of 44 unmodified comparison images gave a faint-position loss at
+least as large as the respective main exposure. Three of those six
+came from the same exposure in cycle 3. These paired checks cannot
+supply a probability of correct identification.
+
+The brightest nearby star, 22 arcseconds away, was checked separately
+with [TESS and Kepler](README.md). This closer comparison favours the
+faint position among the three modelled stars. Imperfect profile
+shapes, unmeasured proper motions of the neighbours and unresolved
+sources remain possible. The catalogue measurements and the images
+share photons. They count as one instrument.
+
+The [VSX catalogue](https://cdsarc.cds.unistra.fr/viz-bin/cat/B/vsx)
+snapshot dated 18 October 2026 returned no entry within 60 arcseconds.
+This does not establish novelty. We stop the case study here.
+
+### Reproduction
+
+The [field plan](Field.md) and [image plan](Images.md) preceded the
+[image commitment](https://github.com/odcpw/forbit/commit/96fbcc3)
+and [comparison membership](https://github.com/odcpw/forbit/commit/2c5a71c).
+The [sealed results](https://github.com/odcpw/forbit/commit/454cc16)
+cover [every image fit](images.json) and [both field comparisons](neighbours.json).
+A second calculation subtracted the test losses directly from image
+pixels and solved the fits by pivoted QR. It matched all 1,188
+assignments. Direct exposure ratios reproduced the paired depths and
+control ranks. Run these public checks here.
+
+```sh
+for set in images neighbours; do
+    echo "$(jq -r --arg name "$set" '.[$name]' field-seal.json)  $set.json"
+done | sha256sum --check
+python -BI images.py | cmp - image-summary.json
+```

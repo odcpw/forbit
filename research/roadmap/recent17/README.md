@@ -165,8 +165,14 @@ with a median dip of 11.25% at the refitted Kepler prediction.
 One Gaia visit in a sixth cycle also dimmed. None of 91 other
 well-sampled ZTF phases was as deep in a retrospective check.
 The alternate search timing gives a weaker result. The independent
-measurements support an eclipse-like signal in this field. They
-cannot identify a new object or establish its nature.
+measurements support an eclipse-like signal in this field.
+
+We [compared the same ZTF exposures](Sparse.md#did-nearby-stars-dim-too)
+with nearby stars. After correction, the median primary dip was
+10.78%. A separate fit to the images favoured the faint position
+over two much closer neighbours in all five cycle medians. These
+are two analyses of the same observations. The identity, cause and
+novelty of the signal remain open.
 
 ## Check the calculation
 

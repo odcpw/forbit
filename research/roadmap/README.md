@@ -20,8 +20,10 @@ explain the limit. The bright neighbour supplies about 2,858 times
 the faint star's expected TESS light. The data could test a large
 eclipse of the neighbour but barely respond to the faint star's
 predicted signal. [ZTF recorded dips](recent17/Sparse.md) in four
-of five cycles near the faint position. Blending and catalogue
-identity still need checking.
+of five cycles near the faint position. The main dip survived
+[local calibration](recent17/Sparse.md#did-nearby-stars-dim-too).
+Fits to the same images favour the faint position over its two
+closest catalogued neighbours. The physical cause is unresolved.
 
 The [later TESS test](returns05/) passed only coverage. Selecting a
 visit supported 23 catalogue matches and seven disagreements versus
