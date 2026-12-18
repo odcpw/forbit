@@ -171,6 +171,8 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     args = parser.parse_args()
     root = args.folder
+    if root is None and args.action != "recount":
+        parser.error("supply the private run directory")
     if args.action == "prepare":
         root.mkdir(mode=0o700, exist_ok=False)
         write(root / "seed", secrets.token_bytes(32), "seed")

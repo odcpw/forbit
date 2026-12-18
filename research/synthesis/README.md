@@ -25,6 +25,11 @@ later data to adjust priority. It gained three correct selections in
 1,024 new simulated review slots, below the required 32. The public
 full-frame pilot added measurements on previously screened stars.
 
+A [six-method comparison](../design/) then found 485 correct reviews
+with competing explanations versus 450 using the same earliest visit.
+Changing visits yielded 484 and wrong periods increased from 26 to 28
+against the earlier baseline. The combined procedure failed validation.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly
