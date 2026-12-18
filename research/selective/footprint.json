@@ -1,0 +1,35 @@
+{
+  "across_years": 260,
+  "at_least_one": 260,
+  "manifests_sha256": "3ce95b1ccfd0405e89602ec676631617c6e3f7cbfc2648d54800de80f62896cc",
+  "multiple": 260,
+  "near_spoc": 6,
+  "positions": 260,
+  "positions_sha256": "90f6c39a8f8ba2bcd030564f5930e7d5eddea0e55e043cf037d13f81ce031aff",
+  "projection_sha256": "9450f9e4a1841bf147b87c4ba390881b433e174216de2b08d67b79c82d864916",
+  "sectors": {
+    "14": 227,
+    "15": 131,
+    "26": 62,
+    "40": 183,
+    "41": 237,
+    "53": 90,
+    "54": 239,
+    "55": 212,
+    "56": 39,
+    "73": 4,
+    "74": 224,
+    "75": 197,
+    "76": 27,
+    "80": 98,
+    "81": 232,
+    "82": 197,
+    "83": 27
+  },
+  "tess_point": "0.9.5.post1",
+  "visits": {
+    "field_consistent": 2426,
+    "field_not_verified": 2,
+    "near_edge": 60
+  }
+}
