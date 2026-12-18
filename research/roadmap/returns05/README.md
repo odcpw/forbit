@@ -44,6 +44,58 @@ contrary results, six ambiguous and one unmeasured.
   tolerance. Improving the time of a revisit cannot supply a missing
   proposal when the rule can only endorse its original choice.
 
+## Could a better visit selector have passed?
+
+**No. Even a selector told the answers could support at most 24
+matches. The test needed 26.** We checked every choice possible
+using the recorded visits and the five-offset rule. In only 19 of
+117 systems could the visit choice change whether the winner was
+supported. At least six disagreements would still be supported,
+against four with the original procedure. On the single-eclipse
+injections the best possible count was 25, below the 31 needed
+to retain the original recoveries.
+
+The first two columns below are observations from the pilot. The
+last three are [retrospective bounds](ceiling.json). A review slot
+here means one supported period. The fixed-capacity calculation is
+an additional comparison, separate from the original pilot criteria.
+
+| Sample | Original slots | Original matches | Most matches, no cap | Fewest disagreements | Most matches within original slots |
+|---|---:|---:|---:|---:|---:|
+| All 117 reference systems | 25 | 21 | 24 | 6 | 19 |
+| Main 102 systems | 17 | 14 | 15 | 5 | 12 |
+| Single eclipse injected | 41 | 31 | 25 | 6 | 25 |
+| Two eclipses injected | 46 | 29 | 32 | 6 | 32 |
+
+Give the selector both later scores and the reference label. It can
+use either visit when both are measurable. Otherwise keep the first
+result. The five-offset projection and acceptance rule stay fixed.
+This deliberately gives more freedom than the actual selector.
+
+Let $M$ count matching winners supported on at least one allowed
+visit, $L$ matching winners supported on every allowed visit, and
+$F$ disagreements supported on every allowed visit. The selector
+can avoid every optional disagreement. Every optional match costs
+one more slot. Hence with at most $B$ slots the best attainable count
+is $\min(M,B-F)$ when $B\ge L+F$. Below that capacity, no allowed
+assignment fits. There is no extra option to discard a mandatory
+decision. We also checked the formula by enumerating the attainable
+pairs of slot counts and match counts after each host.
+
+Even if the selector could use the original single-offset rule
+on the first visit as a third option, the ceiling would be 25
+matches without a cap and 23 within the original 25 slots.
+These bounds apply only to the recorded choices. They say nothing
+about new periods, different acceptance rules or other stars.
+
+**Where the misses start.** In the main group of 102, the reference
+period appeared only as winner in 24 systems and only as rival in
+six. Neither proposal matched in 72. That accounts for 72 of the
+73 missing proposals across all 117 systems. Before collecting
+more follow-up for this method, check where the reference period
+first drops out of the initial search. A negative projection does
+not establish that the rival is correct.
+
 ## After the test · What happens between offsets?
 
 The [continuous check](interval.py) uses the frozen direction, times
@@ -85,6 +137,7 @@ committed in that order. Run from this directory with the research dependencies.
 
 ```sh
 python -BI report.py | cmp - report.json
+python -BI ceiling.py | cmp - ceiling.json
 ```
 
 This verifies the chain through the anonymous paired records and

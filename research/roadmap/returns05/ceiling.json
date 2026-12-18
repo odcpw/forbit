@@ -1,0 +1,131 @@
+{
+  "main": {
+    "cases": 102,
+    "proposals": {
+      "both": 0,
+      "neither": 72,
+      "rival": 6,
+      "winner": 24
+    },
+    "visits": {
+      "forced_matches": 7,
+      "forced_other": 5,
+      "most_at_nominal_capacity": 12,
+      "most_matches": 15,
+      "nominal_matches": 14,
+      "nominal_slots": 17,
+      "variable": 15
+    },
+    "visits_or_nominal": {
+      "forced_matches": 5,
+      "forced_other": 1,
+      "most_at_nominal_capacity": 16,
+      "most_matches": 16,
+      "nominal_matches": 14,
+      "nominal_slots": 17,
+      "variable": 22
+    }
+  },
+  "one_dip": {
+    "cases": 110,
+    "proposals": {
+      "both": 0,
+      "neither": 41,
+      "rival": 10,
+      "winner": 59
+    },
+    "visits": {
+      "forced_matches": 11,
+      "forced_other": 6,
+      "most_at_nominal_capacity": 25,
+      "most_matches": 25,
+      "nominal_matches": 31,
+      "nominal_slots": 41,
+      "variable": 21
+    },
+    "visits_or_nominal": {
+      "forced_matches": 10,
+      "forced_other": 3,
+      "most_at_nominal_capacity": 34,
+      "most_matches": 34,
+      "nominal_matches": 31,
+      "nominal_slots": 41,
+      "variable": 37
+    }
+  },
+  "real": {
+    "cases": 117,
+    "proposals": {
+      "both": 1,
+      "neither": 73,
+      "rival": 7,
+      "winner": 36
+    },
+    "visits": {
+      "forced_matches": 12,
+      "forced_other": 6,
+      "most_at_nominal_capacity": 19,
+      "most_matches": 24,
+      "nominal_matches": 21,
+      "nominal_slots": 25,
+      "variable": 19
+    },
+    "visits_or_nominal": {
+      "forced_matches": 9,
+      "forced_other": 2,
+      "most_at_nominal_capacity": 23,
+      "most_matches": 25,
+      "nominal_matches": 21,
+      "nominal_slots": 25,
+      "variable": 27
+    }
+  },
+  "two_dips": {
+    "cases": 110,
+    "proposals": {
+      "both": 0,
+      "neither": 40,
+      "rival": 23,
+      "winner": 47
+    },
+    "visits": {
+      "forced_matches": 14,
+      "forced_other": 6,
+      "most_at_nominal_capacity": 32,
+      "most_matches": 32,
+      "nominal_matches": 29,
+      "nominal_slots": 46,
+      "variable": 27
+    },
+    "visits_or_nominal": {
+      "forced_matches": 13,
+      "forced_other": 4,
+      "most_at_nominal_capacity": 35,
+      "most_matches": 35,
+      "nominal_matches": 29,
+      "nominal_slots": 46,
+      "variable": 43
+    }
+  },
+  "unchanged": {
+    "cases": 110,
+    "visits": {
+      "forced_matches": 0,
+      "forced_other": 5,
+      "most_at_nominal_capacity": 0,
+      "most_matches": 0,
+      "nominal_matches": 0,
+      "nominal_slots": 6,
+      "variable": 9
+    },
+    "visits_or_nominal": {
+      "forced_matches": 0,
+      "forced_other": 2,
+      "most_at_nominal_capacity": 0,
+      "most_matches": 0,
+      "nominal_matches": 0,
+      "nominal_slots": 6,
+      "variable": 15
+    }
+  }
+}
