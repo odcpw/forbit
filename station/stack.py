@@ -436,11 +436,12 @@ def partial(c):
 
 
 def main(c):
+    from archive_space import archive_has_room
     while True:
         jobs = c.execute(
             "select id from records where source='ztf' and id not in (select id from stacks) order by stamp desc limit 40"
         ).fetchall()
-        if not jobs and shutil.disk_usage(ROOT).free >= 120 * 2**30:
+        if not jobs and archive_has_room(ROOT):
             partial(c)
         if not jobs or shutil.disk_usage(ROOT).free < 120 * 2**30:
             time.sleep(90)

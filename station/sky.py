@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import stitched
 
 import numpy as np
 
@@ -75,7 +76,7 @@ def measure(kic, raw, known, links):
 
 
 def targets():
-    cache = {p.stem for p in screen.CACHE.glob("*.fits")}
+    cache = {p.stem for p in screen.CACHE.iterdir() if p.suffix in (".fits", ".k1")}
     seen = set()
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=10)
     try:
@@ -103,7 +104,7 @@ def sweep(path):
     with path.open("x") as f:
         for row in roster:
             try:
-                raw = (screen.CACHE / (row["screen"] + ".fits")).read_bytes()
+                raw = stitched.read(screen.CACHE / (row["screen"] + ".fits"))
                 if hashlib.sha256(raw).hexdigest() != row["sha256"]:
                     raise ValueError("Screen input mismatch")
                 data = measure(row["kic"], raw, row["known"], row["links"])

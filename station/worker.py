@@ -180,13 +180,11 @@ def worker(lane):
             time.sleep(5)
 
     threading.Thread(target=beat, daemon=True).start()
-    last = 0
     while True:
-        if lane in ("confirm", "ztf", "vet") and time.time() - last > 180:
-            last = time.time()
+        if lane in ("confirm", "ztf", "vet", "orbits"):
             if not archive_has_room(ROOT):
                 state.update(state="Storage pause", target="Review disk budget")
-                time.sleep(190)
+                time.sleep(30)
                 continue
         seed(c, lane)
         # ZTF jobs vary widely in cost. Limit new field tickets, keep follow-up independent.

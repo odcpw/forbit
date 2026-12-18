@@ -1,6 +1,7 @@
 """Check the original numerical report and independently repeat supported supplements."""
 
 import hashlib
+import stitched
 import re
 from common import *
 import gpu
@@ -32,9 +33,9 @@ def screen_replay(c, id):
     r = doc["result"]
     k = str(r["kic"])
     cached = screen.CACHE / (id + ".fits")
-    if not cached.exists():
+    if not stitched.available(cached):
         print("Fetching original stitched table for a discarded target")
-    raw = cached.read_bytes() if cached.exists() else screen.fetch(k)[0]
+    raw = stitched.read(cached) if stitched.available(cached) else screen.fetch(k)[0]
     require(
         hashlib.sha256(raw[: r["bytes"]]).hexdigest() == r["sha256"],
         "Different source bytes",

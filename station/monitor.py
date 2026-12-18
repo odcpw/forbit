@@ -1,6 +1,7 @@
 """Independent TESS archive analysis. The reference time solution comes only from Kepler."""
 
 from common import *
+from archive_space import archive_has_room
 from concurrent.futures import ThreadPoolExecutor
 from programs import watch, notify
 from archive import kbonus
@@ -9,7 +10,7 @@ import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 from scipy.ndimage import median_filter
-import io, zipfile, threading, traceback, shutil, fcntl
+import io, zipfile, threading, traceback, fcntl
 import transit
 
 BASE = "https://mast.stsci.edu/tesscut/api/v0.1/"
@@ -403,7 +404,7 @@ def process(c, k, force=False):
 
             register(c, info, inputs["curve"])
         def cutout(n):
-            if shutil.disk_usage(ROOT).free < 120 * 2**30:
+            if not archive_has_room(ROOT):
                 raise OSError("Disk reserve")
             url = BASE + f"astrocut?{coords}&x=9&y=9&units=px&sector={n}"
             return f"cut{n:04d}", get(url, "zip", refresh=n in growing)
@@ -507,7 +508,7 @@ def inventory():
             if (
                 row
                 and checked * 9 < scans
-                and shutil.disk_usage(ROOT).free > 120 * 2**30
+                and archive_has_room(ROOT, bulk=True)
             ):
                 try:
                     process(c, row["kic"])
@@ -529,7 +530,6 @@ def main():
         if sys.argv[1] == "verify":
             return verify(sys.argv[2])
         return process(c, sys.argv[1], True)
-    from archive_space import archive_has_room
 
     lock = (DATA / "watch.lock").open("w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -551,7 +551,6 @@ def main():
           where urgent>=10 and last is not null and attempts=0""")
     # Cheap sector inventory continues while the deep worker is busy downloading pixels.
     threading.Thread(target=inventory, daemon=True).start()
-    last = 0
     while True:
         with c:
             # Acquire the writer before opening the read cursor. A concurrent
@@ -568,12 +567,10 @@ def main():
                     "Periodic signal passed to independent checks",
                     x["id"],
                 )
-        if time.time() - last > 240:
-            last = time.time()
-            if not archive_has_room(ROOT):
-                state.update(state="Storage pause", target="")
-                time.sleep(250)
-                continue
+        if not archive_has_room(ROOT):
+            state.update(state="Storage pause", target="")
+            time.sleep(30)
+            continue
         # Ten per cent of dispatches for low priority refreshes, with immediate priority for new signals.
         row = c.execute(
             "select * from watchlist where (urgent>=10 or last is not null) and next<=? order by urgent desc,next,added limit 1",

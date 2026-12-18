@@ -3,7 +3,6 @@
 import fcntl
 import hashlib
 import os
-import shutil
 import time
 import traceback
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -188,6 +187,7 @@ class DownloadTrial:
 def produce():
     import screen
     import transfer
+    from archive_space import archive_has_room
 
     DIRECTORY.mkdir(mode=0o700, exist_ok=True)
     lock = (DATA / "prefetch.lock").open("w")
@@ -207,8 +207,7 @@ def produce():
             parallel = min(parallel, trial.limit)
             items = inventory()
             size = sum(i.size for i in items)
-            free = shutil.disk_usage(ROOT).free
-            blocked = free < 120 * 2**30
+            blocked = not archive_has_room(ROOT, bulk=True)
             exhausted = False
             excluded = {i.kic for i in items} | {j[0] for j in inflight.values()}
             # Reserve room for every outstanding response at its maximum length.

@@ -278,3 +278,20 @@ The [inventory](repositories.csv) covers 233 public [Dicklesworthstone repositor
 | Other reviewed projects | Dataframes, graph libraries, simulators, media processing, search and audio Doppler analysis did not address the measured bottlenecks. |
 
 On KIC 5689121 the median of 13 warm runs measured 34.34 ms for NumPy preprocessing and 30.56 ms for the FrankenNumPy namespace. Median absolute deviation alone went from 1.10 to 0.33 ms. All 34 observed arrays tested matched element-for-element, treating corresponding NaNs as equal. The original CPU search took 18.57 s. The 400,000-period CUDA proposal stage took 0.58 s for this star, excluding CPU refits and transfers. These are different searches. Over the first observed windows, the CPU-first worker delivered 22 results in about 16 minutes and the GPU-first worker delivered 47 in about 4½ minutes after the masked pass was enabled. These small live windows include variable network speeds and are not guaranteed rates.
+
+**Kepler storage.** The cutout timer also compresses retained stitched inputs
+older than an hour. Keep the entire shortlist directory including `.k1` files.
+The reader reverses a byte shuffle and checks the original digest. Run
+`python station/stitched.py` for counts or add `--apply` after upgrading the
+readers. Hardlinked studies, outstanding confirmations, active science
+promotions and resampling inputs stay ordinary FITS. A compressed copy is
+read back, verified against the screen and compared byte for byte before
+the original path is retired. Older installations require unpacking first.
+
+Admission uses the larger of apparent and allocated bytes under the data
+root, including the rolling caches. The shared measurement in
+`.archive-usage` is reused for up to 20 seconds. Bulk intake yields at
+214 GiB, follow-up at 216 GiB, below the 220 GiB ceiling. This is cooperative
+admission. Filesystem quotas are separate. If irreplaceable evidence fills
+the budget, new downloads can pause again. Check the measurement, disk
+reserve, timer logs and active queues before resuming.

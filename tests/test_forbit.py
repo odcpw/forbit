@@ -88,6 +88,32 @@ def _make_synthetic_kbonus_table(n_per_quarter=200, quarters=(1, 2, 12, 13)):
 
 
 class TestArchiveValidation(unittest.TestCase):
+    def test_bulk_leaves_capacity_for_followup(self):
+        from archive_space import GIB, permits_download
+
+        self.assertTrue(permits_download(215 * GIB, 150 * GIB))
+        self.assertFalse(permits_download(215 * GIB, 150 * GIB, bulk=True))
+        self.assertFalse(permits_download(219 * GIB, 150 * GIB))
+        self.assertFalse(permits_download(150 * GIB, 121 * GIB))
+
+    def test_stitched_preserves_tail_and_holds_corrupt_cold_copy(self):
+        import stitched
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "screen.fits"
+            data = bytes(range(76)) * 10000 + b"trailer"
+            digest = hashlib.sha256(data).hexdigest()
+            path.write_bytes(data)
+            cold = path.with_suffix(".k1")
+            cold.write_bytes(stitched.encode(data)[:-1])
+            with self.assertRaises(ValueError):
+                stitched.pack(path, digest, float("inf"))
+            self.assertEqual(path.read_bytes(), data)
+            cold.unlink()
+            self.assertGreater(stitched.pack(path, digest, float("inf")), 0)
+            self.assertFalse(path.exists())
+            self.assertEqual(stitched.read(path), data)
+
     def test_watch_zip_survives_rotation_and_corruption_blocks_eviction(self):
         import time
         import zlib

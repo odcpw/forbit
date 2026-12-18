@@ -4,7 +4,6 @@ import fcntl
 import json
 import math
 import re
-import shutil
 import sys
 import tempfile
 import time
@@ -658,8 +657,9 @@ def process(c, lane, record):
 
 
 def cycle(c, lane):
-    if shutil.disk_usage(ROOT).free < 120 * 2**30:
-        raise OSError("Disk reserve")
+    from archive_space import archive_has_room
+    if not archive_has_room(ROOT):
+        return 30
     if lane == "Calibration":
         return calibration_review.refresh()
     if lane == "Catalogues":

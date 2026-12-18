@@ -41,7 +41,8 @@ def lock(name):
 
 
 def writable():
-    return shutil.disk_usage(ROOT).free > 140 * 2**30
+    from archive_space import archive_has_room
+    return shutil.disk_usage(ROOT).free > 140 * 2**30 and archive_has_room(ROOT, bulk=True)
 
 
 def read(path):
@@ -155,6 +156,7 @@ def bound_replays():
 
 def capture():
     import reserve
+    import stitched
 
     guard = lock("kepler")
     c = curves("kepler")
@@ -166,7 +168,7 @@ def capture():
             for k, ident in index.execute(
                 "select kic,id from screens order by stamp desc"
             )
-            if k not in seen and (DATA / "shortlist" / (ident + ".fits")).is_file()
+            if k not in seen and stitched.available(DATA / "shortlist" / (ident + ".fits"))
         ]
     last = maintenance = 0
     while guard:
@@ -192,7 +194,7 @@ def capture():
                     continue
                 path = DATA / "shortlist" / (ident + ".fits")
                 try:
-                    raw = path.read_bytes()
+                    raw = stitched.read(path)
                 except FileNotFoundError:
                     continue
                 with closing(read(DB)) as index:

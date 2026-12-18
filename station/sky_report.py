@@ -1,6 +1,9 @@
 """Join complete research snapshots. No changes to records, routing or observations."""
 
 import argparse
+import hashlib
+import io
+import stitched
 import csv
 import re
 import math
@@ -125,12 +128,13 @@ def kepler(c, path):
         path_lc = sky.screen.CACHE / (row["screen"] + ".fits")
         diagnostic = dict(state="incomplete")
         apertures = dict(state="incomplete", blockers=["Missing cached photometry"])
-        if path_lc.is_file() and sha(path_lc) == row["sha256"]:
-            a = sky.screen.unpack(k, path_lc.read_bytes())[0]
+        raw = stitched.read(path_lc) if stitched.available(path_lc) else None
+        if raw and hashlib.sha256(raw).hexdigest() == row["sha256"]:
+            a = sky.screen.unpack(k, raw)[0]
             b = sky.residual(a, row["known"])
             diagnostic = eclipse_review.check(b, fit)
             diagnostic["subcycles"] = eclipse_review.subcycles(b, fit["period"])
-            with fits.open(path_lc) as h:
+            with fits.open(io.BytesIO(raw)) as h:
                 apertures = vetting.assess(
                     h[1].data, fit["period"], fit["hours"], fit["epoch"]
                 )

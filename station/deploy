@@ -21,8 +21,9 @@ uv pip install --only-binary :all: --python .stream/bin/python -r station/stream
 uv pip install --python .venv/bin/python pyarrow==26.0.1
 .science/bin/python station/survey.py init
 install -m 644 station/forbit*.service ~/.config/systemd/user/
-install -m 644 station/forbit-public.timer ~/.config/systemd/user/
+install -m 644 station/forbit-{public,cutouts}.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
+systemctl --user enable --now forbit-cutouts.timer
 .venv/bin/python station/worker.py sync
 .venv/bin/python station/programs.py
 .venv/bin/python station/lab_review.py init
