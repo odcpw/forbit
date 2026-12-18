@@ -88,7 +88,31 @@ The difference image method picks the strongest local change even
 when it is noise. These offsets cannot by themselves place the
 eclipses on the brighter star. The aperture and pixel checks use the
 same Kepler exposures. They leave source identity unresolved.
-The [next instrument check](Windows.md) begins with observing times.
+
+## What TESS can test
+
+Of the 11 archived sectors, four cover a predicted primary and
+five cover a predicted secondary. Two miss both events. All nine
+[windows](windows.json) pass the [sampling requirements](Windows.md),
+although one secondary has only 207 of 283 expected samples.
+These are opportunities to check the same system with a different
+instrument. We have used only TESS coordinates and times so far.
+
+The original search and the Kepler timing fit disagree by up to
+10.09 hours by the last visit. We injected unit dips into the time
+grid and fit an offset, a slope and the fixed Kepler prediction.
+If the original search is right, three of the four primary visits
+would return a **negative** fitted depth. The displaced dip would
+pull down the surrounding baseline. By comparison, omitting any
+one of the 17 Kepler events preserves at least 91% of the fitted
+depth, and refitting with clipped data preserves about 99% or more.
+The [direct fits](response.json) reproduce the response ranges from
+the original projection. These are conditional sensitivity checks,
+not measurements of TESS brightness or probabilities for the clocks.
+
+Before interpreting a missing eclipse we need to know how much of
+each star's light enters the measurement, and whether a signal of
+that size would survive the noise and the timing offset.
 
 ## Check the calculation
 
@@ -104,6 +128,8 @@ comparisons. Run this public recount from this directory.
 
 ```sh
 python -BI repeat.py | cmp - report.json
+python -BI source.py | cmp - aperture-summary.json
+python -BI windows.py | cmp - coverage.json
 ```
 
 The [anonymous votes](votes.json) support the [tally](report.json).

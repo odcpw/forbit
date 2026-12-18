@@ -1,0 +1,11 @@
+{
+  "primary": {
+    "overlap": 4,
+    "usable": 4
+  },
+  "secondary": {
+    "overlap": 5,
+    "usable": 5
+  },
+  "sectors": 11
+}

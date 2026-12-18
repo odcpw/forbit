@@ -1,0 +1,118 @@
+{
+  "14": {
+    "primary": null,
+    "secondary": {
+      "expected": 31,
+      "gain_range": [
+        0.47,
+        1.0
+      ],
+      "in_core": 32,
+      "max_shift_hours": 6.19
+    }
+  },
+  "15": {
+    "primary": {
+      "expected": 21,
+      "gain_range": [
+        0.143,
+        1.0
+      ],
+      "in_core": 21,
+      "max_shift_hours": 6.25
+    },
+    "secondary": null
+  },
+  "40": {
+    "primary": null,
+    "secondary": {
+      "expected": 94,
+      "gain_range": [
+        0.318,
+        1.0
+      ],
+      "in_core": 94,
+      "max_shift_hours": 7.72
+    }
+  },
+  "41": {
+    "primary": {
+      "expected": 63,
+      "gain_range": [
+        -0.083,
+        1.0
+      ],
+      "in_core": 63,
+      "max_shift_hours": 7.78
+    },
+    "secondary": null
+  },
+  "53": {
+    "primary": null,
+    "secondary": null
+  },
+  "54": {
+    "primary": null,
+    "secondary": {
+      "expected": 94,
+      "gain_range": [
+        0.231,
+        1.0
+      ],
+      "in_core": 95,
+      "max_shift_hours": 8.57
+    }
+  },
+  "55": {
+    "primary": {
+      "expected": 63,
+      "gain_range": [
+        -0.212,
+        1.0
+      ],
+      "in_core": 63,
+      "max_shift_hours": 8.62
+    },
+    "secondary": null
+  },
+  "74": {
+    "primary": null,
+    "secondary": {
+      "expected": 283,
+      "gain_range": [
+        0.077,
+        1.0
+      ],
+      "in_core": 207,
+      "max_shift_hours": 9.75
+    }
+  },
+  "75": {
+    "primary": {
+      "expected": 189,
+      "gain_range": [
+        -0.382,
+        1.0
+      ],
+      "in_core": 189,
+      "max_shift_hours": 9.81
+    },
+    "secondary": null
+  },
+  "80": {
+    "primary": null,
+    "secondary": {
+      "expected": 283,
+      "gain_range": [
+        0.074,
+        1.0
+      ],
+      "in_core": 284,
+      "max_shift_hours": 10.09
+    }
+  },
+  "82": {
+    "primary": null,
+    "secondary": null
+  }
+}
