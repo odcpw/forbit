@@ -1,12 +1,19 @@
 # fOrbit research decisions
 
-**17 December 2026 · No production promotion.** Judge each method by
+**18 December 2026 · No production promotion.** Judge each method by
 the scientific decision it improves, the independent evidence for that
 improvement and the review work it creates. Keep the acceptance criteria
 fixed for each experiment. The 18 questions below come from the
 15 December roadmap.
 
 ## 05 and 17 · When a faint dip lines up with a stronger eclipse
+
+The [drifting eclipse comparison](detuning/) passed the original 26
+checks and failed two of seven new requirements. It lost two of 215
+correct recoveries and left both false calls in the paired test.
+With the assigned period, phase and width, the shape diagnostic
+flagged 160 displaced dips. Only 17 flags matched the assignment
+in the blind search. Neither timing nor shape changed the live rules.
 
 The [uncertainty study](uncertainty/) passed all 26 checks on 384
 fresh backgrounds. It recovered 177 faint additions against 97 for

@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**When two eclipses drift past each other**](research/roadmap/detuning/) A new check flagged 111 simulated lookalikes. The previous method had caught all 111, and the new check lost two genuine injections. We kept it out of the live survey.
+
 [**Can we trust an extra dip?**](research/roadmap/uncertainty/) All 26 research checks passed on fresh Kepler backgrounds. The joint fit cleared 27 of 29 remaining simulated lookalikes. Two new checks each cost a correct faint signal. The live survey stays unchanged.
 
 [**What else could explain a deeper eclipse?**](research/roadmap/rivals/) On 384 new Kepler backgrounds, three checks preserved all 404 correct simulated recoveries and reduced ordinary control failures from five stars to three. The limit was two. The live search stays unchanged.
