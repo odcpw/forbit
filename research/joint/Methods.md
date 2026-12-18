@@ -50,3 +50,35 @@ shortlist procedure on K alone. The live production GPU and vetting
 pipeline is a different comparison requiring a future blind sky test.
 No catalogue targets, protected epochs or historic replay outcomes enter
 these predictions. All subsequent historical inspection is development.
+
+## What is worth reading next?
+
+For each unflagged primary clock, predict a rectangular dip in each
+available sector before consulting the second instrument's flux. Compare
+the expected pattern with both a flat source and a competing period
+(when available). Use the smaller of the two separations. The separation
+for two Gaussian mean predictions with a free constant baseline is
+half the weighted sum of squares of the difference after subtracting its
+weighted mean. This is a conditional relative entropy in the assumed
+model. It only measures whether the alternatives could be distinguished.
+
+For scheduling use half the predicted depth, a uniform half-hour time
+grid, and the larger of 0.1% and three times the median primary error.
+Select the highest separation per original byte, restricted to one file
+no larger than the earliest sector for that star. For the retrospective
+pilot, the inventory already conditions on historical usable sectors.
+It supplies dates and sizes, excluding measured depths and noise. The
+planner sees only K, the first-band proposals and that inventory. The
+reader that supplies them decompresses both bands from the same record.
+Store the assignments and commit their hash before replay. Then fetch
+the exact selected ZIPs from the local archive and compare the extracted
+values to the retained records. No external transfer is required.
+
+Compare realized timing leverage using actual times and weights. Count
+any coverage with positive separation and nominal distinguishability
+(2 × separation at least 9). Neither is an observed significance.
+Correlated errors and timing drift can reduce both measures. Also
+compare K and K+T nominations on the archived data. Period changes
+above 0.1% are counted separately, without credit for correctness. No
+labels or claims of independent detections are available from this
+preselected sample. No follow-up budget changes on the station.
