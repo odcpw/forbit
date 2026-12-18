@@ -1,0 +1,76 @@
+{
+  "cohorts": {
+    "artifact": 407,
+    "binary": 437,
+    "blend": 418,
+    "faint": 771,
+    "missed": 182,
+    "null": 704,
+    "target": 1795,
+    "wave": 335,
+    "weak": 1451
+  },
+  "counts": {
+    "joint": {
+      "artifact": 135,
+      "binary": 122,
+      "blend": 71,
+      "control_reviews": 334,
+      "correct": 498,
+      "faint_correct": 35,
+      "false_reviews": 362,
+      "missed_correct": 75,
+      "nominations": 1461,
+      "null": 6,
+      "target_nominations_correct": 803,
+      "unused": 164,
+      "wave": 0,
+      "weak_correct": 538,
+      "wrong_clock": 28
+    },
+    "single": {
+      "artifact": 137,
+      "binary": 121,
+      "blend": 71,
+      "control_reviews": 335,
+      "correct": 495,
+      "faint_correct": 35,
+      "false_reviews": 364,
+      "missed_correct": 75,
+      "nominations": 1460,
+      "null": 6,
+      "target_nominations_correct": 802,
+      "unused": 165,
+      "wave": 0,
+      "weak_correct": 538,
+      "wrong_clock": 29
+    }
+  },
+  "exact_one_sided": 0.1875,
+  "gates": {
+    "control_reviews": true,
+    "faint_correct": true,
+    "false_reviews": true,
+    "minimum_net": false,
+    "paired": false,
+    "target_nominations_correct": true,
+    "unused": true,
+    "weak_correct": true,
+    "wrong_clock": true
+  },
+  "net": 3,
+  "paired": {
+    "both": 494,
+    "losses": 1,
+    "neither": 525,
+    "wins": 4
+  },
+  "per_queue": 4,
+  "planning_power_primary": 0.8048182800623271,
+  "predictions_sha256": "b77357e8d40a3c6987892b58ade0946c00f569e643770b29cec4046914918d7d",
+  "promoted": false,
+  "queues": 1024,
+  "seed_sha256": "7bf1079873174850aca7d7ac14d0f51d31a83d7c21d0e51698b2c0f8f39865f9",
+  "simulated": true,
+  "simulation_pass": false
+}

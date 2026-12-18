@@ -1,0 +1,17 @@
+{
+  "cohort": "historical",
+  "extractions": {},
+  "hosts": 942,
+  "original": 741,
+  "private_results_sha256": "35330c9ae0dbe1824eecb370520b2306336e45b6bea2e216cf2833bbb8111f9a",
+  "reasons": {
+    "competing explanation": 4,
+    "inconclusive": 14,
+    "inconsistent": 7,
+    "low sensitivity": 581,
+    "no samples": 18,
+    "repeated": 117,
+    "unselected": 201
+  },
+  "selective": 741
+}

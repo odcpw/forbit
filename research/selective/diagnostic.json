@@ -1,0 +1,11 @@
+{
+  "added": 1,
+  "both_miss_despite_correct_primary_option": 110,
+  "correct_via_new_nomination": 1,
+  "different_selection": 12,
+  "primary_correct_promoted_by_reranking": 3,
+  "primary_queue_has_correct_option": 608,
+  "priority_down": 7,
+  "priority_unchanged": 1381,
+  "priority_up": 72
+}
