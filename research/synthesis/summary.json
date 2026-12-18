@@ -1,0 +1,3413 @@
+{
+  "activity": {
+    "groups": [
+      {
+        "activity_clean": 110,
+        "activity_controls": 3,
+        "activity_correct": 112,
+        "group": "14",
+        "hosts": 150,
+        "joint_clean": 110,
+        "joint_controls": 7,
+        "joint_correct": 112,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 99,
+        "activity_controls": 1,
+        "activity_correct": 99,
+        "group": "17",
+        "hosts": 150,
+        "joint_clean": 98,
+        "joint_controls": 3,
+        "joint_correct": 99,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 125,
+        "activity_controls": 3,
+        "activity_correct": 127,
+        "group": "20",
+        "hosts": 150,
+        "joint_clean": 125,
+        "joint_controls": 3,
+        "joint_correct": 127,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 100,
+        "activity_controls": 5,
+        "activity_correct": 101,
+        "group": "23",
+        "hosts": 150,
+        "joint_clean": 98,
+        "joint_controls": 9,
+        "joint_correct": 101,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 104,
+        "activity_controls": 1,
+        "activity_correct": 104,
+        "group": "47",
+        "hosts": 150,
+        "joint_clean": 104,
+        "joint_controls": 1,
+        "joint_correct": 104,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 82,
+        "activity_controls": 1,
+        "activity_correct": 82,
+        "group": "50",
+        "hosts": 150,
+        "joint_clean": 80,
+        "joint_controls": 4,
+        "joint_correct": 82,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 86,
+        "activity_controls": 4,
+        "activity_correct": 87,
+        "group": "53",
+        "hosts": 150,
+        "joint_clean": 86,
+        "joint_controls": 7,
+        "joint_correct": 87,
+        "study": "round-nine/trial"
+      },
+      {
+        "activity_clean": 117,
+        "activity_controls": 2,
+        "activity_correct": 117,
+        "group": "2",
+        "hosts": 150,
+        "joint_clean": 116,
+        "joint_controls": 8,
+        "joint_correct": 117,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 99,
+        "activity_controls": 3,
+        "activity_correct": 101,
+        "group": "27",
+        "hosts": 150,
+        "joint_clean": 99,
+        "joint_controls": 5,
+        "joint_correct": 101,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 111,
+        "activity_controls": 2,
+        "activity_correct": 111,
+        "group": "30",
+        "hosts": 150,
+        "joint_clean": 111,
+        "joint_controls": 4,
+        "joint_correct": 111,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 100,
+        "activity_controls": 3,
+        "activity_correct": 101,
+        "group": "33",
+        "hosts": 150,
+        "joint_clean": 100,
+        "joint_controls": 4,
+        "joint_correct": 101,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 101,
+        "activity_controls": 5,
+        "activity_correct": 102,
+        "group": "36",
+        "hosts": 150,
+        "joint_clean": 100,
+        "joint_controls": 13,
+        "joint_correct": 102,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 115,
+        "activity_controls": 1,
+        "activity_correct": 116,
+        "group": "5",
+        "hosts": 150,
+        "joint_clean": 113,
+        "joint_controls": 3,
+        "joint_correct": 116,
+        "study": "round-ten/trial"
+      },
+      {
+        "activity_clean": 107,
+        "activity_controls": 9,
+        "activity_correct": 109,
+        "group": "8",
+        "hosts": 150,
+        "joint_clean": 107,
+        "joint_controls": 12,
+        "joint_correct": 109,
+        "study": "round-ten/trial"
+      }
+    ],
+    "total": {
+      "activity_clean": 1456,
+      "activity_controls": 43,
+      "activity_correct": 1469,
+      "hosts": 2100,
+      "joint_clean": 1447,
+      "joint_controls": 83,
+      "joint_correct": 1469
+    }
+  },
+  "attrition": {
+    "expanded": {
+      "band/16-32/period": 144,
+      "band/16-32/phase": 52,
+      "band/16-32/recovered": 200,
+      "band/16-32/selection": 16,
+      "band/16-32/short_or_extra": 6,
+      "band/16-32/station": 47,
+      "band/16-32/unmeasured": 15,
+      "band/2-4/period": 74,
+      "band/2-4/phase": 67,
+      "band/2-4/recovered": 186,
+      "band/2-4/selection": 36,
+      "band/2-4/short_or_extra": 41,
+      "band/2-4/station": 61,
+      "band/2-4/unmeasured": 15,
+      "band/33-64/period": 184,
+      "band/33-64/phase": 23,
+      "band/33-64/recovered": 226,
+      "band/33-64/selection": 2,
+      "band/33-64/short_or_extra": 10,
+      "band/33-64/station": 29,
+      "band/33-64/unmeasured": 6,
+      "band/5-15/period": 72,
+      "band/5-15/phase": 81,
+      "band/5-15/recovered": 222,
+      "band/5-15/selection": 39,
+      "band/5-15/short_or_extra": 12,
+      "band/5-15/station": 43,
+      "band/5-15/unmeasured": 11,
+      "period": 474,
+      "phase": 223,
+      "recovered": 834,
+      "selection": 93,
+      "short_or_extra": 69,
+      "station": 180,
+      "unmeasured": 47
+    },
+    "six": {
+      "band/16-32/period": 218,
+      "band/16-32/phase": 118,
+      "band/16-32/recovered": 91,
+      "band/16-32/selection": 15,
+      "band/16-32/short_or_extra": 4,
+      "band/16-32/station": 19,
+      "band/16-32/unmeasured": 15,
+      "band/2-4/period": 74,
+      "band/2-4/phase": 99,
+      "band/2-4/recovered": 161,
+      "band/2-4/selection": 41,
+      "band/2-4/short_or_extra": 41,
+      "band/2-4/station": 49,
+      "band/2-4/unmeasured": 15,
+      "band/33-64/period": 359,
+      "band/33-64/phase": 53,
+      "band/33-64/recovered": 50,
+      "band/33-64/selection": 2,
+      "band/33-64/short_or_extra": 3,
+      "band/33-64/station": 7,
+      "band/33-64/unmeasured": 6,
+      "band/5-15/period": 73,
+      "band/5-15/phase": 170,
+      "band/5-15/recovered": 147,
+      "band/5-15/selection": 39,
+      "band/5-15/short_or_extra": 10,
+      "band/5-15/station": 30,
+      "band/5-15/unmeasured": 11,
+      "period": 724,
+      "phase": 440,
+      "recovered": 449,
+      "selection": 97,
+      "short_or_extra": 58,
+      "station": 105,
+      "unmeasured": 47
+    }
+  },
+  "kepler": {
+    "band/16-32": {
+      "baseline": 91,
+      "candidate": 200,
+      "difference": 0.22708333333333333,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.17415764850837295,
+        0.27523034649034317
+      ],
+      "losses": 1,
+      "n": 480,
+      "omission_range": [
+        0.21354166666666666,
+        0.23697916666666666
+      ],
+      "wins": 110
+    },
+    "band/2-4": {
+      "baseline": 161,
+      "candidate": 186,
+      "difference": 0.052083333333333336,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.022779178409561,
+        0.07955372414548911
+      ],
+      "losses": 0,
+      "n": 480,
+      "omission_range": [
+        0.046875,
+        0.057291666666666664
+      ],
+      "wins": 25
+    },
+    "band/33-64": {
+      "baseline": 50,
+      "candidate": 226,
+      "difference": 0.36666666666666664,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.3084409777372009,
+        0.41790061153862146
+      ],
+      "losses": 0,
+      "n": 480,
+      "omission_range": [
+        0.3541666666666667,
+        0.3802083333333333
+      ],
+      "wins": 176
+    },
+    "band/5-15": {
+      "baseline": 147,
+      "candidate": 222,
+      "difference": 0.15625,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.1117699294586203,
+        0.19709284694445417
+      ],
+      "losses": 0,
+      "n": 480,
+      "omission_range": [
+        0.14583333333333334,
+        0.17708333333333334
+      ],
+      "wins": 75
+    },
+    "expanded_to_all_six/faint": {
+      "baseline": 513,
+      "candidate": 510,
+      "difference": -0.0026041666666666665,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.008429497108552134,
+        0.003384800176777336
+      ],
+      "losses": 3,
+      "n": 1152,
+      "omission_range": [
+        -0.00390625,
+        -0.0013020833333333333
+      ],
+      "wins": 0
+    },
+    "expanded_to_all_six/ordinary": {
+      "baseline": 7,
+      "candidate": 1,
+      "difference": -0.005208333333333333,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.012292000444767838,
+        0.0021657239520005422
+      ],
+      "losses": 6,
+      "n": 1152,
+      "omission_range": [
+        -0.006510416666666667,
+        -0.00390625
+      ],
+      "wins": 0
+    },
+    "expanded_to_all_six/stress": {
+      "baseline": 937,
+      "candidate": 4,
+      "difference": -0.8098958333333334,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.8352063814334842,
+        -0.778765939872611
+      ],
+      "losses": 933,
+      "n": 1152,
+      "omission_range": [
+        -0.8138020833333334,
+        -0.8046875
+      ],
+      "wins": 0
+    },
+    "expanded_to_all_six/strong": {
+      "baseline": 755,
+      "candidate": 755,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "expanded_to_three/faint": {
+      "baseline": 674,
+      "candidate": 674,
+      "difference": 0.0,
+      "included": [
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.002848816323125795,
+        0.0028488163231257246
+      ],
+      "losses": 0,
+      "n": 1536,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "expanded_to_three/ordinary": {
+      "baseline": 12,
+      "candidate": 4,
+      "difference": -0.005208333333333333,
+      "included": [
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.011043947089014534,
+        0.0008755118648084981
+      ],
+      "losses": 8,
+      "n": 1536,
+      "omission_range": [
+        -0.006076388888888889,
+        -0.004340277777777778
+      ],
+      "wins": 0
+    },
+    "expanded_to_three/stress": {
+      "baseline": 1249,
+      "candidate": 121,
+      "difference": -0.734375,
+      "included": [
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.7593666689937753,
+        -0.705392467689218
+      ],
+      "losses": 1128,
+      "n": 1536,
+      "omission_range": [
+        -0.7430555555555556,
+        -0.7265625
+      ],
+      "wins": 0
+    },
+    "expanded_to_three/strong": {
+      "baseline": 998,
+      "candidate": 998,
+      "difference": 0.0,
+      "included": [
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.002848816323125795,
+        0.0028488163231257246
+      ],
+      "losses": 0,
+      "n": 1536,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "physical_to_all_six/faint": {
+      "baseline": 513,
+      "candidate": 510,
+      "difference": -0.0026041666666666665,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.008429497108552134,
+        0.003384800176777336
+      ],
+      "losses": 3,
+      "n": 1152,
+      "omission_range": [
+        -0.00390625,
+        -0.0013020833333333333
+      ],
+      "wins": 0
+    },
+    "physical_to_all_six/ordinary": {
+      "baseline": 1,
+      "candidate": 1,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "physical_to_all_six/stress": {
+      "baseline": 4,
+      "candidate": 4,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "physical_to_all_six/strong": {
+      "baseline": 755,
+      "candidate": 755,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "six_to_expanded/faint": {
+      "available": 4,
+      "baseline": 449,
+      "candidate": 834,
+      "difference": 0.20052083333333334,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.17755616443604808,
+        0.22237380242475302
+      ],
+      "losses": 1,
+      "missing_period": 212,
+      "missing_phase": 170,
+      "n": 1920,
+      "omission_range": [
+        0.19401041666666666,
+        0.205078125
+      ],
+      "random_effects": {
+        "estimate": 0.19959488380767132,
+        "interval": [
+          0.17417221617795425,
+          0.22501755143738839
+        ],
+        "k": 5,
+        "multiplier": 1,
+        "q": 3.370218974457697,
+        "tau": 0.0
+      },
+      "wins": 386
+    },
+    "six_to_expanded/ordinary": {
+      "baseline": 15,
+      "candidate": 17,
+      "difference": 0.0010416666666666667,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.002192649936150555,
+        0.004223604722321639
+      ],
+      "losses": 0,
+      "n": 1920,
+      "omission_range": [
+        0.0,
+        0.0013020833333333333
+      ],
+      "wins": 2
+    },
+    "six_to_expanded/stress": {
+      "baseline": 1251,
+      "candidate": 1249,
+      "difference": -0.0013020833333333333,
+      "included": [
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.006326748400562918,
+        0.00383816785273261
+      ],
+      "losses": 3,
+      "n": 1536,
+      "omission_range": [
+        -0.0026041666666666665,
+        0.0
+      ],
+      "wins": 1
+    },
+    "six_to_expanded/strong": {
+      "baseline": 1215,
+      "candidate": 1239,
+      "difference": 0.0125,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.0052269501078504406,
+        0.01947254222488093
+      ],
+      "losses": 0,
+      "n": 1920,
+      "omission_range": [
+        0.010416666666666666,
+        0.014322916666666666
+      ],
+      "wins": 24
+    },
+    "three_to_all_six/faint": {
+      "baseline": 513,
+      "candidate": 510,
+      "difference": -0.0026041666666666665,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.008429497108552134,
+        0.003384800176777336
+      ],
+      "losses": 3,
+      "n": 1152,
+      "omission_range": [
+        -0.00390625,
+        -0.0013020833333333333
+      ],
+      "wins": 0
+    },
+    "three_to_all_six/ordinary": {
+      "baseline": 1,
+      "candidate": 1,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "three_to_all_six/stress": {
+      "baseline": 81,
+      "candidate": 4,
+      "difference": -0.06684027777777778,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.08520840576385877,
+        -0.04753723734901105
+      ],
+      "losses": 77,
+      "n": 1152,
+      "omission_range": [
+        -0.06901041666666667,
+        -0.06510416666666667
+      ],
+      "wins": 0
+    },
+    "three_to_all_six/strong": {
+      "baseline": 755,
+      "candidate": 755,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "three_to_physical/faint": {
+      "baseline": 513,
+      "candidate": 513,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "three_to_physical/ordinary": {
+      "baseline": 1,
+      "candidate": 1,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "three_to_physical/stress": {
+      "baseline": 81,
+      "candidate": 4,
+      "difference": -0.06684027777777778,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.08520840576385877,
+        -0.04753723734901105
+      ],
+      "losses": 77,
+      "n": 1152,
+      "omission_range": [
+        -0.06901041666666667,
+        -0.06510416666666667
+      ],
+      "wins": 0
+    },
+    "three_to_physical/strong": {
+      "baseline": 755,
+      "candidate": 755,
+      "difference": 0.0,
+      "included": [
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        -0.0037966171200801936,
+        0.003796617120080281
+      ],
+      "losses": 0,
+      "n": 1152,
+      "omission_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0
+    },
+    "timing/0": {
+      "baseline": 235,
+      "candidate": 425,
+      "difference": 0.19791666666666666,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.16523730030160838,
+        0.2284112025886611
+      ],
+      "losses": 0,
+      "n": 960,
+      "omission_range": [
+        0.18489583333333334,
+        0.203125
+      ],
+      "wins": 190
+    },
+    "timing/1": {
+      "baseline": 214,
+      "candidate": 409,
+      "difference": 0.203125,
+      "included": [
+        "lattice",
+        "rivals",
+        "uncertainty",
+        "detuning",
+        "geometry"
+      ],
+      "interval": [
+        0.16905243536024211,
+        0.23497243349860808
+      ],
+      "losses": 1,
+      "n": 960,
+      "omission_range": [
+        0.19661458333333334,
+        0.20703125
+      ],
+      "wins": 196
+    }
+  },
+  "panels": {
+    "detuning": {
+      "attrition": {
+        "expanded": {
+          "band/16-32/period": 25,
+          "band/16-32/phase": 12,
+          "band/16-32/recovered": 42,
+          "band/16-32/selection": 4,
+          "band/16-32/short_or_extra": 3,
+          "band/16-32/station": 6,
+          "band/16-32/unmeasured": 4,
+          "band/2-4/period": 16,
+          "band/2-4/phase": 14,
+          "band/2-4/recovered": 37,
+          "band/2-4/selection": 11,
+          "band/2-4/short_or_extra": 5,
+          "band/2-4/station": 11,
+          "band/2-4/unmeasured": 2,
+          "band/33-64/period": 33,
+          "band/33-64/phase": 9,
+          "band/33-64/recovered": 46,
+          "band/33-64/short_or_extra": 1,
+          "band/33-64/station": 6,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 17,
+          "band/5-15/phase": 13,
+          "band/5-15/recovered": 44,
+          "band/5-15/selection": 10,
+          "band/5-15/short_or_extra": 1,
+          "band/5-15/station": 6,
+          "band/5-15/unmeasured": 5,
+          "period": 91,
+          "phase": 48,
+          "recovered": 169,
+          "selection": 25,
+          "short_or_extra": 10,
+          "station": 29,
+          "unmeasured": 12
+        },
+        "six": {
+          "band/16-32/period": 35,
+          "band/16-32/phase": 29,
+          "band/16-32/recovered": 21,
+          "band/16-32/selection": 3,
+          "band/16-32/short_or_extra": 1,
+          "band/16-32/station": 3,
+          "band/16-32/unmeasured": 4,
+          "band/2-4/period": 16,
+          "band/2-4/phase": 24,
+          "band/2-4/recovered": 32,
+          "band/2-4/selection": 11,
+          "band/2-4/short_or_extra": 5,
+          "band/2-4/station": 6,
+          "band/2-4/unmeasured": 2,
+          "band/33-64/period": 66,
+          "band/33-64/phase": 12,
+          "band/33-64/recovered": 16,
+          "band/33-64/station": 1,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 17,
+          "band/5-15/phase": 28,
+          "band/5-15/recovered": 30,
+          "band/5-15/selection": 10,
+          "band/5-15/station": 6,
+          "band/5-15/unmeasured": 5,
+          "period": 134,
+          "phase": 93,
+          "recovered": 99,
+          "selection": 24,
+          "short_or_extra": 6,
+          "station": 16,
+          "unmeasured": 12
+        }
+      },
+      "digest": "654f1d0b83b205105e34cd92fa420518059cc68368c44ec8ef1f3d800863fb57",
+      "effects": {
+        "band/16-32": {
+          "baseline": 21,
+          "candidate": 42,
+          "difference": 0.21875,
+          "interval": [
+            0.0754514616322301,
+            0.3400598105451742
+          ],
+          "losses": 1,
+          "n": 96,
+          "wins": 22
+        },
+        "band/2-4": {
+          "baseline": 32,
+          "candidate": 37,
+          "difference": 0.052083333333333336,
+          "interval": [
+            -0.030321146442414876,
+            0.127672761028645
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 5
+        },
+        "band/33-64": {
+          "baseline": 16,
+          "candidate": 46,
+          "difference": 0.3125,
+          "interval": [
+            0.16584823219532044,
+            0.4295489076176018
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 30
+        },
+        "band/5-15": {
+          "baseline": 30,
+          "candidate": 44,
+          "difference": 0.14583333333333334,
+          "interval": [
+            0.03049043468752413,
+            0.24539858823226046
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 14
+        },
+        "expanded_to_all_six/faint": {
+          "baseline": 169,
+          "candidate": 169,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/ordinary": {
+          "baseline": 2,
+          "candidate": 0,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/stress": {
+          "baseline": 310,
+          "candidate": 2,
+          "difference": -0.8020833333333334,
+          "interval": [
+            -0.8458275861290582,
+            -0.7410067417254927
+          ],
+          "losses": 308,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/strong": {
+          "baseline": 252,
+          "candidate": 252,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/faint": {
+          "baseline": 169,
+          "candidate": 169,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/ordinary": {
+          "baseline": 2,
+          "candidate": 0,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/stress": {
+          "baseline": 310,
+          "candidate": 28,
+          "difference": -0.734375,
+          "interval": [
+            -0.7837000110100301,
+            -0.6690753024471978
+          ],
+          "losses": 282,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/strong": {
+          "baseline": 252,
+          "candidate": 252,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/faint": {
+          "baseline": 169,
+          "candidate": 169,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/stress": {
+          "baseline": 2,
+          "candidate": 2,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/strong": {
+          "baseline": 252,
+          "candidate": 252,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/faint": {
+          "baseline": 99,
+          "candidate": 169,
+          "difference": 0.18229166666666666,
+          "interval": [
+            0.12594019575127635,
+            0.23359987315175412
+          ],
+          "losses": 1,
+          "missing_period": 37,
+          "missing_phase": 34,
+          "n": 384,
+          "wins": 71
+        },
+        "six_to_expanded/ordinary": {
+          "baseline": 2,
+          "candidate": 2,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/stress": {
+          "baseline": 312,
+          "candidate": 310,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/strong": {
+          "baseline": 249,
+          "candidate": 252,
+          "difference": 0.0078125,
+          "interval": [
+            -0.0101095700020627,
+            0.02514092595692108
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 3
+        },
+        "three_to_all_six/faint": {
+          "baseline": 169,
+          "candidate": 169,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/stress": {
+          "baseline": 28,
+          "candidate": 2,
+          "difference": -0.06770833333333333,
+          "interval": [
+            -0.10216367282812229,
+            -0.030644209581569104
+          ],
+          "losses": 26,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/strong": {
+          "baseline": 252,
+          "candidate": 252,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/faint": {
+          "baseline": 169,
+          "candidate": 169,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/stress": {
+          "baseline": 28,
+          "candidate": 2,
+          "difference": -0.06770833333333333,
+          "interval": [
+            -0.10216367282812229,
+            -0.030644209581569104
+          ],
+          "losses": 26,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/strong": {
+          "baseline": 252,
+          "candidate": 252,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "timing/0": {
+          "baseline": 47,
+          "candidate": 81,
+          "difference": 0.17708333333333334,
+          "interval": [
+            0.09699212318569495,
+            0.24755737355412522
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 34
+        },
+        "timing/1": {
+          "baseline": 52,
+          "candidate": 88,
+          "difference": 0.1875,
+          "interval": [
+            0.1000723376167548,
+            0.26487372072803383
+          ],
+          "losses": 1,
+          "n": 192,
+          "wins": 37
+        }
+      },
+      "reviews": {
+        "expanded_margin": {
+          "correct": 277,
+          "faint": 41,
+          "off_target": 3,
+          "slots": 280,
+          "strong": 236,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 280,
+          "faint": 52,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 228,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 277,
+          "faint": 40,
+          "off_target": 3,
+          "slots": 280,
+          "strong": 237,
+          "unknown": 0
+        },
+        "ranked": {
+          "correct": 279,
+          "faint": 43,
+          "off_target": 1,
+          "slots": 280,
+          "strong": 236,
+          "unknown": 0
+        },
+        "retained": {
+          "correct": 280,
+          "faint": 54,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 226,
+          "unknown": 0
+        }
+      },
+      "tight": {
+        "expanded_margin": {
+          "correct": 224,
+          "faint": 13,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 211,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 224,
+          "faint": 20,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 204,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 223,
+          "faint": 9,
+          "off_target": 1,
+          "slots": 224,
+          "strong": 214,
+          "unknown": 0
+        },
+        "ranked": {
+          "correct": 224,
+          "faint": 16,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 208,
+          "unknown": 0
+        },
+        "retained": {
+          "correct": 224,
+          "faint": 20,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 204,
+          "unknown": 0
+        }
+      }
+    },
+    "geometry": {
+      "attrition": {
+        "expanded": {
+          "band/16-32/period": 26,
+          "band/16-32/phase": 6,
+          "band/16-32/recovered": 42,
+          "band/16-32/selection": 4,
+          "band/16-32/station": 15,
+          "band/16-32/unmeasured": 3,
+          "band/2-4/period": 13,
+          "band/2-4/phase": 16,
+          "band/2-4/recovered": 39,
+          "band/2-4/selection": 8,
+          "band/2-4/short_or_extra": 6,
+          "band/2-4/station": 11,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 39,
+          "band/33-64/phase": 6,
+          "band/33-64/recovered": 40,
+          "band/33-64/selection": 1,
+          "band/33-64/short_or_extra": 2,
+          "band/33-64/station": 7,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 14,
+          "band/5-15/phase": 19,
+          "band/5-15/recovered": 44,
+          "band/5-15/selection": 7,
+          "band/5-15/short_or_extra": 3,
+          "band/5-15/station": 7,
+          "band/5-15/unmeasured": 2,
+          "period": 92,
+          "phase": 47,
+          "recovered": 165,
+          "selection": 20,
+          "short_or_extra": 11,
+          "station": 40,
+          "unmeasured": 9
+        },
+        "six": {
+          "band/16-32/period": 44,
+          "band/16-32/phase": 15,
+          "band/16-32/recovered": 24,
+          "band/16-32/selection": 4,
+          "band/16-32/station": 6,
+          "band/16-32/unmeasured": 3,
+          "band/2-4/period": 13,
+          "band/2-4/phase": 21,
+          "band/2-4/recovered": 32,
+          "band/2-4/selection": 10,
+          "band/2-4/short_or_extra": 6,
+          "band/2-4/station": 11,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 71,
+          "band/33-64/phase": 14,
+          "band/33-64/recovered": 8,
+          "band/33-64/selection": 1,
+          "band/33-64/short_or_extra": 1,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 14,
+          "band/5-15/phase": 43,
+          "band/5-15/recovered": 26,
+          "band/5-15/selection": 7,
+          "band/5-15/short_or_extra": 2,
+          "band/5-15/station": 2,
+          "band/5-15/unmeasured": 2,
+          "period": 142,
+          "phase": 93,
+          "recovered": 90,
+          "selection": 22,
+          "short_or_extra": 9,
+          "station": 19,
+          "unmeasured": 9
+        }
+      },
+      "digest": "fbe41c94a74b79385749bb6bf9efb05cf383561535e2d2b23fd0179229baf486",
+      "effects": {
+        "band/16-32": {
+          "baseline": 24,
+          "candidate": 42,
+          "difference": 0.1875,
+          "interval": [
+            0.06215088560822915,
+            0.2935122989037413
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 18
+        },
+        "band/2-4": {
+          "baseline": 32,
+          "candidate": 39,
+          "difference": 0.07291666666666667,
+          "interval": [
+            -0.01875244538755147,
+            0.15554297799693573
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 7
+        },
+        "band/33-64": {
+          "baseline": 8,
+          "candidate": 40,
+          "difference": 0.3333333333333333,
+          "interval": [
+            0.18409440329045781,
+            0.4512884963949735
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 32
+        },
+        "band/5-15": {
+          "baseline": 26,
+          "candidate": 44,
+          "difference": 0.1875,
+          "interval": [
+            0.06215088560822915,
+            0.2935122989037413
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 18
+        },
+        "expanded_to_all_six/faint": {
+          "baseline": 165,
+          "candidate": 164,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/ordinary": {
+          "baseline": 1,
+          "candidate": 0,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/stress": {
+          "baseline": 315,
+          "candidate": 0,
+          "difference": -0.8203125,
+          "interval": [
+            -0.8622284874880628,
+            -0.7606945569202063
+          ],
+          "losses": 315,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/strong": {
+          "baseline": 253,
+          "candidate": 253,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/faint": {
+          "baseline": 165,
+          "candidate": 165,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/ordinary": {
+          "baseline": 1,
+          "candidate": 0,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/stress": {
+          "baseline": 315,
+          "candidate": 24,
+          "difference": -0.7578125,
+          "interval": [
+            -0.8054001305144488,
+            -0.6937823369153318
+          ],
+          "losses": 291,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/strong": {
+          "baseline": 253,
+          "candidate": 253,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/faint": {
+          "baseline": 165,
+          "candidate": 164,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/stress": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/strong": {
+          "baseline": 253,
+          "candidate": 253,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/faint": {
+          "available": 2,
+          "baseline": 90,
+          "candidate": 165,
+          "difference": 0.1953125,
+          "interval": [
+            0.14047322172724597,
+            0.24484345497653193
+          ],
+          "losses": 0,
+          "missing_period": 38,
+          "missing_phase": 35,
+          "n": 384,
+          "wins": 75
+        },
+        "six_to_expanded/ordinary": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/stress": {
+          "baseline": 315,
+          "candidate": 315,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/strong": {
+          "baseline": 251,
+          "candidate": 253,
+          "difference": 0.005208333333333333,
+          "interval": [
+            -0.01091101914833737,
+            0.02098380194187266
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 2
+        },
+        "three_to_all_six/faint": {
+          "baseline": 165,
+          "candidate": 164,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/stress": {
+          "baseline": 24,
+          "candidate": 0,
+          "difference": -0.0625,
+          "interval": [
+            -0.09598117270534956,
+            -0.026532713141998787
+          ],
+          "losses": 24,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/strong": {
+          "baseline": 253,
+          "candidate": 253,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/faint": {
+          "baseline": 165,
+          "candidate": 165,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/ordinary": {
+          "baseline": 0,
+          "candidate": 0,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/stress": {
+          "baseline": 24,
+          "candidate": 0,
+          "difference": -0.0625,
+          "interval": [
+            -0.09598117270534956,
+            -0.026532713141998787
+          ],
+          "losses": 24,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/strong": {
+          "baseline": 253,
+          "candidate": 253,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "timing/0": {
+          "baseline": 53,
+          "candidate": 89,
+          "difference": 0.1875,
+          "interval": [
+            0.10583211999454967,
+            0.25911955512586937
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 36
+        },
+        "timing/1": {
+          "baseline": 37,
+          "candidate": 76,
+          "difference": 0.203125,
+          "interval": [
+            0.11922788421051789,
+            0.27633087495646746
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 39
+        }
+      },
+      "profile": {
+        "aligned_sources": {
+          "seventh/direct": 4,
+          "six/direct": 141,
+          "six/halved": 118
+        },
+        "median_information_on_correct": {
+          "early": 0.7388467292394316,
+          "early_separate": 0.7388909028976318,
+          "late": 0.7401571093299737,
+          "late_separate": 0.7430201769589262
+        },
+        "stages": {
+          "correct": 263,
+          "incomplete_late_fit": 34,
+          "late_rejection": 10,
+          "no_nomination": 68,
+          "unmeasured": 9
+        },
+        "supplied_comparison_measured": {
+          "both": 165,
+          "neither": 76,
+          "new_only": 98,
+          "supplied_only": 36
+        }
+      },
+      "reviews": {
+        "expanded_margin": {
+          "correct": 280,
+          "faint": 41,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 239,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 280,
+          "faint": 52,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 228,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 280,
+          "faint": 35,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 245,
+          "unknown": 0
+        },
+        "ranked": {
+          "correct": 280,
+          "faint": 41,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 239,
+          "unknown": 0
+        },
+        "retained": {
+          "correct": 280,
+          "faint": 52,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 228,
+          "unknown": 0
+        }
+      },
+      "tight": {
+        "expanded_margin": {
+          "correct": 224,
+          "faint": 9,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 215,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 224,
+          "faint": 15,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 209,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 224,
+          "faint": 5,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 219,
+          "unknown": 0
+        },
+        "ranked": {
+          "correct": 224,
+          "faint": 11,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 213,
+          "unknown": 0
+        },
+        "retained": {
+          "correct": 224,
+          "faint": 15,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 209,
+          "unknown": 0
+        }
+      }
+    },
+    "lattice": {
+      "attrition": {
+        "expanded": {
+          "band/16-32/period": 31,
+          "band/16-32/phase": 8,
+          "band/16-32/recovered": 37,
+          "band/16-32/selection": 4,
+          "band/16-32/station": 12,
+          "band/16-32/unmeasured": 4,
+          "band/2-4/period": 13,
+          "band/2-4/phase": 9,
+          "band/2-4/recovered": 39,
+          "band/2-4/selection": 6,
+          "band/2-4/short_or_extra": 11,
+          "band/2-4/station": 15,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 42,
+          "band/33-64/phase": 2,
+          "band/33-64/recovered": 43,
+          "band/33-64/short_or_extra": 3,
+          "band/33-64/station": 6,
+          "band/5-15/period": 17,
+          "band/5-15/phase": 17,
+          "band/5-15/recovered": 41,
+          "band/5-15/selection": 8,
+          "band/5-15/short_or_extra": 1,
+          "band/5-15/station": 12,
+          "period": 103,
+          "phase": 36,
+          "recovered": 160,
+          "selection": 18,
+          "short_or_extra": 15,
+          "station": 45,
+          "unmeasured": 7
+        },
+        "six": {
+          "band/16-32/period": 49,
+          "band/16-32/phase": 21,
+          "band/16-32/recovered": 14,
+          "band/16-32/selection": 4,
+          "band/16-32/station": 4,
+          "band/16-32/unmeasured": 4,
+          "band/2-4/period": 13,
+          "band/2-4/phase": 14,
+          "band/2-4/recovered": 36,
+          "band/2-4/selection": 6,
+          "band/2-4/short_or_extra": 11,
+          "band/2-4/station": 13,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 78,
+          "band/33-64/phase": 10,
+          "band/33-64/recovered": 5,
+          "band/33-64/short_or_extra": 1,
+          "band/33-64/station": 2,
+          "band/5-15/period": 17,
+          "band/5-15/phase": 27,
+          "band/5-15/recovered": 34,
+          "band/5-15/selection": 8,
+          "band/5-15/short_or_extra": 1,
+          "band/5-15/station": 9,
+          "period": 157,
+          "phase": 72,
+          "recovered": 89,
+          "selection": 18,
+          "short_or_extra": 13,
+          "station": 28,
+          "unmeasured": 7
+        }
+      },
+      "digest": "fb41b9438b42c6ef847059af34e19ec06275d9d728929237d21b78528caadb51",
+      "effects": {
+        "band/16-32": {
+          "baseline": 14,
+          "candidate": 37,
+          "difference": 0.23958333333333334,
+          "interval": [
+            0.10401158823532566,
+            0.3514903126372957
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 23
+        },
+        "band/2-4": {
+          "baseline": 36,
+          "candidate": 39,
+          "difference": 0.03125,
+          "interval": [
+            -0.03964171206518949,
+            0.09794690338950929
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 3
+        },
+        "band/33-64": {
+          "baseline": 5,
+          "candidate": 43,
+          "difference": 0.3958333333333333,
+          "interval": [
+            0.24018307908585015,
+            0.5151823443027241
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 38
+        },
+        "band/5-15": {
+          "baseline": 34,
+          "candidate": 41,
+          "difference": 0.07291666666666667,
+          "interval": [
+            -0.01875244538755147,
+            0.15554297799693573
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 7
+        },
+        "six_to_expanded/faint": {
+          "baseline": 89,
+          "candidate": 160,
+          "difference": 0.18489583333333334,
+          "interval": [
+            0.13109457704198024,
+            0.23359987315175412
+          ],
+          "losses": 0,
+          "missing_period": 45,
+          "missing_phase": 26,
+          "n": 384,
+          "wins": 71
+        },
+        "six_to_expanded/ordinary": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/strong": {
+          "baseline": 236,
+          "candidate": 241,
+          "difference": 0.013020833333333334,
+          "interval": [
+            -0.007809431923757942,
+            0.03290787665120476
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 5
+        },
+        "timing/0": {
+          "baseline": 43,
+          "candidate": 77,
+          "difference": 0.17708333333333334,
+          "interval": [
+            0.09699212318569495,
+            0.24755737355412522
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 34
+        },
+        "timing/1": {
+          "baseline": 46,
+          "candidate": 83,
+          "difference": 0.19270833333333334,
+          "interval": [
+            0.11027984064645513,
+            0.26487372072803383
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 37
+        }
+      },
+      "reviews": {
+        "expanded_margin": {
+          "correct": 262,
+          "faint": 40,
+          "off_target": 15,
+          "slots": 280,
+          "strong": 222,
+          "unknown": 3
+        },
+        "expanded_value": {
+          "correct": 268,
+          "faint": 48,
+          "off_target": 11,
+          "slots": 280,
+          "strong": 220,
+          "unknown": 1
+        },
+        "original": {
+          "correct": 256,
+          "faint": 31,
+          "off_target": 19,
+          "slots": 280,
+          "strong": 225,
+          "unknown": 5
+        },
+        "ranked": {
+          "correct": 260,
+          "faint": 36,
+          "off_target": 16,
+          "slots": 280,
+          "strong": 224,
+          "unknown": 4
+        }
+      },
+      "tight": {
+        "expanded_margin": {
+          "correct": 217,
+          "faint": 12,
+          "off_target": 7,
+          "slots": 224,
+          "strong": 205,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 219,
+          "faint": 19,
+          "off_target": 5,
+          "slots": 224,
+          "strong": 200,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 214,
+          "faint": 9,
+          "off_target": 9,
+          "slots": 224,
+          "strong": 205,
+          "unknown": 1
+        },
+        "ranked": {
+          "correct": 215,
+          "faint": 14,
+          "off_target": 7,
+          "slots": 224,
+          "strong": 201,
+          "unknown": 2
+        }
+      }
+    },
+    "rivals": {
+      "attrition": {
+        "expanded": {
+          "band/16-32/period": 30,
+          "band/16-32/phase": 14,
+          "band/16-32/recovered": 42,
+          "band/16-32/short_or_extra": 2,
+          "band/16-32/station": 6,
+          "band/16-32/unmeasured": 2,
+          "band/2-4/period": 17,
+          "band/2-4/phase": 17,
+          "band/2-4/recovered": 29,
+          "band/2-4/selection": 7,
+          "band/2-4/short_or_extra": 10,
+          "band/2-4/station": 13,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 32,
+          "band/33-64/phase": 3,
+          "band/33-64/recovered": 52,
+          "band/33-64/short_or_extra": 3,
+          "band/33-64/station": 5,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 15,
+          "band/5-15/phase": 18,
+          "band/5-15/recovered": 38,
+          "band/5-15/selection": 6,
+          "band/5-15/short_or_extra": 5,
+          "band/5-15/station": 12,
+          "band/5-15/unmeasured": 2,
+          "period": 94,
+          "phase": 52,
+          "recovered": 161,
+          "selection": 13,
+          "short_or_extra": 20,
+          "station": 36,
+          "unmeasured": 8
+        },
+        "six": {
+          "band/16-32/period": 46,
+          "band/16-32/phase": 30,
+          "band/16-32/recovered": 15,
+          "band/16-32/short_or_extra": 2,
+          "band/16-32/station": 1,
+          "band/16-32/unmeasured": 2,
+          "band/2-4/period": 17,
+          "band/2-4/phase": 20,
+          "band/2-4/recovered": 26,
+          "band/2-4/selection": 9,
+          "band/2-4/short_or_extra": 10,
+          "band/2-4/station": 11,
+          "band/2-4/unmeasured": 3,
+          "band/33-64/period": 69,
+          "band/33-64/phase": 11,
+          "band/33-64/recovered": 12,
+          "band/33-64/short_or_extra": 1,
+          "band/33-64/station": 2,
+          "band/33-64/unmeasured": 1,
+          "band/5-15/period": 16,
+          "band/5-15/phase": 36,
+          "band/5-15/recovered": 21,
+          "band/5-15/selection": 6,
+          "band/5-15/short_or_extra": 5,
+          "band/5-15/station": 10,
+          "band/5-15/unmeasured": 2,
+          "period": 148,
+          "phase": 97,
+          "recovered": 74,
+          "selection": 15,
+          "short_or_extra": 18,
+          "station": 24,
+          "unmeasured": 8
+        }
+      },
+      "digest": "6ef5364d75eef3284a627947f754cb8cfefbbaa0297af5b389f8b7beceb34aa0",
+      "effects": {
+        "band/16-32": {
+          "baseline": 15,
+          "candidate": 42,
+          "difference": 0.28125,
+          "interval": [
+            0.13894026998180067,
+            0.3964895128979826
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 27
+        },
+        "band/2-4": {
+          "baseline": 26,
+          "candidate": 29,
+          "difference": 0.03125,
+          "interval": [
+            -0.03964171206518949,
+            0.09794690338950929
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 3
+        },
+        "band/33-64": {
+          "baseline": 12,
+          "candidate": 52,
+          "difference": 0.4166666666666667,
+          "interval": [
+            0.2593019911298402,
+            0.5360635083527774
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 40
+        },
+        "band/5-15": {
+          "baseline": 21,
+          "candidate": 38,
+          "difference": 0.17708333333333334,
+          "interval": [
+            0.05406318968446969,
+            0.2816461421567491
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 17
+        },
+        "expanded_to_three/faint": {
+          "baseline": 161,
+          "candidate": 161,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/ordinary": {
+          "baseline": 5,
+          "candidate": 3,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/stress": {
+          "baseline": 312,
+          "candidate": 40,
+          "difference": -0.7083333333333334,
+          "interval": [
+            -0.7593763250270269,
+            -0.6418336146606791
+          ],
+          "losses": 272,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/strong": {
+          "baseline": 243,
+          "candidate": 243,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/faint": {
+          "available": 1,
+          "baseline": 74,
+          "candidate": 161,
+          "difference": 0.2265625,
+          "interval": [
+            0.16889584900025567,
+            0.2782913618636129
+          ],
+          "losses": 0,
+          "missing_period": 47,
+          "missing_phase": 39,
+          "n": 384,
+          "wins": 87
+        },
+        "six_to_expanded/ordinary": {
+          "baseline": 5,
+          "candidate": 5,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/stress": {
+          "baseline": 311,
+          "candidate": 312,
+          "difference": 0.0026041666666666665,
+          "interval": [
+            -0.011346663181155186,
+            0.01650104447185896
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 1
+        },
+        "six_to_expanded/strong": {
+          "baseline": 237,
+          "candidate": 243,
+          "difference": 0.015625,
+          "interval": [
+            -0.006440615969917745,
+            0.03661346374172436
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 6
+        },
+        "timing/0": {
+          "baseline": 45,
+          "candidate": 93,
+          "difference": 0.25,
+          "interval": [
+            0.16027195967664065,
+            0.3271286897903709
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 48
+        },
+        "timing/1": {
+          "baseline": 29,
+          "candidate": 68,
+          "difference": 0.203125,
+          "interval": [
+            0.11922788421051789,
+            0.27633087495646746
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 39
+        }
+      },
+      "reviews": {
+        "expanded_margin": {
+          "correct": 266,
+          "faint": 43,
+          "off_target": 10,
+          "slots": 280,
+          "strong": 223,
+          "unknown": 4
+        },
+        "expanded_value": {
+          "correct": 268,
+          "faint": 51,
+          "off_target": 9,
+          "slots": 280,
+          "strong": 217,
+          "unknown": 3
+        },
+        "original": {
+          "correct": 266,
+          "faint": 38,
+          "off_target": 10,
+          "slots": 280,
+          "strong": 228,
+          "unknown": 4
+        },
+        "ranked": {
+          "correct": 267,
+          "faint": 43,
+          "off_target": 10,
+          "slots": 280,
+          "strong": 224,
+          "unknown": 3
+        },
+        "retained": {
+          "correct": 280,
+          "faint": 61,
+          "off_target": 0,
+          "slots": 280,
+          "strong": 219,
+          "unknown": 0
+        }
+      },
+      "tight": {
+        "expanded_margin": {
+          "correct": 219,
+          "faint": 11,
+          "off_target": 4,
+          "slots": 224,
+          "strong": 208,
+          "unknown": 1
+        },
+        "expanded_value": {
+          "correct": 215,
+          "faint": 12,
+          "off_target": 8,
+          "slots": 224,
+          "strong": 203,
+          "unknown": 1
+        },
+        "original": {
+          "correct": 217,
+          "faint": 6,
+          "off_target": 5,
+          "slots": 224,
+          "strong": 211,
+          "unknown": 2
+        },
+        "ranked": {
+          "correct": 214,
+          "faint": 8,
+          "off_target": 8,
+          "slots": 224,
+          "strong": 206,
+          "unknown": 2
+        },
+        "retained": {
+          "correct": 224,
+          "faint": 16,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 208,
+          "unknown": 0
+        }
+      }
+    },
+    "uncertainty": {
+      "attrition": {
+        "expanded": {
+          "band/16-32/period": 32,
+          "band/16-32/phase": 12,
+          "band/16-32/recovered": 37,
+          "band/16-32/selection": 4,
+          "band/16-32/short_or_extra": 1,
+          "band/16-32/station": 8,
+          "band/16-32/unmeasured": 2,
+          "band/2-4/period": 15,
+          "band/2-4/phase": 11,
+          "band/2-4/recovered": 42,
+          "band/2-4/selection": 4,
+          "band/2-4/short_or_extra": 9,
+          "band/2-4/station": 11,
+          "band/2-4/unmeasured": 4,
+          "band/33-64/period": 38,
+          "band/33-64/phase": 3,
+          "band/33-64/recovered": 45,
+          "band/33-64/selection": 1,
+          "band/33-64/short_or_extra": 1,
+          "band/33-64/station": 5,
+          "band/33-64/unmeasured": 3,
+          "band/5-15/period": 9,
+          "band/5-15/phase": 14,
+          "band/5-15/recovered": 55,
+          "band/5-15/selection": 8,
+          "band/5-15/short_or_extra": 2,
+          "band/5-15/station": 6,
+          "band/5-15/unmeasured": 2,
+          "period": 94,
+          "phase": 40,
+          "recovered": 179,
+          "selection": 17,
+          "short_or_extra": 13,
+          "station": 30,
+          "unmeasured": 11
+        },
+        "six": {
+          "band/16-32/period": 44,
+          "band/16-32/phase": 23,
+          "band/16-32/recovered": 17,
+          "band/16-32/selection": 4,
+          "band/16-32/short_or_extra": 1,
+          "band/16-32/station": 5,
+          "band/16-32/unmeasured": 2,
+          "band/2-4/period": 15,
+          "band/2-4/phase": 20,
+          "band/2-4/recovered": 35,
+          "band/2-4/selection": 5,
+          "band/2-4/short_or_extra": 9,
+          "band/2-4/station": 8,
+          "band/2-4/unmeasured": 4,
+          "band/33-64/period": 75,
+          "band/33-64/phase": 6,
+          "band/33-64/recovered": 9,
+          "band/33-64/selection": 1,
+          "band/33-64/station": 2,
+          "band/33-64/unmeasured": 3,
+          "band/5-15/period": 9,
+          "band/5-15/phase": 36,
+          "band/5-15/recovered": 36,
+          "band/5-15/selection": 8,
+          "band/5-15/short_or_extra": 2,
+          "band/5-15/station": 3,
+          "band/5-15/unmeasured": 2,
+          "period": 143,
+          "phase": 85,
+          "recovered": 97,
+          "selection": 18,
+          "short_or_extra": 12,
+          "station": 18,
+          "unmeasured": 11
+        }
+      },
+      "digest": "544166a8998f272c3627f74fa3eacd034970487c1a116521e8a27d462c3e54ab",
+      "effects": {
+        "band/16-32": {
+          "baseline": 17,
+          "candidate": 37,
+          "difference": 0.20833333333333334,
+          "interval": [
+            0.07862700539270509,
+            0.3169594663727431
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 20
+        },
+        "band/2-4": {
+          "baseline": 35,
+          "candidate": 42,
+          "difference": 0.07291666666666667,
+          "interval": [
+            -0.01875244538755147,
+            0.15554297799693573
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 7
+        },
+        "band/33-64": {
+          "baseline": 9,
+          "candidate": 45,
+          "difference": 0.375,
+          "interval": [
+            0.22127088734977832,
+            0.4940969625851137
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 36
+        },
+        "band/5-15": {
+          "baseline": 36,
+          "candidate": 55,
+          "difference": 0.19791666666666666,
+          "interval": [
+            0.07034087339578224,
+            0.305281577481298
+          ],
+          "losses": 0,
+          "n": 96,
+          "wins": 19
+        },
+        "expanded_to_all_six/faint": {
+          "baseline": 179,
+          "candidate": 177,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/ordinary": {
+          "baseline": 4,
+          "candidate": 1,
+          "difference": -0.0078125,
+          "interval": [
+            -0.025140925956921044,
+            0.010109570002062807
+          ],
+          "losses": 3,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/stress": {
+          "baseline": 312,
+          "candidate": 2,
+          "difference": -0.8072916666666666,
+          "interval": [
+            -0.850529545607732,
+            -0.7466160769343082
+          ],
+          "losses": 310,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_all_six/strong": {
+          "baseline": 250,
+          "candidate": 250,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/faint": {
+          "baseline": 179,
+          "candidate": 179,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/ordinary": {
+          "baseline": 4,
+          "candidate": 1,
+          "difference": -0.0078125,
+          "interval": [
+            -0.025140925956921044,
+            0.010109570002062807
+          ],
+          "losses": 3,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/stress": {
+          "baseline": 312,
+          "candidate": 29,
+          "difference": -0.7369791666666666,
+          "interval": [
+            -0.7861203906611052,
+            -0.6718113596380868
+          ],
+          "losses": 283,
+          "n": 384,
+          "wins": 0
+        },
+        "expanded_to_three/strong": {
+          "baseline": 250,
+          "candidate": 250,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/faint": {
+          "baseline": 179,
+          "candidate": 177,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/ordinary": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/stress": {
+          "baseline": 2,
+          "candidate": 2,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "physical_to_all_six/strong": {
+          "baseline": 250,
+          "candidate": 250,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/faint": {
+          "available": 1,
+          "baseline": 97,
+          "candidate": 179,
+          "difference": 0.21354166666666666,
+          "interval": [
+            0.15700350512857741,
+            0.2644036931180209
+          ],
+          "losses": 0,
+          "missing_period": 45,
+          "missing_phase": 36,
+          "n": 384,
+          "wins": 82
+        },
+        "six_to_expanded/ordinary": {
+          "baseline": 2,
+          "candidate": 4,
+          "difference": 0.005208333333333333,
+          "interval": [
+            -0.01091101914833737,
+            0.02098380194187266
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 2
+        },
+        "six_to_expanded/stress": {
+          "baseline": 313,
+          "candidate": 312,
+          "difference": -0.0026041666666666665,
+          "interval": [
+            -0.016501044471859058,
+            0.011346663181155181
+          ],
+          "losses": 1,
+          "n": 384,
+          "wins": 0
+        },
+        "six_to_expanded/strong": {
+          "baseline": 242,
+          "candidate": 250,
+          "difference": 0.020833333333333332,
+          "interval": [
+            -0.0034225215391061655,
+            0.043787254596551195
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 8
+        },
+        "three_to_all_six/faint": {
+          "baseline": 179,
+          "candidate": 177,
+          "difference": -0.005208333333333333,
+          "interval": [
+            -0.020983801941872587,
+            0.010911019148337475
+          ],
+          "losses": 2,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/ordinary": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/stress": {
+          "baseline": 29,
+          "candidate": 2,
+          "difference": -0.0703125,
+          "interval": [
+            -0.10523714901429941,
+            -0.03271859795081811
+          ],
+          "losses": 27,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_all_six/strong": {
+          "baseline": 250,
+          "candidate": 250,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/faint": {
+          "baseline": 179,
+          "candidate": 179,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/ordinary": {
+          "baseline": 1,
+          "candidate": 1,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/stress": {
+          "baseline": 29,
+          "candidate": 2,
+          "difference": -0.0703125,
+          "interval": [
+            -0.10523714901429941,
+            -0.03271859795081811
+          ],
+          "losses": 27,
+          "n": 384,
+          "wins": 0
+        },
+        "three_to_physical/strong": {
+          "baseline": 250,
+          "candidate": 250,
+          "difference": 0.0,
+          "interval": [
+            -0.011346663181155186,
+            0.011346663181155181
+          ],
+          "losses": 0,
+          "n": 384,
+          "wins": 0
+        },
+        "timing/0": {
+          "baseline": 47,
+          "candidate": 85,
+          "difference": 0.19791666666666666,
+          "interval": [
+            0.11474527211108287,
+            0.27061066088200114
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 38
+        },
+        "timing/1": {
+          "baseline": 50,
+          "candidate": 94,
+          "difference": 0.22916666666666666,
+          "interval": [
+            0.1418823418332662,
+            0.3046964536735186
+          ],
+          "losses": 0,
+          "n": 192,
+          "wins": 44
+        }
+      },
+      "reviews": {
+        "expanded_margin": {
+          "correct": 274,
+          "faint": 38,
+          "off_target": 6,
+          "slots": 280,
+          "strong": 236,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 277,
+          "faint": 51,
+          "off_target": 3,
+          "slots": 280,
+          "strong": 226,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 274,
+          "faint": 41,
+          "off_target": 5,
+          "slots": 280,
+          "strong": 233,
+          "unknown": 1
+        },
+        "ranked": {
+          "correct": 277,
+          "faint": 49,
+          "off_target": 2,
+          "slots": 280,
+          "strong": 228,
+          "unknown": 1
+        },
+        "retained": {
+          "correct": 278,
+          "faint": 54,
+          "off_target": 2,
+          "slots": 280,
+          "strong": 224,
+          "unknown": 0
+        }
+      },
+      "tight": {
+        "expanded_margin": {
+          "correct": 223,
+          "faint": 11,
+          "off_target": 1,
+          "slots": 224,
+          "strong": 212,
+          "unknown": 0
+        },
+        "expanded_value": {
+          "correct": 223,
+          "faint": 17,
+          "off_target": 1,
+          "slots": 224,
+          "strong": 206,
+          "unknown": 0
+        },
+        "original": {
+          "correct": 222,
+          "faint": 11,
+          "off_target": 2,
+          "slots": 224,
+          "strong": 211,
+          "unknown": 0
+        },
+        "ranked": {
+          "correct": 224,
+          "faint": 16,
+          "off_target": 0,
+          "slots": 224,
+          "strong": 208,
+          "unknown": 0
+        },
+        "retained": {
+          "correct": 223,
+          "faint": 17,
+          "off_target": 1,
+          "slots": 224,
+          "strong": 206,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "reviews": {
+    "paired_six": {
+      "expanded_margin": {
+        "correct": 831,
+        "faint": 120,
+        "off_target": 9,
+        "slots": 840,
+        "strong": 711,
+        "unknown": 0
+      },
+      "expanded_value": {
+        "correct": 837,
+        "faint": 155,
+        "off_target": 3,
+        "slots": 840,
+        "strong": 682,
+        "unknown": 0
+      },
+      "original": {
+        "correct": 831,
+        "faint": 116,
+        "off_target": 8,
+        "slots": 840,
+        "strong": 715,
+        "unknown": 1
+      },
+      "ranked": {
+        "correct": 836,
+        "faint": 133,
+        "off_target": 3,
+        "slots": 840,
+        "strong": 703,
+        "unknown": 1
+      },
+      "retained": {
+        "correct": 838,
+        "faint": 160,
+        "off_target": 2,
+        "slots": 840,
+        "strong": 678,
+        "unknown": 0
+      }
+    },
+    "shared": {
+      "expanded_margin": {
+        "correct": 1359,
+        "faint": 203,
+        "off_target": 34,
+        "slots": 1400,
+        "strong": 1156,
+        "unknown": 7
+      },
+      "expanded_value": {
+        "correct": 1373,
+        "faint": 254,
+        "off_target": 23,
+        "slots": 1400,
+        "strong": 1119,
+        "unknown": 4
+      },
+      "original": {
+        "correct": 1353,
+        "faint": 185,
+        "off_target": 37,
+        "slots": 1400,
+        "strong": 1168,
+        "unknown": 10
+      },
+      "ranked": {
+        "correct": 1363,
+        "faint": 212,
+        "off_target": 29,
+        "slots": 1400,
+        "strong": 1151,
+        "unknown": 8
+      }
+    }
+  },
+  "supplied": {
+    "groups": [
+      {
+        "baseline": 104,
+        "candidate": 119,
+        "group": "LRa03",
+        "losses": 0,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 15
+      },
+      {
+        "baseline": 64,
+        "candidate": 85,
+        "group": "LRa04",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 22
+      },
+      {
+        "baseline": 85,
+        "candidate": 103,
+        "group": "LRa05",
+        "losses": 0,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 18
+      },
+      {
+        "baseline": 99,
+        "candidate": 117,
+        "group": "LRc04",
+        "losses": 0,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 18
+      },
+      {
+        "baseline": 100,
+        "candidate": 122,
+        "group": "LRc05",
+        "losses": 0,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 22
+      },
+      {
+        "baseline": 123,
+        "candidate": 134,
+        "group": "LRc07",
+        "losses": 0,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 11
+      },
+      {
+        "baseline": 108,
+        "candidate": 127,
+        "group": "LRc08",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-six/transit",
+        "wins": 20
+      },
+      {
+        "baseline": 83,
+        "candidate": 101,
+        "group": "S001",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 19
+      },
+      {
+        "baseline": 87,
+        "candidate": 102,
+        "group": "S002",
+        "losses": 2,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 17
+      },
+      {
+        "baseline": 70,
+        "candidate": 84,
+        "group": "S005",
+        "losses": 2,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 16
+      },
+      {
+        "baseline": 64,
+        "candidate": 76,
+        "group": "S007",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 13
+      },
+      {
+        "baseline": 58,
+        "candidate": 71,
+        "group": "S009",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 14
+      },
+      {
+        "baseline": 32,
+        "candidate": 47,
+        "group": "S011",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 16
+      },
+      {
+        "baseline": 70,
+        "candidate": 91,
+        "group": "S013",
+        "losses": 1,
+        "n": 150,
+        "singles": 0,
+        "study": "round-eight/transfer",
+        "wins": 22
+      }
+    ],
+    "total": {
+      "baseline": 1147,
+      "candidate": 1379,
+      "difference": 0.11047619047619048,
+      "interval": [
+        0.09051527802409877,
+        0.12993079644253225
+      ],
+      "losses": 11,
+      "n": 2100,
+      "singles": 0,
+      "wins": 243
+    }
+  },
+  "tight": {
+    "paired_six": {
+      "expanded_margin": {
+        "correct": 671,
+        "faint": 33,
+        "off_target": 1,
+        "slots": 672,
+        "strong": 638,
+        "unknown": 0
+      },
+      "expanded_value": {
+        "correct": 671,
+        "faint": 52,
+        "off_target": 1,
+        "slots": 672,
+        "strong": 619,
+        "unknown": 0
+      },
+      "original": {
+        "correct": 669,
+        "faint": 25,
+        "off_target": 3,
+        "slots": 672,
+        "strong": 644,
+        "unknown": 0
+      },
+      "ranked": {
+        "correct": 672,
+        "faint": 43,
+        "off_target": 0,
+        "slots": 672,
+        "strong": 629,
+        "unknown": 0
+      },
+      "retained": {
+        "correct": 671,
+        "faint": 52,
+        "off_target": 1,
+        "slots": 672,
+        "strong": 619,
+        "unknown": 0
+      }
+    },
+    "shared": {
+      "expanded_margin": {
+        "correct": 1107,
+        "faint": 56,
+        "off_target": 12,
+        "slots": 1120,
+        "strong": 1051,
+        "unknown": 1
+      },
+      "expanded_value": {
+        "correct": 1105,
+        "faint": 83,
+        "off_target": 14,
+        "slots": 1120,
+        "strong": 1022,
+        "unknown": 1
+      },
+      "original": {
+        "correct": 1100,
+        "faint": 40,
+        "off_target": 17,
+        "slots": 1120,
+        "strong": 1060,
+        "unknown": 3
+      },
+      "ranked": {
+        "correct": 1101,
+        "faint": 65,
+        "off_target": 15,
+        "slots": 1120,
+        "strong": 1036,
+        "unknown": 4
+      }
+    }
+  }
+}

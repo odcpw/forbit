@@ -8,6 +8,13 @@ fixed for each experiment. The 18 questions below come from the
 
 ## 05 and 17 · When a faint dip lines up with a stronger eclipse
 
+The [blind shape test](geometry/) recovered 263 of 384 planted
+displaced dips versus 21 for the previous procedure. It passed all
+eight research requirements. The separate drift correction removed
+one error and introduced one. Neither changes live decisions.
+The [cross-study review](../synthesis/) compares all five expanded
+search trials at equal review budgets and revisits the 18 questions below.
+
 The [drifting eclipse comparison](detuning/) passed the original 26
 checks and failed two of seven new requirements. It lost two of 215
 correct recoveries and left both false calls in the paired test.

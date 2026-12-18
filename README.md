@@ -10,6 +10,10 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Where fOrbit gains and loses detections**](research/synthesis/) Across 1,920 Kepler stars the expanded period search recovered 834 simulated faint signals versus 449. At a fixed 1,400 reviews, changing both the search and ranking gained 20 correct slots. The review covers the other searches, missed signals and what to test next.
+
+[**Can a second dip be distinguished from an unequal eclipse?**](research/roadmap/geometry/) A blind shape test found 263 of 384 planted displaced dips versus 21 before. It passed eight research checks. Whether it can distinguish independent sources on real stars remains open.
+
 [**When two eclipses drift past each other**](research/roadmap/detuning/) A new check flagged 111 simulated lookalikes. The previous method had caught all 111, and the new check lost two genuine injections. We kept it out of the live survey.
 
 [**Can we trust an extra dip?**](research/roadmap/uncertainty/) All 26 research checks passed on fresh Kepler backgrounds. The joint fit cleared 27 of 29 remaining simulated lookalikes. Two new checks each cost a correct faint signal. The live survey stays unchanged.

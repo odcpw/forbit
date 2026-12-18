@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" role="img" aria-labelledby="title desc">
+<title id="title">Paired faint-signal recovery gains</title>
+<desc id="desc">Period expansion 18.5 points. Competing signals 22.7 points. Timing uncertainty 21.4 points. Drifting eclipses 18.2 points. Eclipse geometry 19.5 points. Combined 20.1 points. 2–4 cycles 5.2 points. 5–15 cycles 15.6 points. 16–32 cycles 22.7 points. 33–64 cycles 36.7 points.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.0" y="46" font-size="29" fill="#142a40" text-anchor="start" font-weight="700">How many more faint signals did the expanded search recover?</text>
+<text x="32.0" y="81" font-size="21" fill="#415568" text-anchor="start" font-weight="400">Kepler injections   /   Change per 100 enrolled stars with a conservative 95% interval</text>
+<text x="32.0" y="125" font-size="21" fill="#142a40" text-anchor="start" font-weight="700">By cohort</text>
+<text x="318.0" y="125" font-size="17" fill="#415568" text-anchor="end" font-weight="600">Stars</text>
+<text x="1088.0" y="125" font-size="17" fill="#415568" text-anchor="end" font-weight="600">Gain  [95% interval]</text>
+<text x="350.0" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">-10</text>
+<text x="438.3" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">0</text>
+<text x="526.7" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+10</text>
+<text x="615.0" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+20</text>
+<text x="703.3" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+30</text>
+<text x="791.7" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+40</text>
+<text x="880.0" y="125" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+50</text>
+<rect x="16" y="358" width="1090" height="44" rx="4" fill="#e3f4f0"/>
+<path d="M350.0 138 L350.0 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M438.3 138 L438.3 402" stroke="#748899" stroke-width="2" stroke-linecap="round"/>
+<path d="M526.7 138 L526.7 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M615.0 138 L615.0 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M703.3 138 L703.3 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M791.7 138 L791.7 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M880.0 138 L880.0 402" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<text x="32.0" y="167" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">Period expansion</text>
+<text x="318.0" y="167" font-size="18" fill="#415568" text-anchor="end" font-weight="400">384</text>
+<path d="M554.1 160 L644.7 160" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M554.1 155 L554.1 165" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M644.7 155 L644.7 165" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="601.7" cy="160" r="6.5" fill="#04766c"/>
+<text x="1088.0" y="167" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+18.5  [13.1, 23.4]</text>
+<text x="32.0" y="211" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">Competing signals</text>
+<text x="318.0" y="211" font-size="18" fill="#415568" text-anchor="end" font-weight="400">384</text>
+<path d="M587.5 204 L684.2 204" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M587.5 199 L587.5 209" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M684.2 199 L684.2 209" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="638.5" cy="204" r="6.5" fill="#04766c"/>
+<text x="1088.0" y="211" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+22.7  [16.9, 27.8]</text>
+<text x="32.0" y="255" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">Timing uncertainty</text>
+<text x="318.0" y="255" font-size="18" fill="#415568" text-anchor="end" font-weight="400">384</text>
+<path d="M577.0 248 L671.9 248" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M577.0 243 L577.0 253" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M671.9 243 L671.9 253" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="627.0" cy="248" r="6.5" fill="#04766c"/>
+<text x="1088.0" y="255" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+21.4  [15.7, 26.4]</text>
+<text x="32.0" y="299" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">Drifting eclipses</text>
+<text x="318.0" y="299" font-size="18" fill="#415568" text-anchor="end" font-weight="400">384</text>
+<path d="M549.6 292 L644.7 292" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M549.6 287 L549.6 297" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M644.7 287 L644.7 297" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="599.4" cy="292" r="6.5" fill="#04766c"/>
+<text x="1088.0" y="299" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+18.2  [12.6, 23.4]</text>
+<text x="32.0" y="343" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">Eclipse geometry</text>
+<text x="318.0" y="343" font-size="18" fill="#415568" text-anchor="end" font-weight="400">384</text>
+<path d="M562.4 336 L654.6 336" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M562.4 331 L562.4 341" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M654.6 331 L654.6 341" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="610.9" cy="336" r="6.5" fill="#04766c"/>
+<text x="1088.0" y="343" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+19.5  [14.0, 24.5]</text>
+<text x="32.0" y="387" font-size="19" fill="#142a40" text-anchor="start" font-weight="700">Combined</text>
+<text x="318.0" y="387" font-size="18" fill="#415568" text-anchor="end" font-weight="700">1,920</text>
+<path d="M595.2 380 L634.8 380" stroke="#04766c" stroke-width="3" stroke-linecap="round"/>
+<path d="M595.2 375 L595.2 385" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M634.8 375 L634.8 385" stroke="#04766c" stroke-width="2" stroke-linecap="round"/>
+<path d="M615.5 370l10 10-10 10-10-10Z" fill="#04766c"/>
+<text x="1088.0" y="387" font-size="18" fill="#04766c" text-anchor="end" font-weight="600">+20.1  [17.8, 22.2]</text>
+<text x="32.0" y="449" font-size="21" fill="#142a40" text-anchor="start" font-weight="700">By cycle count</text>
+<text x="318.0" y="449" font-size="17" fill="#415568" text-anchor="end" font-weight="600">Stars</text>
+<text x="1088.0" y="449" font-size="17" fill="#415568" text-anchor="end" font-weight="600">Gain  [95% interval]</text>
+<text x="350.0" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">-10</text>
+<text x="438.3" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">0</text>
+<text x="526.7" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+10</text>
+<text x="615.0" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+20</text>
+<text x="703.3" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+30</text>
+<text x="791.7" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+40</text>
+<text x="880.0" y="449" font-size="16" fill="#415568" text-anchor="middle" font-weight="400">+50</text>
+<path d="M350.0 462 L350.0 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M438.3 462 L438.3 638" stroke="#748899" stroke-width="2" stroke-linecap="round"/>
+<path d="M526.7 462 L526.7 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M615.0 462 L615.0 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M703.3 462 L703.3 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M791.7 462 L791.7 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<path d="M880.0 462 L880.0 638" stroke="#d8e0e8" stroke-width="1" stroke-linecap="round"/>
+<text x="32.0" y="491" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">2–4 cycles</text>
+<text x="318.0" y="491" font-size="18" fill="#415568" text-anchor="end" font-weight="400">480</text>
+<path d="M458.5 484 L508.6 484" stroke="#284fb0" stroke-width="3" stroke-linecap="round"/>
+<path d="M458.5 479 L458.5 489" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<path d="M508.6 479 L508.6 489" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="484.3" cy="484" r="6.5" fill="#284fb0"/>
+<text x="1088.0" y="491" font-size="18" fill="#284fb0" text-anchor="end" font-weight="600">+5.2  [2.3, 8.0]</text>
+<text x="32.0" y="535" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">5–15 cycles</text>
+<text x="318.0" y="535" font-size="18" fill="#415568" text-anchor="end" font-weight="400">480</text>
+<path d="M537.1 528 L612.4 528" stroke="#284fb0" stroke-width="3" stroke-linecap="round"/>
+<path d="M537.1 523 L537.1 533" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<path d="M612.4 523 L612.4 533" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576.4" cy="528" r="6.5" fill="#284fb0"/>
+<text x="1088.0" y="535" font-size="18" fill="#284fb0" text-anchor="end" font-weight="600">+15.6  [11.2, 19.7]</text>
+<text x="32.0" y="579" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">16–32 cycles</text>
+<text x="318.0" y="579" font-size="18" fill="#415568" text-anchor="end" font-weight="400">480</text>
+<path d="M592.2 572 L681.5 572" stroke="#284fb0" stroke-width="3" stroke-linecap="round"/>
+<path d="M592.2 567 L592.2 577" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<path d="M681.5 567 L681.5 577" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="638.9" cy="572" r="6.5" fill="#284fb0"/>
+<text x="1088.0" y="579" font-size="18" fill="#284fb0" text-anchor="end" font-weight="600">+22.7  [17.4, 27.5]</text>
+<text x="32.0" y="623" font-size="19" fill="#142a40" text-anchor="start" font-weight="400">33–64 cycles</text>
+<text x="318.0" y="623" font-size="18" fill="#415568" text-anchor="end" font-weight="400">480</text>
+<path d="M710.8 616 L807.5 616" stroke="#284fb0" stroke-width="3" stroke-linecap="round"/>
+<path d="M710.8 611 L710.8 621" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<path d="M807.5 611 L807.5 621" stroke="#284fb0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="762.2" cy="616" r="6.5" fill="#284fb0"/>
+<text x="1088.0" y="623" font-size="18" fill="#284fb0" text-anchor="end" font-weight="600">+36.7  [30.8, 41.8]</text>
+<text x="32.0" y="680" font-size="18" fill="#415568" text-anchor="start" font-weight="400">Cycle count is the number of short eclipses per long orbit. The two sections use the same stars.</text>
+<text x="32.0" y="709" font-size="18" fill="#415568" text-anchor="start" font-weight="400">Both searches use the same observations. The comparison precedes the later rejection checks.</text>
+</g></svg>
