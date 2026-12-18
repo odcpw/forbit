@@ -157,6 +157,17 @@ Both [bounds](budget.json) are about 8.05 electrons/s, well below
 values under this model. Noise, neighbours and imperfect image models
 can add to them. This diagnostic changes no detection rule.
 
+## What higher resolution adds
+
+[ZTF and Gaia measurements](Sparse.md) give a different constraint.
+Four of five sampled ZTF cycles dimmed near the faint position,
+with a median dip of 11.25% at the refitted Kepler prediction.
+One Gaia visit in a sixth cycle also dimmed. None of 91 other
+well-sampled ZTF phases was as deep in a retrospective check.
+The alternate search timing gives a weaker result. The independent
+measurements support an eclipse-like signal in this field. They
+cannot identify a new object or establish its nature.
+
 ## Check the calculation
 
 The TESS sequence preserves the [plan](https://github.com/odcpw/forbit/commit/fc21ef0),

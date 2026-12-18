@@ -81,3 +81,53 @@ Raw files, exact times and source identifiers remain private.
   [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9)
   and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48).
   Use detected quality-zero rows and medians per field, camera and band.
+
+## Can other phases look like this?
+
+We set this [diagnostic](Shifts.md) **after** seeing the sparse
+measurements. We [committed the exact phase sets](https://github.com/odcpw/forbit/commit/5262b97)
+before scoring them. For each event, place disjoint windows around
+the period. Compare only positions that have at least the same
+number of sampled cycles and cycles with multiple measurements,
+outside the forecast intervals. Use the same off-event reference.
+
+| ZTF comparison | Measured dip | Other phases at least as deep |
+|---|---:|---:|
+| Main, refitted Kepler timing | 11.25% | 0 of 91 |
+| Main, search timing | 3.53% | 3 of 141 |
+| Secondary, refitted Kepler timing | 2.18% | 1 of 35 |
+| Secondary, search timing | 0.72% | 28 of 94 |
+
+The main dip is present in all three filters at the refitted timing.
+Their cycle medians are 8.27% in g, 7.90% in r and 8.84% in i.
+The filters sample three, four and three cycles respectively, with
+overlap. The pooled median first combines filters within each cycle,
+so it can fall outside the range of the three filter medians.
+Dropping any one ZTF cycle gives 8.83–11.49%. Omitting each of the
+17 Kepler events from the timing fit gives 9.76–11.25%.
+At the original search timing the g estimate is 5.31% and r is
+−0.39%, with no i observations. The clock matters.
+
+The [image diagnostics](shifts.json) compare the 10th, 50th and 90th
+percentiles inside the main window with those away from both events.
+At the refitted timing the median positional offset is 0.101 versus
+0.103 arcseconds, and the median margin above the detection limit is
+2.13 versus 2.09 magnitudes. The median fit statistic chi is 0.956
+versus 0.774, and sharpness is 0.041 versus 0.008. These checks cannot
+remove blending or image-dependent errors.
+
+Another calculation assigned the observations to phase bins first
+and regrouped the cycles by time gaps. It reproduced all four counts.
+The phase comparisons share calibration, observing seasons and a
+selected object. **Zero of 91 is not a false-alarm probability.**
+
+We queried Gaia DR4 eclipsing binary and two-body orbit tables for
+the five DR4 identifiers returned around the two positions. Neither
+query returned a row. SIMBAD queries failed with HTTP 503 and 404,
+so this part of the catalogue check remains open.
+
+The stronger independent evidence points to a recurring dip near
+the faint position. The depth and unequal dips make an eclipsing
+system worth testing. The source, physical cause, exact period
+and prior identification are unresolved. No automated outreach
+or promotion follows.
