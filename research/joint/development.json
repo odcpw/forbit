@@ -1,0 +1,33 @@
+{
+  "development": {
+    "changed_visit": 223,
+    "joint_nominations": 708,
+    "joint_only": 18,
+    "no_visit_requested": 201,
+    "objects": 942,
+    "planned": 741,
+    "single_nominations": 741,
+    "single_only": 51,
+    "switch_period": 50
+  },
+  "flags_on_at_least_one_joint_period": {
+    "isolated or concentrated event": 65,
+    "noise competitive": 544,
+    "one instrument or strong dilution": 17,
+    "secondary eclipse": 294,
+    "unequal alternating events": 336
+  },
+  "plan_sha256": "c0b409874f07c75ada0024179a7708ed020292456b1a74e69040117ee3f82d2b",
+  "retrieval": {
+    "first": {
+      "bytes": 2239879998,
+      "nominal_three_sigma": 47,
+      "with_informative_samples": 560
+    },
+    "selected": {
+      "bytes": 2205134976,
+      "nominal_three_sigma": 50,
+      "with_informative_samples": 622
+    }
+  }
+}

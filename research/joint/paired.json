@@ -1,0 +1,14 @@
+{
+  "nominal_three_sigma": {
+    "both": 44,
+    "gain": 6,
+    "loss": 3,
+    "neither": 688
+  },
+  "with_informative_samples": {
+    "both": 559,
+    "gain": 63,
+    "loss": 1,
+    "neither": 118
+  }
+}

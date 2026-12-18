@@ -14,7 +14,7 @@ difference d between the weighted means of the adjacent background and
 the central box. Within each segment subtract its median and floor its
 reported error at the robust scatter. Cap individual excursions at 15
 noise units. Downweight rapid readout below a typical spacing of 0.032
-days. These are modelling choices, not empirical error guarantees.
+days. These are modelling assumptions. The errors still need empirical calibration.
 
 Let A and B be summed inverse variance inside and beside the event.
 The precision I = AB/(A+B) is zero if either interval is empty. Compare

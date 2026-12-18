@@ -15,6 +15,11 @@ We combine counts only where both methods saw the same stars and
 answered the same question. This retrospective synthesis establishes
 neither a discovery nor an improvement over published pipelines.
 
+The [paired-instrument comparison](../joint/README.md) tested whether a second
+instrument improved period selection. It reduced false reviews but cost ten
+correct selections on a new synthetic draw. Historical visit selection improved
+coverage. Both methods remain experimental.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly

@@ -1,0 +1,29 @@
+{
+  "fading": {
+    "checked": {
+      "ASAS-SN V": 250192,
+      "ASAS-SN g": 1242815,
+      "Gaia G": 36816,
+      "objects": 432
+    },
+    "db_bytes": 29908992,
+    "no_clean_pair": 7,
+    "no_pair": 265,
+    "stop": "complete",
+    "unchanged": 0,
+    "undeclared_or_incompatible_clock": 486,
+    "written": 432
+  },
+  "paired": {
+    "checked": {
+      "K": 51408277,
+      "T": 49188751,
+      "objects": 942
+    },
+    "db_bytes": 1135697920,
+    "stop": "complete",
+    "total": 942,
+    "unchanged": 0,
+    "written": 942
+  }
+}
