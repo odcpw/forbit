@@ -7,11 +7,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "uncertainty")]
-import score_uncertainty as vet
+sys.path[:0] = [str(HERE), str(HERE.parent / "detuning")]
+import restart
 
 from retired import PANELS, digest, read, require
 
+vet = restart.predict.prior
 experiment = vet.score_rivals.experiment
 
 
@@ -60,14 +61,17 @@ def replay(folder, token, task):
 
 
 def run(root, station):
+    restart.verify()
     vet.check(station)
     sys.path.insert(0, str(station / "station"))
     output = {}
     for name in PANELS:
         folder = root / name
         tasks = read(folder / "changes.json")
-        output[name] = {k: replay(folder, k, task) for k, task in tasks.items()}
+        with restart.settings(restart.model, Events=restart.Events):
+            output[name] = {k: replay(folder, k, task) for k, task in tasks.items()}
         print(name, len(output[name]), flush=True)
+    restart.verify()
     vet.check(station)
     with (root / "output.json").open("x") as f:
         json.dump(output, f, sort_keys=True, allow_nan=False)
