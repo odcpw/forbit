@@ -36,6 +36,13 @@ def roster(root):
         )
         if np.any(xyz[: len(kept)] @ unit > np.cos(np.radians(240 / 3600))):
             continue
+        # Establish structural eligibility before drawing any injection.
+        try:
+            grid, _, _ = background(root, key)
+        except ValueError:
+            continue
+        if np.count_nonzero(grid < 27 * 48) < 900:
+            continue
         xyz[len(kept)] = unit
         kept.append(key)
         if len(kept) == N:

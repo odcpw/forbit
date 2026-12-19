@@ -32,3 +32,15 @@ group. Allow no increase in wrong phases or in either control count.
 Count differences are descriptive. Common spacecraft effects, the
 fixed scene mix and one sector preclude a survey-wide significance claim.
 No live decision can change from this stress test.
+
+## Input failure before scoring
+
+The first run stopped on invalid data. The metadata-only roster
+contained an edge cutout with missing columns, a two-file ZIP and
+69 stamps with only 717 good measurements. No forecast table was
+produced. Its two commitments remain under the aborted tags. For a
+new draw, require a single readable image series with valid central
+pixels and at least 900 usable half-hour slots within 27 days **before**
+selecting the roster or generating any injections. The same separation,
+600-overlap requirement and outcome rules apply. No substitution after
+the revised roster is sealed. Use a fresh seed.
