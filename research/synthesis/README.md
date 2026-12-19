@@ -37,6 +37,12 @@ the same winners, plus ten in a separate 160-queue injection test on
 measured backgrounds. Calibration transferred poorly to those backgrounds.
 All changes remain in research.
 
+The [real transit forecast](../forward/) then measured 165 later dips
+across 25 known systems. Timing individual events cut the median error
+per star to about one minute. Plain regression performed similarly.
+All three large misses occurred in a contaminated aperture. The new
+activity and combined detector experiments failed their safeguards.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly
