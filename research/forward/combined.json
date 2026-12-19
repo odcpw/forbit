@@ -1,0 +1,248 @@
+{
+  "arms": {
+    "both": {
+      "activity": 4,
+      "artifact": 129,
+      "binary": 155,
+      "blend": 107,
+      "controls": 395,
+      "correct": 502,
+      "empty": 40,
+      "faint_correct": 55,
+      "false_reviews": 482,
+      "harmonic": 49,
+      "near": 17,
+      "nominees": 2221,
+      "other": 21,
+      "weak_correct": 332,
+      "wrong_period": 87
+    },
+    "expanded": {
+      "activity": 4,
+      "artifact": 129,
+      "binary": 155,
+      "blend": 107,
+      "controls": 395,
+      "correct": 464,
+      "empty": 40,
+      "faint_correct": 51,
+      "false_reviews": 520,
+      "harmonic": 51,
+      "near": 53,
+      "nominees": 2221,
+      "other": 21,
+      "weak_correct": 306,
+      "wrong_period": 125
+    },
+    "full": {
+      "activity": 5,
+      "artifact": 123,
+      "binary": 147,
+      "blend": 105,
+      "controls": 381,
+      "correct": 441,
+      "empty": 74,
+      "faint_correct": 51,
+      "false_reviews": 509,
+      "harmonic": 54,
+      "near": 50,
+      "nominees": 1940,
+      "null": 1,
+      "other": 24,
+      "weak_correct": 282,
+      "wrong_period": 128
+    },
+    "no_binary": {
+      "activity": 3,
+      "artifact": 111,
+      "binary": 180,
+      "blend": 101,
+      "controls": 396,
+      "correct": 406,
+      "empty": 74,
+      "faint_correct": 42,
+      "false_reviews": 544,
+      "harmonic": 68,
+      "near": 50,
+      "nominees": 1940,
+      "null": 1,
+      "other": 30,
+      "weak_correct": 251,
+      "wrong_period": 148
+    },
+    "physics": {
+      "activity": 5,
+      "artifact": 120,
+      "binary": 157,
+      "blend": 108,
+      "controls": 391,
+      "correct": 424,
+      "empty": 74,
+      "faint_correct": 56,
+      "false_reviews": 526,
+      "harmonic": 55,
+      "near": 53,
+      "nominees": 1940,
+      "null": 1,
+      "other": 27,
+      "weak_correct": 277,
+      "wrong_period": 135
+    },
+    "refined": {
+      "activity": 5,
+      "artifact": 120,
+      "binary": 157,
+      "blend": 108,
+      "controls": 391,
+      "correct": 464,
+      "empty": 74,
+      "faint_correct": 61,
+      "false_reviews": 486,
+      "harmonic": 52,
+      "near": 16,
+      "nominees": 1940,
+      "null": 1,
+      "other": 27,
+      "weak_correct": 303,
+      "wrong_period": 95
+    },
+    "selective": {
+      "activity": 4,
+      "artifact": 122,
+      "binary": 175,
+      "blend": 108,
+      "controls": 411,
+      "correct": 395,
+      "empty": 74,
+      "faint_correct": 31,
+      "false_reviews": 555,
+      "harmonic": 66,
+      "near": 51,
+      "nominees": 1940,
+      "null": 2,
+      "other": 27,
+      "weak_correct": 239,
+      "wrong_period": 144
+    }
+  },
+  "both_vs": {
+    "physics": {
+      "gates": {
+        "controls": false,
+        "empty": true,
+        "faint_correct": false,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "one_sided": 7.674558500830906e-14,
+      "pair": {
+        "both": 404,
+        "different_host": 143,
+        "losses": 20,
+        "neither": 502,
+        "net": 78,
+        "wins": 98
+      },
+      "passed": false
+    },
+    "refined": {
+      "gates": {
+        "controls": false,
+        "empty": true,
+        "faint_correct": false,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "one_sided": 5.545573105278696e-06,
+      "pair": {
+        "both": 446,
+        "different_host": 143,
+        "losses": 18,
+        "neither": 504,
+        "net": 38,
+        "wins": 56
+      },
+      "passed": false
+    },
+    "selective": {
+      "gates": {
+        "controls": true,
+        "empty": true,
+        "faint_correct": true,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "one_sided": 1.2222154110682399e-14,
+      "pair": {
+        "both": 347,
+        "different_host": 341,
+        "losses": 48,
+        "neither": 474,
+        "net": 107,
+        "wins": 155
+      },
+      "passed": true
+    }
+  },
+  "classes": {
+    "activity": 466,
+    "artifact": 435,
+    "binary": 557,
+    "blend": 496,
+    "null": 419,
+    "target": 1723
+  },
+  "combined_pass": false,
+  "descriptive": {
+    "both_vs_expanded": {
+      "both": 459,
+      "different_host": 0,
+      "losses": 5,
+      "neither": 517,
+      "net": 38,
+      "wins": 43
+    },
+    "full_vs_no_binary": {
+      "both": 402,
+      "different_host": 115,
+      "losses": 4,
+      "neither": 579,
+      "net": 35,
+      "wins": 39
+    }
+  },
+  "full_vs_physics": {
+    "gates": {
+      "controls": true,
+      "empty": true,
+      "faint_correct": false,
+      "false_reviews": true,
+      "net": false,
+      "paired": true,
+      "weak_correct": true,
+      "wrong_period": true
+    },
+    "one_sided": 0.00685909252933925,
+    "pair": {
+      "both": 411,
+      "different_host": 80,
+      "losses": 13,
+      "neither": 570,
+      "net": 17,
+      "wins": 30
+    },
+    "passed": false
+  },
+  "promoted": false,
+  "queues": 1024,
+  "synthetic": true
+}

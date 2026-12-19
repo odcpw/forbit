@@ -1,0 +1,106 @@
+{
+  "already_measured": 4096,
+  "audit": 850,
+  "calibration": {
+    "bins": [
+      {
+        "correct": 34,
+        "filled": 251,
+        "forecast": 0.22324015347271162,
+        "observed": 0.13545816733067728,
+        "simultaneous_95": [
+          0.030970812033416936,
+          0.2399455226279376
+        ]
+      },
+      {
+        "correct": 93,
+        "filled": 275,
+        "forecast": 0.3965479158120602,
+        "observed": 0.3381818181818182,
+        "simultaneous_95": [
+          0.2383579831400809,
+          0.4380056532235555
+        ]
+      },
+      {
+        "correct": 223,
+        "filled": 392,
+        "forecast": 0.5308762740210154,
+        "observed": 0.5688775510204082,
+        "simultaneous_95": [
+          0.4852676779693762,
+          0.6524874240714401
+        ]
+      },
+      {
+        "correct": 7,
+        "filled": 13,
+        "forecast": 0.635353885961314,
+        "observed": 0.5384615384615384,
+        "simultaneous_95": [
+          0.07933867392098565,
+          0.9975844030020913
+        ]
+      }
+    ],
+    "brier": {
+      "gain": 0.03209826326132531,
+      "gain_simultaneous_95": [
+        0.01768652130872276,
+        0.04651000521392786
+      ],
+      "model": 0.20824238516749183,
+      "reference": 0.24034064842881717
+    },
+    "brier_skill": 0.1335532023865369,
+    "ece": 0.05825999620969516,
+    "filled": 931,
+    "log_loss": {
+      "gain": 0.07000337518930612,
+      "gain_simultaneous_95": [
+        0.03765583861025057,
+        0.10235091176836167
+      ],
+      "model": 0.6037610801019551,
+      "reference": 0.6737644552912613
+    }
+  },
+  "hosts": 4096,
+  "isolated": 4835,
+  "missing": {
+    "sparse": 2
+  },
+  "paired_filled": {
+    "both": 314,
+    "different_host": 151,
+    "losses": 8,
+    "neither": 566,
+    "net": 35,
+    "wins": 43
+  },
+  "pool": 6493,
+  "promoted": false,
+  "queues": {
+    "empty": 91,
+    "filled": 931,
+    "incomplete": 2
+  },
+  "study": "K-only transfer of frozen K+T map, descriptive only",
+  "totals": {
+    "K": {
+      "controls": 463,
+      "correct": 322,
+      "faint_correct": 8,
+      "false_reviews": 609,
+      "wrong_period": 146
+    },
+    "K_physics": {
+      "controls": 437,
+      "correct": 357,
+      "faint_correct": 9,
+      "false_reviews": 574,
+      "wrong_period": 137
+    }
+  }
+}
