@@ -1,0 +1,87 @@
+{
+  "gates": {
+    "aperture": {
+      "binary": false,
+      "bright": true,
+      "close": false,
+      "faint": true,
+      "gain": true,
+      "neighbor": true,
+      "null": true,
+      "quiet": true,
+      "smooth": true,
+      "wide": true,
+      "wrong_phase": true
+    },
+    "temporal": {
+      "binary": true,
+      "bright": false,
+      "close": false,
+      "faint": false,
+      "gain": false,
+      "neighbor": true,
+      "null": true,
+      "quiet": false,
+      "smooth": true,
+      "wide": true,
+      "wrong_phase": true
+    }
+  },
+  "hosts": 576,
+  "paired": {
+    "aperture": {
+      "losses": 3,
+      "wins": 7
+    },
+    "temporal": {
+      "losses": 6,
+      "wins": 4
+    }
+  },
+  "passed": false,
+  "promoted": false,
+  "scores": {
+    "aperture": {
+      "binary": 4,
+      "bright": 9,
+      "close": 3,
+      "correct": 11,
+      "faint": 2,
+      "neighbor": 11,
+      "null": 21,
+      "quiet": 5,
+      "silent": 511,
+      "smooth": 2,
+      "wide": 8,
+      "wrong_phase": 22
+    },
+    "separated": {
+      "binary": 3,
+      "bright": 12,
+      "close": 2,
+      "correct": 15,
+      "faint": 3,
+      "neighbor": 4,
+      "null": 7,
+      "quiet": 8,
+      "silent": 544,
+      "smooth": 4,
+      "wide": 13,
+      "wrong_phase": 6
+    },
+    "temporal": {
+      "binary": 2,
+      "bright": 13,
+      "close": 6,
+      "correct": 17,
+      "faint": 4,
+      "neighbor": 9,
+      "null": 10,
+      "quiet": 11,
+      "silent": 525,
+      "smooth": 4,
+      "wide": 11,
+      "wrong_phase": 15
+    }
+  }
+}

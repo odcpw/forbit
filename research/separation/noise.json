@@ -1,0 +1,126 @@
+{
+  "original": {
+    "aperture": {
+      "correct": 93,
+      "wrong_phase": 58,
+      "neighbor": 49,
+      "null": 32
+    },
+    "temporal": {
+      "correct": 133,
+      "wrong_phase": 5,
+      "neighbor": 27,
+      "null": 5
+    },
+    "separated": {
+      "correct": 140,
+      "wrong_phase": 1,
+      "neighbor": 1,
+      "null": 0
+    }
+  },
+  "gaps": {
+    "aperture": {
+      "correct": 93,
+      "wrong_phase": 58,
+      "neighbor": 46,
+      "null": 33,
+      "lost": 1,
+      "gained": 1
+    },
+    "temporal": {
+      "correct": 131,
+      "wrong_phase": 6,
+      "neighbor": 24,
+      "null": 4,
+      "lost": 3,
+      "gained": 1
+    },
+    "separated": {
+      "correct": 136,
+      "wrong_phase": 0,
+      "neighbor": 0,
+      "null": 0,
+      "lost": 4,
+      "gained": 0
+    }
+  },
+  "error_only": {
+    "aperture": {
+      "correct": 13,
+      "wrong_phase": 34,
+      "neighbor": 15,
+      "null": 20,
+      "lost": 80,
+      "gained": 0
+    },
+    "temporal": {
+      "correct": 16,
+      "wrong_phase": 2,
+      "neighbor": 3,
+      "null": 2,
+      "lost": 115,
+      "gained": 0
+    },
+    "separated": {
+      "correct": 20,
+      "wrong_phase": 0,
+      "neighbor": 0,
+      "null": 0,
+      "lost": 116,
+      "gained": 0
+    }
+  },
+  "permuted": {
+    "aperture": {
+      "correct": 9,
+      "wrong_phase": 19,
+      "neighbor": 7,
+      "null": 13,
+      "lost": 6,
+      "gained": 2
+    },
+    "temporal": {
+      "correct": 12,
+      "wrong_phase": 4,
+      "neighbor": 1,
+      "null": 4,
+      "lost": 6,
+      "gained": 2
+    },
+    "separated": {
+      "correct": 11,
+      "wrong_phase": 2,
+      "neighbor": 0,
+      "null": 0,
+      "lost": 9,
+      "gained": 0
+    }
+  },
+  "observed": {
+    "aperture": {
+      "correct": 11,
+      "wrong_phase": 22,
+      "neighbor": 11,
+      "null": 21,
+      "lost": 2,
+      "gained": 4
+    },
+    "temporal": {
+      "correct": 17,
+      "wrong_phase": 15,
+      "neighbor": 9,
+      "null": 10,
+      "lost": 3,
+      "gained": 8
+    },
+    "separated": {
+      "correct": 15,
+      "wrong_phase": 6,
+      "neighbor": 4,
+      "null": 7,
+      "lost": 0,
+      "gained": 4
+    }
+  }
+}
