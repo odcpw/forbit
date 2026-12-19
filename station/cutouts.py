@@ -17,6 +17,10 @@ from contextlib import contextmanager
 
 LIMIT = 128 * 1024**2
 HOT = 3600
+# A zlib stream never starts with this prefix. The original digest remains
+# independent of the on-disk format, so mixed generations are safe.
+MAGIC = b"fOrbit-T1"
+WIDTH_BYTES = 2
 
 
 def _pattern(digits):
@@ -57,10 +61,47 @@ def _inflate(path, item):
     return _decode(path, item["sha256"], item["bytes"])
 
 
+def _transpose(data, width, *, undo=False):
+    """Transpose complete rows only, preserving every ZIP and FITS framing byte."""
+    import numpy as np
+
+    count = len(data) // width * width
+    shape = (width, -1) if undo else (-1, width)
+    rows = np.frombuffer(data, dtype="u1", count=count).reshape(shape)
+    return rows.T.tobytes() + data[count:]
+
+
+def encode(data, *, original=None):
+    """Use FITS table stride as a compression hint, never to parse the data."""
+    plain = zlib.compress(data, 1) if original is None else original
+    if not data.startswith(b"PK\x03\x04") or data[8:10] != b"\0\0":
+        return plain
+    match = re.search(rb"NAXIS1  = +([0-9]{1,5})(?![0-9])", data[:262144])
+    width = int(match[1]) if match else 0
+    if not 2 <= width <= min(65535, len(data) // 2):
+        return plain
+    header = MAGIC + width.to_bytes(WIDTH_BYTES, "big")
+    candidate = header + zlib.compress(_transpose(data, width), 1)
+    return candidate if len(candidate) < len(plain) else plain
+
+
 def _decode(path, digest, size=None):
     _regular(path, LIMIT)
+    encoded = path.read_bytes()
+    width = None
+    if encoded.startswith(MAGIC):
+        offset = len(MAGIC) + WIDTH_BYTES
+        width = int.from_bytes(encoded[len(MAGIC) : offset], "big")
+        encoded = encoded[offset:]
     decoder = zlib.decompressobj()
-    data = decoder.decompress(path.read_bytes(), (LIMIT if size is None else size) + 1)
+    bound = LIMIT if size is None else min(size, LIMIT)
+    if bound <= 0:
+        raise ValueError("invalid cutout size")
+    data = decoder.decompress(encoded, bound + 1)
+    if width is not None:
+        if not (2 <= width <= len(data) // 2 and len(data) <= bound):
+            raise ValueError("invalid cutout stride or size")
+        data = _transpose(data, width, undo=True)
     if (
         not decoder.eof
         or decoder.unused_data
@@ -158,7 +199,7 @@ def pack(raw, item, cutoff, *, lab_guard=None):
         raise ValueError("raw cutout mismatch")
     existing = packed.exists()
     if not existing:
-        encoded = zlib.compress(data, 1)
+        encoded = encode(data)
         if len(encoded) >= len(data):
             return 0
         _install(packed, encoded)

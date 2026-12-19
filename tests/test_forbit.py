@@ -160,6 +160,35 @@ class TestArchiveValidation(unittest.TestCase):
         self.assertEqual(raw.read_bytes(), original)
         cold.write_bytes(encoded)
 
+        # A stored FITS table with repeated structure in each byte column.
+        # Exercise both old and new cold formats without creating hot leases.
+        import repack
+        rows = np.arange(8191, dtype=">i4")
+        payload = io.BytesIO()
+        table = fits.BinTableHDU.from_columns(
+            [fits.Column(name="COUNT", format="J", array=rows)]
+        )
+        table.writeto(payload)
+        source = io.BytesIO()
+        with zipfile.ZipFile(source, "w", compression=zipfile.ZIP_STORED) as z:
+            z.writestr("cadences.fits", payload.getvalue())
+            z.comment = b"tail"
+        data = source.getvalue()
+        path = cold.parent / hashlib.sha256(data).hexdigest()
+        legacy = zlib.compress(data, 1)
+        path.write_bytes(legacy)
+        self.assertGreater(repack.convert(path), 0)
+        self.assertEqual(path.read_bytes(), legacy)
+        self.assertGreater(repack.convert(path, apply=True), 0)
+        self.assertLess(path.stat().st_size, len(legacy))
+        self.assertEqual(cutouts.read_digest(archive.RAW / path.name), data)
+        self.assertLess(repack.convert(path, legacy=True, apply=True), 0)
+        self.assertEqual(zlib.decompress(path.read_bytes()), data)
+        path.write_bytes(legacy[:-1])
+        with self.assertRaises(ValueError):
+            repack.convert(path, apply=True)
+        self.assertEqual(path.read_bytes(), legacy[:-1])
+
     def test_retired_tess_lab_packet_rechecks_queue_before_handoff(self):
         from contextlib import closing
         import cutouts

@@ -241,6 +241,25 @@ The code lives under `~/.local/opt/forbit` and all station data under `~/.local/
 
 **Lossless TESS storage.** Run `python station/cutouts.py` for an inventory. Install the matching station readers first, then copy `station/forbit-cutouts.{service,timer}` to `~/.config/systemd/user/`, reload the user manager and enable `forbit-cutouts.timer` with `--now`. Every 30 minutes the timer considers 9×9 TESSCut ZIPs used by hash-verified watch reports. It skips files touched in the last hour. Before removing a raw copy it reads the installed zlib file back, checks the length and original SHA-256, and compares every byte. The watch, replay and export paths restore the exact ZIP on access.
 
+**Repacking older TESS cutouts.** The station can also transpose the
+complete rows of a stored ZIP by the FITS table stride before compression.
+The remaining bytes stay in order. The writer uses this format only if it
+beats plain zlib. Both formats decode to the identical original ZIP. Deploy
+the current `cutouts.py` and restart `forbit-watch` and `forbit@vet` before
+writing new files. Existing watch versions retain their archived sources.
+
+Run `python -B station/repack.py --limit 500 --workers 2` for projected
+savings. Add `--apply` to rewrite that batch. Each replacement is flushed,
+decoded from disk and checked against the original SHA-256 and bytes
+before atomic handoff. Continue with `--after DIGEST` using the last
+reported `after` field. A restart from the beginning skips converted files.
+Use `--legacy --only DIGEST --apply` to convert one master back to zlib
+for older scripts that read `packed-tess` directly, including the frozen
+`independent17` and `recent17` studies. To downgrade the whole station,
+stop the cutout timer, run legacy batches without `--only` until none
+remain and verify the inventory before changing readers. Allow room
+for expansion. Negative savings represent added bytes.
+
 **Retired lab visits.** This step is manual. With matching station
 readers installed, run `python -B station/cutouts.py --lab` for an inventory.
 Add `--apply` to compress only terminal TESS lab packets with one 9×9
