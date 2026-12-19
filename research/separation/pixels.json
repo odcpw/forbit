@@ -1,0 +1,98 @@
+{
+  "hosts": 1536,
+  "passed": true,
+  "promoted": false,
+  "scores": {
+    "aperture": {
+      "binary_correct": 108,
+      "bright_correct": 227,
+      "close_correct": 65,
+      "correct": 292,
+      "faint_correct": 65,
+      "near_correct": 44,
+      "neighbor": 133,
+      "null": 89,
+      "quiet_correct": 114,
+      "silent": 836,
+      "smooth_correct": 70,
+      "wide_correct": 227,
+      "wrong_phase": 186
+    },
+    "separated": {
+      "binary_correct": 189,
+      "bright_correct": 342,
+      "close_correct": 85,
+      "correct": 437,
+      "faint_correct": 95,
+      "near_correct": 81,
+      "neighbor": 1,
+      "null": 1,
+      "quiet_correct": 102,
+      "silent": 1094,
+      "smooth_correct": 146,
+      "wide_correct": 352,
+      "wrong_phase": 3
+    },
+    "temporal": {
+      "binary_correct": 118,
+      "bright_correct": 318,
+      "close_correct": 93,
+      "correct": 381,
+      "faint_correct": 63,
+      "near_correct": 65,
+      "neighbor": 71,
+      "null": 14,
+      "quiet_correct": 114,
+      "silent": 1049,
+      "smooth_correct": 149,
+      "wide_correct": 288,
+      "wrong_phase": 21
+    }
+  },
+  "separated_vs": {
+    "aperture": {
+      "gates": {
+        "faint": true,
+        "minimum": true,
+        "neighbor": true,
+        "null": true,
+        "paired": true,
+        "wrong_phase": true
+      },
+      "losses": 42,
+      "net": 145,
+      "p": 2.4933325546528598e-23,
+      "passed": true,
+      "wins": 187
+    },
+    "temporal": {
+      "gates": {
+        "faint": true,
+        "minimum": true,
+        "neighbor": true,
+        "null": true,
+        "paired": true,
+        "wrong_phase": true
+      },
+      "losses": 46,
+      "net": 56,
+      "p": 2.4026353770846465e-06,
+      "passed": true,
+      "wins": 102
+    }
+  },
+  "synthetic": true,
+  "totals": {
+    "neighbor": 354,
+    "null": 342,
+    "target": 840,
+    "target_binary": 345,
+    "target_bright": 427,
+    "target_close": 260,
+    "target_faint": 413,
+    "target_near": 156,
+    "target_quiet": 186,
+    "target_smooth": 309,
+    "target_wide": 580
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "counts": {
+    "both": {
+      "controls": 410,
+      "correct": 490,
+      "empty": 38,
+      "faint_correct": 41,
+      "false_reviews": 496,
+      "weak_correct": 297,
+      "wrong_period": 86
+    },
+    "physics": {
+      "controls": 406,
+      "correct": 392,
+      "empty": 81,
+      "faint_correct": 43,
+      "false_reviews": 551,
+      "weak_correct": 253,
+      "wrong_period": 145
+    },
+    "refined": {
+      "controls": 406,
+      "correct": 429,
+      "empty": 81,
+      "faint_correct": 47,
+      "false_reviews": 514,
+      "weak_correct": 274,
+      "wrong_period": 108
+    },
+    "selective": {
+      "controls": 425,
+      "correct": 383,
+      "empty": 81,
+      "faint_correct": 29,
+      "false_reviews": 560,
+      "weak_correct": 240,
+      "wrong_period": 135
+    },
+    "utility": {
+      "controls": 384,
+      "correct": 513,
+      "empty": 38,
+      "faint_correct": 57,
+      "false_reviews": 473,
+      "weak_correct": 324,
+      "wrong_period": 89
+    }
+  },
+  "passed": false,
+  "promoted": false,
+  "queues": 1024,
+  "synthetic": true,
+  "versus": {
+    "both": {
+      "faint": {
+        "both": 28,
+        "different_host": 299,
+        "losses": 13,
+        "neither": 954,
+        "net": 16,
+        "one_sided": 0.009760236391230137,
+        "wins": 29
+      },
+      "gates": {
+        "controls": true,
+        "empty": true,
+        "faint_correct": true,
+        "faint_gain": true,
+        "false_reviews": true,
+        "net": true,
+        "paired": false,
+        "weak_correct": true,
+        "wrong_period": false
+      },
+      "overall": {
+        "both": 431,
+        "different_host": 299,
+        "losses": 59,
+        "neither": 452,
+        "net": 23,
+        "one_sided": 0.03176859933356978,
+        "wins": 82
+      },
+      "passed": false
+    },
+    "physics": {
+      "faint": {
+        "both": 25,
+        "different_host": 383,
+        "losses": 18,
+        "neither": 949,
+        "net": 14,
+        "one_sided": 0.03245432353613609,
+        "wins": 32
+      },
+      "gates": {
+        "controls": true,
+        "empty": true,
+        "faint_correct": true,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "overall": {
+        "both": 343,
+        "different_host": 383,
+        "losses": 49,
+        "neither": 462,
+        "net": 121,
+        "one_sided": 3.896372628279142e-17,
+        "wins": 170
+      },
+      "passed": true
+    },
+    "refined": {
+      "faint": {
+        "both": 27,
+        "different_host": 383,
+        "losses": 20,
+        "neither": 947,
+        "net": 10,
+        "one_sided": 0.10131937553227033,
+        "wins": 30
+      },
+      "gates": {
+        "controls": true,
+        "empty": true,
+        "faint_correct": true,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "overall": {
+        "both": 375,
+        "different_host": 383,
+        "losses": 54,
+        "neither": 457,
+        "net": 84,
+        "one_sided": 5.735481200256976e-10,
+        "wins": 138
+      },
+      "passed": true
+    },
+    "selective": {
+      "faint": {
+        "both": 21,
+        "different_host": 402,
+        "losses": 8,
+        "neither": 959,
+        "net": 28,
+        "one_sided": 1.2724299324418098e-05,
+        "wins": 36
+      },
+      "gates": {
+        "controls": true,
+        "empty": true,
+        "faint_correct": true,
+        "false_reviews": true,
+        "net": true,
+        "paired": true,
+        "weak_correct": true,
+        "wrong_period": true
+      },
+      "overall": {
+        "both": 333,
+        "different_host": 402,
+        "losses": 50,
+        "neither": 461,
+        "net": 130,
+        "one_sided": 1.0131839403917603e-18,
+        "wins": 180
+      },
+      "passed": true
+    }
+  }
+}
