@@ -18,6 +18,7 @@ from astropy.time import Time
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "station")]
 import transits as tr
+import diagnostic
 from spoc import INDEX, load, require, retrieve, sha
 from archive_space import archive_has_room
 
@@ -149,6 +150,7 @@ def check(root):
             forecast_sha256=token,
             hosts=len(panel),
             observed=len(used),
+            descriptive_only=list(diagnostic.comparison(panel)),
             result=result,
             promoted=False,
         )

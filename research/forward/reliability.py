@@ -308,13 +308,20 @@ def report(seed, obj, model, forecast):
             if a == "K_physics":
                 x.append(s)
                 y.append(int(ok))
+    metadata = (
+        {}
+        if obj is None
+        else dict(
+            audit=sum(r[4] for r in obj["rows"]),
+            already_measured=sum(r[5] for r in obj["rows"]),
+            pool=obj["pool"],
+            isolated=obj["isolated"],
+        )
+    )
     return dict(
+        **metadata,
         study="K-only transfer of frozen K+T map, descriptive only",
         hosts=N,
-        audit=sum(r[4] for r in obj["rows"]),
-        already_measured=sum(r[5] for r in obj["rows"]),
-        pool=obj["pool"],
-        isolated=obj["isolated"],
         missing=missing,
         queues=Counter(q["status"] for q in forecast["queues"]),
         totals=totals,
@@ -324,14 +331,45 @@ def report(seed, obj, model, forecast):
     )
 
 
+def recount():
+    """Public replay starts at committed predictions. No private roster required."""
+    locks = {
+        tag: h
+        for h, tag in (
+            s.split() for s in (HERE / "seals.sha256").read_text().splitlines()
+        )
+    }
+    seed = bytes.fromhex((HERE / "retired-reliability.hex").read_text())
+    hosts = json.loads((HERE / "anonymous.json").read_bytes())
+    model = prior.calibrated()
+    forecast = dict(hosts=hosts, queues=list(queues(hosts, model)))
+    require(
+        prior.digest(seed) == locks["reliability-seed"]
+        and prior.digest(prior.encode(forecast)) == locks["reliability-forecasts"],
+        "changed inputs",
+    )
+    result = report(pop.base.key(seed, 0, "konly-reliability19"), None, model, forecast)
+    expected = json.loads((HERE / "reliability.json").read_bytes())
+    for name in ("audit", "already_measured", "pool", "isolated"):
+        del expected[name]
+    require(prior.encode(result) == prior.encode(expected), "different public scores")
+    print("Reproduced the sealed decisions, scores and calibration statistics.")
+
+
 def main():
     os.umask(0o077)
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("roster", "prepare", "predict", "score"))
-    p.add_argument("folder", type=Path)
+    p.add_argument(
+        "action", choices=("roster", "prepare", "predict", "score", "recount")
+    )
+    p.add_argument("folder", nargs="?", type=Path)
     p.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     args = p.parse_args()
     action, folder = args.action, args.folder
+    if action == "recount":
+        return recount()
+    if folder is None:
+        p.error("supply the private directory")
     if action == "roster":
         data = prior.encode(roster(folder))
         checked(data)
