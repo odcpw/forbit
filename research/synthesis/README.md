@@ -43,6 +43,13 @@ per star to about one minute. Plain regression performed similarly.
 All three large misses occurred in a contaminated aperture. The new
 activity and combined detector experiments failed their safeguards.
 
+[Two further visits of HAT-P-37](../separation/) localized the rapid
+variation to a nearby eclipsing binary and the predicted transit to the
+planet host. In simulation, separating sources recovered 437 of 840
+targets versus 381 with time filtering. On recorded TESS backgrounds
+it recovered 15 of 288 versus 17. The separate faint ranking also
+failed its safeguards. All production decisions remain unchanged.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly
