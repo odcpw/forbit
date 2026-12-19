@@ -130,7 +130,7 @@ def inject(raw, truth, a, depth, r):
     return band, t, y, e, g, dx, dy
 
 
-def observation(seed, i, background=None):
+def realization(seed, i, background=None):
     name, bank, truth, a, key = draw(seed, i)
     if background is None:
         background = [
@@ -142,11 +142,24 @@ def observation(seed, i, background=None):
     depth = min(
         0.035, a["sn"] * sigma / math.sqrt(len(k[1]) * truth["width"] / truth["period"])
     )
+    return name, bank, truth, a, key, k, t, depth
+
+
+def observation(seed, i, background=None):
+    name, bank, truth, a, key, k, t, depth = realization(seed, i, background)
     return (
         name,
         bank,
         [inject(b, truth, a, depth, base.rng(key, i, "extra" + b[0])) for b in (k, t)],
     )
+
+
+def answer(seed, i, background=None):
+    name, _, truth, a, key, _, t, depth = realization(seed, i, background)
+    if truth["kind"] == "target":
+        y = inject(t, truth, a, depth, base.rng(key, i, "extraT"))[2]
+        truth["weak"] = bool(np.sum(((t[2] - y) / t[3]) ** 2) < 9)
+    return name, truth
 
 
 def roster(root):
