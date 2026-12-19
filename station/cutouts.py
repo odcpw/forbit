@@ -1,7 +1,7 @@
-"""Lossless cold storage for the archive watch's TESSCut ZIPs.
+"""Lossless cold storage for verified watch and retired lab TESSCut ZIPs.
 
-The digest always names the original ZIP. Only verified watch inputs can
-be packed. A missing or damaged cold object is never a successful read.
+The digest always names the original ZIP. A missing or damaged cold
+object is never a successful read.
 """
 
 import fcntl
@@ -17,17 +17,28 @@ from contextlib import contextmanager
 
 LIMIT = 128 * 1024**2
 HOT = 3600
-URL = re.compile(
-    r"https://mast\.stsci\.edu/tesscut/api/v0\.1/astrocut\?"
-    r"ra=\d{1,3}\.\d{6}&dec=-?\d{1,2}\.\d{6}&x=9&y=9&units=px&sector=(\d+)"
-)
 
 
-def eligible(item):
+def _pattern(digits):
+    decimal = rf"\.\d{{{digits}}}"
+    return re.compile(
+        r"https://mast\.stsci\.edu/tesscut/api/v0\.1/astrocut\?"
+        + r"ra=\d{1,3}"
+        + decimal
+        + r"&dec=-?\d{1,2}"
+        + decimal
+        + r"&x=9&y=9&units=px&sector=(\d+)"
+    )
+
+
+URL, LAB_URL = _pattern(6), _pattern(7)
+
+
+def eligible(item, pattern=URL):
     return (
         isinstance(item, dict)
         and isinstance(item.get("url"), str)
-        and URL.fullmatch(item["url"]) is not None
+        and pattern.fullmatch(item["url"]) is not None
         and isinstance(item.get("sha256"), str)
         and re.fullmatch("[0-9a-f]{64}", item["sha256"]) is not None
         and type(item.get("bytes")) is int
@@ -43,16 +54,38 @@ def _regular(path, maximum):
 
 
 def _inflate(path, item):
+    return _decode(path, item["sha256"], item["bytes"])
+
+
+def _decode(path, digest, size=None):
     _regular(path, LIMIT)
     decoder = zlib.decompressobj()
-    data = decoder.decompress(path.read_bytes(), item["bytes"] + 1)
+    data = decoder.decompress(path.read_bytes(), (LIMIT if size is None else size) + 1)
     if (
         not decoder.eof
         or decoder.unused_data
-        or len(data) != item["bytes"]
-        or hashlib.sha256(data).hexdigest() != item["sha256"]
+        or len(data) > LIMIT
+        or (size is not None and len(data) != size)
+        or hashlib.sha256(data).hexdigest() != digest
     ):
         raise ValueError("cold cutout failed original SHA-256 or length check")
+    return data
+
+
+def read_digest(path):
+    """Allow archived field studies with only the original digest to replay."""
+    if not re.fullmatch("[0-9a-f]{64}", path.name):
+        raise ValueError("Bad cutout digest")
+    try:
+        _regular(path, LIMIT)
+        data = path.read_bytes()
+    except FileNotFoundError:
+        cold = path.parent.parent / "packed-tess"
+        if path.parent.name != "raw" or cold.is_symlink():
+            raise
+        return _decode(cold / path.name, path.name)
+    if hashlib.sha256(data).hexdigest() != path.name:
+        raise ValueError("Changed cutout")
     return data
 
 
@@ -89,7 +122,7 @@ def _install(path, data):
 
 def ensure(raw, item):
     """Materialize for ordinary path-based readers, retaining the cold master."""
-    if not eligible(item):
+    if not (eligible(item) or eligible(item, LAB_URL)):
         return
     cold = raw.parent / "packed-tess"
     cold.mkdir(mode=0o700, exist_ok=True)
@@ -107,9 +140,9 @@ def ensure(raw, item):
             os.utime(path, ns=(time.time_ns(), s.st_mtime_ns), follow_symlinks=False)
 
 
-def pack(raw, item, cutoff):
-    if not eligible(item):
-        raise ValueError("not a watch cutout")
+def pack(raw, item, cutoff, *, lab_guard=None):
+    if not eligible(item, LAB_URL if lab_guard is not None else URL):
+        raise ValueError("not a matching cutout")
     cold = raw.parent / "packed-tess"
     path = raw / item["sha256"]
     packed = cold / item["sha256"]
@@ -131,9 +164,13 @@ def pack(raw, item, cutoff):
         _install(packed, encoded)
     # Verify from the installed object, never just the in-memory compressor.
     verified = _regular(packed, LIMIT)
-    if _inflate(packed, item) != data:
+    if (lab_guard is not None and verified.st_nlink != 1) or _inflate(
+        packed, item
+    ) != data:
         raise ValueError("cutout round trip failed")
     with _lock(cold):
+        if lab_guard is not None and not lab_guard(item):
+            return 0
         current = _regular(path, LIMIT)
         stored = _regular(packed, LIMIT)
         if (
@@ -171,7 +208,7 @@ def inputs(root):
     return found, invalid
 
 
-def rotate(root, apply, workers):
+def rotate(root, apply, workers, *, lab=False):
     import shutil
     from concurrent.futures import ThreadPoolExecutor
 
@@ -179,16 +216,25 @@ def rotate(root, apply, workers):
 
     raw = root / "raw"
     cold = root / "packed-tess"
-    items, invalid = inputs(root)
     cutoff = time.time() - HOT
+    guard = None
+    if lab:
+        import lab_cutouts
+
+        cutoff = time.time() - lab_cutouts.HOT
+        items, invalid, guard = lab_cutouts.inventory(root, cutoff)
+    else:
+        items, invalid = inputs(root)
     pending = []
     missing = 0
     for key, item in items.items():
         path = raw / key
         if not path.exists():
             missing += not (cold / key).is_file()
-        elif path.lstat().st_ctime < cutoff:
-            pending.append(item)
+        else:
+            s = path.lstat()
+            if s.st_ctime < cutoff and stat.S_ISREG(s.st_mode) and s.st_nlink == 1:
+                pending.append(item)
     print(
         json.dumps(
             {
@@ -203,6 +249,8 @@ def rotate(root, apply, workers):
     )
     if not apply:
         return
+    if lab and (invalid or missing or cold.is_symlink() or raw.is_symlink()):
+        raise SystemExit("Lab inventory incomplete or unsafe")
     if not pending:
         if missing:
             raise SystemExit(1)
@@ -213,7 +261,7 @@ def rotate(root, apply, workers):
         try:
             if shutil.disk_usage(root).free < FREE_FLOOR + GIB:
                 raise OSError("free-space floor")
-            return pack(raw, item, cutoff)
+            return pack(raw, item, cutoff, lab_guard=guard)
         except (ValueError, OSError, zlib.error) as e:
             print("Held", item["sha256"], type(e).__name__, flush=True)
             return -1
@@ -255,10 +303,37 @@ if __name__ == "__main__":
         metavar="DIGEST",
         help="restore and hash-check a watch report's inputs, then print its source directory",
     )
+    action.add_argument(
+        "--restore-lab",
+        metavar="DIGEST",
+        help="restore one original lab packet's TESS cutouts",
+    )
+    parser.add_argument(
+        "--lab",
+        action="store_true",
+        help="inventory terminal lab cutouts instead of watch inputs",
+    )
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
     args = parser.parse_args()
-    if args.restore_watch is None:
-        rotate(ROOT, args.apply, args.workers)
+    if args.restore_lab:
+        import lab_cutouts
+
+        doc = lab_cutouts._report(ROOT / "station/lab", args.restore_lab)
+        if doc["program"] != "TESS":
+            parser.error("Expected a TESS packet")
+        directory = lab_cutouts.software(ROOT / "station", doc)
+        for item in doc["inputs"]:
+            if eligible(item, LAB_URL):
+                ensure(ROOT / "raw", item)
+                data = (ROOT / "raw" / item["sha256"]).read_bytes()
+                if (
+                    len(data) != item["bytes"]
+                    or hashlib.sha256(data).hexdigest() != item["sha256"]
+                ):
+                    raise ValueError("Lab input mismatch")
+        print(directory)
+    elif args.restore_watch is None:
+        rotate(ROOT, args.apply, args.workers, lab=args.lab)
     else:
         from common import DATA, evidence_files, fb, sha
 

@@ -241,6 +241,26 @@ The code lives under `~/.local/opt/forbit` and all station data under `~/.local/
 
 **Lossless TESS storage.** Run `python station/cutouts.py` for an inventory. Install the matching station readers first, then copy `station/forbit-cutouts.{service,timer}` to `~/.config/systemd/user/`, reload the user manager and enable `forbit-cutouts.timer` with `--now`. Every 30 minutes the timer considers 9×9 TESSCut ZIPs used by hash-verified watch reports. It skips files touched in the last hour. Before removing a raw copy it reads the installed zlib file back, checks the length and original SHA-256, and compares every byte. The watch, replay and export paths restore the exact ZIP on access.
 
+**Retired lab visits.** This step is manual. With matching station
+readers installed, run `python -B station/cutouts.py --lab` for an inventory.
+Add `--apply` to compress only terminal TESS lab packets with one 9×9
+TESSCut at seven decimal places. The result, URL pointer and single-link
+raw file must have aged past the 24-hour lab cache lifetime. The selector
+checks the packet, archived software, originating tile, lead and source
+pointer. It excludes review cases, histories and queued work, then
+rechecks the recorded disposition, queue, packet and pointer before
+removing the verified redundant raw copy. No lab report or URL record
+is rewritten.
+
+Current field studies can read the compressed bytes directly. For an
+older study or a library that expects an ordinary raw path, restore
+the packet first with `python -B station/cutouts.py --restore-lab DIGEST`
+using the full lab packet hash. This checks the saved source files,
+prints the version directory and verifies the restored TESS ZIPs.
+Leave room for the raw copies. The pinned archive engine and the
+lab's network cache do not themselves unpack cold files. Replaying
+the published inputs offline avoids refreshing an expired URL.
+
 Back up **both** `packed-tess/` and `raw/`. Each can hold the only copy of an observation. Older station readers require the raw ZIPs. Stop the timer before downgrading and first restore any packed inputs you need with the current reader. Check `journalctl --user -u forbit-cutouts.service` for held objects, missing files and invalid reports. Unique evidence still accumulates and the same storage limits apply.
 
 **Replaying an older watch report.** The current extraction can differ from the version used to create the report. For example, the way missing aperture pixels contribute to background subtraction changed in December 2026. Keep the original report. From the installation directory, set `digest` to its full 64-character watch digest. The first command verifies the report, source files and restored inputs and prints the archived source directory. It never runs archived code.

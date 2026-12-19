@@ -12,9 +12,9 @@ from scipy.ndimage import median_filter
 
 
 def images(lead, sector, path):
-    raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != path.name:
-        raise ValueError("Changed cutout")
+    from cutouts import read_digest
+
+    raw = read_digest(path)
     with ZipFile(BytesIO(raw)) as z:
         files = [x for x in z.infolist() if x.filename.lower().endswith(".fits")]
         if len(files) != 1 or files[0].file_size > 96 * 1024**2:

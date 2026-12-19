@@ -160,6 +160,51 @@ class TestArchiveValidation(unittest.TestCase):
         self.assertEqual(raw.read_bytes(), original)
         cold.write_bytes(encoded)
 
+    def test_retired_tess_lab_packet_rechecks_queue_before_handoff(self):
+        from contextlib import closing
+        import cutouts
+        import lab_cutouts
+        import time
+
+        url = ("https://mast.stsci.edu/tesscut/api/v0.1/astrocut?"
+               "ra=10.0000000&dec=-2.0000000&x=9&y=9&units=px&sector=33")
+        path = archive.RAW / "lab-input"
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("target.fits", b"TESS" * 4096)
+        raw = path.read_bytes()
+        item = archive.ingest(path, url, "zip")
+        path = archive.RAW / item["sha256"]
+        lead = dict(ra=10., dec=-2., index=3)
+        tile = dict(sector=33, cam=1, ccd=4, flux_sha256="a"*64, result=dict(leads=[lead]))
+        key = common.fb.identity(tile)
+        (common.DATA / "tiles").mkdir(exist_ok=True)
+        archive.write_json(common.DATA / "tiles" / (key + ".json"), tile)
+        doc = dict(lead=lead, original=key, training_sha256=tile["flux_sha256"],
+                   cutout=dict(status="Depth not recovered"))
+        with closing(common.connect()) as db:
+            lab_review.init(db)
+            lab_review.save(db, "TESS", "S33 C1.4 #3", "excluded",
+                            "Depth not recovered", doc, [item])
+            db.commit()
+            self.assertFalse(lab_cutouts.inventory(archive.ROOT, time.time() - 86400)[0])
+            cutoff = time.time() + 60
+            items, invalid, guard = lab_cutouts.inventory(archive.ROOT, cutoff)
+            self.assertIn(item["sha256"], items)
+            self.assertFalse(invalid)
+            (archive.ROOT / "packed-tess").mkdir(exist_ok=True)
+            with self.assertRaises(ValueError):
+                cutouts.pack(archive.RAW, item, cutoff)
+            db.execute("insert into lab_queue(lane,target) values ('TESS','S33 C1.4 #3')")
+            db.commit()
+            self.assertEqual(cutouts.pack(archive.RAW, item, cutoff, lab_guard=guard), 0)
+            self.assertEqual(path.read_bytes(), raw)
+            db.execute("delete from lab_queue where lane='TESS' and target='S33 C1.4 #3'")
+            db.commit()
+            self.assertGreater(cutouts.pack(archive.RAW, item, cutoff, lab_guard=guard), 0)
+            self.assertFalse(path.exists())
+            self.assertEqual(cutouts.read_digest(path), raw)
+            self.assertEqual(common.evidence_files({"cut": item})["cut"].read_bytes(), raw)
+
     def test_cached_archive_error_requires_a_valid_replacement(self):
         from contextlib import nullcontext
         from unittest.mock import patch

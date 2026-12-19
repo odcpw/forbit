@@ -17,6 +17,9 @@ from common import DATA, DB, HERE, RAW, archive_sources, fb, sha, utc, write_jso
 
 
 def pinned(ref):
+    from cutouts import ensure
+
+    ensure(RAW, ref)
     path = RAW / ref["sha256"]
     if sha(path) != ref["sha256"]:
         raise ValueError("Changed archive input")
