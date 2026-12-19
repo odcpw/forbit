@@ -1,0 +1,14 @@
+[Unit]
+Description=Check published TESS sectors against frozen transit forecasts
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -BI research/forward/follow.py check %h/.local/share/forbit
+Nice=15
+IOSchedulingClass=idle
+MemoryMax=1G
+TimeoutStartSec=2h
+UMask=0077
+NoNewPrivileges=true

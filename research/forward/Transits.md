@@ -127,3 +127,35 @@ The experiment measures accuracy conditional on a measurable event.
 Data gaps, failed fits and unsampled epochs provide no
 evidence of a missed planet. None of these historical comparisons alone
 allows promotion. A future observed sample is still required.
+
+## Prospective panel
+
+Before opening the historical test sector, publish the table of all
+four forecasts for every trainable star. Reuse the same fits unchanged
+for the [scheduled TESS sectors](https://heasarc.gsfc.nasa.gov/docs/tess/sector.html)
+112 through 125. Process sectors in order. Take only the first released
+two-minute product for each enrolled TIC, even if no event can be
+measured. Do not let later visits replace failures. Keep the full roster
+in the denominator. Compute the same host-level contrasts once all
+hosts have appeared or the last sector has been processed. This repeat
+uses the same stars at genuinely later dates. It cannot establish
+performance on unseen stars.
+
+Three targets are on the [MIT Sector 112 target list](https://tess.mit.edu/public/target_lists/2m/all_targets_S112_v1.csv).
+The calendar lists predicted centres within a nominal date window from
+December 22, 2026 (included) to January 17, 2027 (excluded), using
+midnight TDB as the date boundary. Actual sampling and gaps remain
+unknown. Each line gives a common event number and the four predictions
+in BJD TDB. The approximate geocentric UTC column uses the individual
+timing regression, with its box fallback, subtracting projected Earth
+light time iteratively with the built-in Astropy ephemeris. It omits
+observatory position, proper motion and visibility. The half-width in
+minutes is a model estimate, never a guarantee. A blank indicates a
+fallback without a regression interval.
+
+The optional [watcher](follow.py) checks MAST weekly on the station.
+It waits until the scheduled end of sector 112, uses the existing
+bulk storage limit and fetches at most one product per roster entry,
+at most 2.5 MB each. Each release gets a local receipt under
+`station/forward19/` with input hashes and measured timing errors.
+The watcher cannot change rankings, send messages or publish results.

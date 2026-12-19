@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for new TESS transit measurements weekly
+
+[Timer]
+OnCalendar=Mon 2027..2028-*-* 07:40:00 UTC
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target
