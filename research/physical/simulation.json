@@ -1,0 +1,391 @@
+{
+  "arms": {
+    "K": {
+      "activity": 6,
+      "artifact": 114,
+      "binary": 176,
+      "blend": 89,
+      "controls": 385,
+      "correct": 418,
+      "correct_nominees": 681,
+      "empty": 90,
+      "faint_correct": 36,
+      "false_reviews": 516,
+      "harmonic": 52,
+      "near": 49,
+      "nominated": 1867,
+      "other": 30,
+      "weak_correct": 263,
+      "wrong_period": 131
+    },
+    "K_physics": {
+      "activity": 5,
+      "artifact": 122,
+      "binary": 175,
+      "blend": 86,
+      "controls": 388,
+      "correct": 419,
+      "correct_nominees": 681,
+      "empty": 90,
+      "faint_correct": 47,
+      "false_reviews": 515,
+      "harmonic": 44,
+      "near": 50,
+      "nominated": 1867,
+      "other": 33,
+      "weak_correct": 265,
+      "wrong_period": 127
+    },
+    "both": {
+      "activity": 3,
+      "artifact": 110,
+      "binary": 176,
+      "blend": 91,
+      "controls": 380,
+      "correct": 507,
+      "correct_nominees": 907,
+      "empty": 49,
+      "faint_correct": 48,
+      "false_reviews": 468,
+      "harmonic": 38,
+      "near": 22,
+      "nominated": 2189,
+      "other": 28,
+      "weak_correct": 306,
+      "wrong_period": 88
+    },
+    "expanded": {
+      "activity": 3,
+      "artifact": 110,
+      "binary": 176,
+      "blend": 91,
+      "controls": 380,
+      "correct": 477,
+      "correct_nominees": 833,
+      "empty": 49,
+      "faint_correct": 45,
+      "false_reviews": 498,
+      "harmonic": 38,
+      "near": 52,
+      "nominated": 2189,
+      "other": 28,
+      "weak_correct": 280,
+      "wrong_period": 118
+    },
+    "physics": {
+      "activity": 5,
+      "artifact": 110,
+      "binary": 176,
+      "blend": 90,
+      "controls": 381,
+      "correct": 426,
+      "correct_nominees": 681,
+      "empty": 90,
+      "faint_correct": 51,
+      "false_reviews": 508,
+      "harmonic": 45,
+      "near": 48,
+      "nominated": 1867,
+      "other": 34,
+      "weak_correct": 259,
+      "wrong_period": 127
+    },
+    "refined": {
+      "activity": 5,
+      "artifact": 110,
+      "binary": 176,
+      "blend": 90,
+      "controls": 381,
+      "correct": 454,
+      "correct_nominees": 750,
+      "empty": 90,
+      "faint_correct": 54,
+      "false_reviews": 480,
+      "harmonic": 44,
+      "near": 21,
+      "nominated": 1867,
+      "other": 34,
+      "weak_correct": 283,
+      "wrong_period": 99
+    },
+    "selective": {
+      "activity": 6,
+      "artifact": 109,
+      "binary": 178,
+      "blend": 90,
+      "controls": 383,
+      "correct": 421,
+      "correct_nominees": 681,
+      "empty": 90,
+      "faint_correct": 37,
+      "false_reviews": 513,
+      "harmonic": 52,
+      "near": 48,
+      "nominated": 1867,
+      "other": 30,
+      "weak_correct": 258,
+      "wrong_period": 130
+    }
+  },
+  "calibration": {
+    "bins": [
+      {
+        "correct": 54,
+        "filled": 261,
+        "forecast": 0.22324015347271162,
+        "observed": 0.20689655172413793,
+        "simultaneous_95": [
+          0.14791151600540745,
+          0.2762960207096613
+        ]
+      },
+      {
+        "correct": 87,
+        "filled": 221,
+        "forecast": 0.3965479158120602,
+        "observed": 0.3936651583710407,
+        "simultaneous_95": [
+          0.3122346227920637,
+          0.47953518241043186
+        ]
+      },
+      {
+        "correct": 130,
+        "filled": 231,
+        "forecast": 0.5308762740210154,
+        "observed": 0.5627705627705628,
+        "simultaneous_95": [
+          0.47850628299129766,
+          0.6445296797527353
+        ]
+      },
+      {
+        "correct": 155,
+        "filled": 221,
+        "forecast": 0.635353885961314,
+        "observed": 0.7013574660633484,
+        "simultaneous_95": [
+          0.6185986116743851,
+          0.7756907238554323
+        ]
+      }
+    ],
+    "brier": {
+      "gain": 0.03406469085613932,
+      "gain_interval_95": [
+        0.019285523017420092,
+        0.04802629696875558
+      ],
+      "model": 0.2141086235189311,
+      "reference": 0.24817331437507045
+    },
+    "brier_skill": 0.1372616993165371,
+    "ece": 0.028754969330340534,
+    "filled": 934,
+    "gates": {
+      "brier_gain": true,
+      "evaluation_support": true,
+      "log_loss_gain": true,
+      "simultaneous_bin_accuracy": true,
+      "training_support": true,
+      "weighted_gap": true
+    },
+    "log_loss": {
+      "gain": 0.07164136531952132,
+      "gain_interval_95": [
+        0.039412758157368624,
+        0.10209247560487836
+      ],
+      "model": 0.6178495555370354,
+      "reference": 0.6894909208565566
+    },
+    "pass": true
+  },
+  "checks": {
+    "expanded": {
+      "contrasts": {
+        "physics": {
+          "gates": {
+            "controls": true,
+            "faint_correct": false,
+            "false_reviews": true,
+            "gain": true,
+            "paired": true,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 408,
+            "different_host": 177,
+            "losses": 18,
+            "neither": 529,
+            "net": 51,
+            "one_sided": 1.660808686271789e-08,
+            "wins": 69
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "physics": {
+      "contrasts": {
+        "K": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": true,
+            "gain": false,
+            "paired": false,
+            "weak_correct": false,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 374,
+            "different_host": 220,
+            "losses": 44,
+            "neither": 554,
+            "net": 8,
+            "one_sided": 0.23757602499328648,
+            "wins": 52
+          },
+          "passed": false
+        },
+        "selective": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": true,
+            "gain": false,
+            "paired": false,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 377,
+            "different_host": 206,
+            "losses": 44,
+            "neither": 554,
+            "net": 5,
+            "one_sided": 0.33926600682666247,
+            "wins": 49
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "refined": {
+      "contrasts": {
+        "physics": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": true,
+            "gain": true,
+            "paired": true,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 420,
+            "different_host": 0,
+            "losses": 6,
+            "neither": 564,
+            "net": 28,
+            "one_sided": 4.182292286714073e-06,
+            "wins": 34
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "classes": {
+    "activity": 498,
+    "artifact": 449,
+    "binary": 542,
+    "blend": 481,
+    "null": 409,
+    "target": 1717
+  },
+  "cohort": "simulation",
+  "dominant_terms": {
+    "activity": 203,
+    "artifact": 26,
+    "binary": 175,
+    "blend": 56,
+    "noise": 181,
+    "target-like": 1226
+  },
+  "expansion": {
+    "added_periods": 905,
+    "correct_absent": 53,
+    "correct_harmonic": 97,
+    "correct_near": 2,
+    "hosts_with_added_periods": 410,
+    "incorrect": 170,
+    "new_nominees": 322
+  },
+  "physical_vs_omissions": {
+    "K_physics": {
+      "both": 412,
+      "different_host": 53,
+      "losses": 7,
+      "neither": 591,
+      "net": 7,
+      "wins": 14
+    },
+    "without activity": {
+      "both": 413,
+      "different_host": 82,
+      "losses": 29,
+      "neither": 569,
+      "net": -16,
+      "wins": 13
+    },
+    "without artifact": {
+      "both": 421,
+      "different_host": 23,
+      "losses": 2,
+      "neither": 596,
+      "net": 3,
+      "wins": 5
+    },
+    "without binary": {
+      "both": 403,
+      "different_host": 74,
+      "losses": 9,
+      "neither": 589,
+      "net": 14,
+      "wins": 23
+    },
+    "without blend": {
+      "both": 417,
+      "different_host": 37,
+      "losses": 7,
+      "neither": 591,
+      "net": 2,
+      "wins": 9
+    },
+    "without noise": {
+      "both": 397,
+      "different_host": 99,
+      "losses": 13,
+      "neither": 585,
+      "net": 16,
+      "wins": 29
+    },
+    "without other period": {
+      "both": 423,
+      "different_host": 16,
+      "losses": 3,
+      "neither": 595,
+      "net": 0,
+      "wins": 3
+    }
+  },
+  "promoted": false,
+  "queues": 1024
+}

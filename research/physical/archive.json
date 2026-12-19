@@ -1,0 +1,389 @@
+{
+  "arms": {
+    "K": {
+      "activity": 11,
+      "artifact": 22,
+      "binary": 23,
+      "blend": 19,
+      "controls": 81,
+      "correct": 36,
+      "correct_nominees": 68,
+      "empty": 9,
+      "faint_correct": 1,
+      "false_reviews": 115,
+      "harmonic": 13,
+      "near": 10,
+      "nominated": 343,
+      "null": 6,
+      "other": 11,
+      "weak_correct": 35,
+      "wrong_period": 34
+    },
+    "K_physics": {
+      "activity": 8,
+      "artifact": 23,
+      "binary": 22,
+      "blend": 19,
+      "controls": 79,
+      "correct": 48,
+      "correct_nominees": 68,
+      "empty": 9,
+      "faint_correct": 1,
+      "false_reviews": 103,
+      "harmonic": 9,
+      "near": 11,
+      "nominated": 343,
+      "null": 7,
+      "other": 4,
+      "weak_correct": 47,
+      "wrong_period": 24
+    },
+    "both": {
+      "activity": 8,
+      "artifact": 24,
+      "binary": 23,
+      "blend": 21,
+      "controls": 79,
+      "correct": 64,
+      "correct_nominees": 98,
+      "empty": 1,
+      "faint_correct": 1,
+      "false_reviews": 95,
+      "harmonic": 5,
+      "near": 1,
+      "nominated": 405,
+      "null": 3,
+      "other": 10,
+      "weak_correct": 63,
+      "wrong_period": 16
+    },
+    "expanded": {
+      "activity": 8,
+      "artifact": 24,
+      "binary": 23,
+      "blend": 21,
+      "controls": 79,
+      "correct": 55,
+      "correct_nominees": 85,
+      "empty": 1,
+      "faint_correct": 1,
+      "false_reviews": 104,
+      "harmonic": 7,
+      "near": 8,
+      "nominated": 405,
+      "null": 3,
+      "other": 10,
+      "weak_correct": 54,
+      "wrong_period": 25
+    },
+    "physics": {
+      "activity": 8,
+      "artifact": 23,
+      "binary": 22,
+      "blend": 19,
+      "controls": 79,
+      "correct": 48,
+      "correct_nominees": 68,
+      "empty": 9,
+      "faint_correct": 1,
+      "false_reviews": 103,
+      "harmonic": 9,
+      "near": 11,
+      "nominated": 343,
+      "null": 7,
+      "other": 4,
+      "weak_correct": 47,
+      "wrong_period": 24
+    },
+    "refined": {
+      "activity": 8,
+      "artifact": 23,
+      "binary": 22,
+      "blend": 19,
+      "controls": 79,
+      "correct": 58,
+      "correct_nominees": 81,
+      "empty": 9,
+      "faint_correct": 1,
+      "false_reviews": 93,
+      "harmonic": 7,
+      "near": 3,
+      "nominated": 343,
+      "null": 7,
+      "other": 4,
+      "weak_correct": 57,
+      "wrong_period": 14
+    },
+    "selective": {
+      "activity": 12,
+      "artifact": 21,
+      "binary": 22,
+      "blend": 19,
+      "controls": 80,
+      "correct": 37,
+      "correct_nominees": 68,
+      "empty": 9,
+      "faint_correct": 2,
+      "false_reviews": 114,
+      "harmonic": 13,
+      "near": 10,
+      "nominated": 343,
+      "null": 6,
+      "other": 11,
+      "weak_correct": 36,
+      "wrong_period": 34
+    }
+  },
+  "calibration": {
+    "bins": [
+      {
+        "correct": 3,
+        "filled": 46,
+        "forecast": 0.22324015347271162,
+        "observed": 0.06521739130434782,
+        "simultaneous_95": [
+          0.008113297021635149,
+          0.21355987504495147
+        ]
+      },
+      {
+        "correct": 18,
+        "filled": 51,
+        "forecast": 0.3965479158120602,
+        "observed": 0.35294117647058826,
+        "simultaneous_95": [
+          0.19565973703286602,
+          0.5369089760697606
+        ]
+      },
+      {
+        "correct": 24,
+        "filled": 50,
+        "forecast": 0.5308762740210154,
+        "observed": 0.48,
+        "simultaneous_95": [
+          0.3024317124298036,
+          0.6612598962595215
+        ]
+      },
+      {
+        "correct": 3,
+        "filled": 4,
+        "forecast": 0.635353885961314,
+        "observed": 0.75,
+        "simultaneous_95": [
+          0.11973694191775318,
+          0.9984338244815448
+        ]
+      }
+    ],
+    "brier": {
+      "gain": 0.04049468660415739,
+      "gain_interval_95": [
+        0.012520521032859756,
+        0.06551053929937614
+      ],
+      "model": 0.19277519977890437,
+      "reference": 0.23326988638306176
+    },
+    "brier_skill": 0.17359586028030838,
+    "ece": 0.0827509200222869,
+    "filled": 151,
+    "gates": {
+      "brier_gain": true,
+      "evaluation_support": false,
+      "log_loss_gain": true,
+      "simultaneous_bin_accuracy": false,
+      "training_support": true,
+      "weighted_gap": false
+    },
+    "log_loss": {
+      "gain": 0.09053054186422473,
+      "gain_interval_95": [
+        0.028449727358495547,
+        0.14505148502781712
+      ],
+      "model": 0.5690372022949651,
+      "reference": 0.65956774415919
+    },
+    "pass": false
+  },
+  "checks": {
+    "expanded": {
+      "contrasts": {
+        "physics": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": false,
+            "gain": true,
+            "weak_correct": true,
+            "wrong_period": false
+          },
+          "pair": {
+            "both": 44,
+            "different_host": 40,
+            "losses": 4,
+            "neither": 101,
+            "net": 7,
+            "wins": 11
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "physics": {
+      "contrasts": {
+        "K": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": true,
+            "gain": true,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 35,
+            "different_host": 58,
+            "losses": 1,
+            "neither": 111,
+            "net": 12,
+            "wins": 13
+          },
+          "passed": true
+        },
+        "selective": {
+          "gates": {
+            "controls": true,
+            "faint_correct": false,
+            "false_reviews": true,
+            "gain": true,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 35,
+            "different_host": 60,
+            "losses": 2,
+            "neither": 110,
+            "net": 11,
+            "wins": 13
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "refined": {
+      "contrasts": {
+        "physics": {
+          "gates": {
+            "controls": true,
+            "faint_correct": true,
+            "false_reviews": true,
+            "gain": true,
+            "weak_correct": true,
+            "wrong_period": true
+          },
+          "pair": {
+            "both": 48,
+            "different_host": 0,
+            "losses": 0,
+            "neither": 102,
+            "net": 10,
+            "wins": 10
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "classes": {
+    "activity": 70,
+    "artifact": 85,
+    "binary": 94,
+    "blend": 76,
+    "null": 60,
+    "target": 255
+  },
+  "cohort": "archive",
+  "dominant_terms": {
+    "activity": 8,
+    "binary": 102,
+    "noise": 28,
+    "other period": 1,
+    "target-like": 204
+  },
+  "expansion": {
+    "added_periods": 137,
+    "correct_absent": 5,
+    "correct_harmonic": 11,
+    "correct_near": 1,
+    "hosts_with_added_periods": 67,
+    "incorrect": 45,
+    "new_nominees": 62
+  },
+  "physical_vs_omissions": {
+    "K_physics": {
+      "both": 48,
+      "different_host": 0,
+      "losses": 0,
+      "neither": 112,
+      "net": 0,
+      "wins": 0
+    },
+    "without activity": {
+      "both": 47,
+      "different_host": 3,
+      "losses": 0,
+      "neither": 112,
+      "net": 1,
+      "wins": 1
+    },
+    "without artifact": {
+      "both": 48,
+      "different_host": 0,
+      "losses": 0,
+      "neither": 112,
+      "net": 0,
+      "wins": 0
+    },
+    "without binary": {
+      "both": 32,
+      "different_host": 55,
+      "losses": 2,
+      "neither": 110,
+      "net": 14,
+      "wins": 16
+    },
+    "without blend": {
+      "both": 48,
+      "different_host": 0,
+      "losses": 0,
+      "neither": 112,
+      "net": 0,
+      "wins": 0
+    },
+    "without noise": {
+      "both": 44,
+      "different_host": 18,
+      "losses": 3,
+      "neither": 109,
+      "net": 1,
+      "wins": 4
+    },
+    "without other period": {
+      "both": 48,
+      "different_host": 6,
+      "losses": 0,
+      "neither": 112,
+      "net": 0,
+      "wins": 0
+    }
+  },
+  "promoted": false,
+  "queues": 160
+}
