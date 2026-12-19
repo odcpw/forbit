@@ -30,6 +30,13 @@ with competing explanations versus 450 using the same earliest visit.
 Changing visits yielded 484 and wrong periods increased from 26 to 28
 against the earlier baseline. The combined procedure failed validation.
 
+The [19 December physical-model replication](../physical/) found only
+five extra correct slots over selective follow-up under changed noise
+and period proposals. Timing refinement gained 28 correct slots with
+the same winners, plus ten in a separate 160-queue injection test on
+measured backgrounds. Calibration transferred poorly to those backgrounds.
+All changes remain in research.
+
 ## Two gains with different explanations
 
 Suppose a star dims every five days. Every sixteenth dip is slightly
