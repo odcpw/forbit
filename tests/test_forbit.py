@@ -91,10 +91,10 @@ class TestArchiveValidation(unittest.TestCase):
     def test_bulk_leaves_capacity_for_followup(self):
         from archive_space import GIB, permits_download
 
-        self.assertTrue(permits_download(215 * GIB, 150 * GIB))
-        self.assertFalse(permits_download(215 * GIB, 150 * GIB, bulk=True))
-        self.assertFalse(permits_download(219 * GIB, 150 * GIB))
-        self.assertFalse(permits_download(150 * GIB, 121 * GIB))
+        self.assertTrue(permits_download(95 * GIB, 150 * GIB))
+        self.assertFalse(permits_download(95 * GIB, 150 * GIB, bulk=True))
+        self.assertFalse(permits_download(97 * GIB, 150 * GIB))
+        self.assertFalse(permits_download(80 * GIB, 121 * GIB))
 
     def test_stitched_preserves_tail_and_holds_corrupt_cold_copy(self):
         import stitched

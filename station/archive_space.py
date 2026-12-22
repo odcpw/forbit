@@ -7,7 +7,7 @@ import subprocess
 import time
 
 GIB = 2**30
-ARCHIVE_LIMIT = 220 * GIB
+ARCHIVE_LIMIT = 100 * GIB
 FREE_FLOOR = 120 * GIB
 # Space for transfers already in flight, journals and temporary cold-store copies.
 HEADROOM = 4 * GIB

@@ -13,11 +13,11 @@ from common import DATA, DB, ROOT, utc, write_json
 
 HOME = DATA / "reservoir"
 GB = 10**9
-CAP = 45 * GB
-# Hard database caps, leaving 1.75 GB for transaction journals and metadata.
+CAP = 12 * GB
+# Hard database caps, leaving at least 1.75 GB for transaction journals and metadata.
 LIMITS = {
-    "kepler": 30 * GB,
-    "k2": 7 * GB,
+    "kepler": 2_500_000_000,
+    "k2": 1_250_000_000,
     "ztf": 1500_000_000,
     "rubin": 1500_000_000,
     "analysis": GB,
@@ -81,27 +81,32 @@ def trim(c, name, table, batch):
         rotate(c, name, table, batch)
 
 
+def protected(name):
+    pinned = set()
+    if name == "kepler" and path("comparison").is_file():
+        with closing(read(path("comparison"))) as study:
+            pinned.update(
+                x[0]
+                for x in study.execute(
+                    "select digest from hosts where record is null or (eligible=1 and not exists(select 1 from final))"
+                )
+            )
+    if name == "kepler" and path("analysis").is_file():
+        with closing(read(path("analysis"))) as research:
+            pinned.update(
+                row[0]
+                for row in research.execute(
+                    "select digest from blind where doc is null"
+                )
+            )
+    return pinned
+
+
 def rotate(c, name, table, batch):
     while used(c) > LIMITS[name] * 0.96:
         # The research worker can be paused much longer than the intake worker.
         # A pending blind host may never be replaced with an easier arrival.
-        pinned = set()
-        if name == "kepler" and path("comparison").is_file():
-            with closing(read(path("comparison"))) as study:
-                pinned.update(
-                    x[0]
-                    for x in study.execute(
-                        "select digest from hosts where record is null or (eligible=1 and not exists(select 1 from final))"
-                    )
-                )
-        if name == "kepler" and path("analysis").is_file():
-            with closing(read(path("analysis"))) as research:
-                pinned.update(
-                    row[0]
-                    for row in research.execute(
-                        "select digest from blind where doc is null"
-                    )
-                )
+        pinned = protected(name)
         oldest = c.execute(
             f"select rowid,digest from {table} order by rowid limit ?",
             (batch + len(pinned),),
