@@ -123,7 +123,7 @@ class TestArchiveValidation(unittest.TestCase):
                "ra=290.123456&dec=43.123456&x=9&y=9&units=px&sector=32")
         blob = archive.RAW / "test-cutout"
         with zipfile.ZipFile(blob, "w") as z:
-            z.writestr("target.fits", b"x" * 65536)
+            z.writestr("target.fits", b"x" * 65536 + hashlib.shake_128(b"pixels").digest(65536) + b"y" * 65536)
         original = blob.read_bytes()
         item = archive.ingest(blob, url, "zip")
         inputs = {"cut0032": item}
@@ -159,6 +159,30 @@ class TestArchiveValidation(unittest.TestCase):
             evict()
         self.assertEqual(raw.read_bytes(), original)
         cold.write_bytes(encoded)
+
+        # A reader can renew a hot copy after retirement was planned. Once
+        # it cools again, allow regenerated ZIP headers but reject pixel drift.
+        import retention
+        from unittest.mock import patch
+        (archive.ROOT / "replay").mkdir(exist_ok=True)
+        entry = cold.stat(), cold, dict(kind="zip", item=item, screen=None)
+        self.assertEqual(retention.retire(entry), 0)
+        self.assertTrue(cold.exists())
+        evict()
+        retention.retire((cold.stat(), cold, entry[2]))
+        self.assertFalse(cold.exists())
+        changed = bytearray(original)
+        changed[0] ^= 1
+        changed[len(original)//2] ^= 1
+        with patch.object(retention, "archive_has_room", return_value=True), \
+             patch.object(retention, "urlopen", return_value=io.BytesIO(changed)):
+            with self.assertRaises(ValueError):
+                common.evidence_files(inputs)
+        self.assertFalse(raw.exists())
+        changed[len(original)//2] ^= 1
+        with patch.object(retention, "archive_has_room", return_value=True), \
+             patch.object(retention, "urlopen", return_value=io.BytesIO(changed)):
+            self.assertEqual(common.evidence_files(inputs)["cut0032"].read_bytes(), original)
 
         # A stored FITS table with repeated structure in each byte column.
         # Exercise both old and new cold formats without creating hot leases.

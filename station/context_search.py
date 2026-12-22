@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import math
+import sqlite3
 import subprocess
 import time
 import traceback
@@ -441,6 +442,19 @@ def tracklets(c):
 
 
 def step(c, index, name):
+    # A rotating stream may still be committing after the reader's timeout.
+    # The offset and any findings commit atomically. Retry this source on the
+    # next pass and let the other three sources make progress in the meantime.
+    try:
+        return consume_next(c, index, name)
+    except sqlite3.OperationalError as exc:
+        if getattr(exc, "sqlite_errorcode", 0) & 255 != sqlite3.SQLITE_BUSY:
+            raise
+        print(f"{name} database busy, deferring batch", flush=True)
+        return None
+
+
+def consume_next(c, index, name):
     isalert = name in ("ztf", "rubin")
     row = c.execute("select n from offsets where source=?", (name,)).fetchone()
     last = row[0] if row else 0

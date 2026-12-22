@@ -1,5 +1,5 @@
 [Unit]
-Description=fOrbit lossless TESS and Kepler rotation
+Description=fOrbit archive rotation and replay receipts
 
 [Service]
 Type=oneshot
@@ -7,6 +7,8 @@ WorkingDirectory=%h/.local/opt/forbit
 Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/cutouts.py --apply --workers 4
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/stitched.py --apply --workers 2
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/retention.py --apply
+TimeoutStartSec=45min
 Nice=15
 IOSchedulingClass=idle
 MemoryMax=3G

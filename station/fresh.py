@@ -3,6 +3,7 @@
 import json
 import time
 
+import ephemeris_check
 from common import DATA, fb, utc
 
 
@@ -93,7 +94,13 @@ def recent(c):
                     digest=runs[1][0], frames=runs[1][2], leads=len(earlier)
                 )
         tiles.append(item)
-    return dict(stamp=utc(), feeds=feeds, tiles=tiles, alerts=alerts)
+    return dict(
+        stamp=utc(),
+        feeds=feeds,
+        tiles=tiles,
+        alerts=alerts,
+        ephemerides=ephemeris_check.recent(c),
+    )
 
 
 def report(c, digest):

@@ -179,9 +179,13 @@ def archive_budget(url, *, lab=False):
 def evidence_files(inputs):
     """Rehydrate watch ZIPs before applying the engine's usual digest checks."""
     from cutouts import ensure
+    from retention import lease, restore
 
     for item in inputs.values():
+        lease(RAW, item)
         ensure(RAW, item)
+        if not (RAW / item["sha256"]).exists():
+            restore(ROOT, item["sha256"])
     return fb.files(inputs)
 
 
@@ -216,6 +220,27 @@ def cached_extra(url, kind):
 
 
 def get(url, kind="fits", refresh=False):
+    # Only an intentional retirement authorizes network restoration. A
+    # corrupt or accidentally missing original remains a hard failure.
+    if not refresh and kind in ("fits", "zip"):
+        ptr = _archive.pointer(url)
+        if ptr.is_file():
+            item = json.loads(ptr.read_bytes())
+            key = item.get("sha256", "")
+            if kind == "fits" and item.get("url") == url:
+                from retention import lease
+
+                lease(RAW, item)
+            if (
+                item.get("url") == url
+                and isinstance(key, str)
+                and re.fullmatch("[a-f0-9]{64}", key)
+                and not (RAW / key).exists()
+                and not (ROOT / "packed-tess" / key).exists()
+            ):
+                from retention import restore
+
+                restore(ROOT, key)
     if kind in ("fits", "json", "csv"):
         return _archive.get(url, kind, refresh=refresh)
     if not refresh and (item := cached_extra(url, kind)) is not None:

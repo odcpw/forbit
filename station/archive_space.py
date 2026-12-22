@@ -20,7 +20,7 @@ def permits_download(used, free, *, bulk=False):
     return 0 <= used <= ARCHIVE_LIMIT - reserve and free >= FREE_FLOOR + reserve
 
 
-def usage(root):
+def usage(root, *, fresh=False):
     """Share a short-lived measurement across workers. Never use a partial scan."""
     with (root / ".archive-usage").open("a+") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
@@ -28,7 +28,7 @@ def usage(root):
         try:
             state = json.load(f)
             if (
-                0 <= time.time() - state["stamp"] < SAMPLE_SECONDS
+                not fresh and 0 <= time.time() - state["stamp"] < SAMPLE_SECONDS
                 and type(state["used"]) is int
                 and state["used"] > 0
             ):

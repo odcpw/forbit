@@ -13,7 +13,13 @@ import reservoir as store
 
 
 def shrink(name, apply):
-    with store.lock(name), store.admission():
+    with (
+        store.lock(name),
+        store.lock("analysis"),
+        store.lock("secondary"),
+        store.lock("comparison"),
+        store.admission(),
+    ):
         path = store.path(name)
         if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
             raise ValueError("unsafe database path")

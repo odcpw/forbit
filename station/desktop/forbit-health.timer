@@ -1,0 +1,11 @@
+[Unit]
+Description=Check fOrbit for stalled work and storage pauses
+
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=forbit-health.service
+
+[Install]
+WantedBy=timers.target

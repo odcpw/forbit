@@ -133,7 +133,7 @@ The private station samples bright and dark [DESI DR1](https://data.desi.lbl.gov
 
 Open **About this observatory → Multiwavelength fields → Browse surveys and download evidence**. Download and unpack a field ZIP. Check `sha256sum -c SHA256SUMS` and run `python replay_field.py` with the CPU dependencies in `requirements.txt`. Replay reads saved responses offline, recomputes the selected rows, associations and shifted controls, and compares them with `field.json`. Each pair's zero-based `a` and `b` index the rows of its left and right products. The seed position is an input. Replay cannot supply missing coverage or prove an identification.
 
-The station reserves 500 MB of its 45 GB cache for these fields and limits response data to 1.6 GB per rolling day. Older files rotate out. A closed field may include empty or capped tables and may lack data from unreachable services. Coordinates come from different epochs. Multiple rows, source motion, crowding and patchy coverage complicate matching. Shifted counts use positions with room for all four offsets in the requested cone and do not estimate a discovery probability. These measurements cannot promote a lead or trigger outreach.
+The station reserves 500 MB of its 12 GB cache for these fields and limits response data to 1.6 GB per rolling day. Older files rotate out. A closed field may include empty or capped tables and may lack data from unreachable services. Coordinates come from different epochs. Multiple rows, source motion, crowding and patchy coverage complicate matching. Shifted counts use positions with room for all four offsets in the requested cone and do not estimate a discovery probability. These measurements cannot promote a lead or trigger outreach.
 
 ### Inspect an object and replay its score
 
@@ -153,7 +153,7 @@ Infrared positions request six [SPHEREx](https://irsa.ipac.caltech.edu/data/SPHE
 
 ### Locked DESI comparison
 
-Version 1 remains an archived pilot. Version 2 reserves 600 MB within the existing 45 GB ceiling. Read the [locked protocol, limitations and reproduction instructions](station/COLOURS.md). The private dashboard offers **Download the CPU methods and synthetic benchmark** under **Blind colour study**. This code-only ZIP contains no sky data or station configuration. The separate real-data replay becomes available after closure. A passing comparison can only qualify the five-band method for manual review. Exploratory scores across other channels have no calibrated significance. No candidate can be promoted or sent to a specialist from this pipeline.
+Version 1 remains an archived pilot. Version 2 reserves 600 MB within the 12 GB rolling cache. Read the [locked protocol, limitations and reproduction instructions](station/COLOURS.md). The private dashboard offers **Download the CPU methods and synthetic benchmark** under **Blind colour study**. This code-only ZIP contains no sky data or station configuration. The separate real-data replay becomes available after closure. A passing comparison can only qualify the five-band method for manual review. Exploratory scores across other channels have no calibrated significance. No candidate can be promoted or sent to a specialist from this pipeline.
 
 ## Replay the balanced blind trials
 
@@ -172,7 +172,7 @@ Open **About this observatory → Secondary discovery channels** on the private 
 
 `forbit-secondary` collects earlier alternate-period flags and compares the box and expanded brightening searches on observed Kepler curves in the rolling cache. For rejected transits it tries the wider timing correction only when the original fit could change, requiring the narrow veto to reproduce. It skips the three reserved Kepler partitions, sealed targets and identified study aliases. It neither downloads nor pins data. Older flags may outlive their cached curves.
 
-The worker checkpoints separately within 150 MB of the 45 GB cache. Its inputs are read-only. A flag creates no survey, alert or outreach entry. Keep these observations out of future blind tests. Any production change needs fresh blind validation against predeclared criteria and manual approval.
+The worker checkpoints separately within 150 MB of the 12 GB cache. Its inputs are read-only. A flag creates no survey, alert or outreach entry. Keep these observations out of future blind tests. Any production change needs fresh blind validation against predeclared criteria and manual approval.
 
 ## Reproducibility and installation
 

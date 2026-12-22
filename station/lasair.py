@@ -129,40 +129,45 @@ def consume(name):
             )
             if messages:
                 store.trim(db, name, "packets", 512)
-            with db:
-                for m in messages:
-                    if m.error():
-                        raise RuntimeError(str(m.error()))
-                    raw = m.value()
-                    try:
-                        if not raw or len(raw) > (
-                            12_000_000 if name == "rubin" else 512_000
-                        ):
-                            raise ValueError("Packet bounds")
-                        entry = normalize(name, raw)
-                    except BrokerNotice as notice:
-                        ts = m.timestamp()[1]
-                        db.execute(
+            # Decode and compress the bounded batch before taking the write
+            # lock. Commit packets and broker offsets together as before.
+            writes = []
+            for m in messages:
+                if m.error():
+                    raise RuntimeError(str(m.error()))
+                raw = m.value()
+                try:
+                    if not raw or len(raw) > (
+                        12_000_000 if name == "rubin" else 512_000
+                    ):
+                        raise ValueError("Packet bounds")
+                    entry = normalize(name, raw)
+                except BrokerNotice as notice:
+                    ts = m.timestamp()[1]
+                    writes.append(
+                        (
                             """insert into notices values(?,?,?,1)
-                               on conflict(topic) do update set seen=seen+1,
-                               produced=max(produced,excluded.produced), message=excluded.message""",
+                           on conflict(topic) do update set seen=seen+1,
+                           produced=max(produced,excluded.produced), message=excluded.message""",
                             (
                                 m.topic(),
                                 utc(ts / 1000) if ts > 0 else utc(),
                                 str(notice),
                             ),
                         )
-                    except (
-                        KeyError,
-                        TypeError,
-                        ValueError,
-                        OverflowError,
-                        AttributeError,
-                    ):
-                        skipped += 1
-                    else:
-                        ts = m.timestamp()[1]
-                        db.execute(
+                    )
+                except (
+                    KeyError,
+                    TypeError,
+                    ValueError,
+                    OverflowError,
+                    AttributeError,
+                ):
+                    skipped += 1
+                else:
+                    ts = m.timestamp()[1]
+                    writes.append(
+                        (
                             "insert or ignore into packets values(?,?,?,?,?,?,?,?,?,?,?,?)",
                             (
                                 hashlib.sha256(raw).hexdigest(),
@@ -175,10 +180,16 @@ def consume(name):
                                 zlib.compress(raw, 1),
                             ),
                         )
-                    db.execute(
+                    )
+                writes.append(
+                    (
                         "insert or replace into positions values(?,?,?)",
                         (m.topic(), m.partition(), m.offset() + 1),
                     )
+                )
+            with db:
+                for statement, parameters in writes:
+                    db.execute(statement, parameters)
             if time.monotonic() - last >= 15:
                 # Refresh broker metadata even on a night with no alerts.
                 client.list_topics(assignment[0].topic, timeout=12)

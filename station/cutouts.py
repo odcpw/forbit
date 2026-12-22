@@ -271,7 +271,8 @@ def rotate(root, apply, workers, *, lab=False):
     for key, item in items.items():
         path = raw / key
         if not path.exists():
-            missing += not (cold / key).is_file()
+            retired = not lab and (root / "replay" / key).is_file()
+            missing += not (cold / key).is_file() and not retired
         else:
             s = path.lstat()
             if s.st_ctime < cutoff and stat.S_ISREG(s.st_mode) and s.st_nlink == 1:

@@ -237,7 +237,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python engine/forbit.py export a0dda577404b
 
 For a promising signal, obtain an independent reduction, check neighboring sources and aliases, and seek professional review with the raw inputs, window timings, comparison results and caveats. Review attribution, data rights and discovery-credit rules in the [project guide](../README.md) before contacting anyone.
 
-The code lives under `~/.local/opt/forbit` and all station data under `~/.local/share/forbit`. Preserve the whole directory, especially the SQLite queue and compact records in `station/index.db`, the WAL, archived code, source catalogue, URLs and content-addressed inputs. Failed work is deferred with increasing delay. Completed records survive service restarts. Confirmation, ZTF, vetting and watch workers check a 220 GiB archive limit and a 120 GiB free-space floor. They leave 1 GiB of headroom at each periodic check. The separate rolling cache still has a 45 GB limit. Streaming first passes use the free-space guard. Inspect the log if a worker is paused, repeatedly deferred or waiting on the archive. The historical evidence archive is preserved. Fresh sky has separate pixel and alert retention as described above. These continuous searches consume substantial bandwidth and power. The historical source and survey lists are finite.
+The code lives under `~/.local/opt/forbit` and all station data under `~/.local/share/forbit`. Preserve the whole directory, especially the SQLite queue and compact records in `station/index.db`, the WAL, archived code, source catalogue, URLs and content-addressed inputs. Failed work is deferred with increasing delay. Completed records survive service restarts. The archive budget is 100 GiB including a 12 GB rolling cache. Keep at least 120 GiB free on the drive. The rolling cache stops at 140 GiB free. The [retention policy](#archive-rotation-and-replay) describes what can leave the disk and how to restore it. Fresh sky has separate pixel and alert retention as described above. These continuous searches consume substantial bandwidth and power. The historical source and survey lists are finite.
 
 **Lossless TESS storage.** Run `python station/cutouts.py` for an inventory. Install the matching station readers first, then copy `station/forbit-cutouts.{service,timer}` to `~/.config/systemd/user/`, reload the user manager and enable `forbit-cutouts.timer` with `--now`. Every 30 minutes the timer considers 9×9 TESSCut ZIPs used by hash-verified watch reports. It skips files touched in the last hour. Before removing a raw copy it reads the installed zlib file back, checks the length and original SHA-256, and compares every byte. The watch, replay and export paths restore the exact ZIP on access.
 
@@ -327,10 +327,68 @@ promotions and resampling inputs stay ordinary FITS. A compressed copy is
 read back, verified against the screen and compared byte for byte before
 the original path is retired. Older installations require unpacking first.
 
+## Archive rotation and replay
+
 Admission uses the larger of apparent and allocated bytes under the data
 root, including the rolling caches. The shared measurement in
 `.archive-usage` is reused for up to 20 seconds. Bulk intake yields at
-214 GiB, follow-up at 216 GiB, below the 220 GiB ceiling. This is cooperative
+94 GiB, follow-up at 96 GiB, below the 100 GiB ceiling. This is cooperative
 admission. Filesystem quotas are separate. If irreplaceable evidence fills
 the budget, new downloads can pause again. Check the measurement, disk
 reserve, timer logs and active queues before resuming.
+
+The cutout timer runs about every 30 minutes. It first compresses older
+cutouts and stitched curves. At 88 GiB the [retention worker](retention.py)
+aims for 81 GiB. It retires reproducible inputs older than an hour, including
+completed control exposures, selected KBonus curves, ZTF images and quiet
+TESS visits. It checks the original bytes, writes a receipt under `replay/`
+and rechecks the file under lock. Keep those receipts in backups. A receipt
+includes the original hash, URL and size. TESScut receipts also store the
+edges of the ZIP because the service regenerates header metadata.
+
+This policy keeps reports, active reviews, hard-linked studies, pending
+controls, dip sectors and the sealed experiment fields. A retired product
+may require an online replay. Service outages, changed data and a full
+archive can prevent recovery. A missing file without a receipt or a
+different digest fails the check. Run these commands from the deployed
+checkout, with the station environment active.
+
+```sh
+python -B station/retention.py                    # preview
+python -B station/retention.py --restore "$sha256"
+systemctl --user list-timers forbit-cutouts.timer
+journalctl --user -u forbit-cutouts.service -n 15
+```
+
+For older oversized rolling databases, stop the affected readers and
+writers before migrating. Allow scratch space for a second copy of the
+smaller window on the same disk. Preview with `python -B station/resize.py`
+and add `--apply` to commit the smaller windows. The migration preserves
+pending blind inputs, high water marks and the K2 manifest. A digest,
+integrity, schema or lock failure blocks replacement.
+
+## Desktop health alerts
+
+Run `python -B station/health.py` on the station for a single check.
+On the observing desktop with an existing trusted SSH alias `3090`,
+a user session and `notify-send`, install the independent monitor.
+
+```sh
+install -d -m700 ~/.local/lib/forbit
+install -m600 station/health.py ~/.local/lib/forbit/
+install -m644 station/desktop/forbit-health.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now forbit-health.timer
+systemctl --user start forbit-health.service
+journalctl --user -u forbit-health.service -n 6
+```
+
+The desktop checks every five minutes. It reports a storage stop,
+failed workers, stale survey heartbeats, two consecutive missed probes
+or 30 minutes with work in the Kepler queue and no progress. It reports
+changes including recovery and queue exhaustion. A sleeping desktop
+can only check again after waking. Health alerts have no scientific
+promotion or specialist contact privileges.
+
+See the [moving-object checks](../research/sky22/) for the additional
+observatory-specific Horizons comparisons on the private fresh feed.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the remote fOrbit station from this desktop
+After=network-online.target graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python -B %h/.local/lib/forbit/health.py --watch 3090
+UMask=0077
+TimeoutStartSec=100
+NoNewPrivileges=true

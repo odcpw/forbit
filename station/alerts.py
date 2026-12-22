@@ -5,13 +5,14 @@ import hashlib
 import json
 import math
 import re
-import shutil
 import threading
 import time
 import traceback
 from urllib.parse import urlencode
 
+import ephemeris_check
 import numpy as np
+from archive_space import archive_has_room
 from astropy.time import Time
 from common import DATA, ROOT, connect, utc
 from scipy.spatial import cKDTree
@@ -21,7 +22,7 @@ ZTF = "https://api.alerce.online/ztf/v1/objects/?"
 RUBIN = "https://api.lsst.fink-portal.org/api/v1/tags?"
 SKYBOT = "https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?"
 COLUMNS = "diaSourceId ra dec midpointMjdTai reliability ssObjectId snr trailLength trail_flag isDipole isNegative timeWithdrawnMjdTai"
-FEEDS = {"ZTF": 90, "Rubin": 90, "SkyBoT": 60}
+FEEDS = {"ZTF": 90, "Rubin": 90, "SkyBoT": 60, "Horizons": 300}
 
 
 def init(c):
@@ -34,6 +35,7 @@ def init(c):
     CREATE INDEX IF NOT EXISTS alert_order ON fresh_alerts(feed,observed DESC);
     CREATE INDEX IF NOT EXISTS alert_pending ON fresh_alerts(observed DESC) WHERE check_doc IS NULL;
     """)
+    ephemeris_check.init(c)
 
 
 def query(feed, page=1):
@@ -72,7 +74,7 @@ def unpack(feed, rows):
     epochs = Time(
         [r[key] for r in rows], format="mjd", scale="utc" if feed == "ZTF" else "tai"
     ).utc.unix
-    for r, t in zip(rows, epochs):
+    for r, t in zip(rows, epochs, strict=True):
         try:
             if not math.isfinite(t) or t < 1e9 or t > time.time() + 60:
                 continue
@@ -283,9 +285,14 @@ def loop(feed):
     delay = FEEDS[feed]
     while True:
         try:
-            if shutil.disk_usage(ROOT).free < 120 * 2**30:
+            if not archive_has_room(ROOT):
                 raise OSError("Disk reserve")
-            result = check(c) if feed == "SkyBoT" else poll(c, feed)
+            if feed == "Horizons":
+                result = ephemeris_check.live(c)
+            elif feed == "SkyBoT":
+                result = check(c)
+            else:
+                result = poll(c, feed)
             status(c, feed, result)
             delay = FEEDS[feed]
         except Exception as e:
