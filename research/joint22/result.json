@@ -1,0 +1,205 @@
+{
+  "fields": 320,
+  "passed": false,
+  "promoted": false,
+  "scenes": {
+    "resolved": {
+      "counts": {
+        "joint": {
+          "alias_correct": 19,
+          "binary_correct": 23,
+          "correct": 79,
+          "neighbor": 6,
+          "null": 10,
+          "shallow_correct": 20,
+          "silent": 219,
+          "smooth_correct": 23,
+          "steady_correct": 14,
+          "wrong_phase": 6
+        },
+        "separated": {
+          "alias_correct": 12,
+          "binary_correct": 18,
+          "correct": 58,
+          "neighbor": 3,
+          "null": 2,
+          "shallow_correct": 10,
+          "silent": 257,
+          "smooth_correct": 15,
+          "steady_correct": 13,
+          "wrong_phase": 0
+        },
+        "serial": {
+          "alias_correct": 18,
+          "binary_correct": 23,
+          "correct": 76,
+          "neighbor": 5,
+          "null": 5,
+          "shallow_correct": 20,
+          "silent": 231,
+          "smooth_correct": 21,
+          "steady_correct": 14,
+          "wrong_phase": 3
+        },
+        "temporal": {
+          "alias_correct": 10,
+          "binary_correct": 16,
+          "correct": 52,
+          "neighbor": 4,
+          "null": 3,
+          "shallow_correct": 8,
+          "silent": 257,
+          "smooth_correct": 14,
+          "steady_correct": 12,
+          "wrong_phase": 4
+        }
+      },
+      "joint_vs": {
+        "separated": {
+          "gates": {
+            "gain": true,
+            "neighbor": false,
+            "null": false,
+            "paired": true,
+            "shallow": true,
+            "wrong_phase": false
+          },
+          "losses": 2,
+          "p": 9.715557098388672e-06,
+          "passed": false,
+          "wins": 23
+        },
+        "serial": {
+          "gates": {
+            "gain": false,
+            "neighbor": false,
+            "null": false,
+            "paired": false,
+            "shallow": true,
+            "wrong_phase": false
+          },
+          "losses": 2,
+          "p": 0.2265625,
+          "passed": false,
+          "wins": 5
+        },
+        "temporal": {
+          "gates": {
+            "gain": true,
+            "neighbor": false,
+            "null": false,
+            "paired": true,
+            "shallow": true,
+            "wrong_phase": false
+          },
+          "losses": 1,
+          "p": 5.587935447692871e-08,
+          "passed": false,
+          "wins": 28
+        }
+      },
+      "passed": false
+    },
+    "split": {
+      "counts": {
+        "joint": {
+          "alias_correct": 9,
+          "binary_correct": 13,
+          "correct": 43,
+          "neighbor": 6,
+          "null": 6,
+          "shallow_correct": 3,
+          "silent": 255,
+          "smooth_correct": 13,
+          "steady_correct": 8,
+          "wrong_phase": 10
+        },
+        "separated": {
+          "alias_correct": 3,
+          "binary_correct": 6,
+          "correct": 21,
+          "neighbor": 3,
+          "null": 5,
+          "shallow_correct": 0,
+          "silent": 286,
+          "smooth_correct": 5,
+          "steady_correct": 7,
+          "wrong_phase": 5
+        },
+        "serial": {
+          "alias_correct": 6,
+          "binary_correct": 11,
+          "correct": 32,
+          "neighbor": 4,
+          "null": 5,
+          "shallow_correct": 1,
+          "silent": 275,
+          "smooth_correct": 9,
+          "steady_correct": 6,
+          "wrong_phase": 4
+        },
+        "temporal": {
+          "alias_correct": 4,
+          "binary_correct": 7,
+          "correct": 27,
+          "neighbor": 29,
+          "null": 19,
+          "shallow_correct": 2,
+          "silent": 219,
+          "smooth_correct": 7,
+          "steady_correct": 9,
+          "wrong_phase": 26
+        }
+      },
+      "joint_vs": {
+        "separated": {
+          "gates": {
+            "gain": true,
+            "neighbor": false,
+            "null": false,
+            "paired": true,
+            "shallow": true,
+            "wrong_phase": false
+          },
+          "losses": 1,
+          "p": 1.4901161193847656e-06,
+          "passed": false,
+          "wins": 23
+        },
+        "serial": {
+          "gates": {
+            "gain": true,
+            "neighbor": false,
+            "null": false,
+            "paired": true,
+            "shallow": true,
+            "wrong_phase": false
+          },
+          "losses": 3,
+          "p": 0.0063629150390625,
+          "passed": false,
+          "wins": 14
+        },
+        "temporal": {
+          "gates": {
+            "gain": true,
+            "neighbor": true,
+            "null": true,
+            "paired": true,
+            "shallow": true,
+            "wrong_phase": true
+          },
+          "losses": 4,
+          "p": 0.000771939754486084,
+          "passed": true,
+          "wins": 20
+        }
+      },
+      "passed": false
+    }
+  },
+  "sectors": {
+    "15": 210,
+    "26": 110
+  }
+}

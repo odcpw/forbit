@@ -15,6 +15,13 @@ We combine counts only where both methods saw the same stars and
 answered the same question. This retrospective synthesis establishes
 neither a discovery nor an improvement over published pipelines.
 
+On 22 December the [joint fit](../joint22/) found eleven more correct
+phases than its matched serial control in artificial close pairs, with
+six more timing errors. It failed the blind safeguards. On the real
+sky, [KIC 4862377](../kic22/) shows how a neighbour can mimic a transit.
+[Observatory-specific asteroid positions](../sky22/) also accounted for
+eleven of twelve previously unmatched groups within the chosen tolerance.
+
 The [paired-instrument comparison](../joint/README.md) tested whether a second
 instrument improved period selection. It reduced false reviews but cost ten
 correct selections on a new synthetic draw. Historical visit selection improved

@@ -1,0 +1,12 @@
+{
+  "band": "zr",
+  "epoch": 874.47265767,
+  "period": 2.7633114838,
+  "quality": 0,
+  "query": "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?ID=728205200029788&ID=1727214100046229&ID=728205200029820&ID=1727214100046247&FORMAT=csv",
+  "sample": "all accepted r-band detections of either star and their matched exposures",
+  "sha256": "363712d44419649e2b5e9efba26a3605670375280a72847219203b71bce123e7",
+  "template": "fixed central 1.56 h against 0.10\u20130.40 d on either side, object median removed per object ID, paired by exposure",
+  "unit": "BKJD",
+  "width": 0.065
+}

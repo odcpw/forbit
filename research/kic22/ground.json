@@ -1,0 +1,458 @@
+{
+  "east": {
+    "binned": [
+      {
+        "count": 5,
+        "mid_min": -75,
+        "nominal_error": 0.01749,
+        "relative_mag": -0.0504
+      },
+      {
+        "count": 7,
+        "mid_min": -65,
+        "nominal_error": 0.01542,
+        "relative_mag": 0.01888
+      },
+      {
+        "count": 8,
+        "mid_min": -55,
+        "nominal_error": 0.01439,
+        "relative_mag": 0.01416
+      },
+      {
+        "count": 7,
+        "mid_min": -45,
+        "nominal_error": 0.01578,
+        "relative_mag": 0.05656
+      },
+      {
+        "count": 8,
+        "mid_min": -35,
+        "nominal_error": 0.01507,
+        "relative_mag": 0.0874
+      },
+      {
+        "count": 7,
+        "mid_min": -25,
+        "nominal_error": 0.01609,
+        "relative_mag": 0.08633
+      },
+      {
+        "count": 8,
+        "mid_min": -15,
+        "nominal_error": 0.01525,
+        "relative_mag": 0.10564
+      },
+      {
+        "count": 7,
+        "mid_min": -5,
+        "nominal_error": 0.01649,
+        "relative_mag": 0.12267
+      },
+      {
+        "count": 7,
+        "mid_min": 5,
+        "nominal_error": 0.01643,
+        "relative_mag": 0.11954
+      },
+      {
+        "count": 8,
+        "mid_min": 15,
+        "nominal_error": 0.0152,
+        "relative_mag": 0.1019
+      },
+      {
+        "count": 7,
+        "mid_min": 25,
+        "nominal_error": 0.01616,
+        "relative_mag": 0.09369
+      },
+      {
+        "count": 8,
+        "mid_min": 35,
+        "nominal_error": 0.01474,
+        "relative_mag": 0.05149
+      },
+      {
+        "count": 7,
+        "mid_min": 45,
+        "nominal_error": 0.0153,
+        "relative_mag": 0.00215
+      },
+      {
+        "count": 8,
+        "mid_min": 55,
+        "nominal_error": 0.01417,
+        "relative_mag": -0.01234
+      },
+      {
+        "count": 7,
+        "mid_min": 65,
+        "nominal_error": 0.01496,
+        "relative_mag": -0.03044
+      },
+      {
+        "count": 8,
+        "mid_min": 75,
+        "nominal_error": 0.01389,
+        "relative_mag": -0.04345
+      },
+      {
+        "count": 7,
+        "mid_min": 85,
+        "nominal_error": 0.01498,
+        "relative_mag": -0.02679
+      },
+      {
+        "count": 7,
+        "mid_min": 95,
+        "nominal_error": 0.01515,
+        "relative_mag": -0.01415
+      },
+      {
+        "count": 8,
+        "mid_min": 105,
+        "nominal_error": 0.01377,
+        "relative_mag": -0.05785
+      },
+      {
+        "count": 7,
+        "mid_min": 115,
+        "nominal_error": 0.0153,
+        "relative_mag": 0.00472
+      }
+    ],
+    "busiest_date": "2018-11-15",
+    "change_mag": 0.107,
+    "comparison": 44,
+    "comparison_nights": 30,
+    "days": {
+      "2018-07-30": {
+        "mean": 0.08977,
+        "n": 1
+      },
+      "2018-09-29": {
+        "mean": 0.02935,
+        "n": 1
+      },
+      "2018-11-15": {
+        "mean": 0.08637,
+        "n": 70
+      },
+      "2019-09-12": {
+        "mean": 0.06861,
+        "n": 4
+      }
+    },
+    "equal_date_change": 0.08352,
+    "excluding_busiest_date": 0.08787,
+    "in_dip": 76,
+    "median_change_mag": 0.10182,
+    "nights_in_dip": 4,
+    "total": 363
+  },
+  "east_minus_target": {
+    "binned": [
+      {
+        "count": 5,
+        "mid_min": -75,
+        "nominal_error": 0.02764,
+        "relative_mag": -0.07911
+      },
+      {
+        "count": 7,
+        "mid_min": -65,
+        "nominal_error": 0.02311,
+        "relative_mag": 0.06727
+      },
+      {
+        "count": 8,
+        "mid_min": -55,
+        "nominal_error": 0.02188,
+        "relative_mag": 0.02563
+      },
+      {
+        "count": 7,
+        "mid_min": -45,
+        "nominal_error": 0.02381,
+        "relative_mag": 0.05198
+      },
+      {
+        "count": 8,
+        "mid_min": -35,
+        "nominal_error": 0.02226,
+        "relative_mag": 0.11023
+      },
+      {
+        "count": 7,
+        "mid_min": -25,
+        "nominal_error": 0.02425,
+        "relative_mag": 0.05393
+      },
+      {
+        "count": 8,
+        "mid_min": -15,
+        "nominal_error": 0.02271,
+        "relative_mag": 0.08533
+      },
+      {
+        "count": 7,
+        "mid_min": -5,
+        "nominal_error": 0.02412,
+        "relative_mag": 0.13616
+      },
+      {
+        "count": 7,
+        "mid_min": 5,
+        "nominal_error": 0.02382,
+        "relative_mag": 0.16359
+      },
+      {
+        "count": 8,
+        "mid_min": 15,
+        "nominal_error": 0.02293,
+        "relative_mag": 0.05243
+      },
+      {
+        "count": 7,
+        "mid_min": 25,
+        "nominal_error": 0.02415,
+        "relative_mag": 0.0782
+      },
+      {
+        "count": 8,
+        "mid_min": 35,
+        "nominal_error": 0.02229,
+        "relative_mag": 0.04281
+      },
+      {
+        "count": 7,
+        "mid_min": 45,
+        "nominal_error": 0.02364,
+        "relative_mag": -0.02214
+      },
+      {
+        "count": 8,
+        "mid_min": 55,
+        "nominal_error": 0.02188,
+        "relative_mag": -0.01498
+      },
+      {
+        "count": 7,
+        "mid_min": 65,
+        "nominal_error": 0.02367,
+        "relative_mag": -0.07802
+      },
+      {
+        "count": 8,
+        "mid_min": 75,
+        "nominal_error": 0.02167,
+        "relative_mag": -0.04369
+      },
+      {
+        "count": 7,
+        "mid_min": 85,
+        "nominal_error": 0.02378,
+        "relative_mag": -0.08131
+      },
+      {
+        "count": 7,
+        "mid_min": 95,
+        "nominal_error": 0.02393,
+        "relative_mag": -0.08007
+      },
+      {
+        "count": 8,
+        "mid_min": 105,
+        "nominal_error": 0.02212,
+        "relative_mag": -0.11812
+      },
+      {
+        "count": 7,
+        "mid_min": 115,
+        "nominal_error": 0.02403,
+        "relative_mag": -0.05646
+      }
+    ],
+    "busiest_date": "2018-11-15",
+    "change_mag": 0.07501,
+    "comparison": 40,
+    "comparison_nights": 28,
+    "days": {
+      "2018-07-30": {
+        "mean": 0.10063,
+        "n": 1
+      },
+      "2018-09-29": {
+        "mean": 0.00964,
+        "n": 1
+      },
+      "2018-11-15": {
+        "mean": 0.07764,
+        "n": 70
+      },
+      "2019-09-12": {
+        "mean": 0.12369,
+        "n": 2
+      }
+    },
+    "equal_date_change": 0.07042,
+    "excluding_busiest_date": 0.08614,
+    "in_dip": 74,
+    "median_change_mag": 0.08612,
+    "nights_in_dip": 4,
+    "total": 334
+  },
+  "target": {
+    "binned": [
+      {
+        "count": 5,
+        "mid_min": -75,
+        "nominal_error": 0.02141,
+        "relative_mag": 0.02871
+      },
+      {
+        "count": 7,
+        "mid_min": -65,
+        "nominal_error": 0.01722,
+        "relative_mag": -0.04839
+      },
+      {
+        "count": 8,
+        "mid_min": -55,
+        "nominal_error": 0.01649,
+        "relative_mag": -0.01146
+      },
+      {
+        "count": 7,
+        "mid_min": -45,
+        "nominal_error": 0.01783,
+        "relative_mag": 0.00459
+      },
+      {
+        "count": 8,
+        "mid_min": -35,
+        "nominal_error": 0.01639,
+        "relative_mag": -0.02283
+      },
+      {
+        "count": 7,
+        "mid_min": -25,
+        "nominal_error": 0.01814,
+        "relative_mag": 0.0324
+      },
+      {
+        "count": 8,
+        "mid_min": -15,
+        "nominal_error": 0.01683,
+        "relative_mag": 0.02031
+      },
+      {
+        "count": 7,
+        "mid_min": -5,
+        "nominal_error": 0.0176,
+        "relative_mag": -0.01349
+      },
+      {
+        "count": 7,
+        "mid_min": 5,
+        "nominal_error": 0.01725,
+        "relative_mag": -0.04405
+      },
+      {
+        "count": 8,
+        "mid_min": 15,
+        "nominal_error": 0.01717,
+        "relative_mag": 0.04947
+      },
+      {
+        "count": 7,
+        "mid_min": 25,
+        "nominal_error": 0.01794,
+        "relative_mag": 0.01549
+      },
+      {
+        "count": 8,
+        "mid_min": 35,
+        "nominal_error": 0.01673,
+        "relative_mag": 0.00868
+      },
+      {
+        "count": 7,
+        "mid_min": 45,
+        "nominal_error": 0.01803,
+        "relative_mag": 0.02429
+      },
+      {
+        "count": 8,
+        "mid_min": 55,
+        "nominal_error": 0.01667,
+        "relative_mag": 0.00264
+      },
+      {
+        "count": 7,
+        "mid_min": 65,
+        "nominal_error": 0.01834,
+        "relative_mag": 0.04758
+      },
+      {
+        "count": 8,
+        "mid_min": 75,
+        "nominal_error": 0.01662,
+        "relative_mag": 0.00025
+      },
+      {
+        "count": 7,
+        "mid_min": 85,
+        "nominal_error": 0.01847,
+        "relative_mag": 0.05451
+      },
+      {
+        "count": 7,
+        "mid_min": 95,
+        "nominal_error": 0.01853,
+        "relative_mag": 0.06592
+      },
+      {
+        "count": 8,
+        "mid_min": 105,
+        "nominal_error": 0.01731,
+        "relative_mag": 0.06027
+      },
+      {
+        "count": 7,
+        "mid_min": 115,
+        "nominal_error": 0.01854,
+        "relative_mag": 0.06118
+      }
+    ],
+    "busiest_date": "2018-11-15",
+    "change_mag": 0.03118,
+    "comparison": 40,
+    "comparison_nights": 28,
+    "days": {
+      "2018-07-30": {
+        "mean": -0.01085,
+        "n": 1
+      },
+      "2018-09-29": {
+        "mean": 0.0197,
+        "n": 1
+      },
+      "2018-11-15": {
+        "mean": 0.00873,
+        "n": 70
+      },
+      "2019-09-12": {
+        "mean": -0.05449,
+        "n": 2
+      }
+    },
+    "equal_date_change": 0.013,
+    "excluding_busiest_date": -0.00075,
+    "in_dip": 74,
+    "median_change_mag": 0.03168,
+    "nights_in_dip": 4,
+    "total": 334
+  }
+}

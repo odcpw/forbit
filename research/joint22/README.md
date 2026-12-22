@@ -7,6 +7,29 @@ it helps to remove only a variation at **that location and that clock**.
 The period and duration of the proposed transit are supplied to every
 method, including on controls. The phase and source are hidden.
 
+## Decision on 22 December 2026
+
+**Keep the joint model experimental.** The [protocol](https://github.com/odcpw/forbit/commit/514236a)
+and [anonymous prediction digest](https://github.com/odcpw/forbit/commit/087fe09)
+precede scoring. Each comparison below uses the same fields, with 160
+target dips, 80 neighbour dips and 80 empty controls per version.
+The matched serial method isolates the effect of fitting time and
+position together. [Full results](result.json) include both older controls.
+
+| Scene and method | Correct phases | Shallow subset | Wrong phases | Neighbour alerts | Empty alerts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Resolved, serial | 76 | 20 | 3 | 5 | 5 |
+| Resolved, joint | 79 | 20 | 6 | 6 | 10 |
+| Artificial close pair, serial | 32 | 1 | 4 | 4 | 5 |
+| Artificial close pair, joint | 43 | 3 | 10 | 6 | 6 |
+
+For resolved sources the joint fit gained five phases and lost two
+(one-sided paired p = 0.227). For artificial pairs it gained fourteen
+and lost three (p = 0.00636). In both versions it raised every error
+count. The crowded case warrants studying whether the method can
+recognize an ambiguous source and abstain. These fields and labels
+are now development data. Any new rule needs fresh blind fields.
+
 ## Freeze the fields before creating a seed
 
 Use real 9 × 9 TESSCut images already held by the station. The
