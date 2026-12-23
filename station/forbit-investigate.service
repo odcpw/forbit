@@ -6,7 +6,7 @@ StartLimitIntervalSec=0
 [Service]
 WorkingDirectory=%h/.local/opt/forbit
 Environment=CUPY_GPU_MEMORY_LIMIT=850000000 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/investigate.py
+ExecStart=%h/.local/opt/forbit/.science/bin/python -u station/model_check.py --run
 Restart=always
 RestartSec=25s
 Nice=13
