@@ -146,6 +146,13 @@ def eligible(c, key):
                 "Changed independent test",
             )
         require(investigate.lookup("benchmark", {}), "Missing recovery controls")
+    if lane == "TESS":
+        import field_catalogue
+        field = field_catalogue.check(c, e["lead"])
+        require(
+            field == e.get("local_catalogue") and not field_catalogue.hold(field),
+            "TESS catalogue evidence changed, incomplete or has a period match",
+        )
     if lane == "Companions":
         deep = e.get("deep")
         require(

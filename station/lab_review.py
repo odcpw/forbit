@@ -90,6 +90,8 @@ def source_hashes():
             "metrics.py",
             "vetting.py",
             "shortlist.py",
+            "field_catalogue.py",
+            "survey.py",
             "morphology.py",
             "science.py",
             "reports.json",

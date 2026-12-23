@@ -73,7 +73,7 @@ def simbad_check(rows, gaia):
     if len(rows) > 1:
         return dict(hold=True, reason="Multiple SIMBAD counterparts")
     if not rows:
-        return dict(hold=False, reason="No SIMBAD match in the search cone")
+        return dict(hold=False, reason="No entry returned by the SIMBAD mirror in this cone")
     row = rows[0]
     label = str(row.get("otype") or "").strip()
     try:
@@ -280,6 +280,7 @@ def links(t, gaia=None):
 def assess(c, star, quarters):
     """Separate the internal prioritisation screen from all downstream evidence."""
     import morphology
+    import field_catalogue
 
     ev = star["evidence"]
     target = dict(
@@ -292,7 +293,10 @@ def assess(c, star, quarters):
         ],
     )
     records = lookup(c, target)
+    field = field_catalogue.check(c, dict(target, period=ev["period"]), radius=60)
     holds = []
+    if reason := field_catalogue.hold(field):
+        holds.append(reason)
     if any(r.get("same") or r.get("ratio") for r in star["links"]):
         holds.append("Same target or period harmonic in a catalog")
     if len(target["tic"]) != 1:
@@ -356,6 +360,7 @@ def assess(c, star, quarters):
             )
     return dict(
         target=target,
+        local_catalogue=field,
         records=records,
         searches=links(target, gaia),
         simbad=sim,

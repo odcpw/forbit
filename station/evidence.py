@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from astropy.time import Time
 from astropy.io import fits
 import numpy as np
-from common import DATA, HERE, RAW, archive_sources, fb, sha, connect, get, utc, write_json
+from common import DATA, HERE, RAW, archive_sources, fb, sha, connect, utc, write_json
 import transit, science, observatory
 
 
@@ -245,6 +245,31 @@ def stats(c):
             )
 
 
+def tic_rows(data, ra, dec):
+    """Reject VOTable errors and partial neighbourhoods before caching them."""
+    from astropy.coordinates import angular_separation
+
+    lines = data.decode("utf-8-sig").splitlines()
+    content = [line for line in lines if line.strip() and not line.startswith("#")]
+    if ("#Name: IV/39/tic82" not in lines or len(content) < 4
+            or content[0].split("\t") != ["TIC", "RAJ2000", "DEJ2000", "Tmag", "GAIA"]
+            or not content[2].startswith("---") or len(content) >= 503
+            or any("overflow" in line.lower() or "error" in line.lower()
+                   for line in lines if line.startswith("#INFO"))):
+        raise ValueError("Unverified TIC neighbourhood")
+    records = []
+    for row in csv.reader(content[3:], delimiter="\t"):
+        tic, a, d, mag, _ = (x.strip() for x in row)
+        a, d = float(a), float(d)
+        if not tic.isdecimal() or not (0 <= a < 360 and -90 <= d <= 90):
+            raise ValueError("Invalid TIC identity or coordinates")
+        sep = math.degrees(angular_separation(*map(math.radians, (ra, dec, a, d)))) * 3600
+        if not 0 <= sep <= 60.1:
+            raise ValueError("Unexpected TIC field")
+        records.append(dict(tic=tic, arcsec=round(sep, 3), mag=mag))
+    return sorted(records, key=lambda r: r["arcsec"])
+
+
 def tic(c, k, ra, dec):
     url = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?" + urlencode(
         {
@@ -255,35 +280,16 @@ def tic(c, k, ra, dec):
             "-out": "TIC,RAJ2000,DEJ2000,Tmag,GAIA",
         }
     )
-    src = get(url, "text")
-    with (RAW / src["sha256"]).open() as f:
-        lines = [s for s in f if s.strip() and not s.startswith("#")]
-    if not lines or not lines[0].startswith("TIC"):
-        raise ValueError("No validated TIC response")
-    records = []
-    for r in csv.DictReader([lines[0], *lines[3:]], delimiter="\t"):
-        sep = 3600 * math.hypot(
-            (float(r["RAJ2000"]) - ra) * math.cos(math.radians(dec)),
-            float(r["DEJ2000"]) - dec,
-        )
-        records.append(
-            dict(
-                tic=r["TIC"].strip(),
-                arcsec=round(sep, 3),
-                mag=r.get("Tmag", "").strip(),
-            )
-        )
+    # The generic text cache previously kept HTTP-200 errors indefinitely.
+    # Only a verified replacement may move the URL pointer.
+    from lab import fetch
+
+    refs = []
+    data = fetch(refs, url, validate=lambda raw: tic_rows(raw, ra, dec))
+    payload = dict(input=refs[-1], tic=tic_rows(data, ra, dec))
     with c:
-        c.execute(
-            "insert or replace into enrich values(?,?,?)",
-            (
-                k,
-                utc(),
-                json.dumps(
-                    dict(input=src, tic=sorted(records, key=lambda r: r["arcsec"]))
-                ),
-            ),
-        )
+        c.execute("insert or replace into enrich values(?,?,?)",
+                  (k, utc(), json.dumps(payload)))
 
 
 def archive(c):
@@ -438,7 +444,7 @@ def main(c):
             a,
             b,
         ) in c.execute("""select distinct e.kic,s.ra,s.dec from statistics e join stars s using(kic)
-    where e.kic not in (select kic from enrich) limit 40""").fetchall():
+    where e.kic not in (select kic from enrich) order by e.kic""").fetchall():
             if tic_retry.get(k, (0, 0))[0] > now:
                 continue
             try:

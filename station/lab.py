@@ -1,6 +1,8 @@
 """Low-priority follow-up worker. One bounded, resumable queue per archive program."""
 
 import fcntl
+import threading
+import field_catalogue
 import json
 import math
 import re
@@ -49,7 +51,7 @@ WHERE v.source_id>{cursor} AND v.num_selected_g_fov>=40 AND v.median_mag_g_fov<1
 AND v.max_mag_g_fov-v.median_mag_g_fov>0.6 AND v.mad_mag_g_fov<0.10 ORDER BY v.source_id"""
 
 
-def fetch(refs, url, ttl=None, *, validate=None):
+def fetch(refs, url, ttl=None, *, validate=None, timeout=120):
     def checked(path):
         data = path.read_bytes()
         head = data[:256].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
@@ -86,7 +88,7 @@ def fetch(refs, url, ttl=None, *, validate=None):
             archive_budget(url, lab=True),
             urlopen(
                 Request(url, headers={"User-Agent": "fOrbit/0.2 astronomy research"}),
-                timeout=120,
+                timeout=timeout,
             ) as reply,
             path.open("wb") as f,
         ):
@@ -123,14 +125,47 @@ def cone(r, radius):
     )
 
 
+# The CDS service notice lists both mirrors. A successful HTTP request
+# dates our copy, not the mirror's last ingest or completeness.
+MIRRORS = (SIMBAD, "https://simbad.idia.ac.za/simbad/sim-tap/sync?")
+_mirror_lock = threading.Lock()
+_retry_after = {}
+
+
+def simbad(refs, query):
+    params = urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=query))
+    ttl = 7 * 86400
+    def parse(raw):
+        rows = science.table(raw, "main_id otype nbref ra dec")
+        if len(rows) > 25 or any(not row["main_id"].strip() for row in rows):
+            raise ValueError("Unverified SIMBAD response")
+        return rows
+
+    # Share outages across the lab threads. Prefer valid cached evidence
+    # even while the service is offline. Don't queue hundreds of timeouts.
+    with _mirror_lock:
+        def cached(base):
+            p = pointer(base + params)
+            return p.is_file() and 0 <= time.time() - p.stat().st_mtime < ttl
+
+        for base in sorted(MIRRORS, key=lambda site: not cached(site)):
+            if _retry_after.get(base, 0) > time.monotonic() and not cached(base):
+                continue
+            try:
+                raw = fetch(refs, base + params, ttl, validate=parse, timeout=18)
+                return parse(raw)
+            except (OSError, ValueError) as exc:
+                if isinstance(exc, HTTPError) and exc.code == 429:
+                    _retry_after[base] = time.monotonic() + 1800
+                    raise
+                _retry_after[base] = time.monotonic() + 600
+        raise ValueError("SIMBAD mirrors unavailable. No negative inference.")
+
+
 def prior(refs, r, radius=7):
-    rows = tap(
-        refs,
-        SIMBAD,
-        "SELECT TOP 25 main_id,otype,nbref,ra,dec FROM basic WHERE "
-        + cone(r, radius / 3600),
-        "main_id otype nbref",
-        86400 * 7,
+    rows = simbad(
+        refs, "SELECT TOP 25 main_id,otype,nbref,ra,dec FROM basic WHERE "
+        + cone(r, radius / 3600)
     )
     return dict(
         elg=PRIOR.get(r.get("source_id")),
@@ -441,6 +476,7 @@ def tess(c, item, refs):
     lead = next(
         lead for lead in doc["result"]["leads"] if lead["index"] == item["index"]
     )
+    field = field_catalogue.check(c, lead)
     url = (
         "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?"
         f"ra={lead['ra']:.7f}&dec={lead['dec']:.7f}&x=9&y=9&units=px&sector={doc['sector']}"
@@ -448,7 +484,7 @@ def tess(c, item, refs):
     detector = (doc["cam"], doc["ccd"])
     check = compare(fetch(refs, url, 86400), lead, doc["sector"], t, detector=detector)
     check["training_detector"] = list(detector)
-    evidence = dict(cutout=check, original=digest, lead=lead, training_sha256=checksum)
+    evidence = dict(cutout=check, original=digest, lead=lead, training_sha256=checksum, local_catalogue=field)
     state = "incomplete"
     if check["status"] == "Depth repeated":
         return "incomplete", "Checking historical coverage", evidence, None
@@ -457,8 +493,9 @@ def tess(c, item, refs):
     return state, check["status"], evidence, None
 
 
-def earlier_sectors(refs, evidence):
+def earlier_sectors(c, refs, evidence):
     lead = evidence["lead"]
+    evidence["local_catalogue"] = field_catalogue.check(c, lead)
     sector = fb.read(tiles.REPORTS / (evidence["original"] + ".json"))["sector"]
     # A TICA peak is not a sub-arcsecond stellar coordinate. Cover the wide aperture and margin.
     evidence["prior"] = prior(refs, lead, 90)
@@ -513,6 +550,8 @@ def earlier_sectors(refs, evidence):
         return "incomplete", "Crowded field", evidence, None
     if not any(v.get("fits") for v in history.values()):
         return "incomplete", "No usable earlier sector", evidence, None
+    if reason := field_catalogue.hold(evidence["local_catalogue"]):
+        return "incomplete", reason, evidence, None
     return "review", "Historical refit available", evidence, None
 
 
@@ -632,7 +671,7 @@ def process(c, lane, record):
         if old["program"] != lane or old["target"] != key:
             raise ValueError("Follow-up mismatch")
         refs = [ref for ref in old["inputs"] if "/astrocut?" in ref["url"]][:1]
-        result = earlier_sectors(refs, old["evidence"])
+        result = earlier_sectors(c, refs, old["evidence"])
     elif lane == "TESS":
         result = tess(c, item, refs)
     elif lane == "Controls":
@@ -663,6 +702,10 @@ def cycle(c, lane):
     if lane == "Calibration":
         return calibration_review.refresh()
     if lane == "Catalogues":
+        try:
+            field_catalogue.prepare(fetch)
+        except (ValueError, OSError) as exc:
+            print("TESS-EBs check unavailable", str(exc)[:120], flush=True)
         return shortlist.refresh(c, sys.modules[__name__])
     if lane == "Station":
         station_review(c)

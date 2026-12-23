@@ -791,6 +791,30 @@ class TestLabReviewAndMetrics(unittest.TestCase):
         with self.assertRaises(ValueError):
             shortlist.gaia_match(dict(g, pmra="nan"), dict(ra=0.0, dec=0.0))
 
+    def test_error_document_is_not_a_tic_neighbourhood(self):
+        from evidence import tic_rows
+
+        with self.assertRaises(ValueError):
+            tic_rows(b"Content-Type: application/x-votable+xml\n<VOTABLE/>", 0, 0)
+        data = (b"#Name: IV/39/tic82\nTIC\tRAJ2000\tDEJ2000\tTmag\tGAIA\n"
+                b" \tdeg\tdeg\tmag\t\n---\t---\t---\t---\t---\n"
+                b"42\t359.9999\t0.0\t8.1\t\n")
+        self.assertAlmostEqual(tic_rows(data, 0., 0.)[0]["arcsec"], 0.36)
+        with self.assertRaises(ValueError):
+            tic_rows(data + b"#INFO QUERY_STATUS=OVERFLOW\n", 0., 0.)
+
+    def test_coincident_source_with_two_distinct_ephemerides(self):
+        import field_catalogue as f
+
+        coords = [(359.999, 0.), (359.999, 0.)]
+        entries = [(pos, dict(label=label, period=p, source="tess_eb_1_26"), None)
+                   for pos, (label, p) in zip(coords, [("42.1", 7.), ("42.2", 0.5)])]
+        tree = f.cKDTree(f.survey.vec(coords))
+        hits = f.match(tree, entries, dict(ra=0., dec=0., period=3.), 90)
+        self.assertEqual([(r["label"], r["ratio"]) for r in hits], [("42.1", None), ("42.2", 6)])
+        self.assertTrue(f.hold(dict(complete=True, matches=hits)))
+        self.assertTrue(f.hold(dict(complete=False)))
+
     def test_model_depth_uses_relative_noise_not_aperture_counts(self):
         t = np.arange(0, 10, 0.02)
         inside = abs((t % 2) - 1) < 0.05
