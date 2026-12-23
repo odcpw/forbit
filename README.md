@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Which star produced the signal?**](research/compare25/) We compared fOrbit with TESS_Localize on 192 held-out fields. Each correctly assigned just one of the 96 weakest planted signals. The comparison failed its error and reliability checks. Neither rule entered the live search.
+
 [**Which TESS visit should we use?**](research/coverage24/) We locked the exact samples before opening the brightness data. Choosing by coverage made 20 of 36 planet hosts measurable, up from 12. Requiring repeated dips reduced triggers on unrelated stars, yet eight binary fields still passed on both stars. We kept the methods experimental.
 
 [**Could we predict a transit on a later visit?**](research/reserve23/) We fixed 24 known systems before acquiring photometry and locked the forecasts before opening the return visits. Fourteen passed, eight lacked comparable coverage, one had no forecast and one missed. We also [checked for shared signals in Kepler](research/related23/), [measured mistaken asteroid matches](research/link23/) and [worked out how much independent evidence a follow-up would need](research/calibration23/). These are research results. The discovery criteria remain unchanged.

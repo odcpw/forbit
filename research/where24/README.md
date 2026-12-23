@@ -1,6 +1,6 @@
 # Which star is eclipsing?
 
-**Keep the locator experimental.** Two stars can share the same apparent dip, as in [our earlier timing test](../coverage24/). On 32 new pairs we asked which position carries the variation at a known frequency. The stricter rule picked the Gaia binary in 24 fields and left eight unresolved. The combined score alone made seven wrong assignments, five of them on pairs where *both* visits individually picked the right star. The highest of two bad scores can still be bad.
+**Retired the forced two-visit score.** Two stars can share the same apparent dip, as in [our earlier timing test](../coverage24/). On 32 new pairs we asked which position carries the variation at a known frequency. The stricter rule picked the Gaia binary in 24 fields and left eight unresolved. The combined score alone made seven wrong assignments, five of them on pairs where *both* visits individually picked the right star. The highest of two bad scores can still be bad.
 
 These are known, strongly variable systems. This exercise tests agreement with [Gaia DR3 eclipsing binary assignments](https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_variability_tables/ssec_dm_vari_eclipsing_binary.html). It establishes neither discovery nor readiness to classify planetary transits. No method was promoted.
 
@@ -56,4 +56,4 @@ python -BI "$H/diagnose.py" "$D" | cmp - "$H/diagnostics.json"
 
 For new 9 by 9 [TESScut](https://mast.stsci.edu/tesscut/) files, run `python -BI "$H/footprint.py" "$D"/*.zip` before any flux read. It returns a JSON record per stamp. Exit 1 on this batch is expected because five footprints fail. A new protocol should apply this check before locking coverage, preserve missing pairs, and avoid substitutions based on brightness.
 
-**Next test.** Freeze fresh fields on other cameras, with different rotations, weaker eclipses and positions where neither offered star is the source. Compare a single-visit method that can abstain with the two-visit rule at the same false-assignment budget. Use matched controls on independently chosen fields to test frequency specificity. Do not use these 32 pairs again as a blind sample.
+**Decision on 23 December 2026.** The forced two-visit score lost five correct assignments and recovered none compared to the early observation. Retain it for reproducing this trial only. The strict two-visit version remains unvalidated. Do not tune either one on these 32 fields. The [next comparison](../compare25/Protocol.md) uses independent fields on all four cameras. It tests the single-visit component against the published TESS_Localize solver at a shared nominal error budget. It does not validate combining visits.
