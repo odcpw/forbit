@@ -86,7 +86,10 @@ def kernel(grid, v, point):
     profile = fits.getdata(p, 0, memmap=False)[4 - dy :: 9, 4 - dx :: 9].astype(float)
     profile = np.maximum(profile, 0)
     profile /= profile.sum()
-    patch = profile[6 - yc : 15 - yc, 6 - xc : 15 - xc]
+    # A source centred on pixel 1 or 7 only covers eight stamp pixels
+    # along that axis. Extend the finite model by zero, without wrapping.
+    require(0 <= xc < 9 and 0 <= yc < 9, "source outside stamp")
+    patch = np.pad(profile, 2)[8 - yc : 17 - yc, 8 - xc : 17 - xc]
     require(patch.shape == (9, 9) and np.isfinite(patch).all(), "injection footprint")
     return patch
 
@@ -131,7 +134,8 @@ def make(r, v, k, root, grid, dest):
                 k, t, k["alt"] if name == "other_rate" else k["rate"]
             )
             cube = cube - dip[:, None, None] * response
-        with (dest / (token + ".npz")).open("xb") as out:
+        file_path = dest / (token + ".npz")
+        with io.BytesIO() as out:
             np.savez(
                 out,
                 cube=cube.astype("f4"),
@@ -141,7 +145,15 @@ def make(r, v, k, root, grid, dest):
                 header=header,
                 rate=k["rate"],
             )
-        os.utime(dest / (token + ".npz"), (0, 0))
+            if file_path.exists():
+                require(
+                    file_path.read_bytes() == out.getvalue(),
+                    "original challenge changed",
+                )
+            else:
+                with file_path.open("xb") as f:
+                    f.write(out.getvalue())
+        os.utime(file_path, (0, 0))
     return "ok"
 
 
@@ -164,8 +176,24 @@ def generate(root, answers):
         )
         key.update(k)
     dest = root / "blind"
-    dest.mkdir(mode=0o700)
-    save(root / "opened.json", dict(coverage=sha(encode(lock))))
+    mark = root / "opened.json"
+    receipt = dict(coverage=sha(encode(lock)))
+    if mark.exists():
+        require(
+            read(mark) == receipt
+            and not (dest / "inputs.json").exists()
+            and not (root / "scores").exists(),
+            "batch closed",
+        )
+        partial = {p.stem for p in dest.glob("*.npz")}
+        require(
+            partial <= {token for k in key.values() for token in k["ids"].values()},
+            "unknown ticket",
+        )
+    else:
+        dest.mkdir(mode=0o700)
+        save(mark, receipt)
+        partial = set()
     cases = {}
     for r, v in zip(roster(), lock["rows"], strict=True):
         require(v["field"] == r["field"], "order")
@@ -176,6 +204,8 @@ def generate(root, answers):
             if state == "ok":
                 cases[token]["sha256"] = sha((dest / (token + ".npz")).read_bytes())
     require(len(cases) == 1024, "case count")
+    require(all(cases[token]["state"] == "ok" for token in partial), "case lost")
+    print("Original files verified byte for byte:", len(partial), flush=True)
     save(dest / "inputs.json", cases)
 
 
