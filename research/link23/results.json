@@ -1,0 +1,677 @@
+{
+  "rows": [
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        true,
+        true
+      ],
+      "outcomes": [
+        "silent",
+        "silent"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 4,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        true,
+        true
+      ],
+      "outcomes": [
+        "silent",
+        "silent"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "correct",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 10,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 4,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 4,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        true
+      ],
+      "background": 3,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 3,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 5,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "correct",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 3,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        true,
+        true
+      ],
+      "outcomes": [
+        "silent",
+        "silent"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 6,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 0,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 2,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 12,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 4,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    },
+    {
+      "absent": [
+        false,
+        false
+      ],
+      "background": 1,
+      "failed": [
+        false,
+        false
+      ],
+      "outcomes": [
+        "silent",
+        "correct"
+      ]
+    }
+  ],
+  "summary": {
+    "distractors": 89,
+    "nonempty_fields": 31,
+    "paired": {
+      "correct/correct": 2,
+      "silent/correct": 38,
+      "silent/silent": 3
+    },
+    "promoted": false,
+    "selected": 43,
+    "totals": {
+      "gravity": {
+        "absent_wrong": 1,
+        "correct": 40,
+        "failed": 3,
+        "silent": 3,
+        "wrong": 0
+      },
+      "rectilinear": {
+        "absent_wrong": 0,
+        "correct": 2,
+        "failed": 3,
+        "silent": 41,
+        "wrong": 0
+      }
+    },
+    "unavailable": 0
+  }
+}
