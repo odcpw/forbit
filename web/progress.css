@@ -92,3 +92,12 @@
     align-items: baseline;
   }
 }
+@media (max-width: 520px) {
+  .lab .coverage-trial th:first-child {
+    width: 33%;
+  }
+  .lab .coverage-trial th,
+  .lab .coverage-trial td {
+    font-size: 13px;
+  }
+}

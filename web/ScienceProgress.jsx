@@ -112,6 +112,83 @@ const labels = {
   "FALSE POSITIVE": "Known false positive",
   COMPARISON: "Comparison star",
 };
+function CoverageTrial({ trial }) {
+  if (!trial) return null;
+  const { groups, pairs } = trial;
+  const planet = groups.planet;
+  const cohorts = [
+    ["planet", "Planet hosts"],
+    ["binary", "Eclipsing binaries"],
+    ["distant", "Distant stars"],
+    ["noise", "Simulated noise"],
+    ["paired", "Binary in a pair"],
+    ["near", "Nearby star"],
+  ];
+  return (
+    <details className="coverage-trial">
+      <summary>TESS trial · Latest visit or best coverage?</summary>
+      <p>
+        We picked a visit using only timestamps and quality flags, then opened
+        the brightness data. On {planet.hosts} known planet hosts, the latest
+        visit had enough measurements on {planet.latest_measured} stars. The
+        coverage choice had enough on {planet.chosen_measured}. All{" "}
+        {planet.trigger_gains} extra triggers came from stars without enough
+        data on the latest visit.
+      </p>
+      <table aria-label="TESS timing triggers by observing strategy">
+        <thead>
+          <tr>
+            <th>Triggers / targets</th>
+            <th>Latest</th>
+            <th>Chosen</th>
+            <th>Repeat wins</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cohorts.map(([key, label]) => {
+            const row = groups[key];
+            const paired = key === "near" || key === "paired";
+            return (
+              <tr key={key}>
+                <th scope="row">{label}</th>
+                <td>{paired ? "—" : row.latest_trigger + " / " + row.hosts}</td>
+                <td>
+                  {row.chosen_trigger} / {row.hosts}
+                </td>
+                <td>
+                  {row.chosen_persistent} / {row.hosts}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p>
+        A trigger means the predicted dip beat every comparison time. Repeat
+        wins also require it to win in more than half the cycles of that visit.
+        Missing measurements stay in the totals. An eclipse or a chance
+        alignment can also trigger this test.
+      </p>
+      <p>
+        Each binary and its neighbour share one visit. Both stars triggered in{" "}
+        {pairs.both_triggered} of {groups.near.hosts} fields. The light could
+        come from the same source. Both passed the repeat check in{" "}
+        {pairs.both_persistent} fields. Distant stars use an unrelated clock.
+        Only the simulated noise is guaranteed to contain no transits.
+      </p>
+      <p>
+        <a
+          href="https://github.com/odcpw/forbit/tree/main/research/coverage24"
+          rel="noreferrer"
+          target="_blank"
+        >
+          Read the protocol and results ↗
+        </a>
+      </p>
+    </details>
+  );
+}
+
 function Controls({ controls: c, trials }) {
   const tess = trials.reserve23,
     motion = trials.link23;
@@ -304,6 +381,7 @@ export default function ScienceProgress({ data, now }) {
         />
       </div>
       <Checks data={data} />
+      <CoverageTrial trial={data.trials.coverage24} />
       <Controls controls={data.controls} trials={data.trials} />
       <Groups related={data.related} />
     </section>

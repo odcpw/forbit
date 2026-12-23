@@ -12,7 +12,7 @@ ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" "cd $remote && sha256s
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'test "$(hostname -s)" = 3090 && test -s .local/share/forbit/selection/source.fits &&
     cd .local/opt/forbit && test -x .venv/bin/python && test -f cuda/nvidia/cuda_nvrtc/lib/libnvrtc.so.12 && test -d fnp/fnp_python'
 rsync -a --exclude __pycache__ station verify "$host:$remote/"
-rsync -aR research/{link23,reserve23}/results.json "$host:$remote/"
+rsync -aR research/{link23,reserve23,coverage24}/results.json "$host:$remote/"
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$host" 'bash -se' <<'REMOTE'
 cd .local/opt/forbit
 if ! test -x .science/bin/python; then uv venv --python .venv/bin/python .science; fi

@@ -26,9 +26,10 @@ def rate(hits, total, scale=100):
 
 
 def trials():
-    """Only display the two published scorecards. No access to visit files."""
+    """Only display pinned published scorecards. No access to visit files."""
     out = {}
     for study, digest in {
+        "coverage24": "76a868b3452b3a509d30bf474c9ff2d7360c55aaae41e89775da920d6251892b",
         "reserve23": "3a4ed856a9e32b0e35b366a343ed7b6a8ee057f3b3d482d34f6ed57d17864be0",
         "link23": "37ee7ab18cb7c6fb025ab97570ef70c012826c4630b91f1b696bdbe390833348",
     }.items():

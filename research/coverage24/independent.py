@@ -159,3 +159,27 @@ print("Ten-sector worst deletion tails", series)
 print(
     "All public counts and rank comparisons agree. Per-cycle win counts used as published."
 )
+
+# Descriptive split by source clock. A short period can allow fewer decoys.
+source_group = {row["tic"]: row["cohort"] for row in data}
+for kind in ("planet", "binary"):
+    controlled = [
+        row
+        for row in data
+        if row["cohort"] == "distant" and source_group[row["origin"]] == kind
+    ]
+    print("Control clocks from", kind, "stars", len(controlled))
+    for flag in (1, 2):
+        print(
+            ("trigger" if flag == 1 else "persistent"),
+            "source vs distant",
+            Counter(
+                (chosen[row["origin"]][flag], chosen[row["tic"]][flag])
+                for row in controlled
+                if chosen[row["origin"]][0] and chosen[row["tic"]][0]
+            ),
+        )
+print(
+    "Product statuses",
+    Counter(item["status"] for host in results["rows"] for item in host["observed"]),
+)
