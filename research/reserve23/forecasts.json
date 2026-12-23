@@ -1,0 +1,333 @@
+{
+ "protocol": {
+  "roster": "61315cf5a4505d91f9f9afea37af04fa50a189d9b2c59445bea1c79709687d09",
+  "software": {
+   "design/rivals.py": "079b6c29a7e45be8751d0bd4fa884bb66e3dab269ba37450479d9c1f8c97e68e",
+   "forward/transits.py": "11b9ae6577e6589f16903164298f2da98d038ac8151c769256ea1cd8e94fe0f5",
+   "joint/clocks.py": "4868bcf817b9ca48a1f136f7d7ab37d56e37895e9b8350860b5177f4a24a68c6",
+   "physical/periods.py": "14f941a1ea155f32f4ea3f56a30c353c209643e733551b484ef7aece3d202a52",
+   "reserve23/Protocol.md": "b2d8c007946bb096ac66954c42cd59306f3d520a8f4336196e72b63deef3cecb",
+   "reserve23/enroll.py": "434dd5749323859fee9be2b6c9a9174d2e09aa9cc504476c419cfc443b0c9b99",
+   "reserve23/inventory.py": "464fac0ea20c07a885d9f23d00de85fe21162eed3487e330cfd06920365f4ed5",
+   "reserve23/reserve.py": "3f7d580c4d2f68d8d03e165709bc15c7f92088e67b4575a6294b42b996e23c21",
+   "round-eight/transfer/spoc.py": "1dffb412d1aaa774873021067e895fb20b0cdbf5d55e0f461cece99422971a8c",
+   "round-eleven/timing/clocks.py": "ad0be9dd9cc0d93fe5881b4eff914a4ea14b18e9e9a69b557652b366b061a2d5",
+   "round-ten/seasons/orbit.py": "1623c5a208227ec1e29365eecfb9fb8f5c7fec0e8368e25cbf95782a40f81ac0"
+  },
+  "versions": {
+   "astropy": "8.0.3",
+   "numpy": "2.5.5",
+   "python": "3.13.15",
+   "scipy": "1.18.1"
+  }
+ },
+ "rows": [
+  {
+   "clock": {
+    "epoch": 2770.51948807186,
+    "events": 19,
+    "last": 2796.133195945205,
+    "period": 1.212884
+   },
+   "phase_count": 5,
+   "product": "tess2022190063128-s0054-0000000305243225-0227-s_lc.fits",
+   "sha256": "a9872ccbabeddc6a129a64bb9e1a9a849b1668bd7b1ef5902184b662556e6df2",
+   "status": "frozen",
+   "tic": 305243225
+  },
+  {
+   "clock": {
+    "epoch": 2858.3108570718578,
+    "events": 5,
+    "last": 2882.118944917459,
+    "period": 4.3050011
+   },
+   "phase_count": 8,
+   "product": "tess2022273165103-s0057-0000000288246496-0245-s_lc.fits",
+   "sha256": "38667a4d3c21e47df729d5913b52d8c9fc44d75deeb33c5a3bbc4b70172c878b",
+   "status": "frozen",
+   "tic": 288246496
+  },
+  {
+   "clock": {
+    "epoch": 1936.8465343829575,
+    "events": 2,
+    "last": 1954.8790216246161,
+    "period": 7.8457
+   },
+   "phase_count": 8,
+   "product": "tess2020078014623-s0023-0000000165987272-0177-s_lc.fits",
+   "sha256": "2aba4ea9c05bf50c26eb9bcd8e89b25ae8638878d2edeb67405a99337c3c41fa",
+   "status": "frozen",
+   "tic": 165987272
+  },
+  {
+   "clock": {
+    "epoch": 2475.610486889136,
+    "events": 8,
+    "last": 2498.3599250699876,
+    "period": 2.7908821
+   },
+   "phase_count": 8,
+   "product": "tess2021258175143-s0043-0000000084339983-0214-s_lc.fits",
+   "sha256": "e9459c2e90907609a85e869b2bd65fc1d641c85ecb171309b81531961accf1ca",
+   "status": "frozen",
+   "tic": 84339983
+  },
+  {
+   "clock": {
+    "epoch": 1601.579518800838,
+    "events": 3,
+    "last": 1623.8966640398194,
+    "period": 5.322023
+   },
+   "phase_count": 8,
+   "product": "tess2019112060037-s0011-0000000271168962-0143-s_lc.fits",
+   "sha256": "512e9bcdd9093a11765c5922e6811bab56ed7125f009125966b310b88693670d",
+   "status": "frozen",
+   "tic": 271168962
+  },
+  {
+   "clock": {
+    "epoch": 1604.3093456195145,
+    "events": 5,
+    "last": 1623.8968852829476,
+    "period": 3.1186009
+   },
+   "phase_count": 8,
+   "product": "tess2019112060037-s0011-0000000046096489-0143-s_lc.fits",
+   "sha256": "3fd3f5fa803fa53925fe7e22bdc3b1bc413f52f14ba9b5377b270150ea6b0c8f",
+   "status": "frozen",
+   "tic": 46096489
+  },
+  {
+   "clock": {
+    "epoch": 1470.303640113152,
+    "events": 5,
+    "last": 1490.0482002890074,
+    "period": 3.585722
+   },
+   "phase_count": 8,
+   "product": "tess2018349182500-s0006-0000000047911178-0126-s_lc.fits",
+   "sha256": "946acc06df082e7e30644346749b3f39d6e127e2cbfe4610417e3a3765d6f2ad",
+   "status": "frozen",
+   "tic": 47911178
+  },
+  {
+   "clock": {
+    "epoch": 1960.464020209889,
+    "events": 4,
+    "last": 1982.2840878413958,
+    "period": 3.94150685
+   },
+   "phase_count": 8,
+   "product": "tess2020106103520-s0024-0000000236312126-0180-s_lc.fits",
+   "sha256": "89e9a9036a15f3027edc6e711c153805eb261378767b6265b1a05e69a30b390d",
+   "status": "frozen",
+   "tic": 236312126
+  },
+  {
+   "clock": {
+    "epoch": 2830.3485016421596,
+    "events": 2,
+    "last": 2853.143189289852,
+    "period": 7.919585
+   },
+   "phase_count": 8,
+   "product": "tess2022244194134-s0056-0000000091051152-0243-s_lc.fits",
+   "sha256": "017f7e640959550409da21968093cfbabc6b13e967f8f9d8bfe2dc204c427de8",
+   "status": "frozen",
+   "tic": 91051152
+  },
+  {
+   "clock": {
+    "epoch": 2885.0184236309406,
+    "events": 3,
+    "last": 2910.0522770012267,
+    "period": 5.723186
+   },
+   "phase_count": 8,
+   "product": "tess2022302161335-s0058-0000000250707118-0247-s_lc.fits",
+   "sha256": "53031778319c7ac68a2c711af53b7a1572b293eee8d5c07ddb341e5826d8f94e",
+   "status": "frozen",
+   "tic": 250707118
+  },
+  {
+   "clock": {
+    "epoch": 1411.7283361395962,
+    "events": 4,
+    "last": 1436.5203101248792,
+    "period": 3.6112706
+   },
+   "phase_count": 8,
+   "product": "tess2018292075959-s0004-0000000152476657-0124-s_lc.fits",
+   "sha256": "a6af40779c8182c2eda7c136aaefd51a1234ff3768fd14a81b747f10d6b1ee14",
+   "status": "frozen",
+   "tic": 152476657
+  },
+  {
+   "clock": {
+    "epoch": 1412.6970283182627,
+    "events": 7,
+    "last": 1436.4500809375352,
+    "period": 2.2359835
+   },
+   "phase_count": 8,
+   "product": "tess2018292075959-s0004-0000000178284730-0124-s_lc.fits",
+   "sha256": "f95f54db46591494c9fd8fda920f6fc6e05f6ae649a96e383ef5c8a9ef3e0f7c",
+   "status": "frozen",
+   "tic": 178284730
+  },
+  {
+   "clock": null,
+   "phase_count": 8,
+   "product": "tess2021310001228-s0045-0000000281885301-0216-s_lc.fits",
+   "sha256": "e91fe181b3bd84cb64728a9ac1d173185ec3e10622e4ecbe19788f91ee480733",
+   "status": "no early clock",
+   "tic": 281885301
+  },
+  {
+   "clock": {
+    "epoch": 1413.048138821633,
+    "events": 7,
+    "last": 1436.4159473815541,
+    "period": 1.9550959
+   },
+   "phase_count": 8,
+   "product": "tess2018292075959-s0004-0000000382391899-0124-s_lc.fits",
+   "sha256": "86e1e52931fb63955ebd81191d62a5d463594801e4cb8d22fa26d527f7b2631e",
+   "status": "frozen",
+   "tic": 382391899
+  },
+  {
+   "clock": {
+    "epoch": 2503.078082700945,
+    "events": 4,
+    "last": 2524.4405449484657,
+    "period": 5.185972
+   },
+   "phase_count": 8,
+   "product": "tess2021284114741-s0044-0000000007059054-0215-s_lc.fits",
+   "sha256": "ca381372e42fcd4d51e274b922ac6127fcf10f03a8669a3d92884a014fd53b49",
+   "status": "frozen",
+   "tic": 7059054
+  },
+  {
+   "clock": {
+    "epoch": 2475.9677641072767,
+    "events": 6,
+    "last": 2498.483814826249,
+    "period": 3.2591993
+   },
+   "phase_count": 8,
+   "product": "tess2021258175143-s0043-0000000056399553-0214-s_lc.fits",
+   "sha256": "33c83559ae951012180c64ce664f176c2b69e59a346dcb2896c8b8aa643aa642",
+   "status": "frozen",
+   "tic": 56399553
+  },
+  {
+   "clock": {
+    "epoch": 1387.5714246426733,
+    "events": 4,
+    "last": 1406.2169220521234,
+    "period": 5.924262
+   },
+   "phase_count": 8,
+   "product": "tess2018263035959-s0003-0000000159951311-0123-s_lc.fits",
+   "sha256": "34916fc72a9532f84a951384ffdacb48308061224e1e3852db523ed0632d9968",
+   "status": "frozen",
+   "tic": 159951311
+  },
+  {
+   "clock": {
+    "epoch": 2825.800162724411,
+    "events": 8,
+    "last": 2853.1429243495386,
+    "period": 3.0927636
+   },
+   "phase_count": 8,
+   "product": "tess2022244194134-s0056-0000000431701493-0243-s_lc.fits",
+   "sha256": "9a48cfeb8e34dda9484f6b566cc266fb4e1d0620c34259e5bdaf35f3b670a1d7",
+   "status": "frozen",
+   "tic": 431701493
+  },
+  {
+   "clock": {
+    "epoch": 1427.8532872748751,
+    "events": 3,
+    "last": 1436.509400157696,
+    "period": 3.634433
+   },
+   "phase_count": 8,
+   "product": "tess2018292075959-s0004-0000000035857242-0124-s_lc.fits",
+   "sha256": "7b4561086da68e8688e25cbb7209c09245f6236d9492268d6d3e1be8b120087f",
+   "status": "frozen",
+   "tic": 35857242
+  },
+  {
+   "clock": {
+    "epoch": 2465.515127948949,
+    "events": 2,
+    "last": 2470.126781949532,
+    "period": 4.09803132
+   },
+   "phase_count": 8,
+   "product": "tess2021232031932-s0042-0000000026017005-0213-s_lc.fits",
+   "sha256": "bef73e5c9d66e198084d26fa84fcfdf343aacf94b5034cc83ff4b7b163dc6ce2",
+   "status": "frozen",
+   "tic": 26017005
+  },
+  {
+   "clock": {
+    "epoch": 3128.916813066294,
+    "events": 4,
+    "last": 3150.7540693440314,
+    "period": 4.1662739
+   },
+   "phase_count": 8,
+   "product": "tess2023181235917-s0067-0000000269217040-0261-s_lc.fits",
+   "sha256": "46871d834c3082882b0d9b025e1befa7ee076b810fb853295af3c5031e712cf5",
+   "status": "frozen",
+   "tic": 269217040
+  },
+  {
+   "clock": {
+    "epoch": 1902.7187587341002,
+    "events": 3,
+    "last": 1926.4980199356316,
+    "period": 4.617101
+   },
+   "phase_count": 8,
+   "product": "tess2020049080258-s0022-0000000347329162-0174-s_lc.fits",
+   "sha256": "95bca2d7841b07fc7717205995d758633b679e32389b1214e599e5c1cdfedd90",
+   "status": "frozen",
+   "tic": 347329162
+  },
+  {
+   "clock": {
+    "epoch": 2702.395325685227,
+    "events": 3,
+    "last": 2717.5394069204176,
+    "period": 4.055259
+   },
+   "phase_count": 8,
+   "product": "tess2022112184951-s0051-0000000181949561-0223-s_lc.fits",
+   "sha256": "dc75775fde0187da7f058354635a90529e59128ecbfe683112024ad3e0c04ce8",
+   "status": "frozen",
+   "tic": 181949561
+  },
+  {
+   "clock": {
+    "epoch": 1440.1227290246286,
+    "events": 8,
+    "last": 1463.6742683115956,
+    "period": 3.161575
+   },
+   "phase_count": 8,
+   "product": "tess2018319095959-s0005-0000000043647325-0125-s_lc.fits",
+   "sha256": "bf5ab465bcdc09c5c0e39609ffe9d8fac9a495e46ed44951d6b395ac431d7d4d",
+   "status": "frozen",
+   "tic": 43647325
+  }
+ ]
+}
