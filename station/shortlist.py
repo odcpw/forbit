@@ -133,18 +133,28 @@ def targets(c):
 
 
 @lru_cache(maxsize=1)
-def community(digest):
-    path = fb.files({"ctoi": {"sha256": digest}})["ctoi"]
-    rows = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))))
-    if len(rows) < 1000 or any(
-        None in r
-        or not (r["TIC ID"] or "").isdigit()
-        or not r["CTOI"]
-        or r["Period (days)"] is None
-        for r in rows
-    ):
-        raise ValueError("Incomplete community catalogue")
-    return {r["TIC ID"] for r in rows}
+def community_rows(blob):
+    """Validate the shared ExoFOP snapshot before either consumer can use it."""
+    rows = list(csv.DictReader(io.StringIO(blob.decode("utf-8-sig"))))
+    for r in rows:
+        if (
+            None in r
+            or None in r.values()
+            or not (r.get("TIC ID") or "").isdigit()
+            or not (r.get("CTOI") or "").strip()
+            or not 0 <= float(r.get("RA", "")) < 360
+            or not -90 <= float(r.get("Dec", "")) <= 90
+            or not math.isfinite(float(r.get("Period (days)", "missing") or 0))
+        ):
+            raise ValueError("Incomplete community catalogue")
+    if len(rows) < 1000:
+        raise ValueError("Sparse community catalogue")
+    return rows
+
+
+@lru_cache(maxsize=1)
+def community(blob):
+    return {r["TIC ID"] for r in community_rows(blob)}
 
 
 def query(name, target, refs, lab):
@@ -183,8 +193,7 @@ def query(name, target, refs, lab):
             lab.fetch(refs, url, WEEK, validate=lambda data: vsx(data, target)), target
         )
     if name == "ExoFOP":
-        lab.fetch(refs, CTOI, WEEK)
-        ids = community(refs[-1]["sha256"])
+        ids = community(lab.fetch(refs, CTOI, WEEK, validate=community_rows))
         return sorted(set(target["tic"]) & ids)
     raise ValueError(name)
 

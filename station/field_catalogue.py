@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 from common import DATA, fb
 from archive import pointer
 import survey
-from shortlist import CTOI, WEEK
+from shortlist import CTOI, WEEK, community_rows
 
 BINARY = "https://archive.stsci.edu/hlsps/tess-ebs/hlsp_tess-ebs_tess_lcf-ffi_s0001-s0026_tess_v1.0_cat.csv"
 EB_SHA = "97e81f6c01716a431379ab6bd37d1182b611a485107110e0eba830f817ba7a8f"
@@ -29,14 +29,17 @@ def validate_binary(blob):
 
 def prepare(fetch):
     fetch([], BINARY, validate=validate_binary)
+    fetch([], CTOI, WEEK, validate=community_rows)
 
 
 def supplemental(blob, binary):
     if binary:
         validate_binary(blob)
-    rows = list(csv.DictReader(io.StringIO(blob.decode("utf-8-sig"))))
-    if (binary and len(rows) != 4584) or (not binary and len(rows) < 1000):
-        raise ValueError("Sparse catalogue")
+        rows = list(csv.DictReader(io.StringIO(blob.decode("utf-8-sig"))))
+        if len(rows) != 4584:
+            raise ValueError("Sparse catalogue")
+    else:
+        rows = community_rows(blob)
     for r in rows:
         if None in r or None in r.values():
             raise ValueError("Malformed catalogue row")

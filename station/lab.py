@@ -496,6 +496,9 @@ def tess(c, item, refs):
 def earlier_sectors(c, refs, evidence):
     lead = evidence["lead"]
     evidence["local_catalogue"] = field_catalogue.check(c, lead)
+    if not evidence["local_catalogue"]["complete"]:
+        # Keep the queued follow-up for retry when the release refreshes.
+        raise ValueError("Waiting on local catalogue: " + evidence["local_catalogue"]["error"])
     sector = fb.read(tiles.REPORTS / (evidence["original"] + ".json"))["sector"]
     # A TICA peak is not a sub-arcsecond stellar coordinate. Cover the wide aperture and margin.
     evidence["prior"] = prior(refs, lead, 90)
@@ -705,7 +708,7 @@ def cycle(c, lane):
         try:
             field_catalogue.prepare(fetch)
         except (ValueError, OSError) as exc:
-            print("TESS-EBs check unavailable", str(exc)[:120], flush=True)
+            print("Field catalogue unavailable", str(exc)[:120], flush=True)
         return shortlist.refresh(c, sys.modules[__name__])
     if lane == "Station":
         station_review(c)
