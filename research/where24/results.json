@@ -1,0 +1,250 @@
+{
+ "availability": {
+  "no two visits": 1,
+  "scored": 31
+ },
+ "counts": {
+  "all": {
+   "brighter": {
+    "held": 0,
+    "right": 23,
+    "wrong": 9
+   },
+   "placebo_early": {
+    "held": 1,
+    "right": 21,
+    "wrong": 10
+   },
+   "placebo_guarded": {
+    "held": 32,
+    "right": 0,
+    "wrong": 0
+   },
+   "placebo_joint": {
+    "held": 1,
+    "right": 10,
+    "wrong": 21
+   },
+   "placebo_late": {
+    "held": 1,
+    "right": 29,
+    "wrong": 2
+   },
+   "real_early": {
+    "held": 1,
+    "right": 29,
+    "wrong": 2
+   },
+   "real_guarded": {
+    "held": 8,
+    "right": 24,
+    "wrong": 0
+   },
+   "real_joint": {
+    "held": 1,
+    "right": 24,
+    "wrong": 7
+   },
+   "real_late": {
+    "held": 1,
+    "right": 31,
+    "wrong": 0
+   }
+  },
+  "brighter": {
+   "brighter": {
+    "held": 0,
+    "right": 23,
+    "wrong": 0
+   },
+   "placebo_early": {
+    "held": 0,
+    "right": 19,
+    "wrong": 4
+   },
+   "placebo_guarded": {
+    "held": 23,
+    "right": 0,
+    "wrong": 0
+   },
+   "placebo_joint": {
+    "held": 0,
+    "right": 3,
+    "wrong": 20
+   },
+   "placebo_late": {
+    "held": 0,
+    "right": 22,
+    "wrong": 1
+   },
+   "real_early": {
+    "held": 0,
+    "right": 21,
+    "wrong": 2
+   },
+   "real_guarded": {
+    "held": 6,
+    "right": 17,
+    "wrong": 0
+   },
+   "real_joint": {
+    "held": 0,
+    "right": 17,
+    "wrong": 6
+   },
+   "real_late": {
+    "held": 0,
+    "right": 23,
+    "wrong": 0
+   }
+  },
+  "fainter": {
+   "brighter": {
+    "held": 0,
+    "right": 0,
+    "wrong": 9
+   },
+   "placebo_early": {
+    "held": 1,
+    "right": 2,
+    "wrong": 6
+   },
+   "placebo_guarded": {
+    "held": 9,
+    "right": 0,
+    "wrong": 0
+   },
+   "placebo_joint": {
+    "held": 1,
+    "right": 7,
+    "wrong": 1
+   },
+   "placebo_late": {
+    "held": 1,
+    "right": 7,
+    "wrong": 1
+   },
+   "real_early": {
+    "held": 1,
+    "right": 8,
+    "wrong": 0
+   },
+   "real_guarded": {
+    "held": 2,
+    "right": 7,
+    "wrong": 0
+   },
+   "real_joint": {
+    "held": 1,
+    "right": 7,
+    "wrong": 1
+   },
+   "real_late": {
+    "held": 1,
+    "right": 8,
+    "wrong": 0
+   }
+  },
+  "under_pixel": {
+   "brighter": {
+    "held": 0,
+    "right": 3,
+    "wrong": 2
+   },
+   "placebo_early": {
+    "held": 0,
+    "right": 4,
+    "wrong": 1
+   },
+   "placebo_guarded": {
+    "held": 5,
+    "right": 0,
+    "wrong": 0
+   },
+   "placebo_joint": {
+    "held": 0,
+    "right": 2,
+    "wrong": 3
+   },
+   "placebo_late": {
+    "held": 0,
+    "right": 5,
+    "wrong": 0
+   },
+   "real_early": {
+    "held": 0,
+    "right": 5,
+    "wrong": 0
+   },
+   "real_guarded": {
+    "held": 1,
+    "right": 4,
+    "wrong": 0
+   },
+   "real_joint": {
+    "held": 0,
+    "right": 4,
+    "wrong": 1
+   },
+   "real_late": {
+    "held": 0,
+    "right": 5,
+    "wrong": 0
+   }
+  },
+  "wider": {
+   "brighter": {
+    "held": 0,
+    "right": 20,
+    "wrong": 7
+   },
+   "placebo_early": {
+    "held": 1,
+    "right": 17,
+    "wrong": 9
+   },
+   "placebo_guarded": {
+    "held": 27,
+    "right": 0,
+    "wrong": 0
+   },
+   "placebo_joint": {
+    "held": 1,
+    "right": 8,
+    "wrong": 18
+   },
+   "placebo_late": {
+    "held": 1,
+    "right": 24,
+    "wrong": 2
+   },
+   "real_early": {
+    "held": 1,
+    "right": 24,
+    "wrong": 2
+   },
+   "real_guarded": {
+    "held": 7,
+    "right": 20,
+    "wrong": 0
+   },
+   "real_joint": {
+    "held": 1,
+    "right": 20,
+    "wrong": 6
+   },
+   "real_late": {
+    "held": 1,
+    "right": 26,
+    "wrong": 0
+   }
+  }
+ },
+ "paired_early_joint": {
+  "False/False": 2,
+  "True/False": 5,
+  "True/True": 24
+ },
+ "promoted": false,
+ "total": 32
+}
