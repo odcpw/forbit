@@ -1,0 +1,4792 @@
+{
+ "registration": "74d329c31dd2ef5a8aedf228cea015b40e2cd645744beb87d5ca473ccd00db4b",
+ "rows": [
+  {
+   "chosen": 76,
+   "latest": 76,
+   "tic": 157273362,
+   "visits": [
+    {
+     "baseline_days": 1495.578,
+     "cycles": 7,
+     "offsets": 242,
+     "sector": 76,
+     "sha256": "bb4a4e2806fe259556c61fe59f2fe2efdbdbc1dca5279a4050a66baf02ee0d1c",
+     "status": "covered",
+     "support": "cedb43b076b02501b58dfc0f7c02ebc1fff3bcfd018c92950997500d2beeae8d"
+    }
+   ]
+  },
+  {
+   "chosen": 96,
+   "latest": 96,
+   "tic": 327996089,
+   "visits": [
+    {
+     "baseline_days": 2554.533,
+     "cycles": 6,
+     "offsets": 291,
+     "sector": 96,
+     "sha256": "39ba437a4245bc456ea41b7191904c9ef2415eb83bbb8a6329b2b40ad3f03321",
+     "status": "covered",
+     "support": "9da8a5098f68102b9e93b0d4cef939761e1e48d9a19a1ffb6050dfede31d85a0"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 55,
+   "tic": 256865831,
+   "visits": [
+    {
+     "baseline_days": 841.019,
+     "cycles": 4,
+     "offsets": 234,
+     "sector": 55,
+     "sha256": "461553f21fa822df80555d25fa3fe9ec66c936751ffc7945e0208bcdba355bc0",
+     "status": "covered",
+     "support": "0b6425f3072ec09f59b50d3be9bc81eabc84013b9378cddcb30e8e22faa1ff43"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 329248002,
+   "visits": [
+    {
+     "baseline_days": 1875.617,
+     "cycles": 4,
+     "offsets": 341,
+     "sector": 83,
+     "sha256": "52bc08fc5e8894fadf4096afd6552331d97075bf147844d0af82805c80601895",
+     "status": "covered",
+     "support": "e296155663003213427b54039bdd05333d76212dfc87b4c112742e8f0d77186a"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 239187696,
+   "visits": [
+    {
+     "baseline_days": 1392.381,
+     "cycles": 21,
+     "offsets": 684,
+     "sector": 71,
+     "sha256": "136c55e0c45fbaf5edb3d9b88caeecdbca28a7ef20a4b2aab2780a758d3e2247",
+     "status": "covered",
+     "support": "bbdc19cea2a88969a1ac051b226ef9de9cb17a0cbf424714a95c827ff2b466a8"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 8677671,
+   "visits": [
+    {
+     "baseline_days": 738.708,
+     "cycles": 16,
+     "offsets": 1222,
+     "sector": 48,
+     "sha256": "5e54e1c19ae4506160a37ed1e21d29d534ec81756a1923e30ee1dd662513fb05",
+     "status": "covered",
+     "support": "186c10df0ed3e1cff89dee4bc80598f0cf58fe424ecda7d87204bd1eb49ad971"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 188512866,
+   "visits": [
+    {
+     "baseline_days": 739.07,
+     "cycles": 10,
+     "offsets": 518,
+     "sector": 48,
+     "sha256": "4be7a0f48350e057bef4bcf7963487b9149ffa99a3a5ebcda513b1eaf592f843",
+     "status": "covered",
+     "support": "80966e743f9798b3738eae04c2a76103061559300426e26ea659cb52276b0a2d"
+    }
+   ]
+  },
+  {
+   "chosen": 51,
+   "latest": 51,
+   "tic": 159871619,
+   "visits": [
+    {
+     "baseline_days": 763.097,
+     "cycles": 10,
+     "offsets": 383,
+     "sector": 51,
+     "sha256": "d49bd9746a143c43e9fe375ef2dc613de97dbcdd8e6bf9011037b72156651ee1",
+     "status": "covered",
+     "support": "41fa37ab3a4d10d910f7241d4741d05707014285dc3d8ea9e61fd3a461d2618c"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 299091036,
+   "visits": [
+    {
+     "baseline_days": 1548.824,
+     "cycles": 19,
+     "offsets": 1005,
+     "sector": 83,
+     "sha256": "a5f88036bfe13af17f0970a6c97d869738f0dd7d1d8bd0ffb07c20f8df1e0d74",
+     "status": "covered",
+     "support": "a3ec578a4797442decd9a4c22a0e64cdf1e8afe86c26184cacceb9049248f226"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 68,
+   "tic": 152825521,
+   "visits": [
+    {
+     "baseline_days": 1829.259,
+     "cycles": 25,
+     "offsets": 1209,
+     "sector": 68,
+     "sha256": "4d207f9de5df0432b3285d3c840e594799bc7d0dc00970bfdb69c6bc20ed6517",
+     "status": "covered",
+     "support": "026131e05782658c59b8d3acd8353aaa30d44699e42af337b70f12d713f53516"
+    }
+   ]
+  },
+  {
+   "chosen": 95,
+   "latest": 95,
+   "tic": 150361911,
+   "visits": [
+    {
+     "baseline_days": 2337.756,
+     "cycles": 5,
+     "offsets": 390,
+     "sector": 95,
+     "sha256": "283254cd7e088cea3542bfe3f7b982ed4a0c4a1a9c8e20c83bd4336d6704cdfe",
+     "status": "covered",
+     "support": "749f9bc5a72ea75f994ba1a98d39e3a0f7b5ef9aa83ceabb94795f9299bb9b67"
+    }
+   ]
+  },
+  {
+   "chosen": 62,
+   "latest": 62,
+   "tic": 289801742,
+   "visits": [
+    {
+     "baseline_days": 1443.767,
+     "cycles": 12,
+     "offsets": 1076,
+     "sector": 62,
+     "sha256": "8bb29ad7c2cb91ce51b5cc7324b0ba98043a2633c0639889d22f9ce894c4fc15",
+     "status": "covered",
+     "support": "34e6457c0fb7fe8924aba01c59149e73e8e18488d6d3ff95e0cb2d02c82e36bd"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 344376832,
+   "visits": [
+    {
+     "baseline_days": 1847.781,
+     "cycles": 15,
+     "offsets": 1147,
+     "sector": 83,
+     "sha256": "a1298bd1068763832cc3dfbdc4a1949f4fd6f32bb3931f7616fc4143f0a43abb",
+     "status": "covered",
+     "support": "d5abe11c64911e3dfdf73b793b071e386e2d03871015f41b4e45c3c81e6aee23"
+    }
+   ]
+  },
+  {
+   "chosen": 51,
+   "latest": 51,
+   "tic": 156067195,
+   "visits": [
+    {
+     "baseline_days": 760.092,
+     "cycles": 2,
+     "offsets": 42,
+     "sector": 51,
+     "sha256": "6d45dd6067c56eb94bbd0a573e9a5cb23b2bcfed9eb0a2a8dca9a31e9eba3f2b",
+     "status": "covered",
+     "support": "9a2ff910f9a2f80634b85720cabc43ed64e2bbf12c7c0f3c64c437eeb9363d61"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 232629077,
+   "visits": [
+    {
+     "baseline_days": 1875.09,
+     "cycles": 2,
+     "offsets": 85,
+     "sector": 83,
+     "sha256": "a93cb5c9b7d2c5b2bd854482a7387d31637a3dcf0728c427b201f4374a12f99a",
+     "status": "covered",
+     "support": "e4d46320663494ca94e3723f68a5040d9b57cab88faf0c1eb2fc9c62ab26a03e"
+    }
+   ]
+  },
+  {
+   "chosen": 58,
+   "latest": 58,
+   "tic": 301741204,
+   "visits": [
+    {
+     "baseline_days": 1083.481,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 58,
+     "sha256": "e0fb190ef6d0f45f8c223b27e70aa1117d3fb342620edb5f4c8b8f906cf3be61",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 8769657,
+   "visits": [
+    {
+     "baseline_days": 739.927,
+     "cycles": 44,
+     "offsets": 924,
+     "sector": 48,
+     "sha256": "2c6ebf5ec4e64bde17b891270ebc3b2094d61d61391b2e48d847b99c72b665d6",
+     "status": "covered",
+     "support": "5ecd6f9aadd07a538dae9ac436a3853a5328f6041d94d41d859ed6d831918d2a"
+    }
+   ]
+  },
+  {
+   "chosen": 49,
+   "latest": 49,
+   "tic": 138910382,
+   "visits": [
+    {
+     "baseline_days": 738.674,
+     "cycles": 14,
+     "offsets": 294,
+     "sector": 49,
+     "sha256": "64ebf34a422d7145c4bf42c707d6d02eba037c1989ad6b5c77e7e2bfda0fb00b",
+     "status": "covered",
+     "support": "0c2b487c2c60a95d85ee26fd405dc71aecad513633fffb59cca4701d5d651ec9"
+    }
+   ]
+  },
+  {
+   "chosen": 95,
+   "latest": 95,
+   "tic": 139721086,
+   "visits": [
+    {
+     "baseline_days": 2554.749,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 95,
+     "sha256": "f97d95de9fe8672a8f2d60b8907860220166c50352d5f6248b60009069e9a2ae",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 73,
+   "latest": 73,
+   "tic": 229585356,
+   "visits": [
+    {
+     "baseline_days": 1601.161,
+     "cycles": 9,
+     "offsets": 603,
+     "sector": 73,
+     "sha256": "971aee3d859923ef35d7870a2c0c07c532e2ec034228271c6dfbe7e52a0843a4",
+     "status": "covered",
+     "support": "24b09210f3221ea189382e32b1126153b1356d36f4fe2c5b3b4631a4ff464f13"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 55,
+   "tic": 357685999,
+   "visits": [
+    {
+     "baseline_days": 1113.244,
+     "cycles": 22,
+     "offsets": 1327,
+     "sector": 55,
+     "sha256": "ee281d12d7cfc2d1ccf8aae62fcfa24aea731837e73d861bcb0cba85f9802a79",
+     "status": "covered",
+     "support": "508d32cb4bc7eb33c76e1408923b8ce84f61110d3daada3fb746d84c68ab8e85"
+    }
+   ]
+  },
+  {
+   "chosen": 96,
+   "latest": 96,
+   "tic": 141708335,
+   "visits": [
+    {
+     "baseline_days": 2309.45,
+     "cycles": 1,
+     "offsets": 71,
+     "sector": 96,
+     "sha256": "8084eb898b5d4bd46f48dbadb5f933e68393a61b36a5f6470687d92d69a4155e",
+     "status": "sparse",
+     "support": "b6aeb13652f33adb961e719f4ff1d53d620afccf94ecd49f453e40418b666a9f"
+    }
+   ]
+  },
+  {
+   "chosen": 53,
+   "latest": 53,
+   "tic": 123042728,
+   "visits": [
+    {
+     "baseline_days": 1059.762,
+     "cycles": 15,
+     "offsets": 1200,
+     "sector": 53,
+     "sha256": "63a0247cd5ba41ee4b711514a0916addc11ddf0be055a7f7bf8a9595d59cec64",
+     "status": "covered",
+     "support": "79882c906b143f0b6364e6d8c30c5049c6a76210b3d6151bd2ff60f9b38109bb"
+    }
+   ]
+  },
+  {
+   "chosen": 69,
+   "latest": 69,
+   "tic": 100099031,
+   "visits": [
+    {
+     "baseline_days": 1093.964,
+     "cycles": 11,
+     "offsets": 539,
+     "sector": 69,
+     "sha256": "b3efbcba9c94212fac22e668b22ce67bef092b3a3e095f198bec670a8b392665",
+     "status": "covered",
+     "support": "67021d4b928f0a526a698b25f0cb8d8feb972b64d3d375320db12e5ca2adb7f1"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 91,
+   "tic": 135043332,
+   "visits": [
+    {
+     "baseline_days": 2332.32,
+     "cycles": 1,
+     "offsets": 33,
+     "sector": 46,
+     "sha256": "338c11d1643256d6cf7e6f5c87555dc0148ef8ca5969e0af1975a267b21fa689",
+     "status": "sparse",
+     "support": "736e695e0f204c2cccbaa7e72d2c3291bf797e5c22fc04b97f0bfbf548366665"
+    },
+    {
+     "baseline_days": 3554.274,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 91,
+     "sha256": "fd23d354faf36aa13ff9b830eeb8f6427f313d122ca51c39034c9808585005a7",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 250996363,
+   "visits": [
+    {
+     "baseline_days": 2464.246,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 42,
+     "sha256": "a24aaeb70bdeab5b9cf8eacd1e05843b32b0b4a067553430cec23e60cca0ebff",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3225.572,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "718002765ee95b7dae6c5439e64fc483340c835fd03314b99558bf2de0e97a6f",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3820.306,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "5d5b18113f320969ed5f5f244535a20480384b088b9d7fc4a7e7e09794aca568",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 146799150,
+   "visits": [
+    {
+     "baseline_days": 2103.91,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 29,
+     "sha256": "9090b19c0c21c4cc5fae2f24924dac513797fc555f614eafb0a7500e195fc851",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3224.657,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "4556311a45c76b43f0a8c231b7e4c360f581316bbe34d949ada8ef397f879033",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3819.142,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "5c103a770fb1d47a9a034be93060bae81b849cc4884869373966337e659c2924",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 325335564,
+   "visits": [
+    {
+     "baseline_days": 2742.985,
+     "cycles": 6,
+     "offsets": 207,
+     "sector": 46,
+     "sha256": "246ddd97385c5e9670b75e0686f7bf593d3ee240957a57724c74c4c80be74903",
+     "status": "covered",
+     "support": "f6bb0a8551cabf5ac453b9b6dcd03822b77f177436a639a46927a627c7517635"
+    },
+    {
+     "baseline_days": 3452.324,
+     "cycles": 3,
+     "offsets": 105,
+     "sector": 72,
+     "sha256": "5430a82dae4140df36b19462a31e196543d4cba5af289e19e52e25f54b939dec",
+     "status": "covered",
+     "support": "8d1c9abf6764c56b4c041719b4c99034a4086cb924273b64e97b2ef83924b44a"
+    }
+   ]
+  },
+  {
+   "chosen": 29,
+   "latest": 96,
+   "tic": 204317710,
+   "visits": [
+    {
+     "baseline_days": 2633.62,
+     "cycles": 6,
+     "offsets": 236,
+     "sector": 29,
+     "sha256": "a6de3545fb2eca478b80a2298cd38cd911310863b81be3647bbb4a0f7f39d733",
+     "status": "covered",
+     "support": "cc2b018f7750ff931eed1096fae0b46f35b3363029d0284c9d943f98ca2de2a9"
+    },
+    {
+     "baseline_days": 3727.882,
+     "cycles": 2,
+     "offsets": 84,
+     "sector": 69,
+     "sha256": "844f9f91978e0b2be8bc28c1ee80eb782dd2ac1ccf045d463c81cf6d58dbea6f",
+     "status": "covered",
+     "support": "c9913a8686044a5ab551b93d3c0d50dafaf367d10c798b243fde9ade386fba9f"
+    },
+    {
+     "baseline_days": 4454.634,
+     "cycles": 4,
+     "offsets": 167,
+     "sector": 96,
+     "sha256": "e900f51fd7b569480e14d2c1dc6c7ea81ad3e4a5aaf4c31be9177efff3932de0",
+     "status": "covered",
+     "support": "daf2c4dab3fd22a0b2874ae72b94cf820fc7a572e1de2ba76cd565df8479e78a"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 197221381,
+   "visits": [
+    {
+     "baseline_days": 2384.25,
+     "cycles": 2,
+     "offsets": 46,
+     "sector": 45,
+     "sha256": "517f538feef0a6ed8724d1588a3fa471bd74ff3944d4b37e15a164d9c1615c45",
+     "status": "covered",
+     "support": "305c56b20d7e2444380ef93dc94948dafe9e4a1c265c80a398d8b78a0e9e492d"
+    },
+    {
+     "baseline_days": 2410.544,
+     "cycles": 1,
+     "offsets": 23,
+     "sector": 46,
+     "sha256": "3a807341d638633d9bcc8fb35cc713214830f2eb828153ee8dfd8ce3f4a8c26d",
+     "status": "sparse",
+     "support": "399fd6c3be76a32ec35b4e4e34e70c85256daddf6ebd1cb7a4b403addfea9545"
+    },
+    {
+     "baseline_days": 3119.984,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "8fd23c832526cff3797caffe2926e5aff3f74bcd5411ccbf576f28b47fd19ea9",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 43,
+   "latest": 71,
+   "tic": 25958378,
+   "visits": [
+    {
+     "baseline_days": 2404.153,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 43,
+     "sha256": "9691dacb40c4fc4e4db3a5b7493903aad91926c6ec610ab8859030c2d35af3f8",
+     "status": "sparse",
+     "support": "87c53d774b5b75a23338c62289fc3d2cfa0cc963ef4c0715dfbba4ff45810452"
+    },
+    {
+     "baseline_days": 3139.011,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "72fc51e46050f466425d8c0a7ff75e0bf09f1a0ea05e20d60fbcc175d62a3668",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3165.137,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "abfcea4e1106928be4dab41734ebefa87f943992e3db354a23b2e85fc6cef4af",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 435339558,
+   "visits": [
+    {
+     "baseline_days": 2429.996,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 44,
+     "sha256": "8c7eb3a0056d96c7cb1cc0f46aff4360f90e3926b97be9c7b96a18ec44599057",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3138.761,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "c06a8f12cf49ea013a4905e160e7f27c97b11d3732b2c3ec5f506026798cbbdc",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3165.324,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "edbcfb59b21427719bc8b822ac4af6f2b9e0db18e21266db73dfb522673a28e8",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 82,
+   "tic": 99224131,
+   "visits": [
+    {
+     "baseline_days": 3397.481,
+     "cycles": 8,
+     "offsets": 477,
+     "sector": 55,
+     "sha256": "b33fecfafb3079ce1af022bd73d119b001a2bd4895f01952e629451f65d81dfd",
+     "status": "covered",
+     "support": "6dc7fd9cd95701f30edb03f980ef5ef7de6d6d78b929cb53457e7f8f4221e958"
+    },
+    {
+     "baseline_days": 4106.932,
+     "cycles": 4,
+     "offsets": 242,
+     "sector": 81,
+     "sha256": "30141c67d9d79d996b9b17a9be6d6032be4919144e950f659370036a8b6921a7",
+     "status": "covered",
+     "support": "5ac5e669259200e6684dd969bb3d5ba9de281eae330816bb6d6dabc5fa65191c"
+    },
+    {
+     "baseline_days": 4133.773,
+     "cycles": 6,
+     "offsets": 361,
+     "sector": 82,
+     "sha256": "0d84554e53dec948bd58bfe674a8ac2064e595e3c2bf0b4d526dcefc1e65e147",
+     "status": "covered",
+     "support": "d66300100455e5881920561cfd32c19f221a1ead407240b663b98f6ce3383ad9"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 434226736,
+   "visits": [
+    {
+     "baseline_days": 2437.614,
+     "cycles": 4,
+     "offsets": 43,
+     "sector": 44,
+     "sha256": "574c5ea4f2cd4df3fa1e522095b893bd7be0ad3a9dc1e54b00d49eaf5be42bfc",
+     "status": "covered",
+     "support": "1074e64bb407dd03e94cf7cb44a9fc49e8bf54f9e23092944312d8b02bad45b0"
+    },
+    {
+     "baseline_days": 3146.358,
+     "cycles": 3,
+     "offsets": 33,
+     "sector": 70,
+     "sha256": "801ca0d313a147757a683bccc61d009015b2e0a5ebdb65b2dfd6e329d9913487",
+     "status": "covered",
+     "support": "148021c5a6340ff1ff72a06946a9612f92831e3db212beeec9e51a1a7cc130e1"
+    },
+    {
+     "baseline_days": 3172.837,
+     "cycles": 2,
+     "offsets": 22,
+     "sector": 71,
+     "sha256": "0d2381a3add9051d2b81d2a9523719ddc4d9c2177d6ec60e9c2c30eacbe16e05",
+     "status": "covered",
+     "support": "cfa9595f8220c9dce3c60adfaf4501f3a1fc7d788747f0bed4fc7bc41bb71c3f"
+    }
+   ]
+  },
+  {
+   "chosen": 49,
+   "latest": 49,
+   "tic": 82308728,
+   "visits": [
+    {
+     "baseline_days": 2538.342,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 22,
+     "sha256": "07a68a360d82b505ffd684547f69382e7147094f2d11c17a213c1d34ef4b463e",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3278.382,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 49,
+     "sha256": "b901a2c78148fb2b837fac345ce7477c7951f6249a35798deef3f50c410e3e32",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 437704321,
+   "visits": [
+    {
+     "baseline_days": 2464.277,
+     "cycles": 3,
+     "offsets": 88,
+     "sector": 42,
+     "sha256": "29d1fc067e15cf0f6857bc65ecb4bc0ec7826b97b20fe1650196edd620ca4f8f",
+     "status": "covered",
+     "support": "9aa4cb69f3a47d713207fd0e13f60bfb9b5e7fec7dbb2c051709457313f45b95"
+    },
+    {
+     "baseline_days": 3819.923,
+     "cycles": 4,
+     "offsets": 124,
+     "sector": 92,
+     "sha256": "77440a9f393d2d4e7fe72bbfa755e41f24682c1c188ecfc9ce6ac08c2463fd65",
+     "status": "covered",
+     "support": "60b6dc286875daef8f2c2aeaf80410f1856254a985e29361e476c3ef6e17f5bd"
+    }
+   ]
+  },
+  {
+   "chosen": 94,
+   "latest": 94,
+   "tic": 339522221,
+   "visits": [
+    {
+     "baseline_days": 3144.845,
+     "cycles": 7,
+     "offsets": 322,
+     "sector": 67,
+     "sha256": "f501cd61f74c31b15bdd651eb8444aca5085b1e2641efd89a0961d2cce1dae7c",
+     "status": "covered",
+     "support": "22ed562815afd951178d876327e16ab8c16a7f81d3203c2f061b6f5719b5bb72"
+    },
+    {
+     "baseline_days": 3875.377,
+     "cycles": 7,
+     "offsets": 329,
+     "sector": 94,
+     "sha256": "b0391c23fe8044742da52452fb0a8b0864c94d8bc028250c6d5d08652d2c9886",
+     "status": "covered",
+     "support": "2d937d0c5f5f7a69f970fcb4f8ab01f0bb79b972ff81ce04475d65851708413e"
+    }
+   ]
+  },
+  {
+   "chosen": 43,
+   "latest": 71,
+   "tic": 14111411,
+   "visits": [
+    {
+     "baseline_days": 2407.425,
+     "cycles": 5,
+     "offsets": 94,
+     "sector": 43,
+     "sha256": "39b7b57a5490053fe6cb6a5b53e813636c8b37c4389c9fff591ab8a99722e826",
+     "status": "covered",
+     "support": "770df4b7bf8ae2e860c7ea301d1adc3abf00bc8a2ba064d7f003e3efa85b9dff"
+    },
+    {
+     "baseline_days": 2433.498,
+     "cycles": 5,
+     "offsets": 88,
+     "sector": 44,
+     "sha256": "1ade3a9d8e7feb057006a5628fccc36385e121ffd65446aae52596e4540720f7",
+     "status": "covered",
+     "support": "5ba63f9d310ad50d38eec1ab90a3dca360edc3ce8085d78676b1113219091489"
+    },
+    {
+     "baseline_days": 3168.591,
+     "cycles": 4,
+     "offsets": 76,
+     "sector": 71,
+     "sha256": "3cbb93b548067af0ba437643befe9853f461360dcb5d84b8248886623afad1ad",
+     "status": "covered",
+     "support": "85f713b045eb46f7a4557f19828549e42db3cb7681d796762075110180b9589b"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 366631954,
+   "visits": [
+    {
+     "baseline_days": 2385.26,
+     "cycles": 3,
+     "offsets": 111,
+     "sector": 45,
+     "sha256": "82c06502f80176ac55656a47b2a40c7459ebb3c4467a89428f27f6110bcebdf4",
+     "status": "covered",
+     "support": "86a74c23eac99259ca5f40dfcdc3b8b5d24f49ad0ff367ea37603d803872b189"
+    },
+    {
+     "baseline_days": 2411.604,
+     "cycles": 2,
+     "offsets": 73,
+     "sector": 46,
+     "sha256": "3ad2c35fb451c05b0209bcc53515ec75ae7ef332e374180601757307224916b2",
+     "status": "covered",
+     "support": "bdd0668f8c30b05d65b7252f4e068f2ad1cd061c910d7ca99a601f0fa6c8a959"
+    },
+    {
+     "baseline_days": 3120.976,
+     "cycles": 1,
+     "offsets": 37,
+     "sector": 72,
+     "sha256": "7842ff4f28d46b5d4a101a07a5924d3dc844d2bec5574256eb92d26d57969201",
+     "status": "sparse",
+     "support": "69ceff5c82d894a052834149ca6f885aef01bdef77d9d7c65478c3defafaf23c"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 363444743,
+   "visits": [
+    {
+     "baseline_days": 2716.169,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 45,
+     "sha256": "1606a0e09b10f093ceaea9e44c8ca402582c105cc0d990770f2c720ec0b3326a",
+     "status": "sparse",
+     "support": "9e3dda52fefd88d64bea8c45dd9dcdc5f47bbea3c541cc74d66982e13e5ed245"
+    },
+    {
+     "baseline_days": 3451.915,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 72,
+     "sha256": "f2870259bea52593701b1440496481d74093ae26113b2bf815380948a9fd0025",
+     "status": "sparse",
+     "support": "89d0907515e51c62b38fc54f20d0fed5f9e49b97189d528274955f1f3bf29764"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 435339847,
+   "visits": [
+    {
+     "baseline_days": 2429.388,
+     "cycles": 1,
+     "offsets": 33,
+     "sector": 44,
+     "sha256": "03cbd6178a411aaf923f5bc7d59fd33adc16c19e149a028241960b22646d63d2",
+     "status": "sparse",
+     "support": "c2379a324ba4eabaf33af0e7fa6a1031e12f2c09601cdce180e0a3cd06c6ac3f"
+    },
+    {
+     "baseline_days": 3138.231,
+     "cycles": 1,
+     "offsets": 35,
+     "sector": 70,
+     "sha256": "886a21bbdec9a32185bc1cf2e19400c919bf6b1b161c5271ee86a4cd1024b5cb",
+     "status": "sparse",
+     "support": "f215b07938198dbed39106f5afd5cbc489318ce80e3f7a43f20ec2eed4de4fc2"
+    },
+    {
+     "baseline_days": 3164.713,
+     "cycles": 1,
+     "offsets": 35,
+     "sector": 71,
+     "sha256": "36794d2181e6538d23edf8aa4d5c436e10acd95dcfc33d7c1b33764b6243b12f",
+     "status": "sparse",
+     "support": "b3ab0e48c11f878ff1a2c006cdcb9ccc5fd363901f809178d2d5c82d9c73f76e"
+    }
+   ]
+  },
+  {
+   "chosen": 47,
+   "latest": 60,
+   "tic": 9155187,
+   "visits": [
+    {
+     "baseline_days": 5027.77,
+     "cycles": 4,
+     "offsets": 179,
+     "sector": 47,
+     "sha256": "b39f0aac120108aa9dfad0f13a9e90defc473d676f98c69b6b8ef908dfb9f545",
+     "status": "covered",
+     "support": "774bb07863090043612c03354102774d2936b669764f26f9ab30313fc80ac0a0"
+    },
+    {
+     "baseline_days": 5386.356,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 60,
+     "sha256": "5ea4f4371ffded26e6f8f728807a2fa067b7bd9a8689e6256571e4c59c7cf738",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 307733361,
+   "visits": [
+    {
+     "baseline_days": 2382.155,
+     "cycles": 11,
+     "offsets": 246,
+     "sector": 45,
+     "sha256": "f17fa3cbca42cf2ceb69b304550204691d036182eb9ca8164815853c32176fbd",
+     "status": "covered",
+     "support": "60009a5a258a253533f83b6f31d9039bbd8f5eb2f0f4ceec1981b0d45d040c7f"
+    },
+    {
+     "baseline_days": 2408.801,
+     "cycles": 11,
+     "offsets": 245,
+     "sector": 46,
+     "sha256": "7024cf9f4b0c92df04bf29cd81aa1609db05a1ed2f66a2cefe056f1873e1bf3b",
+     "status": "covered",
+     "support": "bc977c97c4bc3c4abbb6d5c2445ce25226792ea5b213d3e1ed720a1c1c60391a"
+    },
+    {
+     "baseline_days": 3118.123,
+     "cycles": 9,
+     "offsets": 205,
+     "sector": 72,
+     "sha256": "21484e87afd3d883d26f0914102f321e9599ca11e580d7bdfca1887beb3f1eb0",
+     "status": "covered",
+     "support": "96abd4027e44b3a0221342f1bd86d90444c9acb6d9a47bab8e246f879b2b5a7b"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 56520147,
+   "visits": [
+    {
+     "baseline_days": 2436.417,
+     "cycles": 13,
+     "offsets": 191,
+     "sector": 44,
+     "sha256": "43a9654769b36fb4c7ca5fec20ce1a1a58545b56d94074d91b79f4e4449e241f",
+     "status": "covered",
+     "support": "05286faf66f6fa71978620401838cb90127a5af4c13d43019db4ef100791af81"
+    },
+    {
+     "baseline_days": 3145.037,
+     "cycles": 10,
+     "offsets": 150,
+     "sector": 70,
+     "sha256": "5538943dbc0214271196d5b1860a8635bf6c20ea5d91b55c7a9b569136c9d92a",
+     "status": "covered",
+     "support": "bef36f2c78975e035e5ecac1a55766c7d4ee137e1b9fa8dd1a00bf1c60cf4e2b"
+    },
+    {
+     "baseline_days": 3171.457,
+     "cycles": 11,
+     "offsets": 165,
+     "sector": 71,
+     "sha256": "7919383e0bdb899100ba0ff806ac7483616b3bafc0e3d213ed64576b06c63fc2",
+     "status": "covered",
+     "support": "47df1f2e1ff39e75df3b15582212f9159f9f26109671a1a407d7579c3e0b02bd"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 91,
+   "tic": 56815340,
+   "visits": [
+    {
+     "baseline_days": 1966.826,
+     "cycles": 1,
+     "offsets": 50,
+     "sector": 46,
+     "sha256": "aefc39ae0f189d1ef65f5a7116d8021c2c85f4f23221608a209bd32c31db920e",
+     "status": "sparse",
+     "support": "cc4a4d1e6da62715c71b7819c3c0d5681b2b6a3accec6509fb543349a65a35bd"
+    },
+    {
+     "baseline_days": 3188.748,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 91,
+     "sha256": "d8f1d1476f03f55e5bdc9cf9f432002f8d121d50ea3e2627b2e9e6d725455802",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 70,
+   "latest": 71,
+   "tic": 440687723,
+   "visits": [
+    {
+     "baseline_days": 3142.947,
+     "cycles": 16,
+     "offsets": 208,
+     "sector": 70,
+     "sha256": "649526a883253b85204b0ee69dc44405961f766ba6fd01b4b420ba9e1947463e",
+     "status": "covered",
+     "support": "13fb09f57f200f5b8a34a9fc00fcd1f7842096cf3b2de36e7b3d65c74edfb5d3"
+    },
+    {
+     "baseline_days": 3169.724,
+     "cycles": 13,
+     "offsets": 169,
+     "sector": 71,
+     "sha256": "4a7f7080d4294d219cbfd9f46813d5a365f5fc69c1bef960b5cae2d2baa6909c",
+     "status": "covered",
+     "support": "09be5ff1179244a7849547aadf7e72a3c3cc58be217d41c4bbb001f40b21c9d1"
+    }
+   ]
+  },
+  {
+   "chosen": 76,
+   "latest": 77,
+   "tic": 168699373,
+   "visits": [
+    {
+     "baseline_days": 3968.338,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 50,
+     "sha256": "6274aebf332627d9bdfd07c330c51fbbb8502a7ca008b936e5981de4678e886c",
+     "status": "sparse",
+     "support": "0d574bd85b77fb59034a34c8e15af5f8eb83118959dbf219e5abf7a21e8fe625"
+    },
+    {
+     "baseline_days": 4670.765,
+     "cycles": 1,
+     "offsets": 47,
+     "sector": 76,
+     "sha256": "7d4ad2e13974323894c22fd8638a2fc7de522d0b998481d6b75167260cc268d2",
+     "status": "sparse",
+     "support": "68342fab266095c89074ca0cb19ff211ab8d9e9f4f6b44d7992c43593f113f7e"
+    },
+    {
+     "baseline_days": 4698.553,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 77,
+     "sha256": "bc1f2c97d77cc897120fbd466c5c8947d214f3618b916a75b24f0f44330d9425",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 242993844,
+   "visits": [
+    {
+     "baseline_days": 2407.017,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 43,
+     "sha256": "e058a03c288008add908c5ec4e0673aaf1395e82adb0dcc0983ba04664393e97",
+     "status": "covered",
+     "support": "85d15edf7c78e5194af2f98c5c36a550859498e6063323dc075669e27a5ca63b"
+    },
+    {
+     "baseline_days": 2433.041,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 44,
+     "sha256": "e256b6a864b4c898da214cea707436361a6ef2023052dc684cf934d15e219707",
+     "status": "covered",
+     "support": "3bf1f25a59f0c9935757e58e9dfd207ed2fa15dc0da0019bc955f0eee93c4dbf"
+    },
+    {
+     "baseline_days": 3168.378,
+     "cycles": 1,
+     "offsets": 42,
+     "sector": 71,
+     "sha256": "7916e64ac75a78886de8abb23cadeb97126380942446f563d8ff01841624fd4c",
+     "status": "sparse",
+     "support": "26dc76a88dc0eba2dec17eae15aac0b08eb804a4b6959c8039f8420fbd964510"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 72,
+   "tic": 175236511,
+   "visits": [
+    {
+     "baseline_days": 2407.877,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 46,
+     "sha256": "f4fe0300c7f5ddef68949dca606076938894a576adb14930a6b0f3eb4ac81893",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3090.782,
+     "cycles": 1,
+     "offsets": 51,
+     "sector": 71,
+     "sha256": "7bb04b1b5a925bc00d540cb4afd7333ea39b6e051220583b5d8e904797738246",
+     "status": "sparse",
+     "support": "5f87a5381fefa0fccc17c80cc6eaced68cfb7fc676de545aa2213c51b292f795"
+    },
+    {
+     "baseline_days": 3117.306,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "3fe3867fb52fa919f5d7bf0c1b8b0501cb2d25562f691406c091e2d6cc74e207",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 60256211,
+   "visits": [
+    {
+     "baseline_days": 2405.204,
+     "cycles": 1,
+     "offsets": 53,
+     "sector": 46,
+     "sha256": "a07ad82d65c22e3be40b4aa070a37f9c18a4207646c29b3d003eefac74acea03",
+     "status": "sparse",
+     "support": "33f59d62ac57bd9e81c4dbe2876afc0640c23f1605fe5de64d3aa7e2ca4eaccb"
+    },
+    {
+     "baseline_days": 3087.884,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "8d698c95fdb3b3a9f8404bb95a6f72db9f5a3a1958ef11ca49f13b3caf080b3e",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3114.47,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "1163cc9a98c9307d6a8139af3129155bb3232d20928b36b3781e76732aafb4a9",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 444037742,
+   "visits": [
+    {
+     "baseline_days": 2385.722,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 45,
+     "sha256": "d4e525d89c9c2e03f899a75a00f3ccea637ecec8485b657d4ed6828c614096ca",
+     "status": "sparse",
+     "support": "f7af79b648c0ef3b02ed9b8d4107ab5a663909453c6031b53ed2b59dcf9ef10e"
+    },
+    {
+     "baseline_days": 2412.379,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 46,
+     "sha256": "b154d43209ee75af92ce71a37c2604a3a6259f5d56eaa4199c9aefcd712c107a",
+     "status": "sparse",
+     "support": "38a2eea9d669ea1b92fe6458ba9d5e6a263fb40bf1f8b632c56e398d0fd2d8c2"
+    },
+    {
+     "baseline_days": 3121.745,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "1bc353ddd6eb3c6101982c77f9a9c0ff2b99843998e51e63a59512720800b7b9",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 27635334,
+   "visits": [
+    {
+     "baseline_days": 2412.445,
+     "cycles": 4,
+     "offsets": 188,
+     "sector": 46,
+     "sha256": "a44c823862f223284e44d34a57bba9218f4f67b430dc8bdad6a958c1483d19da",
+     "status": "covered",
+     "support": "7f98bd666921ce686f4b335fc28bcae0d1a1b318c21bf09456fb67dd2a5528cb"
+    },
+    {
+     "baseline_days": 3095.342,
+     "cycles": 1,
+     "offsets": 51,
+     "sector": 71,
+     "sha256": "7b5f89e403d47ed9b47f045eef275e6d8d0419f14a29744e4b74a3ecac6c0100",
+     "status": "sparse",
+     "support": "25d14f4f97aef8fe7e7d0eb04e292aa1b4d2cdeffb2abf24fd85bfad1670ff86"
+    },
+    {
+     "baseline_days": 3121.828,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "74115898c09bc8a92ca0484572c20c98cdfebdd437289ffc6faac714f5745202",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 281886199,
+   "visits": [
+    {
+     "baseline_days": 2714.812,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 45,
+     "sha256": "3149250c828d49d83ff59935406604c4319fabfd5703fafc6a2c4b187c390c31",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2741.313,
+     "cycles": 2,
+     "offsets": 64,
+     "sector": 46,
+     "sha256": "798937ab994498865862cf43998c4594afdae8a1a530e7d00792fdf2e5232dbe",
+     "status": "covered",
+     "support": "0abb44547357a0d032dd8456ba21ce12d2cc195f920539b9e1a3c514f117f4ba"
+    },
+    {
+     "baseline_days": 3450.669,
+     "cycles": 2,
+     "offsets": 66,
+     "sector": 72,
+     "sha256": "47d2d7dfc9d64ae883dd3cc87695ce79fbad904246bdde9c1aacdd5cc8c099a1",
+     "status": "covered",
+     "support": "20679b8a211a5d2e2405fe622a252d381b500340cc79f047fd72afac5bb248a1"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 82054726,
+   "visits": [
+    {
+     "baseline_days": 2467.409,
+     "cycles": 2,
+     "offsets": 83,
+     "sector": 36,
+     "sha256": "dc9fcd104a09058fc580d74e6327d377304e63869024366f9ac825708f352c81",
+     "status": "covered",
+     "support": "e8b9294c0531132ee76bcf47a343e576afca0b321dc71d5b729967d24f4881cb"
+    },
+    {
+     "baseline_days": 2738.331,
+     "cycles": 2,
+     "offsets": 90,
+     "sector": 46,
+     "sha256": "c192ccc96c02c5c585593ff8ba57206f98815945ff2c4f02998c89ae53d744fc",
+     "status": "covered",
+     "support": "bb1b50ffff51131985b7da1eb53894b3e93027b0b63378fdde0fffd1e73a6ac3"
+    },
+    {
+     "baseline_days": 3447.904,
+     "cycles": 1,
+     "offsets": 45,
+     "sector": 72,
+     "sha256": "6c76f8864266962b908473cdb0de2e530d4a5722b7e31ff7082ea762ed3fb596",
+     "status": "sparse",
+     "support": "0ad7d65d82b3d93b86c31ce177482d4e6e4b5716ba4cd876d65f1dea96e8cc68"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 332024125,
+   "visits": [
+    {
+     "baseline_days": 2380.095,
+     "cycles": 2,
+     "offsets": 85,
+     "sector": 45,
+     "sha256": "53c0f79b91d24f4d49866b9298a01d6320b23724a371cbd7afdecdc2e73efa76",
+     "status": "covered",
+     "support": "722d683899105171948ce64858f9b5e181b36c9b32abac83bbc421779307c748"
+    },
+    {
+     "baseline_days": 2406.407,
+     "cycles": 2,
+     "offsets": 86,
+     "sector": 46,
+     "sha256": "67011bb088e78f657e3428a72b361ae5e7bb98a5d4cf6a2c4115313457d33412",
+     "status": "covered",
+     "support": "c5b0baa1463536f49b3b235192e64cca5a97da5b5f2baaad19e5e088b89448da"
+    },
+    {
+     "baseline_days": 3115.85,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 72,
+     "sha256": "30a9372a0d0abec462e1dce939f46bcbf5114e7cb9884361b3f97836117dffc5",
+     "status": "sparse",
+     "support": "31c5d3006e919698bfca5ecfe8c076a0f79527ba1a99a6005465a46524c716b4"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 366683184,
+   "visits": [
+    {
+     "baseline_days": 2741.555,
+     "cycles": 1,
+     "offsets": 31,
+     "sector": 46,
+     "sha256": "c8e16497964026d4a1fb8be4ea01490cf184f986b32700ba81db625275420de3",
+     "status": "sparse",
+     "support": "e99482ecef33743859721021d57b26f8fd94e39d1174aeea59532048be4ea8f6"
+    },
+    {
+     "baseline_days": 3450.855,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "19fd743b3ca09bb3a1ec1998339195c327661441576592c6e6e6e780eaf63505",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 240766850,
+   "visits": [
+    {
+     "baseline_days": 2458.272,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 42,
+     "sha256": "0bc1c98a9172d024c6427bfb085dafbe6fcd00b7ad8ac4c843149ab377925541",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3814.052,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "44b5ff5a341038c1034814a6dcceaf48ba8ad68525e0d73c16c46982e9cadaa2",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 70,
+   "latest": 71,
+   "tic": 14227229,
+   "visits": [
+    {
+     "baseline_days": 3140.956,
+     "cycles": 2,
+     "offsets": 102,
+     "sector": 70,
+     "sha256": "7c30ebde0cd210dd1bdffe0b3e1edea7e60dba5f678e9196992ae2c6a74b7189",
+     "status": "covered",
+     "support": "c529ac2dacd1eb126843837b0c38ea742ded1e6f18f0d7553d344af0808b82b7"
+    },
+    {
+     "baseline_days": 3167.366,
+     "cycles": 1,
+     "offsets": 51,
+     "sector": 71,
+     "sha256": "f8714af9d323207ecb60b57ca4617cb2e9ee42786d0940c46f73169dbd9e3de4",
+     "status": "sparse",
+     "support": "9e10ca8137cba946d34008decf09701760256405eaa8833bcc75bd9b4b969ee4"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 434133930,
+   "visits": [
+    {
+     "baseline_days": 2428.773,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 44,
+     "sha256": "3829e5fabf746f4b1f8d563018b58bc898cf9cae516df10a4cf015172fcc242b",
+     "status": "sparse",
+     "support": "ffb7ad6b59cd855078a7c678ec716be4153c0da64fa7ba78745a6a62e89af6fc"
+    },
+    {
+     "baseline_days": 3137.546,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "8febe8fd0dc5e05227f04993b1feb0e8c3c0a506ea8f64c2959502d23759a9cf",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3164.352,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "7201cf35d3d6398ac599ceacc05c8363433c2462dafa03b5a1790d4842575542",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 293375721,
+   "visits": [
+    {
+     "baseline_days": 2383.611,
+     "cycles": 4,
+     "offsets": 84,
+     "sector": 45,
+     "sha256": "9648814727c0ffb257eeb5e79f28b966fb7b957eae076c90072800b29f9297ae",
+     "status": "covered",
+     "support": "af2889deb58d8e3524f52774558b0355c635cdd22cbcd9c8f5988a3218570cff"
+    },
+    {
+     "baseline_days": 2409.83,
+     "cycles": 3,
+     "offsets": 62,
+     "sector": 46,
+     "sha256": "a60f5cb3282a4864c0f9fcac83b4fe51ab41ac065dcc936815c1e130edacee6d",
+     "status": "covered",
+     "support": "9a46ecd1e76bf3a39ffc49bfa149681918a8a03a5cc05fc954c49ed9f10619f1"
+    },
+    {
+     "baseline_days": 3119.202,
+     "cycles": 3,
+     "offsets": 63,
+     "sector": 72,
+     "sha256": "566490cf4d2e46c8bd9c0facd3c03db34fa257f0cd810c830f4b75bb9e7ac2ff",
+     "status": "covered",
+     "support": "f4b750b3f9f14b216f613b62a3c5f6e5cc99458fc7d10eb321a672069fdef779"
+    }
+   ]
+  },
+  {
+   "chosen": 53,
+   "latest": 73,
+   "tic": 71330078,
+   "visits": [
+    {
+     "baseline_days": 899.168,
+     "cycles": 7,
+     "offsets": 538,
+     "sector": 53,
+     "sha256": "265656298ac1b5b18608f57c90e87d1734cc913656140331d811a498d615430c",
+     "status": "covered",
+     "support": "d0455fd19e6ae183f3a9139deefe9b04e9cc5f5d8c1fe5f6328cce6bf2df6f11"
+    },
+    {
+     "baseline_days": 1094.395,
+     "cycles": 4,
+     "offsets": 306,
+     "sector": 60,
+     "sha256": "c798d27b3478354b94b6ed3f07cffdd1d9ecce06121fee18b92e52c4dfcb46ad",
+     "status": "covered",
+     "support": "fb513393eeda39d1660c3d836474944bbe1d85530e46ceadd4f98ea2d3c046be"
+    },
+    {
+     "baseline_days": 1440.978,
+     "cycles": 4,
+     "offsets": 308,
+     "sector": 73,
+     "sha256": "0228bc76a8eaab99f9b433b16c6a84b6823aca5aaa179f531855c9c7d75831e7",
+     "status": "covered",
+     "support": "02fd5088ce5eb8d346d8ee53683a094cd81b9eeaca618780d6f3cb101457bdbf"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 68,
+   "tic": 269852699,
+   "visits": [
+    {
+     "baseline_days": 1469.424,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 66,
+     "sha256": "5f67776c8d8e2ca94c1687d7f4604766aa8fac5d7e2928ca494eaa4a25609992",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1498.392,
+     "cycles": 1,
+     "offsets": 75,
+     "sector": 67,
+     "sha256": "573248213c78b817697bd95cde22ef60be5345b31200f32310f31675d67f3913",
+     "status": "sparse",
+     "support": "40601f24934658a1270f7fd28f38bc8a103c505178de2f5358f67b86d49695ee"
+    },
+    {
+     "baseline_days": 1526.589,
+     "cycles": 1,
+     "offsets": 75,
+     "sector": 68,
+     "sha256": "76196b43b9ee94f221136105bb5902ca191a53326921589a29d9ee7ba932580a",
+     "status": "sparse",
+     "support": "744d204c779e1161be45b5fdfaec3e4987d9df9da9b88a3947f5909f7d2231db"
+    }
+   ]
+  },
+  {
+   "chosen": 75,
+   "latest": 75,
+   "tic": 142979644,
+   "visits": [
+    {
+     "baseline_days": 922.858,
+     "cycles": 3,
+     "offsets": 89,
+     "sector": 48,
+     "sha256": "8f1109b500e4a24c15330e95c5d4412fcf5fef67921fd53f8b05112b4fbd3b41",
+     "status": "covered",
+     "support": "83e651b009ac7485bdbffe3b7635bfa1c7f4d7548ac782ec7aca659653aba758"
+    },
+    {
+     "baseline_days": 1625.321,
+     "cycles": 2,
+     "offsets": 65,
+     "sector": 74,
+     "sha256": "f7141f56253d598de6670cd6015997623a388e35b69cafb5aa675d66fd91606a",
+     "status": "covered",
+     "support": "c276bc37602442e7f7b0e9e6f8de930d6e0eded7108fd8a93b5d61e6738ea8c7"
+    },
+    {
+     "baseline_days": 1652.242,
+     "cycles": 3,
+     "offsets": 99,
+     "sector": 75,
+     "sha256": "87e0ed41699f24cae66b6b8d8304b41751bc4c50050b6750a47a9cae9d78b2ac",
+     "status": "covered",
+     "support": "ddac0fe5871240ad2e97d6083a1aed693e33dfcfa70dd48153992aa53d9d70e4"
+    }
+   ]
+  },
+  {
+   "chosen": 54,
+   "latest": 81,
+   "tic": 258271315,
+   "visits": [
+    {
+     "baseline_days": 1084.467,
+     "cycles": 7,
+     "offsets": 690,
+     "sector": 54,
+     "sha256": "3ffd69d6a8810e72462fe503ad2656ba44281e3eb212eb26488395d36828302b",
+     "status": "covered",
+     "support": "1f955cbb5001caf5eef571fe43fb22133f316c1370fd7501ef3c9484cff2f5f7"
+    },
+    {
+     "baseline_days": 1794.456,
+     "cycles": 5,
+     "offsets": 480,
+     "sector": 80,
+     "sha256": "fa92cec17a9eab557d880f11a1a0913d9a9548684532a90060eb386f1c576387",
+     "status": "covered",
+     "support": "410b00604b95d51eeb409c29380d92a1f6dfda73dc4f78ad662edd5f6224cd53"
+    },
+    {
+     "baseline_days": 1821.12,
+     "cycles": 7,
+     "offsets": 660,
+     "sector": 81,
+     "sha256": "22f9629f7557ee073d58376ed56cdb9fdb57680209c1bebf01ac8e5e97e24e4e",
+     "status": "covered",
+     "support": "4658581543376544a7240155d4a116e58713aed6f594e219c4492bd7107ca4f6"
+    }
+   ]
+  },
+  {
+   "chosen": 76,
+   "latest": 83,
+   "tic": 331221558,
+   "visits": [
+    {
+     "baseline_days": 1085.428,
+     "cycles": 12,
+     "offsets": 759,
+     "sector": 56,
+     "sha256": "e1e3d8cd9ca045fb29981db54b4c57dd1a0a7cdfd734700c6de3f891103ddc2b",
+     "status": "covered",
+     "support": "80dd90f10deea421ca249752a3dcd425171e299c890aa5ab5c9592bedd55981e"
+    },
+    {
+     "baseline_days": 1627.862,
+     "cycles": 12,
+     "offsets": 822,
+     "sector": 76,
+     "sha256": "50aa07b02f0069bcc0b0460e870f24af9552e1241599ff77910a52b396b6a9c2",
+     "status": "covered",
+     "support": "4c45d64674ce1eaf4fef4cf7d563258815bbb9b98363a60235d5041c796535d4"
+    },
+    {
+     "baseline_days": 1819.625,
+     "cycles": 10,
+     "offsets": 641,
+     "sector": 83,
+     "sha256": "8646afeab951901bb32c1465160544db46727466999a7e35d89075f751f77115",
+     "status": "covered",
+     "support": "141817af5bd5053deba4c2630de40a3d7f1c9e43dcd316d92a86a1071e588d18"
+    }
+   ]
+  },
+  {
+   "chosen": 69,
+   "latest": 69,
+   "tic": 31743416,
+   "visits": [
+    {
+     "baseline_days": 1800.97,
+     "cycles": 23,
+     "offsets": 344,
+     "sector": 67,
+     "sha256": "d1a8f3aa79036c9a179e65db0ac3656c132b639bfea64dfc83a7191606d3190e",
+     "status": "covered",
+     "support": "12978b5549d3ba77c9db7695363369c0f261b57c284c83b94bbe47b45ffb6a78"
+    },
+    {
+     "baseline_days": 1829.243,
+     "cycles": 27,
+     "offsets": 398,
+     "sector": 68,
+     "sha256": "db8a49ca5e8887816b4c305be2223ab739837a688e036671779845734454f8c6",
+     "status": "covered",
+     "support": "ab65b0cf8f1e3ce1772166fcc777a9e6dfadcbef2b5e26da915ffa5f42e60536"
+    },
+    {
+     "baseline_days": 1856.684,
+     "cycles": 27,
+     "offsets": 400,
+     "sector": 69,
+     "sha256": "6d1793949e1a4f7235c1144aa9a935ddee55edfab5d6600bd72e23ef56f90d35",
+     "status": "covered",
+     "support": "b7c1c856e00cf7561c34de813ba29b2b2de00e07b5f4dbcb3a678709f9ca60a9"
+    }
+   ]
+  },
+  {
+   "chosen": 64,
+   "latest": 64,
+   "tic": 356524567,
+   "visits": [
+    {
+     "baseline_days": 1444.42,
+     "cycles": 16,
+     "offsets": 1034,
+     "sector": 62,
+     "sha256": "f4f0aca308b7fe4292ebd4b27d69dbece679c05ac2c9e3c9747793cd62539737",
+     "status": "covered",
+     "support": "94b6a8e83b5d8f5a82e27ca5d468abafdc449bab02ad31e5369c561ff55ba0ec"
+    },
+    {
+     "baseline_days": 1469.078,
+     "cycles": 18,
+     "offsets": 1162,
+     "sector": 63,
+     "sha256": "7d49e078b81ff658f1266013462f643959d245d334c70d7f652dcc247499cc8c",
+     "status": "covered",
+     "support": "5ed1b880b42d94978b70605dd79b5dcfc2d319a68a9e78129e9bd820ab742686"
+    },
+    {
+     "baseline_days": 1495.824,
+     "cycles": 19,
+     "offsets": 1232,
+     "sector": 64,
+     "sha256": "2092065269c4601b240f9095b4a6d6d92056dbf3551df878f5198828aeaa5f66",
+     "status": "covered",
+     "support": "5b9fdd1db0024afc7dbb59b5acebce18751928868847fff5edc58b794a16eccb"
+    }
+   ]
+  },
+  {
+   "chosen": 57,
+   "latest": 83,
+   "tic": 153987857,
+   "visits": [
+    {
+     "baseline_days": 1085.543,
+     "cycles": 14,
+     "offsets": 505,
+     "sector": 56,
+     "sha256": "a5c1ed9aafdc538488f77368fba0f470f21daab875490909a69ffdc2b98cbe18",
+     "status": "covered",
+     "support": "88932e821986907b1a8371bd0f5f905e90868d9362b7923948aeb17e8da22f02"
+    },
+    {
+     "baseline_days": 1113.641,
+     "cycles": 20,
+     "offsets": 740,
+     "sector": 57,
+     "sha256": "207991c72d387573d65c54eb5dd3e0319d4c989a7de50296b67223c8f4019cd7",
+     "status": "covered",
+     "support": "270b93ccc3b198bcedf9dc29837627e9d0c24a454851ee9288775c6d7126e88b"
+    },
+    {
+     "baseline_days": 1819.741,
+     "cycles": 20,
+     "offsets": 732,
+     "sector": 83,
+     "sha256": "31a05840673f8dc50d4cfc75582a2a8382f854b50b93a2b7f943e2e3a5e991c2",
+     "status": "covered",
+     "support": "c3a1c4673b3c381c1658659851a2a95709b64068ba24941e466a4493dc1df265"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 326149070,
+   "visits": [
+    {
+     "baseline_days": 1117.324,
+     "cycles": 6,
+     "offsets": 318,
+     "sector": 59,
+     "sha256": "0da5076632d96cfe40088ba21a8a3d4ff14737e7738452e4584b5b352e3c1913",
+     "status": "covered",
+     "support": "c991b94f834c2d5f8f5c59423e0df5ec6cbf383f664b95d0b79ac31492c8474e"
+    },
+    {
+     "baseline_days": 1639.385,
+     "cycles": 6,
+     "offsets": 307,
+     "sector": 78,
+     "sha256": "db68ce114b0081744e47f072318678a7f22768cf277545054eaf6b4b50d53169",
+     "status": "covered",
+     "support": "dc6942b5c0052290f2719802c564490967bf65d7ef4596fbe82deeda2a2322cc"
+    },
+    {
+     "baseline_days": 1657.651,
+     "cycles": 9,
+     "offsets": 474,
+     "sector": 79,
+     "sha256": "b06d42d59b40ef3db7dac64ce21cbb98dac4826d2a451b6caf5b7a4ee7da7067",
+     "status": "covered",
+     "support": "9345d00e956b69fc04a55c568e393230109c0879c852833586973f01dd1af4f3"
+    }
+   ]
+  },
+  {
+   "chosen": 50,
+   "latest": 77,
+   "tic": 9058724,
+   "visits": [
+    {
+     "baseline_days": 730.563,
+     "cycles": 1,
+     "offsets": 85,
+     "sector": 50,
+     "sha256": "90546f2037c1fe439bf792f990a9a144d496d64dde680575647269056acf94fe",
+     "status": "sparse",
+     "support": "0dbb503826f3708a7ab2ce5103de32219d1a653d9f655be3998b6a5e7ff8ab53"
+    },
+    {
+     "baseline_days": 1460.778,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 77,
+     "sha256": "311baf4ac1f6a7586d8ed29c783330882b7036e724a7096c8a68af13c5bf2bec",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 60,
+   "latest": 73,
+   "tic": 189814368,
+   "visits": [
+    {
+     "baseline_days": 1094.17,
+     "cycles": 4,
+     "offsets": 243,
+     "sector": 60,
+     "sha256": "aa107d05f70ee916624a385b39f4e625bd7f7dd3acb56ddecbd401523b796e6c",
+     "status": "covered",
+     "support": "3fabd2a5eb8e03078ae347fcda7092571c62c89cd3b2d4822ffb4bb0ddbf1da0"
+    },
+    {
+     "baseline_days": 1443.066,
+     "cycles": 3,
+     "offsets": 183,
+     "sector": 73,
+     "sha256": "66e7ee687a4541da3a444aad90dc98d0b591433484be4a4ac8fc3e96587aa27c",
+     "status": "covered",
+     "support": "9de3c63e1a64299ceeafa971c5d3cf709433aeb3fd001362f0c9fe84b5b67637"
+    }
+   ]
+  },
+  {
+   "chosen": 81,
+   "latest": 81,
+   "tic": 376067182,
+   "visits": [
+    {
+     "baseline_days": 1085.999,
+     "cycles": 3,
+     "offsets": 151,
+     "sector": 54,
+     "sha256": "5152971f741c53dfda401799816895fd388c89e0b2f8ae65d50bb6f28e10022f",
+     "status": "covered",
+     "support": "cd3ea648fd87c868a66029ad7c086a995e21d970dcd08ef40dc069a352aaee96"
+    },
+    {
+     "baseline_days": 1822.653,
+     "cycles": 4,
+     "offsets": 204,
+     "sector": 81,
+     "sha256": "68d727111eecc31cbf156c29b92fdd23a854a752c6d9356e114e6015ba461266",
+     "status": "covered",
+     "support": "cabb09e930772c08e29a53951843a48cec671e8812842eab7809c27ac41a29ad"
+    }
+   ]
+  },
+  {
+   "chosen": 90,
+   "latest": 90,
+   "tic": 450276745,
+   "visits": [
+    {
+     "baseline_days": 1470.335,
+     "cycles": 17,
+     "offsets": 1385,
+     "sector": 64,
+     "sha256": "5cb123eb977375d45be5fae436e7224d987814f9c6120af29bcfe9ab534c0b92",
+     "status": "covered",
+     "support": "832579ba5374f6a441e2315b207f9b7dcb468a22da60e459263b2c695192b1bd"
+    },
+    {
+     "baseline_days": 2176.38,
+     "cycles": 18,
+     "offsets": 1494,
+     "sector": 90,
+     "sha256": "f95e1de17ffa90447c994d6fa4b538131ddee2b5ba756946471a65f95b54231b",
+     "status": "covered",
+     "support": "06bf37be8bb329d2d6cf7c4e9f9e90e1f544ca154e6ee8b023056155843f3d05"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 75,
+   "tic": 318357083,
+   "visits": [
+    {
+     "baseline_days": 738.344,
+     "cycles": 5,
+     "offsets": 429,
+     "sector": 48,
+     "sha256": "53e2eae73baa1e9768bf4b310f3399095c4d2129be8357fcd1bf65bdbdaa8459",
+     "status": "covered",
+     "support": "4fe69952f331d8f66ead0b5d7bdfe86fdc36d9f4a086584da62bf666f8368bb5"
+    },
+    {
+     "baseline_days": 1467.994,
+     "cycles": 2,
+     "offsets": 186,
+     "sector": 75,
+     "sha256": "6e7b62562fb4969dacc11d766415f8c146f4d433315f88a48dbf39d42fc80b57",
+     "status": "covered",
+     "support": "a70a972667df1f742e48f8af1ea260854afa3bbb395941ccaa6c06ffb99be1fc"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 142154041,
+   "visits": [
+    {
+     "baseline_days": 1122.386,
+     "cycles": 3,
+     "offsets": 267,
+     "sector": 60,
+     "sha256": "8b7b3602f2a0dcb1cbf8e1886459592f23f8780a8228f283c2a5d2ceaa05f85d",
+     "status": "covered",
+     "support": "f944f55d03f44719a6e71e6415a93318afb2ca41b8ccc0e49a5fa98067011410"
+    },
+    {
+     "baseline_days": 1467.938,
+     "cycles": 3,
+     "offsets": 267,
+     "sector": 73,
+     "sha256": "3c2d9ebf1c72f3e96cb7a13cfbf40c0fec334c5640d87c806365603423a377cb",
+     "status": "covered",
+     "support": "96afca5785e8aa1e7a3cc9605d44e026aa619081f81d18477f3387cedcb6e721"
+    },
+    {
+     "baseline_days": 1634.673,
+     "cycles": 5,
+     "offsets": 445,
+     "sector": 79,
+     "sha256": "31a124d5a7cacb7c6c4e217a49d46d68dacf20d3b11832d40fb793507bf3f4fb",
+     "status": "covered",
+     "support": "93e3a92809c58495bd453f1428ab69269be0668941f5b6866d001b007db74cb7"
+    }
+   ]
+  },
+  {
+   "chosen": 81,
+   "latest": 81,
+   "tic": 157889314,
+   "visits": [
+    {
+     "baseline_days": 1628.928,
+     "cycles": 11,
+     "offsets": 955,
+     "sector": 74,
+     "sha256": "9034dd381182b254f6b7c5d2ed8ae8d3af9263693548c736537bdfb9153aa1cd",
+     "status": "covered",
+     "support": "59aafe6165b1ea62de7b49eee7f59ae9a8b3f50c132ffc95106441a259764296"
+    },
+    {
+     "baseline_days": 1795.958,
+     "cycles": 11,
+     "offsets": 948,
+     "sector": 80,
+     "sha256": "485968ecdb536787eee49416c563d8995b6020929565a981e26f948fbd141ec1",
+     "status": "covered",
+     "support": "466bdcd35fa2365c76fc9b6d41171a42a700634bef1724f89310040bea898887"
+    },
+    {
+     "baseline_days": 1822.622,
+     "cycles": 12,
+     "offsets": 1036,
+     "sector": 81,
+     "sha256": "e7920804432d535e47b1c55ff6bad0321860aecefd8c5c99872d09da8f22a60b",
+     "status": "covered",
+     "support": "2b44f351d35e118119a04fea42d9afef2ba93ea33b739e328f9b6b2523ed9406"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 103452621,
+   "visits": [
+    {
+     "baseline_days": 1091.986,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 59,
+     "sha256": "25549445c3e25d69421c4fabd382a5fa69f21703ca81baa3d2bbb95519e49dec",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1466.013,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 73,
+     "sha256": "c55e56e4b87b23b34795f7b17d0e5dac63ab6ded6f22929acd7bb9b60631bb1a",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1632.746,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 79,
+     "sha256": "7990aacd36e68c66a976920866dbcd4334ab87d185a4d8dad7b78c92a3e59a1c",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 425172025,
+   "visits": [
+    {
+     "baseline_days": 1744.089,
+     "cycles": 2,
+     "offsets": 206,
+     "sector": 71,
+     "sha256": "5d8cc2bcfa5d2c4f571ad0101def5ae30ce52dde61a28e7bff112f189356c7dd",
+     "status": "covered",
+     "support": "65919eae3655ed8fa75e7a050d0fecdf8a576c5b016c5a572e714f10fec30690"
+    },
+    {
+     "baseline_days": 1770.64,
+     "cycles": 2,
+     "offsets": 206,
+     "sector": 72,
+     "sha256": "c160bedb7b507cfd5b3995795563156ad1505c800314e7e6498e9c8b8e599cbc",
+     "status": "covered",
+     "support": "4fac889bd37f39f9dbf0154911f6ba7b7590b849e21c911a9b1a8f260461c4ca"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 86,
+   "tic": 229740848,
+   "visits": [
+    {
+     "baseline_days": 1436.732,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 77,
+     "sha256": "548901cb3a15580789e5ea088dec1edfe630d7ac5e15f680cfd34e533ee9c354",
+     "status": "covered",
+     "support": "dfe1d6048b129484b65bef0e7caa683c4a22d8d08e7f63f3dea93d15938ad142"
+    },
+    {
+     "baseline_days": 1475.518,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 78,
+     "sha256": "d1a7e2ece4cc82339413c9abac185df7d2441a62cba9d39237262cd0a73c48dc",
+     "status": "covered",
+     "support": "022aec0fdf633a63237292ac3b2878a26d756a2994f2796cb323296233089733"
+    },
+    {
+     "baseline_days": 1493.785,
+     "cycles": 4,
+     "offsets": 156,
+     "sector": 79,
+     "sha256": "d17b524ec34b28947407f406ce4419ad6f7b50c82ce630ffec039028e4ffa6b9",
+     "status": "covered",
+     "support": "2035d05fd8f143fd7bf7bf3e63fa7a0f2496796a1c1d9441bb5ea5e78e657802"
+    },
+    {
+     "baseline_days": 1521.135,
+     "cycles": 3,
+     "offsets": 114,
+     "sector": 80,
+     "sha256": "9723af7152708245dae0e39e7f069d82bdb9e9809c20823a5d3d598459ece157",
+     "status": "covered",
+     "support": "15a21b217485289269f2a0342cc0577b6c74c2271314c986f1ba6b0a66dce74f"
+    },
+    {
+     "baseline_days": 1547.799,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 81,
+     "sha256": "c1eb1394a33cec2c43eb65b85b7e6853afc00aeca6bbf15f491498e25b56add4",
+     "status": "covered",
+     "support": "d9196b3648ea57a07b924cc3395f1d6042825e9fa22ae42937494d4fbcc5e794"
+    },
+    {
+     "baseline_days": 1574.639,
+     "cycles": 2,
+     "offsets": 76,
+     "sector": 82,
+     "sha256": "f100706e49957c4eaad0bf47e6f626218ffa7162256ac83ea7dd3f7870474f71",
+     "status": "covered",
+     "support": "f0f65ce6ef07231dbd31223e844f3858b64ff474ca20e71af4f3c4728a78f424"
+    },
+    {
+     "baseline_days": 1600.702,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 83,
+     "sha256": "4cc679338bf370010e409108227c6a416a983442b26cecba5d8acc691b113401",
+     "status": "covered",
+     "support": "96782428d92819e16d571322d8a23e0e1c432c8b244fa5d5df8f38e99877c9d1"
+    },
+    {
+     "baseline_days": 1625.837,
+     "cycles": 3,
+     "offsets": 115,
+     "sector": 84,
+     "sha256": "d1ecef96affa089a17748e64c7aed25a6b97a6c9f08dabcb1f265900c2cec07a",
+     "status": "covered",
+     "support": "9cbc320254833c47d8e321a18ec109134485346768178bf5285056a655bacf43"
+    },
+    {
+     "baseline_days": 1651.802,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 85,
+     "sha256": "b221f36d25249d10e872b1020acdff2ac96c820f5a428528ce2ed06f44b81c23",
+     "status": "covered",
+     "support": "02ce0b95b5797dd5f43ce019869d8a5d9bcf910c13d7e97a9586ecf157f9293b"
+    },
+    {
+     "baseline_days": 1677.508,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 86,
+     "sha256": "7601e3d03a51243ec1abdfc23f5620f640eaf90deec36321627eea702672da0f",
+     "status": "covered",
+     "support": "77261b103810fb98afc953bf360b64d937108135d619edfe95448bc0ca9fa844"
+    }
+   ]
+  },
+  {
+   "chosen": 65,
+   "latest": 67,
+   "tic": 278296621,
+   "visits": [
+    {
+     "baseline_days": 1468.464,
+     "cycles": 7,
+     "offsets": 633,
+     "sector": 65,
+     "sha256": "c00ea6f3604010586a7bc20188ad99ebafae43d4758a53b90af07092deab1700",
+     "status": "covered",
+     "support": "dfb240942804b20c72f42aa3902426dba3d0d322ef1aa71d337a13a2f56dae16"
+    },
+    {
+     "baseline_days": 1497.399,
+     "cycles": 4,
+     "offsets": 371,
+     "sector": 66,
+     "sha256": "d3119d49f1dc37d3889e6df2886b0394c21ee4e01326a01c3ede499ea8e5bb93",
+     "status": "covered",
+     "support": "59c63eef9493d86952ccacc86583ed17db779fb947b78da00df2e99ed1b664ec"
+    },
+    {
+     "baseline_days": 1526.367,
+     "cycles": 3,
+     "offsets": 279,
+     "sector": 67,
+     "sha256": "2ea7cf7a189f6d9ba7186932884a1630ffe36bbe6db764a516a3ae1e8d98e1b8",
+     "status": "covered",
+     "support": "dcb73ae1965229e7f206a9b45197244154dbed5ab792b92ba4b9915c221f1787"
+    }
+   ]
+  },
+  {
+   "chosen": 89,
+   "latest": 96,
+   "tic": 260192157,
+   "visits": [
+    {
+     "baseline_days": 1553.928,
+     "cycles": 2,
+     "offsets": 163,
+     "sector": 68,
+     "sha256": "002a8cd1dd60d7d21f8dcdcabe9ca0012517335a6ddd831a66c948893aafb433",
+     "status": "covered",
+     "support": "5e4dc786cac4f9177fb268bc124dc1c71dcbd1fdc078cc8bfad532150a013b71"
+    },
+    {
+     "baseline_days": 1581.287,
+     "cycles": 1,
+     "offsets": 83,
+     "sector": 69,
+     "sha256": "a22dc5cb36b33345372d8984a754fd98c900aec9539c45591a2dd4e8ff67ad82",
+     "status": "sparse",
+     "support": "4c52bee7500949074b9edbea1f6974b80d854b508b9b2b1ebbc081fb215c59ee"
+    },
+    {
+     "baseline_days": 2065.31,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 87,
+     "sha256": "6c212c0c0e8f09db2c265d02fe5adb61ceb26c3c437f8e6d2951a6b2dd725c7a",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2091.992,
+     "cycles": 2,
+     "offsets": 170,
+     "sector": 88,
+     "sha256": "2f6461c962c3090aa2bb47d77462e68a28cbd2489cf5444192f3560c44edbfae",
+     "status": "covered",
+     "support": "52bd0d6dc5f62b87ef0c53ecbebe4bcdbbfe582ed8a9a3e2a4ed1c00ed71cd58"
+    },
+    {
+     "baseline_days": 2117.072,
+     "cycles": 2,
+     "offsets": 170,
+     "sector": 89,
+     "sha256": "1c76c39083a8a4ccc44a0e67f903c9c26dd43f43e827d642aae95ddc004ebfa3",
+     "status": "covered",
+     "support": "3583504a0a9ddcb68e1c845c62f2fb12f759d4bd1e26b40effa39175f0e0f03d"
+    },
+    {
+     "baseline_days": 2146.093,
+     "cycles": 1,
+     "offsets": 85,
+     "sector": 90,
+     "sha256": "db0649f5dcb582f90adee2c190bf82617b3c520195ecf4247492c912e0b6c841",
+     "status": "sparse",
+     "support": "d6afab6df9bc590e2ad2e8337c1c10a36f066e76de279298f058990810652bfa"
+    },
+    {
+     "baseline_days": 2229.709,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 93,
+     "sha256": "9b3bea72512962316c3ba753c6e315e85ad5babe4c9f731af08c6fa69e4ed767",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2256.163,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 94,
+     "sha256": "6c752d755d0ccac38e4b4c17f4d22edfc5ef51f8c2c597402af022e7f41bd293",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2282.205,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 95,
+     "sha256": "d413af6ded41246382107d3d9d36cbd2ed6056936ac5759e3ffe120ab51315d9",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2308.418,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 96,
+     "sha256": "34b221f5454f2daafbe6f7a3ec48df78d461f4a2a3d3fe1959e843fab7adb3a0",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 78,
+   "latest": 78,
+   "tic": 445882146,
+   "visits": [
+    {
+     "baseline_days": 736.755,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 51,
+     "sha256": "1b964b2ad73faec1b3f61b8abdc5e5f1d95c07fb131ec5a77ffb1097990713e9",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1478.454,
+     "cycles": 1,
+     "offsets": 53,
+     "sector": 78,
+     "sha256": "251c15b3641d3a17f72c6acbc2069aab891192e0977b1c462f738734402b035a",
+     "status": "sparse",
+     "support": "1c30d0e1e2ce896503bc3854db9eda427320794273677e71c8591fec0c97e6bb"
+    }
+   ]
+  },
+  {
+   "chosen": 90,
+   "latest": 96,
+   "tic": 306900161,
+   "visits": [
+    {
+     "baseline_days": 1468.817,
+     "cycles": 3,
+     "offsets": 213,
+     "sector": 64,
+     "sha256": "00c1c57515ecfbcb78f4f74bdc7c5477774eb8913f908a6f9c8272fe3b12ba81",
+     "status": "covered",
+     "support": "4dd6819d1b2cfedd69317e91ec73367111168a5e3ccc1eb28c20997622623c91"
+    },
+    {
+     "baseline_days": 1496.442,
+     "cycles": 2,
+     "offsets": 137,
+     "sector": 65,
+     "sha256": "39912fecfa02a5c02a23eed155c69bcbdef438129504aed0fb4f66f3714533e0",
+     "status": "covered",
+     "support": "440a40b35da901cef82586ac7c368e0822b02914e3e9a168e50b88de803741ba"
+    },
+    {
+     "baseline_days": 1582.654,
+     "cycles": 2,
+     "offsets": 141,
+     "sector": 68,
+     "sha256": "2ab6022dd5af0792507af09d533b8b2f60a88a95a6a6b354a58629136918a8b7",
+     "status": "covered",
+     "support": "b57cfc12679b1e9dd508f56c6b039b1d4bb45f6760195ba98a658447dcedc2ff"
+    },
+    {
+     "baseline_days": 1610.055,
+     "cycles": 1,
+     "offsets": 71,
+     "sector": 69,
+     "sha256": "de4bc7b8e56fb1d52e93e9f09f2b53989bc2dea64df6a3dc969c9def06ae482a",
+     "status": "sparse",
+     "support": "b6b98b84ab9f7bfc82211b32f83de4357e8ec4452f90c011afd33918775ac83e"
+    },
+    {
+     "baseline_days": 2093.472,
+     "cycles": 2,
+     "offsets": 140,
+     "sector": 87,
+     "sha256": "ad611cb8bacf91c53f6d41a12f2c28bee7d80a776ef954e234168fab7599f7af",
+     "status": "covered",
+     "support": "fb1cc901c88cc23e564b831ddca76e9d7e636438878766e05d2876a02d3dd01d"
+    },
+    {
+     "baseline_days": 2120.463,
+     "cycles": 3,
+     "offsets": 201,
+     "sector": 88,
+     "sha256": "d18750f21117bef32a4294a65bf140351701b75c2277b7ce7f819d7c1574e2e7",
+     "status": "covered",
+     "support": "15ffb8b2edefeee19f7eda4d5f200784b43a165e468e48949998859246a9206f"
+    },
+    {
+     "baseline_days": 2145.841,
+     "cycles": 4,
+     "offsets": 283,
+     "sector": 89,
+     "sha256": "cdc0591e10607fc5385f19c7e9d095fa5a8037feea3e288f79c26b4edb1ac7b9",
+     "status": "covered",
+     "support": "ba03b3791f45e75d39d9b927f1fc27c27d2d08d51dfe7d65c877f4b9b88738cd"
+    },
+    {
+     "baseline_days": 2174.862,
+     "cycles": 4,
+     "offsets": 284,
+     "sector": 90,
+     "sha256": "be08673c7ce9b7598f36fe93c4640ba7dacd81108abd0f3673d425ed91829df8",
+     "status": "covered",
+     "support": "700ad45e16c57a011d4bbc1f7cd2e796f145f3bbaa0d9bfdd7770de8a2e00c0e"
+    },
+    {
+     "baseline_days": 2310.992,
+     "cycles": 2,
+     "offsets": 142,
+     "sector": 95,
+     "sha256": "df3fcc2cb9a624032d4d22423e506d124b8f15c4ff820fea0f0df2764b890247",
+     "status": "covered",
+     "support": "782ef5015cdfdeb8e2381c8ead2a4d2443afc6b4459d06ab747df64708827bc5"
+    },
+    {
+     "baseline_days": 2337.163,
+     "cycles": 1,
+     "offsets": 70,
+     "sector": 96,
+     "sha256": "d73b3d2976b6dcd923f16836ed35bd134f403a920618296c738d059b93e3a0bc",
+     "status": "sparse",
+     "support": "038e3a3ba68a1638fb96fb74c1ab3717c63f97934958137e1cbd026eb895cb7e"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 95,
+   "tic": 381857817,
+   "visits": [
+    {
+     "baseline_days": 1829.582,
+     "cycles": 26,
+     "offsets": 1046,
+     "sector": 68,
+     "sha256": "e83caee807d080d9257f2d9e3d8f58fc6f534503eb30b3b6dff0314e3c596091",
+     "status": "covered",
+     "support": "1a7484f8fb276f159585426d5418f6653ed4914d2b1e3ae81f01b03320b866d0"
+    },
+    {
+     "baseline_days": 2531.794,
+     "cycles": 25,
+     "offsets": 1024,
+     "sector": 94,
+     "sha256": "4d7d30e9f49d15cb9a78a5643341635316139008d4c0a114fb8f4211a63551f5",
+     "status": "covered",
+     "support": "bad5f7f3cc2513c0d9e6b1b021e3d35ddbcc71b38fc3a638d82c8cb3a29c481f"
+    },
+    {
+     "baseline_days": 2558.14,
+     "cycles": 24,
+     "offsets": 976,
+     "sector": 95,
+     "sha256": "67b68b0af2b7c8ac482e9a9c565a400267b8dd80403868c414983e09bd9e1ffc",
+     "status": "covered",
+     "support": "a558f4df38cefeba486de8145f5720952533d86e0c978ef12938df51be13a8e8"
+    }
+   ]
+  },
+  {
+   "chosen": 76,
+   "latest": 76,
+   "tic": 950468935,
+   "visits": [
+    {
+     "baseline_days": 1495.578,
+     "cycles": 6,
+     "offsets": 208,
+     "sector": 76,
+     "sha256": "8e968c8a72176c23ab0c59292bbf5faa1fe3577bd5330a6d4edd62026dbffacc",
+     "status": "covered",
+     "support": "1fa8ac7f1fdcc37490a46a860da6de6d572e696c760288b3351433ea0cb54391"
+    }
+   ]
+  },
+  {
+   "chosen": 96,
+   "latest": 96,
+   "tic": 327996093,
+   "visits": [
+    {
+     "baseline_days": 2554.526,
+     "cycles": 6,
+     "offsets": 291,
+     "sector": 96,
+     "sha256": "9ca132a0bc7dde0e877736cba4f83afc5e64fba34c29375cff9d37711dec3b93",
+     "status": "covered",
+     "support": "9da8a5098f68102b9e93b0d4cef939761e1e48d9a19a1ffb6050dfede31d85a0"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 55,
+   "tic": 256865848,
+   "visits": [
+    {
+     "baseline_days": 841.019,
+     "cycles": 4,
+     "offsets": 234,
+     "sector": 55,
+     "sha256": "0d8112f9fec43c8569d54dfe918415939b1abe18210a8771f24761eb4832166a",
+     "status": "covered",
+     "support": "0b6425f3072ec09f59b50d3be9bc81eabc84013b9378cddcb30e8e22faa1ff43"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 329247996,
+   "visits": [
+    {
+     "baseline_days": 1875.617,
+     "cycles": 4,
+     "offsets": 341,
+     "sector": 83,
+     "sha256": "8b88c5400b506a71c89599a24efbc4778c3678f40ef503d8d2edf0d15fb701f6",
+     "status": "covered",
+     "support": "e296155663003213427b54039bdd05333d76212dfc87b4c112742e8f0d77186a"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 239187687,
+   "visits": [
+    {
+     "baseline_days": 1392.381,
+     "cycles": 21,
+     "offsets": 688,
+     "sector": 71,
+     "sha256": "fdb96ed021e4ac018ead217e017ec62f0437b03dfa03b61960e275aa72774e20",
+     "status": "covered",
+     "support": "a424169ff35bd14d7ea065dd0e6a3f15843580a05c09f6e19268b7fe63f2e11e"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 8677665,
+   "visits": [
+    {
+     "baseline_days": 738.706,
+     "cycles": 16,
+     "offsets": 1223,
+     "sector": 48,
+     "sha256": "25b016a721225d38a3d4b9566730980a48be9204411078271b3d90a201b9b02d",
+     "status": "covered",
+     "support": "9cfb10c9e4446327cb89aee540d6f7bb984115a896e28f8970ebf8edde05cb4c"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 188512873,
+   "visits": [
+    {
+     "baseline_days": 739.07,
+     "cycles": 10,
+     "offsets": 519,
+     "sector": 48,
+     "sha256": "f8ffd1d701e27848ec5ce8f78ea92c5df0fa2af1f173b5b7d1c01ac333d9dbdd",
+     "status": "covered",
+     "support": "560bdd1ec8a7d87de7acbeec2af7b2c1323467032b118fdabbe1a9d6521cedee"
+    }
+   ]
+  },
+  {
+   "chosen": 51,
+   "latest": 51,
+   "tic": 1102189022,
+   "visits": [
+    {
+     "baseline_days": 763.097,
+     "cycles": 10,
+     "offsets": 383,
+     "sector": 51,
+     "sha256": "e60ce5ce1200545e58d3378fb322607af190719bf3157c95ddea7ee433653d09",
+     "status": "covered",
+     "support": "41fa37ab3a4d10d910f7241d4741d05707014285dc3d8ea9e61fd3a461d2618c"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 1717426514,
+   "visits": [
+    {
+     "baseline_days": 1548.824,
+     "cycles": 19,
+     "offsets": 1005,
+     "sector": 83,
+     "sha256": "e5461ee271b7a8293dd1a748d7cbc2a2b194a022d4816afae1c653054715664f",
+     "status": "covered",
+     "support": "a3ec578a4797442decd9a4c22a0e64cdf1e8afe86c26184cacceb9049248f226"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 68,
+   "tic": 152825519,
+   "visits": [
+    {
+     "baseline_days": 1829.261,
+     "cycles": 25,
+     "offsets": 1216,
+     "sector": 68,
+     "sha256": "301b03772d3825d909822ba7868822e08adf84e2f211d0c744d15eec7f8b64b2",
+     "status": "covered",
+     "support": "62fd393a8d225b06d6e3545b65319d6acad3e75caa7066bb6105079a6bf09d46"
+    }
+   ]
+  },
+  {
+   "chosen": 95,
+   "latest": 95,
+   "tic": 150390490,
+   "visits": [
+    {
+     "baseline_days": 2337.748,
+     "cycles": 5,
+     "offsets": 390,
+     "sector": 95,
+     "sha256": "bef1fcd5773717868688f62cbbc377ab562b3807a954f7c45149bd87cc267e14",
+     "status": "covered",
+     "support": "749f9bc5a72ea75f994ba1a98d39e3a0f7b5ef9aa83ceabb94795f9299bb9b67"
+    }
+   ]
+  },
+  {
+   "chosen": 62,
+   "latest": 62,
+   "tic": 303644090,
+   "visits": [
+    {
+     "baseline_days": 1443.766,
+     "cycles": 11,
+     "offsets": 998,
+     "sector": 62,
+     "sha256": "6fe40702364cb37d93eff4adbb7d1be5b9b7fe36468d0fff949e81cc962439be",
+     "status": "covered",
+     "support": "dcd9a09be9c996c19588331ba9310f04f752b04cb0557a68dcb71343450977e5"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 344542087,
+   "visits": [
+    {
+     "baseline_days": 1847.781,
+     "cycles": 15,
+     "offsets": 1147,
+     "sector": 83,
+     "sha256": "7bb7e8da376ac80452ec4f28a7c590b35a34c7f94f85b0a165a8b868c9d05e7c",
+     "status": "covered",
+     "support": "d5abe11c64911e3dfdf73b793b071e386e2d03871015f41b4e45c3c81e6aee23"
+    }
+   ]
+  },
+  {
+   "chosen": 51,
+   "latest": 51,
+   "tic": 156067188,
+   "visits": [
+    {
+     "baseline_days": 760.092,
+     "cycles": 2,
+     "offsets": 42,
+     "sector": 51,
+     "sha256": "897378d097b6106668a863529ea51295c6652c9800fe2b00d2c426e3efc6d8d1",
+     "status": "covered",
+     "support": "b9465ad0741e7b38b585f967484b5ade4821d96e88b6e8603bab9c86ba93b56b"
+    }
+   ]
+  },
+  {
+   "chosen": 83,
+   "latest": 83,
+   "tic": 232629074,
+   "visits": [
+    {
+     "baseline_days": 1875.09,
+     "cycles": 2,
+     "offsets": 85,
+     "sector": 83,
+     "sha256": "c9504c80da3e4015b4211ceb7512b52f129ac736973b14fa5cf05fb21cb0f0cf",
+     "status": "covered",
+     "support": "e4d46320663494ca94e3723f68a5040d9b57cab88faf0c1eb2fc9c62ab26a03e"
+    }
+   ]
+  },
+  {
+   "chosen": 58,
+   "latest": 58,
+   "tic": 301828564,
+   "visits": [
+    {
+     "baseline_days": 1083.481,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 58,
+     "sha256": "19501006854480fb0503fb7df4660fd928fde3e606ec7eb9a16b914c4129c476",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 48,
+   "tic": 8769651,
+   "visits": [
+    {
+     "baseline_days": 739.927,
+     "cycles": 44,
+     "offsets": 924,
+     "sector": 48,
+     "sha256": "0ba63b1b1e6a63ce3ab932c9b4305a64c450b7129fbfca47cb989763e870cfe1",
+     "status": "covered",
+     "support": "5ecd6f9aadd07a538dae9ac436a3853a5328f6041d94d41d859ed6d831918d2a"
+    }
+   ]
+  },
+  {
+   "chosen": 49,
+   "latest": 49,
+   "tic": 903719348,
+   "visits": [
+    {
+     "baseline_days": 738.675,
+     "cycles": 14,
+     "offsets": 292,
+     "sector": 49,
+     "sha256": "7d36b4596e7cf381673c20d8f9880b0278ec993e587900ea08a3513a4d115c23",
+     "status": "covered",
+     "support": "8e6b8b5c190cc9d78db83cb736139bd0b421e93c213071205c29191742e7be4c"
+    }
+   ]
+  },
+  {
+   "chosen": 95,
+   "latest": 95,
+   "tic": 2026913020,
+   "visits": [
+    {
+     "baseline_days": 2554.875,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 95,
+     "sha256": "ef764ef76198b08c07bdaeccf0933e463dd59cdbd28394533ff7084dae6f181d",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 73,
+   "latest": 73,
+   "tic": 229585346,
+   "visits": [
+    {
+     "baseline_days": 1601.161,
+     "cycles": 8,
+     "offsets": 536,
+     "sector": 73,
+     "sha256": "fde28aba4870f04983fa66098c62531a9d095cad2819e56e6ebcb8e84cea1d6e",
+     "status": "covered",
+     "support": "2d431db35bfa948635e12cd7490cffaef784a95a5bfe6b42c5a2e9afaaed5c6b"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 55,
+   "tic": 357685993,
+   "visits": [
+    {
+     "baseline_days": 1113.244,
+     "cycles": 22,
+     "offsets": 1328,
+     "sector": 55,
+     "sha256": "74d1fe7a212fe819b20bb9d9078859db2ff85d7fc9e77c2e17557d59a8aff157",
+     "status": "covered",
+     "support": "17635c19f811d6dc102ea2dc3811d6b56a5e5af3300f12b94ee0d87b9dba7965"
+    }
+   ]
+  },
+  {
+   "chosen": 96,
+   "latest": 96,
+   "tic": 141708337,
+   "visits": [
+    {
+     "baseline_days": 2309.447,
+     "cycles": 1,
+     "offsets": 71,
+     "sector": 96,
+     "sha256": "51b015683a51443db204193d4ad4ed783879045a33cb06d8e91836dba972aba2",
+     "status": "sparse",
+     "support": "b6aeb13652f33adb961e719f4ff1d53d620afccf94ecd49f453e40418b666a9f"
+    }
+   ]
+  },
+  {
+   "chosen": 53,
+   "latest": 53,
+   "tic": 123040353,
+   "visits": [
+    {
+     "baseline_days": 1059.761,
+     "cycles": 15,
+     "offsets": 1200,
+     "sector": 53,
+     "sha256": "700570fe345a4bdd0b49411aa59d2efe611cea3a3ee5f15f51049bca2f8566a6",
+     "status": "covered",
+     "support": "79882c906b143f0b6364e6d8c30c5049c6a76210b3d6151bd2ff60f9b38109bb"
+    }
+   ]
+  },
+  {
+   "chosen": 69,
+   "latest": 69,
+   "tic": 100099032,
+   "visits": [
+    {
+     "baseline_days": 1093.964,
+     "cycles": 11,
+     "offsets": 539,
+     "sector": 69,
+     "sha256": "06394481d9f21783709b0ed3e24a4e9a9a7406ce69e33cf9b9187f6bf6165e62",
+     "status": "covered",
+     "support": "67021d4b928f0a526a698b25f0cb8d8feb972b64d3d375320db12e5ca2adb7f1"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 91,
+   "tic": 365071767,
+   "visits": [
+    {
+     "baseline_days": 2332.32,
+     "cycles": 1,
+     "offsets": 33,
+     "sector": 46,
+     "sha256": "b356317c13c7860b6a3b0aaf198c255079e4ef9cb563cff8dd2df977a7478791",
+     "status": "sparse",
+     "support": "736e695e0f204c2cccbaa7e72d2c3291bf797e5c22fc04b97f0bfbf548366665"
+    },
+    {
+     "baseline_days": 3554.274,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 91,
+     "sha256": "031b28c6b867149e4833ca43d93d0adfd36d65ffb8a4e82e901cd9b11628f003",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 176069945,
+   "visits": [
+    {
+     "baseline_days": 2464.246,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 42,
+     "sha256": "30c68f55f10e9e6ba28ed1c6073374a406020ffb8caf3a79840ba4baef46c561",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3225.571,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "cf6d8c3f2c51ef067deb8d6d7f56c56c8e7c78cd7fdc3a56615e482aa5c01a6c",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3820.28,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "c35e07855ceaf6dbc51391ee9f62aeeaafb19ed814e8beedefc5307fa07e14a7",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 5611236,
+   "visits": [
+    {
+     "baseline_days": 2103.91,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 29,
+     "sha256": "504ac4761242704edb770ba1295bbfcdf78c506489eca68eb11919dd4df3b42d",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3224.657,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "054a5169399798c2d71a52bed6ed402a8b1cbc67eccaa061bf125b3134160573",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3819.157,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "0bc610f8164d2432aa1b4ecdc220d0daaf1a7efb3bb8f8af311ee3eb225fa19f",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 380545567,
+   "visits": [
+    {
+     "baseline_days": 2742.981,
+     "cycles": 6,
+     "offsets": 208,
+     "sector": 46,
+     "sha256": "635f8cdd6018cb7c3ef413affbbbf0ed63923d478b68dfe5d9d78dba65205c48",
+     "status": "covered",
+     "support": "ced95a0c96815cc4ded75b1ccfd7a846e82721f0bc2ab96c302b211037fa9ca9"
+    },
+    {
+     "baseline_days": 3452.366,
+     "cycles": 3,
+     "offsets": 105,
+     "sector": 72,
+     "sha256": "f72817d9725cb2cf64a6319c51f6e8f3c2fc6c8d4d0230fc32c493c0a2110d0c",
+     "status": "covered",
+     "support": "f99c0dad2d668f0f465c6026c7deaca44f74f8427c6ba7003f74b24f606c4e80"
+    }
+   ]
+  },
+  {
+   "chosen": 29,
+   "latest": 96,
+   "tic": 204328293,
+   "visits": [
+    {
+     "baseline_days": 2633.62,
+     "cycles": 6,
+     "offsets": 234,
+     "sector": 29,
+     "sha256": "0f04821ce5814e43bea8c923121f010864ecd2b7b55a1f42bead00b58c4476f4",
+     "status": "covered",
+     "support": "e5895b7a21e7cacc82e6b4bc4ccbd5a2b32e51de0a51f7a62b78dd727bb49b68"
+    },
+    {
+     "baseline_days": 3727.882,
+     "cycles": 2,
+     "offsets": 84,
+     "sector": 69,
+     "sha256": "cd19ab8abb4314c75b8e1c035df3222978943924db40e3b46eab7e1d3e07bbc7",
+     "status": "covered",
+     "support": "f4636f8c78eccc5e36d6dc7ea700dd74e0b1b29cc2d561154d14de637ea05856"
+    },
+    {
+     "baseline_days": 4454.594,
+     "cycles": 4,
+     "offsets": 167,
+     "sector": 96,
+     "sha256": "c8cf5405221a78eaff2350c896042b3d9cc9a8f8f1a73fce95d9cb14ce513bd4",
+     "status": "covered",
+     "support": "23367c4a70f3023a0d57aff6fb2109103a2f39090059e4c6fa6e1f02d60edc91"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 184895089,
+   "visits": [
+    {
+     "baseline_days": 2384.234,
+     "cycles": 2,
+     "offsets": 46,
+     "sector": 45,
+     "sha256": "d1d9064ef41d472dc8bdcaa68ec83958c65a434aaa79b149dd4ec60a3a6977ab",
+     "status": "covered",
+     "support": "6a074841f431ba1eab067b4ff45a82148cc1ab36e9b8ba7bb190d6a58e54e17f"
+    },
+    {
+     "baseline_days": 2410.663,
+     "cycles": 1,
+     "offsets": 23,
+     "sector": 46,
+     "sha256": "fb3d28d7579c5900bd7e77d36018107f6cc49c3891ce68ab38ad2f825e3c30c9",
+     "status": "sparse",
+     "support": "0870a7bb23005182acba1239d5df1fad42924a0232cdbb742f6b2a97cfb8e10e"
+    },
+    {
+     "baseline_days": 3120.01,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "6cb481f4eec5f5042028678faa68f8a2264271b63b079db7a8e16c2cca41b470",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 43,
+   "latest": 71,
+   "tic": 25907360,
+   "visits": [
+    {
+     "baseline_days": 2404.153,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 43,
+     "sha256": "2c01db1ef749373c866af57f06b69982544023cfc36879fd360f071a92d59377",
+     "status": "sparse",
+     "support": "87c53d774b5b75a23338c62289fc3d2cfa0cc963ef4c0715dfbba4ff45810452"
+    },
+    {
+     "baseline_days": 3138.936,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "95c3f3d4a4f7fb2675f8d0b4e2a957906a083442ac4ca1d87f050b3b2ad58d3b",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3165.074,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "10aa98a8f0adffdf4b93b1f23bd9ef4251a59fb00d27c0458d5e4ed99416ef9d",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 416739886,
+   "visits": [
+    {
+     "baseline_days": 2430.028,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 44,
+     "sha256": "d815223de65d674bc9581698dfab28dcaa45478b575c1b6ec26e706ba1fb7cfd",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3138.772,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "b0270cbe980c583534d8fa8c32f8930ac52e814640a28e8f58f2be47f6a9b273",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3165.175,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "de9c4c1c2b7e381a2aa42bcd15622b0a8602179730343cad52c04254ea1d2204",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 55,
+   "latest": 82,
+   "tic": 117485231,
+   "visits": [
+    {
+     "baseline_days": 3397.48,
+     "cycles": 8,
+     "offsets": 477,
+     "sector": 55,
+     "sha256": "7d430929d79596379087c609d3e6251fdda4cbbd7b5807b0515850bfe792d398",
+     "status": "covered",
+     "support": "65161ddcb32742765aecef7a9b202aab51aebaa224a1a94d43e34a7495ecd659"
+    },
+    {
+     "baseline_days": 4106.932,
+     "cycles": 4,
+     "offsets": 242,
+     "sector": 81,
+     "sha256": "8641e888560a9c5bb36830f9114abe16f19d62828120a18108021a464f6c68a1",
+     "status": "covered",
+     "support": "33dd44d58bc525760461f2329a21eeb8cce808b181fd2873c872250bccb5c624"
+    },
+    {
+     "baseline_days": 4133.773,
+     "cycles": 6,
+     "offsets": 361,
+     "sector": 82,
+     "sha256": "e1d45bddebca78993000c566ad7ed19ab76e3e15a5d8fe9c5d07840f451bc73b",
+     "status": "covered",
+     "support": "6d5deb610efc5f8fae195c489f20f91bc3e6ec695648a95ca0b9708fb7407839"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 15816041,
+   "visits": [
+    {
+     "baseline_days": 2437.614,
+     "cycles": 4,
+     "offsets": 43,
+     "sector": 44,
+     "sha256": "2645fea2be2a7da715720b107760760bea79f69959a11f7778ec651451e0c49f",
+     "status": "covered",
+     "support": "4aca13b4a0d8770b50af38e75633940d353017020ba1441d1fe8bf74efc6dd2a"
+    },
+    {
+     "baseline_days": 3146.332,
+     "cycles": 3,
+     "offsets": 33,
+     "sector": 70,
+     "sha256": "59b65cc8adff6357940828826ed6e6d5d028b881a63d39d85d5b041b8899d516",
+     "status": "covered",
+     "support": "e6fbe04735ad269693fac4a78d0fd4c208e61cb572f39e5e814c5553d108140d"
+    },
+    {
+     "baseline_days": 3172.837,
+     "cycles": 2,
+     "offsets": 22,
+     "sector": 71,
+     "sha256": "860cee9ebf056056775b3d0bee3edea561bcfede7ebd1b690a540575ebf37695",
+     "status": "covered",
+     "support": "c3d11b3b2975f2f8ccf80b510f8f49100a4ff5973a7a90ad5ebe121a2847811f"
+    }
+   ]
+  },
+  {
+   "chosen": 49,
+   "latest": 49,
+   "tic": 458689740,
+   "visits": [
+    {
+     "baseline_days": 2538.342,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 22,
+     "sha256": "d3aad7e92893759db903cb5e997edb27d8eed5eb5b6894846976d2998fdbff5e",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3278.382,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 49,
+     "sha256": "23602d94493910f993d4a1222fa93eff0ebcdee4a5e55a26d8036d82ba50bc67",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 12688638,
+   "visits": [
+    {
+     "baseline_days": 2464.277,
+     "cycles": 3,
+     "offsets": 88,
+     "sector": 42,
+     "sha256": "58c520e8ae0f1588f1de5b5a972bb982c1aa195f71578520e428a5b40d3dcc16",
+     "status": "covered",
+     "support": "7af4f0dfe11c5a4a975501d2d3f3a1f7fed8254237ab2443ad42ceaea226ba68"
+    },
+    {
+     "baseline_days": 3819.965,
+     "cycles": 4,
+     "offsets": 124,
+     "sector": 92,
+     "sha256": "eb1ac564cddacd0b35f2de726347977cc41169927e47cb058c267565b10d7628",
+     "status": "covered",
+     "support": "77d639274ed40f984d54bf4bf7f4cf52450efdf37ee5d1f56c2dbbb7e7a9b874"
+    }
+   ]
+  },
+  {
+   "chosen": 94,
+   "latest": 94,
+   "tic": 352289599,
+   "visits": [
+    {
+     "baseline_days": 3144.845,
+     "cycles": 7,
+     "offsets": 322,
+     "sector": 67,
+     "sha256": "a3cbae76bca9c06892300c7f8735de94cb673d135485449070ffe18b824d8f73",
+     "status": "covered",
+     "support": "5eaa389cae0c35bea955ba8b84c3fa6a52622e4f585f39a55caa121547555aff"
+    },
+    {
+     "baseline_days": 3875.359,
+     "cycles": 7,
+     "offsets": 329,
+     "sector": 94,
+     "sha256": "b733bf74a5adb7b60d3b399d7b048c54c2912b793a98837b1b45538ef497a689",
+     "status": "covered",
+     "support": "e340b2cbbfc3e5b783707d763abe1de3555b9792b6179d5b3e996c20769d905f"
+    }
+   ]
+  },
+  {
+   "chosen": 43,
+   "latest": 71,
+   "tic": 35154714,
+   "visits": [
+    {
+     "baseline_days": 2407.425,
+     "cycles": 5,
+     "offsets": 95,
+     "sector": 43,
+     "sha256": "b11884c121f89ea53c762fbc2beda989ad081e2fef65d112ef378bc71a02221e",
+     "status": "covered",
+     "support": "19292908a329f498b8564f01803211547814723b55611f4f675431907e3f2696"
+    },
+    {
+     "baseline_days": 2433.448,
+     "cycles": 5,
+     "offsets": 88,
+     "sector": 44,
+     "sha256": "4d3911e55d72937559958d027a734dfc9dd96aa68f091f772474003de14ab6cc",
+     "status": "covered",
+     "support": "5ba63f9d310ad50d38eec1ab90a3dca360edc3ce8085d78676b1113219091489"
+    },
+    {
+     "baseline_days": 3168.587,
+     "cycles": 4,
+     "offsets": 76,
+     "sector": 71,
+     "sha256": "ad240348f3aabdc95a7d961cb71e56244be90b54cf469f51c14dc6e3fbfb6c0a",
+     "status": "covered",
+     "support": "b2a5049d3e9aad4035da51abdb1291ba12bfbf9a8c148b49e1db8f31b2ea9e17"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 21245173,
+   "visits": [
+    {
+     "baseline_days": 2385.274,
+     "cycles": 3,
+     "offsets": 110,
+     "sector": 45,
+     "sha256": "6e1fa50200edffecb972666e3d2eab7a6eff49789f96eb19f2e4af90df409781",
+     "status": "covered",
+     "support": "3c3619a70cdc82d7996b9d965d001f510cd8fb6031b5b62621580524d2b8b2ba"
+    },
+    {
+     "baseline_days": 2411.604,
+     "cycles": 2,
+     "offsets": 74,
+     "sector": 46,
+     "sha256": "594b4f984011a4082319e13b87faade33c43ce0f6ecc544c987b5be9c387d8be",
+     "status": "covered",
+     "support": "048d0436885af80c2c92ff7fdc1728ffb510a5e2747ebed3086121e9c3fef35f"
+    },
+    {
+     "baseline_days": 3120.977,
+     "cycles": 1,
+     "offsets": 37,
+     "sector": 72,
+     "sha256": "98bc2b3a14c5ac4c61b86506cc42f2adf181476cb18b5ce9f0b8c7adabe0a8dd",
+     "status": "sparse",
+     "support": "b0a96f4f0cdf588217d9eba4e8a73a20fd3114328a0fa1eda064fff9b0197e58"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 371813244,
+   "visits": [
+    {
+     "baseline_days": 2716.175,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 45,
+     "sha256": "69f7a3a2fa4a01c1981a9c1761a901bb1770fd090cf9cc1a74353bbc68e2e2a4",
+     "status": "sparse",
+     "support": "883caff6ded075e7c6c87c61f3768498aa0a61685e4ae3ae82411a0a5ba7b9c0"
+    },
+    {
+     "baseline_days": 3451.926,
+     "cycles": 1,
+     "offsets": 41,
+     "sector": 72,
+     "sha256": "31207da3ed326fd8a76cde5f8d7ea1100099119100f8c37555f297cf0c21fe9e",
+     "status": "sparse",
+     "support": "36628b63c556e525c8737cff7076d27bb0895dc3137336ba4df70d3e9c5cd9f8"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 71,
+   "tic": 345454031,
+   "visits": [
+    {
+     "baseline_days": 2429.388,
+     "cycles": 1,
+     "offsets": 35,
+     "sector": 44,
+     "sha256": "1d310b345e30608861b66065c0cc888104673834c318acd39c65a1f3cbd77464",
+     "status": "sparse",
+     "support": "bf66c03d862406b854064cf5612dab85685d68ed4a3b03b2465485c5f9efa49e"
+    },
+    {
+     "baseline_days": 3138.258,
+     "cycles": 1,
+     "offsets": 35,
+     "sector": 70,
+     "sha256": "b731ea87cb2412b0be5eddd6ca2cc34b2bd8aba788c8de01d27d12a0e8e00f8f",
+     "status": "sparse",
+     "support": "4bbc8eea7667eac2a65b74038a177f5ed4f5466b2f8f4c526c48079aa0d5e1f4"
+    },
+    {
+     "baseline_days": 3164.714,
+     "cycles": 1,
+     "offsets": 35,
+     "sector": 71,
+     "sha256": "c32f0e443af682e5c0a085ad515d1f8a937374c9e02ef87c7f702f31e36a9bb2",
+     "status": "sparse",
+     "support": "db291f9507b7da10992fd762ae7cc4fe551aee744f30425e6c508a10c85be4bc"
+    }
+   ]
+  },
+  {
+   "chosen": 47,
+   "latest": 60,
+   "tic": 4488824,
+   "visits": [
+    {
+     "baseline_days": 5027.771,
+     "cycles": 4,
+     "offsets": 179,
+     "sector": 47,
+     "sha256": "af6d048a5eefa001bcd8999e66f3c888ae5d068d0d6d30e3ce2b205b2e081f9e",
+     "status": "covered",
+     "support": "32414a64cb1abaf205bec4ebdb6a427c90db8548880d2e8cb5741c73772c2c29"
+    },
+    {
+     "baseline_days": 5386.245,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 60,
+     "sha256": "72af305975d6a7e30600a5a2f64cb959a0392b30a90a6c1bc3ad75dcc0606250",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 97600051,
+   "visits": [
+    {
+     "baseline_days": 2382.161,
+     "cycles": 11,
+     "offsets": 246,
+     "sector": 45,
+     "sha256": "95749645f8d7e096030ffeec9a32453977f90bbfad8c571285c0ec2d07039b94",
+     "status": "covered",
+     "support": "2db7119d0349973ff8b8728e1bc42bdccf8d08837f01a844161300717982e939"
+    },
+    {
+     "baseline_days": 2408.686,
+     "cycles": 12,
+     "offsets": 268,
+     "sector": 46,
+     "sha256": "f42de9e709e8613b1b3deb6e4cc1dabd6e1c9e2fec04edb8474e4f6a1e56e0e6",
+     "status": "covered",
+     "support": "a09ba6568462b663a071c55f7208c996d55c7886305c602800c5707657239d08"
+    },
+    {
+     "baseline_days": 3118.189,
+     "cycles": 8,
+     "offsets": 184,
+     "sector": 72,
+     "sha256": "d63cdcd875317a76190af93a9249a51c3e7528c54302aa19e1ac6e5d4ebae406",
+     "status": "covered",
+     "support": "6b75668ffbbad75e53ddc81cc846ddc28439c0918b1e127edd62ca9ef5e2edb3"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 467725961,
+   "visits": [
+    {
+     "baseline_days": 2436.382,
+     "cycles": 13,
+     "offsets": 191,
+     "sector": 44,
+     "sha256": "35941e7bfd895b5f15107201207e35c4373ecaddc9ad3fcbf3bb9d32a674fdb7",
+     "status": "covered",
+     "support": "64faf32d72269550ef046d389e1fd548881233e9d5e831f3ddd6361827344a60"
+    },
+    {
+     "baseline_days": 3145.034,
+     "cycles": 10,
+     "offsets": 150,
+     "sector": 70,
+     "sha256": "51f1c559bc804727835708eea9eedde663211668c7b884a306a4dd8f6e0317bd",
+     "status": "covered",
+     "support": "07c046bcf5b01f09b5e3ab7abfb1a717594973e8fe08ca5403baa2319b5c8961"
+    },
+    {
+     "baseline_days": 3171.457,
+     "cycles": 11,
+     "offsets": 165,
+     "sector": 71,
+     "sha256": "0fa7074274beff2a79bde2f882e6027e1f334d145b9b22046852fe9e50978fe6",
+     "status": "covered",
+     "support": "da2ee1e1d1ec745945031abc748b59678e3efcf982404e832922bcb231fd0775"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 91,
+   "tic": 390631258,
+   "visits": [
+    {
+     "baseline_days": 1966.805,
+     "cycles": 1,
+     "offsets": 48,
+     "sector": 46,
+     "sha256": "cb6a342546000df81deeabe87119afd7d686f616773f274cfe00f19125d3e38a",
+     "status": "sparse",
+     "support": "9c813c5ee8b37519e13f5312f607f0a165691fe91548f41abd4eb4a6d1a5ea1b"
+    },
+    {
+     "baseline_days": 3188.748,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 91,
+     "sha256": "b4554699a419caaa7bdacc15fa22f31e141c0fc169b09024d4db6ab584f260c0",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 70,
+   "latest": 71,
+   "tic": 26055052,
+   "visits": [
+    {
+     "baseline_days": 3143.011,
+     "cycles": 16,
+     "offsets": 208,
+     "sector": 70,
+     "sha256": "104f929930a2a63031a5cf9fc024773ec7939f21971ff613710fb8fbfd13e028",
+     "status": "covered",
+     "support": "584c8f9e6a9219ae0d06c95baddc81da653cfab6c2188a1a8453f31f0350272f"
+    },
+    {
+     "baseline_days": 3169.488,
+     "cycles": 15,
+     "offsets": 195,
+     "sector": 71,
+     "sha256": "27e39041477c28d69f037a46e07b4a7666a174567c03f4c0547d73fc6282b710",
+     "status": "covered",
+     "support": "46ab3a956657359f88210ae3eaa5cfcb75c6c97230faa1bfd5471850af68cb00"
+    }
+   ]
+  },
+  {
+   "chosen": 76,
+   "latest": 77,
+   "tic": 441713413,
+   "visits": [
+    {
+     "baseline_days": 3968.338,
+     "cycles": 1,
+     "offsets": 42,
+     "sector": 50,
+     "sha256": "1157ac8e064ed3ae81d42f4e19a42a7699d6b85a8c7ef241d12764971d8d61c7",
+     "status": "sparse",
+     "support": "3e7c395bfab653984b2b35a1a33538d1c2f6c0a5faf2108f1cd489af0267e0a9"
+    },
+    {
+     "baseline_days": 4670.765,
+     "cycles": 1,
+     "offsets": 47,
+     "sector": 76,
+     "sha256": "b5b1528b0800903ad6def91ded1d1176f13802b0b646e033b25eeae358e7f27e",
+     "status": "sparse",
+     "support": "e57b3b98ab7a54c57f9b74e8ba9d00ec985961721cc81fbb8d9545c30f53be65"
+    },
+    {
+     "baseline_days": 4698.553,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 77,
+     "sha256": "4587d01ad307568acd0be787fea42e9f9a3a235568fd5ca853c6b0a278b04e20",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 43,
+   "latest": 71,
+   "tic": 435295844,
+   "visits": [
+    {
+     "baseline_days": 2407.018,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 43,
+     "sha256": "b73c0fbd3c570151d2f357ae90f274e02a30fcfccb152515ed561ab4bfa2bc20",
+     "status": "covered",
+     "support": "3dcfdb1f0888dd8631a161d1698caced508f3c3c76faa4cd1f094ebf2710bddf"
+    },
+    {
+     "baseline_days": 2433.149,
+     "cycles": 2,
+     "offsets": 77,
+     "sector": 44,
+     "sha256": "20acb3ba97c0793d28b59123f768aff24eb8dd1ffa893f8b3152250ce1559ee4",
+     "status": "covered",
+     "support": "132232a8e01c371d0da3203e38ff094b12ad060c18ef68e364393c095fc83520"
+    },
+    {
+     "baseline_days": 3168.264,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 71,
+     "sha256": "ca0be4bfa9ca40f271d009b89c0e9a2b04c773b24e8fef1ce3e88af46e2e9d6c",
+     "status": "sparse",
+     "support": "a2b16b52f4922e46a6e3676f790755fe6399532f6a6b287d131f763461b8f8c5"
+    }
+   ]
+  },
+  {
+   "chosen": 71,
+   "latest": 72,
+   "tic": 178268381,
+   "visits": [
+    {
+     "baseline_days": 2407.975,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 46,
+     "sha256": "f420ee74695dd4765fe2b84d13c5d0871d4fa37980c33836d198feda831595e1",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3090.782,
+     "cycles": 1,
+     "offsets": 51,
+     "sector": 71,
+     "sha256": "055863beabe088889c4c64238012bd437c09880472e5bbaf8dfbeaac0e2bd7fb",
+     "status": "sparse",
+     "support": "59245e9d0c73711248f000952d815f248f5b207b1a0b1eceba431a5ff8f6e574"
+    },
+    {
+     "baseline_days": 3117.306,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "d013a5e7909129efd8cf66c645dd22df99e41c58201952db13869c9eac38da7c",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 27629918,
+   "visits": [
+    {
+     "baseline_days": 2405.372,
+     "cycles": 1,
+     "offsets": 53,
+     "sector": 46,
+     "sha256": "694f4aa8e80c24bae0159181e9f5abff5366aff1c7e527508bec32e861f16b5e",
+     "status": "sparse",
+     "support": "33f59d62ac57bd9e81c4dbe2876afc0640c23f1605fe5de64d3aa7e2ca4eaccb"
+    },
+    {
+     "baseline_days": 3087.909,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "1da9a27b9d487d2ddaa1befb811b62da94868e73eebac8791e97140ec131bad0",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3114.673,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "566fd061abc0fd18972469b1c4e64936827a3826e8d083eb25555bf7b15ed55e",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 437055868,
+   "visits": [
+    {
+     "baseline_days": 2385.722,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 45,
+     "sha256": "803edb761fad2715b1d8afc8e216dc490f9cc4028298713bddeb596c1dd38e6d",
+     "status": "sparse",
+     "support": "f7af79b648c0ef3b02ed9b8d4107ab5a663909453c6031b53ed2b59dcf9ef10e"
+    },
+    {
+     "baseline_days": 2412.567,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 46,
+     "sha256": "c4585781ebe22f01ff5bdf4084ed908163f247e25bb90955b46c164a34c1b057",
+     "status": "sparse",
+     "support": "27e7731233a2f47c80585575d0035af56668093b39776b9eb0f7da491ac60292"
+    },
+    {
+     "baseline_days": 3121.992,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "fce038b072e2631152a76a02890d0746c35fce608152c1ebc895c82644cd5a4b",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 20493370,
+   "visits": [
+    {
+     "baseline_days": 2412.613,
+     "cycles": 4,
+     "offsets": 189,
+     "sector": 46,
+     "sha256": "444f3f9720cc8ab10f9ae14b4e085b1eaccea24cf8fefcf5ddf9115b90b8c5da",
+     "status": "covered",
+     "support": "09a8ace00893034bcee40fbe6584e838c5091b17ceaa6cd386c79800cfc3d477"
+    },
+    {
+     "baseline_days": 3095.301,
+     "cycles": 1,
+     "offsets": 51,
+     "sector": 71,
+     "sha256": "206df7a55fb43edd122518c0df6f85902248d79c63a62cdd4e68b5365c82245d",
+     "status": "sparse",
+     "support": "8a3c8fab90eb0421f1d532f4ba8aead7e0d58822e997e49990a614780a4fc9b9"
+    },
+    {
+     "baseline_days": 3121.816,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "850c05311ef1ef5ea4e6578af18a036836005c23ab47d85610d429c337182962",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 350475295,
+   "visits": [
+    {
+     "baseline_days": 2714.812,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 45,
+     "sha256": "a8fc08887c6c08984e9ff41d7d14de1d2e787b9493c702ed7744fe9db725ce67",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 2741.32,
+     "cycles": 2,
+     "offsets": 64,
+     "sector": 46,
+     "sha256": "f11258e18b7dd5c613db413cce24340beddd74ce50ed18cbb14f9edc11afc061",
+     "status": "covered",
+     "support": "0abb44547357a0d032dd8456ba21ce12d2cc195f920539b9e1a3c514f117f4ba"
+    },
+    {
+     "baseline_days": 3450.558,
+     "cycles": 2,
+     "offsets": 66,
+     "sector": 72,
+     "sha256": "5a7532a7613b5746133dd282b8a49548fa6af1c91ae85e6bf736c2d78a0a2da4",
+     "status": "covered",
+     "support": "2864edd1dab51e07ab04089f7ceebea6e08b2a3a4654a4197f95fa72b56f26b0"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 49427200,
+   "visits": [
+    {
+     "baseline_days": 2467.411,
+     "cycles": 2,
+     "offsets": 83,
+     "sector": 36,
+     "sha256": "cff617337760ed686c2f0b29fa9b378c3444f523e76d22ca9708475a246398da",
+     "status": "covered",
+     "support": "b18032de23068eba51fd5c5567b02969a3d1d53c3827a00971aa1cc6f0d32fff"
+    },
+    {
+     "baseline_days": 2738.334,
+     "cycles": 2,
+     "offsets": 90,
+     "sector": 46,
+     "sha256": "8e93067838596da38135aafb61e2b67ff81cd6d255162a051a515b4baeeba8b2",
+     "status": "covered",
+     "support": "04a7e9c54b6b78f796fff536b8ffa086024282f432ce611b3833d50525c5d482"
+    },
+    {
+     "baseline_days": 3447.918,
+     "cycles": 1,
+     "offsets": 45,
+     "sector": 72,
+     "sha256": "3dfcebc4af4f27cc408656dca1792184fcbc40fd74bbf870df121f59ef45511d",
+     "status": "sparse",
+     "support": "980f3d7f54cd8a966123905c68e1eff1b42e56e4a3c545e16873f444c15b7369"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 184893212,
+   "visits": [
+    {
+     "baseline_days": 2380.105,
+     "cycles": 2,
+     "offsets": 85,
+     "sector": 45,
+     "sha256": "2bf46609d2a48aa4813f9c200a1eb55db3fefb53043979539ffef02be8b6d0a9",
+     "status": "covered",
+     "support": "8a0f46bd2351a8dff6013e21035cf8a344aad136b0ddacc907a5dfb6f0a9ed41"
+    },
+    {
+     "baseline_days": 2406.532,
+     "cycles": 2,
+     "offsets": 85,
+     "sector": 46,
+     "sha256": "1b6cbff39401e6eafd975a7eb9001e0b248d6a45313601dc5988c9b518838d51",
+     "status": "covered",
+     "support": "f1e1fa41f9100773bbf7b0ef162e44d50b91a7ee981c546d1aff1e45eead8cac"
+    },
+    {
+     "baseline_days": 3115.876,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 72,
+     "sha256": "c5bc0405cf395197b568d94de7b64685a29b78f00268b82928fe71e845d3862f",
+     "status": "sparse",
+     "support": "f6922219a2b2f02706399c2664aa35fad7999f494c2081d50e3d6401e25ace7e"
+    }
+   ]
+  },
+  {
+   "chosen": 46,
+   "latest": 72,
+   "tic": 380638755,
+   "visits": [
+    {
+     "baseline_days": 2741.556,
+     "cycles": 1,
+     "offsets": 31,
+     "sector": 46,
+     "sha256": "82db63ae820fbbffe98a14633b3459216b353bc03fb0df9663b5a12eb72c515d",
+     "status": "sparse",
+     "support": "4f53974511584390b7b6ef7309fa7f36385361db38fc39ee9c7e4e7f6c061e55"
+    },
+    {
+     "baseline_days": 3450.801,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 72,
+     "sha256": "df5c7c10e07edcbb9382915bb0a950ed236535892a97ac21fb8672bb8ceb172b",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 92,
+   "latest": 92,
+   "tic": 240851685,
+   "visits": [
+    {
+     "baseline_days": 2458.272,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 42,
+     "sha256": "11fa2b8d9cf3fa1358c597764b8d11cb41eaa494cb371df6ea22da4f2237e758",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3814.052,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 92,
+     "sha256": "02241b37acb989fe45e8565ceb33f06edb5464b857b467f070a98de26df69a50",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 70,
+   "latest": 71,
+   "tic": 16041315,
+   "visits": [
+    {
+     "baseline_days": 3140.936,
+     "cycles": 2,
+     "offsets": 102,
+     "sector": 70,
+     "sha256": "2ac39cb4d8ecb2c0e81fcd065f230043cb536d7a3dfc39a3b1dadb3d706c3b2b",
+     "status": "covered",
+     "support": "10701e36807c9f65ba398da7a091484bb0d63472fd35ee1d2f1c4efb6953cd9f"
+    },
+    {
+     "baseline_days": 3167.361,
+     "cycles": 1,
+     "offsets": 50,
+     "sector": 71,
+     "sha256": "d54522833e28473cd43314546bb1d4d868ecc669b1abbb70dd1fcf58f5f55e3d",
+     "status": "sparse",
+     "support": "0640d0c52ca37da6a22a9d6fe9a92f9e73c67f58662d9f2a5aebd4c60c8db175"
+    }
+   ]
+  },
+  {
+   "chosen": 44,
+   "latest": 71,
+   "tic": 434164859,
+   "visits": [
+    {
+     "baseline_days": 2428.773,
+     "cycles": 1,
+     "offsets": 43,
+     "sector": 44,
+     "sha256": "1d6e1692482bcb64bb3a6c1d570477f741dcdd1a3e2a335b11d303f8f81fc8bc",
+     "status": "sparse",
+     "support": "c1635189b2c80c77dcec396e343fd5ab676cdee0dca519220feda83d91cef804"
+    },
+    {
+     "baseline_days": 3137.546,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 70,
+     "sha256": "a0bd5960a60c3eb4ae4c365595290f42260c02592d77db50707f516907cd0d1a",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 3164.426,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 71,
+     "sha256": "8b264e5a07e000b143365a07942405ab901f42d669819fa2271098d950c816c5",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 45,
+   "latest": 72,
+   "tic": 443970567,
+   "visits": [
+    {
+     "baseline_days": 2383.501,
+     "cycles": 4,
+     "offsets": 84,
+     "sector": 45,
+     "sha256": "74e96ed010b4478adb496503ef056d2910614b226f4569fa1419d9b7d9985096",
+     "status": "covered",
+     "support": "f4bb421a59c2bcdd50e01e2a3468305bc6d950ba1f4a8464537fbb360ef2207f"
+    },
+    {
+     "baseline_days": 2409.83,
+     "cycles": 3,
+     "offsets": 62,
+     "sector": 46,
+     "sha256": "12d19ba6b25157270bce5f46570bd4f7265ff87cd3681f7546ab503941d1f9c7",
+     "status": "covered",
+     "support": "57ed6c90fceef4fe1cdfd97250f23bc44f608cdf6af0dfeb551e05c7687256a6"
+    },
+    {
+     "baseline_days": 3119.202,
+     "cycles": 3,
+     "offsets": 63,
+     "sector": 72,
+     "sha256": "2a5ad6428f304f8e3ae6eef7f7733b2d89dd76f7f71cb5128dced84be9f66655",
+     "status": "covered",
+     "support": "14883e8beecf3d5bc88888a7671fed471691f4b67cb4017f8b1103572e7a63f4"
+    }
+   ]
+  },
+  {
+   "chosen": 53,
+   "latest": 73,
+   "tic": 441605415,
+   "visits": [
+    {
+     "baseline_days": 899.168,
+     "cycles": 5,
+     "offsets": 361,
+     "sector": 53,
+     "sha256": "7327caa7dfdb0614d76b89b92c7e568a8b56d35b5906f737810ee86dca5735f6",
+     "status": "covered",
+     "support": "47412a0c5a5075a3495808d28d71ce81aff20e7fc8cee104098368ee2fb9d712"
+    },
+    {
+     "baseline_days": 1094.463,
+     "cycles": 4,
+     "offsets": 308,
+     "sector": 60,
+     "sha256": "0eba6fa376cf9db79e358e02c7164c186b43b4ea366f7c43c4bb49231e23e264",
+     "status": "covered",
+     "support": "277f93a78fe44d7412f4a8004eb592d2549828f80e83e324c9fd3a60decd84ac"
+    },
+    {
+     "baseline_days": 1440.977,
+     "cycles": 4,
+     "offsets": 308,
+     "sector": 73,
+     "sha256": "c4ca9ec9fcf46fb0d6cddfce9a37381889d22e305afc09297fdf20802de5c8e7",
+     "status": "covered",
+     "support": "86a1e4c3ae31b385f16d39c04c11f5719bf8559911aaafa7ae1f931c4705a372"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 68,
+   "tic": 33910327,
+   "visits": [
+    {
+     "baseline_days": 1469.423,
+     "cycles": 1,
+     "offsets": 74,
+     "sector": 66,
+     "sha256": "ed3e2ee8e8fe0f101f9a31f487490d190c01d87640ce7b11309c0353e439933a",
+     "status": "sparse",
+     "support": "2b527f97487381879c895ff2733438e588a25b3754a6477adc1c7ef88a9e8c63"
+    },
+    {
+     "baseline_days": 1498.392,
+     "cycles": 1,
+     "offsets": 75,
+     "sector": 67,
+     "sha256": "270e74e2afb862ea6b37bb7b4a3eeea61f915fa3286fb5270de933a3b79ba579",
+     "status": "sparse",
+     "support": "f0f98439e48b25b4a150feccfeffaab8a93b3370e19fac109c12e613d0b08dcd"
+    },
+    {
+     "baseline_days": 1526.588,
+     "cycles": 1,
+     "offsets": 75,
+     "sector": 68,
+     "sha256": "1c212019b1b785636dadda1fab92b235f8110c1fa4b9326deba3ec52b5003fe7",
+     "status": "sparse",
+     "support": "744d204c779e1161be45b5fdfaec3e4987d9df9da9b88a3947f5909f7d2231db"
+    }
+   ]
+  },
+  {
+   "chosen": 75,
+   "latest": 75,
+   "tic": 160270470,
+   "visits": [
+    {
+     "baseline_days": 924.576,
+     "cycles": 3,
+     "offsets": 92,
+     "sector": 48,
+     "sha256": "d31f927163870a6b2763b0fa7a8b201f565fd40fdde411f2e15a7ef26f24a744",
+     "status": "covered",
+     "support": "0e3ebb4828852dcfecc23104c22b77221a32516965a4afcbc4afb672f4645939"
+    },
+    {
+     "baseline_days": 1625.321,
+     "cycles": 2,
+     "offsets": 66,
+     "sector": 74,
+     "sha256": "87de265dc645b84634717c320a66957ec75e89ad2310763b783e1f94d0833090",
+     "status": "covered",
+     "support": "07be6010e481275ce17b2a300412a2d8797f7ce604406b0aa9e45aaa2ec64b20"
+    },
+    {
+     "baseline_days": 1652.242,
+     "cycles": 3,
+     "offsets": 99,
+     "sector": 75,
+     "sha256": "9d4c1c64b8e96169076dfda46efdd2d715b0616dcc296f9d1fb913ac9821caf2",
+     "status": "covered",
+     "support": "1a75418e7e93b62bff41d65c41a2b3d6a33f643625203bd7d1537955cab65447"
+    }
+   ]
+  },
+  {
+   "chosen": 54,
+   "latest": 81,
+   "tic": 1715372736,
+   "visits": [
+    {
+     "baseline_days": 1084.467,
+     "cycles": 7,
+     "offsets": 690,
+     "sector": 54,
+     "sha256": "daae704ca57ee66743e381d68a4afe50c8e2b615263c395692a25d491c3ddf65",
+     "status": "covered",
+     "support": "f2e5cc8be42051b175eabb9e0b9f452990b6b1fdbb63ca2743b956f58ba8dfe3"
+    },
+    {
+     "baseline_days": 1794.456,
+     "cycles": 5,
+     "offsets": 482,
+     "sector": 80,
+     "sha256": "4c0786d158ee190c7267563c9f872b1f423795e81be29ed516cf4f5c12d9c14d",
+     "status": "covered",
+     "support": "62b231988a9a1805dc5814186ac3fc90766942525f9fa94f37697d622728ad26"
+    },
+    {
+     "baseline_days": 1821.12,
+     "cycles": 7,
+     "offsets": 659,
+     "sector": 81,
+     "sha256": "87de7d702443a82bc472f18c3de81c485fc0802ba4e29589fd132483178de45a",
+     "status": "covered",
+     "support": "e9aefb01b32c957382320cb306bcacaa0b56288086835b0c2e708c9ff99bc092"
+    }
+   ]
+  },
+  {
+   "chosen": 76,
+   "latest": 83,
+   "tic": 199626184,
+   "visits": [
+    {
+     "baseline_days": 1085.428,
+     "cycles": 12,
+     "offsets": 851,
+     "sector": 56,
+     "sha256": "d47c9bf7fd127fd27063708183ce7157f581405357dbb25d25e1775279f1e029",
+     "status": "covered",
+     "support": "f61d6155b20dea2f0588b183c86df0a405a1a38920afc299ac3d1302a42ff9fd"
+    },
+    {
+     "baseline_days": 1627.862,
+     "cycles": 13,
+     "offsets": 921,
+     "sector": 76,
+     "sha256": "e91f95ea34ee149af7bc02a2739d38283f08e4d57c45e2f869f1e43b40656737",
+     "status": "covered",
+     "support": "6337776b934aeebbff2c27dcb6656df1e56c6f87122f2947e1907b2a0414bb2a"
+    },
+    {
+     "baseline_days": 1819.626,
+     "cycles": 10,
+     "offsets": 709,
+     "sector": 83,
+     "sha256": "b6f5c414c6749c9702e5fd3423f13baa0969177eacb61572f5056161fc508fea",
+     "status": "covered",
+     "support": "6762ef996795c84361edfaf421e9b33ef17221e75ea62d10b5ce7a8132d01bc6"
+    }
+   ]
+  },
+  {
+   "chosen": 68,
+   "latest": 69,
+   "tic": 31817437,
+   "visits": [
+    {
+     "baseline_days": 1800.971,
+     "cycles": 24,
+     "offsets": 359,
+     "sector": 67,
+     "sha256": "0b29f8718f6b59ec5c5b44ffac59ca8c99e10974f5afd7f75562826852ed6545",
+     "status": "covered",
+     "support": "93064d36db7e238de521fb76fbc1d850f64b61b89228c96a044e5843247c84a2"
+    },
+    {
+     "baseline_days": 1829.231,
+     "cycles": 27,
+     "offsets": 398,
+     "sector": 68,
+     "sha256": "9d9daa0c3733b58515575cee76b31b3d315d0f209a2201f2c755aff46b5e7129",
+     "status": "covered",
+     "support": "1ed2ada4126459db8dc18673a7505c440dd3d7f93b0cdeb3175ac7d91c613e50"
+    },
+    {
+     "baseline_days": 1856.684,
+     "cycles": 26,
+     "offsets": 390,
+     "sector": 69,
+     "sha256": "f629db3a97984c56505d1cc4b7c3d38aec34a545d901a6c4a4361d4b0620ac50",
+     "status": "covered",
+     "support": "02cb19c7d75437f5c901404fb3f7f2d3121d9c540860969807fe3651eacef1c7"
+    }
+   ]
+  },
+  {
+   "chosen": 64,
+   "latest": 64,
+   "tic": 356619575,
+   "visits": [
+    {
+     "baseline_days": 1444.35,
+     "cycles": 16,
+     "offsets": 1033,
+     "sector": 62,
+     "sha256": "3d0e2c4635941d87e25c5a250d3413478852b88268b45ff7c75efffd7c80092f",
+     "status": "covered",
+     "support": "87769831eb26808e94576f350a5aa7d47c2c5464a1817c2d588f5c2bf90c4990"
+    },
+    {
+     "baseline_days": 1469.079,
+     "cycles": 18,
+     "offsets": 1161,
+     "sector": 63,
+     "sha256": "0bd38672fa30aa339886ca19c78775d031d0b18171451e372c9ad448a441b813",
+     "status": "covered",
+     "support": "88ca82fa7f5706300c54efa9cb87f4bbb26ef1668176f137dd483f2892b7e644"
+    },
+    {
+     "baseline_days": 1495.825,
+     "cycles": 19,
+     "offsets": 1233,
+     "sector": 64,
+     "sha256": "68164fd3dca5ce6aa3edcf5eeac9cba6856ef166b4c59b20566874ef437f93de",
+     "status": "covered",
+     "support": "0f80a42218edc932fb79c2b2bbec9d14c8573cad759499ea562ab2c60eb46af8"
+    }
+   ]
+  },
+  {
+   "chosen": 57,
+   "latest": 83,
+   "tic": 315266105,
+   "visits": [
+    {
+     "baseline_days": 1085.543,
+     "cycles": 19,
+     "offsets": 692,
+     "sector": 56,
+     "sha256": "add05a0b1d75ae276457dd826513ff782e44da187ad1a0e7fb7c2d00dbdea103",
+     "status": "covered",
+     "support": "db393a9433ce1e4a2d0eea85c76da32f036bf8932596c62cb98e6c44dcda0f43"
+    },
+    {
+     "baseline_days": 1113.64,
+     "cycles": 20,
+     "offsets": 740,
+     "sector": 57,
+     "sha256": "56d58aed0624b07eeaa3035653ffcb0953892172e9110dcbe6b41a9648b1f43a",
+     "status": "covered",
+     "support": "563a2b91ff10bba6f294bd29bde91750e55e9e9e3d2dd80d4805f2a014f29fdf"
+    },
+    {
+     "baseline_days": 1819.741,
+     "cycles": 20,
+     "offsets": 731,
+     "sector": 83,
+     "sha256": "29dafe4e55aba3b43cd3d653a33e2297732154725654f4e1d09033c92c2b3af7",
+     "status": "covered",
+     "support": "cf7320fdd1c570dae427762ddd77a50758aab6491f57a9f37aca24da237e88e2"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 388566007,
+   "visits": [
+    {
+     "baseline_days": 1117.568,
+     "cycles": 6,
+     "offsets": 318,
+     "sector": 59,
+     "sha256": "d5cc3786f06e16834a2b16379a75657c51086ffe68ad26cd5caf8d759119a95c",
+     "status": "covered",
+     "support": "b652970c83b7ea08c18ee054400cea61f61aee04e660bbed10c5fefc50bfb2e4"
+    },
+    {
+     "baseline_days": 1639.385,
+     "cycles": 6,
+     "offsets": 309,
+     "sector": 78,
+     "sha256": "870bc883da44ddb3299575627e01d495ec5382348c9f8600a6600a7f140be27f",
+     "status": "covered",
+     "support": "95faf43d24a928330848944db4781e0c5fcf8c198a9c26658557aa1e668e165e"
+    },
+    {
+     "baseline_days": 1657.651,
+     "cycles": 9,
+     "offsets": 474,
+     "sector": 79,
+     "sha256": "361294109daba3cb02066f5557df44bfb13d422e95f99af8d7e13e71241f47b4",
+     "status": "covered",
+     "support": "5ef6e02f898cb81875c8ccce7797c5d444bea3f9a623d64bb80acd9fca9e6ab3"
+    }
+   ]
+  },
+  {
+   "chosen": 50,
+   "latest": 77,
+   "tic": 67804878,
+   "visits": [
+    {
+     "baseline_days": 730.562,
+     "cycles": 1,
+     "offsets": 85,
+     "sector": 50,
+     "sha256": "7afdb89a7cf2e40ac6890bf94e4d862636afb4db0ac81ac5c4d536ad4ad5dae1",
+     "status": "sparse",
+     "support": "d042bbcbc0db70ecc3e269677cadd938a8cd30ec0daaee26da6588cfb73c7ab7"
+    },
+    {
+     "baseline_days": 1460.777,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 77,
+     "sha256": "98304396aa453af273706a54a6c87a577c264d2e91bfc13d5606fee4b77a68a3",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 60,
+   "latest": 73,
+   "tic": 440557337,
+   "visits": [
+    {
+     "baseline_days": 1094.17,
+     "cycles": 4,
+     "offsets": 243,
+     "sector": 60,
+     "sha256": "124f25b701e2407777d61ac6a876e042726b4903041ce602ac024ebee255ac97",
+     "status": "covered",
+     "support": "66844be08b6d295459d38ba0c742438322733e3366da8d3502a683ab868eefe6"
+    },
+    {
+     "baseline_days": 1443.066,
+     "cycles": 3,
+     "offsets": 183,
+     "sector": 73,
+     "sha256": "f71bc041e5024f2c993180e86eafeaa927d375d470ae8f84442dd2a6aa7a9c62",
+     "status": "covered",
+     "support": "2ef19bf2e906bcda9773973f4b67aff9da5799741ebb23f563424b6d73c92549"
+    }
+   ]
+  },
+  {
+   "chosen": 81,
+   "latest": 81,
+   "tic": 423553635,
+   "visits": [
+    {
+     "baseline_days": 1085.999,
+     "cycles": 3,
+     "offsets": 151,
+     "sector": 54,
+     "sha256": "99d3455d85ba79e969afacaa4e5e0e489fc67ee835c59e2acb874ade2e5f9e68",
+     "status": "covered",
+     "support": "cd3ea648fd87c868a66029ad7c086a995e21d970dcd08ef40dc069a352aaee96"
+    },
+    {
+     "baseline_days": 1822.654,
+     "cycles": 4,
+     "offsets": 204,
+     "sector": 81,
+     "sha256": "37c55759b30fbaac0e63ab5575c0146f3e39d71ba722adc56e3911f45fffb2ec",
+     "status": "covered",
+     "support": "36cc529adb10700eaf7042d970bb9609045773762f476d9c0b25aad7f5fbfd44"
+    }
+   ]
+  },
+  {
+   "chosen": 90,
+   "latest": 90,
+   "tic": 460502873,
+   "visits": [
+    {
+     "baseline_days": 1470.335,
+     "cycles": 17,
+     "offsets": 1386,
+     "sector": 64,
+     "sha256": "6c658411a869b8c4346bec72ab2f635a2ae0c6f6f54bbed33d400f65a4b48398",
+     "status": "covered",
+     "support": "0822816e3b407b81f0982357eeb0a8452ee15fa3fb40cee389bd51294189ca27"
+    },
+    {
+     "baseline_days": 2176.379,
+     "cycles": 18,
+     "offsets": 1494,
+     "sector": 90,
+     "sha256": "50b526e0fa4afaacea6d2d403d598ab88463c2e0c0eeb402d43b4fd2b49ec4d4",
+     "status": "covered",
+     "support": "22cfee69f3da7a45aec89930098c4f54c633294076cf7ddb5e892c4e820c23e0"
+    }
+   ]
+  },
+  {
+   "chosen": 48,
+   "latest": 75,
+   "tic": 18066032,
+   "visits": [
+    {
+     "baseline_days": 738.322,
+     "cycles": 5,
+     "offsets": 432,
+     "sector": 48,
+     "sha256": "9226d54e14f681f3e1bc4da29332de074e782a7d91b09b5be7ae19224f2fe37f",
+     "status": "covered",
+     "support": "84d497e72813ad349cd03d1ee768d21497386b8311834f1d2b16362cede8cd44"
+    },
+    {
+     "baseline_days": 1467.994,
+     "cycles": 2,
+     "offsets": 186,
+     "sector": 75,
+     "sha256": "a9d7ec25b1f233db24281144728602eb23622ebf0a647c4bccccf7a710a2de98",
+     "status": "covered",
+     "support": "4961a42737851c9092ca3a577ed68259bf6d4ad93cdc74c2717b05a8f1c5e893"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 141602474,
+   "visits": [
+    {
+     "baseline_days": 1122.124,
+     "cycles": 3,
+     "offsets": 267,
+     "sector": 60,
+     "sha256": "37c182a9cee16c4579f69b48a5138947dfa4b91683099520a8f4a787f2580d15",
+     "status": "covered",
+     "support": "f944f55d03f44719a6e71e6415a93318afb2ca41b8ccc0e49a5fa98067011410"
+    },
+    {
+     "baseline_days": 1467.938,
+     "cycles": 3,
+     "offsets": 267,
+     "sector": 73,
+     "sha256": "c9108e0356cd473449333f281c064fede10da3d923550afafc26c0ec6ce41eb1",
+     "status": "covered",
+     "support": "995f23dd80bdb28378472d0d89d6397de8f5592ad8420de8a6fb5c8e5bfc09b9"
+    },
+    {
+     "baseline_days": 1634.673,
+     "cycles": 5,
+     "offsets": 444,
+     "sector": 79,
+     "sha256": "b308a32b0eaa8a662844f127d24d466b72e4b117aeda9499542d69fc6d36dece",
+     "status": "covered",
+     "support": "9bd21983ed1bfade437964dc0c748dc4cd78382fb355994acc326339f6b7dcce"
+    }
+   ]
+  },
+  {
+   "chosen": 74,
+   "latest": 81,
+   "tic": 289457231,
+   "visits": [
+    {
+     "baseline_days": 1628.929,
+     "cycles": 11,
+     "offsets": 955,
+     "sector": 74,
+     "sha256": "6b0f017af0e055b26cedfefad213aa2d5d88b063ecb8bafbbd6024a32fb0360d",
+     "status": "covered",
+     "support": "639dcba1468206c0333c5919d17bce1237fcdfe972d7091e692998c90d647e91"
+    },
+    {
+     "baseline_days": 1795.958,
+     "cycles": 9,
+     "offsets": 782,
+     "sector": 80,
+     "sha256": "6743fafe117e6011fa9a75cfb2dabbbb5e7a96c561b9dda9aa222a671d01d407",
+     "status": "covered",
+     "support": "cd82a1c64462867af66f38f51f92b8651f1bd3bfce489e6a701c558d0b012dc6"
+    },
+    {
+     "baseline_days": 1822.622,
+     "cycles": 11,
+     "offsets": 949,
+     "sector": 81,
+     "sha256": "65a59a7ede41271ecb18c18c8bf78ff4fcb29e7af3c61b917957c1bdc7e049e8",
+     "status": "covered",
+     "support": "25cb2789e59ad6c97736110f05bde7f3633e8fed3998ba23184ea5dbfac02941"
+    }
+   ]
+  },
+  {
+   "chosen": 79,
+   "latest": 79,
+   "tic": 103442952,
+   "visits": [
+    {
+     "baseline_days": 1092.018,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 59,
+     "sha256": "73f524a47c797dc4bb6b8ee2c0d57067b749fe0114cd4e058465f6f019921a1e",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1466.013,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 73,
+     "sha256": "9cf25dfdec5efd5192b74bd5ea832106ffdd4eb75a990b663b734e63c4436361",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1632.745,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 79,
+     "sha256": "95a6b2bc01552fb15cff1de71f4bd9772195a35493c728d9d026c73826caf691",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   ]
+  },
+  {
+   "chosen": 72,
+   "latest": 72,
+   "tic": 262753627,
+   "visits": [
+    {
+     "baseline_days": 1743.858,
+     "cycles": 2,
+     "offsets": 206,
+     "sector": 71,
+     "sha256": "5a0b1a7a80c1092c763a8653b8a1a0f2f81b0339be41d4aa9a6bdfca67c5c011",
+     "status": "covered",
+     "support": "a3c1abfba71c55fddb700df5475d450f8d8b8f864272561bff2e156995a6f51d"
+    },
+    {
+     "baseline_days": 1770.375,
+     "cycles": 2,
+     "offsets": 206,
+     "sector": 72,
+     "sha256": "b5a12da98bbaaa37ead4c85b4f33a9a3299e0c07a09a58c75628d46a32a017e7",
+     "status": "covered",
+     "support": "b4f761e83c8b4511bf77be21fcfa1d3f10f1a5f2dabde2077978e9e0afa4ad23"
+    }
+   ]
+  },
+  {
+   "chosen": 84,
+   "latest": 86,
+   "tic": 229710150,
+   "visits": [
+    {
+     "baseline_days": 1436.733,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 77,
+     "sha256": "0646850e0d1c7ca61976fd9a15999fe273d7fb700e9da1bf259dc1dc164c1df5",
+     "status": "covered",
+     "support": "01663e193f9c0e23a826dddcbd4ced0d91cf3bedd68b40df60adf11238fcf7aa"
+    },
+    {
+     "baseline_days": 1475.518,
+     "cycles": 3,
+     "offsets": 113,
+     "sector": 78,
+     "sha256": "34db5b70352fc2bed3bec699e0baa6e1b6d38f331959a0a7c9b737e474b3125a",
+     "status": "covered",
+     "support": "e255b8258d2a7088f4b79533c7c1377f212b6e5e4c888271251837ef64b41a93"
+    },
+    {
+     "baseline_days": 1493.785,
+     "cycles": 4,
+     "offsets": 153,
+     "sector": 79,
+     "sha256": "dcf4161dac7760cc082afdcc46436cb2f612cec6a84d720a0680ad9fb26a4ddf",
+     "status": "covered",
+     "support": "eee18448a83f282107447ea2ced7caddf68929d9ffa3a37a6d4579c308f4e481"
+    },
+    {
+     "baseline_days": 1521.135,
+     "cycles": 3,
+     "offsets": 114,
+     "sector": 80,
+     "sha256": "7abae057fe81417fcb72a924093788f8bcf4625e10ecdd080b9ae179ba4598e9",
+     "status": "covered",
+     "support": "d45b4b10435fa9aca516963e5213e9b87b0f504eaee5069ba2ac0e90be45cb88"
+    },
+    {
+     "baseline_days": 1547.799,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 81,
+     "sha256": "34d806d0872574aac27633f20309f83b901428161b40af86b28b64b895a39aed",
+     "status": "covered",
+     "support": "fd45d613e68e41918884276a0a4bb1140cdd24c688fcac490d5c48630806131b"
+    },
+    {
+     "baseline_days": 1574.639,
+     "cycles": 4,
+     "offsets": 154,
+     "sector": 82,
+     "sha256": "b742ed69b561891018a450964a211ed5039dec1cabd12e152eb60e92423a74ee",
+     "status": "covered",
+     "support": "852d68738df9d31571ae12b99d6628676600798625f8a3ab95d2b6ef2a08b942"
+    },
+    {
+     "baseline_days": 1600.702,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 83,
+     "sha256": "a2820420f7f919e31c6776e1c6149881442b511e7671505f1cf0d4bd887c5c9e",
+     "status": "covered",
+     "support": "ace03f24b5df5cfa960e011767cec282ccce6832e9ac74883c226786ba4993d4"
+    },
+    {
+     "baseline_days": 1625.837,
+     "cycles": 4,
+     "offsets": 156,
+     "sector": 84,
+     "sha256": "b77308b2c29b9c5d1ed9cca2844eab2ff82e6729b17779c140d7e518fe708899",
+     "status": "covered",
+     "support": "679bd274ab1c1e3836be170e8a9b06449029b679c771ca9c61d55b82501c918e"
+    },
+    {
+     "baseline_days": 1651.802,
+     "cycles": 3,
+     "offsets": 117,
+     "sector": 85,
+     "sha256": "18407133f70bb99d470f64ff3e2df6a43cd0993fef5ad0d7602f32fdecb56e9d",
+     "status": "covered",
+     "support": "a148fe6459bb2866fa00f614666358b77c3b2e16b766916b1e05b798adf4fda5"
+    },
+    {
+     "baseline_days": 1677.508,
+     "cycles": 2,
+     "offsets": 78,
+     "sector": 86,
+     "sha256": "21027cef6ae0e115049102edfc74591ff1f79adaed24b329f7b7999791b7f6f5",
+     "status": "covered",
+     "support": "1130f8d7ef4e66ddd33105f8d391d0407443961da5c784bfe8c4369a16a845db"
+    }
+   ]
+  },
+  {
+   "chosen": 65,
+   "latest": 67,
+   "tic": 317299764,
+   "visits": [
+    {
+     "baseline_days": 1468.464,
+     "cycles": 7,
+     "offsets": 633,
+     "sector": 65,
+     "sha256": "090be594babb8a9a10630a39d9a7e86a28e1a6b42e50df4293523c0aae09040f",
+     "status": "covered",
+     "support": "7799c651ec03c99ffb64d62707b2efbd06f0ecd33249fbbfc45d0c103c0c5a15"
+    },
+    {
+     "baseline_days": 1497.399,
+     "cycles": 6,
+     "offsets": 557,
+     "sector": 66,
+     "sha256": "f0e776064c3d16c0d2aeb9aa930247971508a7de2fb64c906317c1279fe488e9",
+     "status": "covered",
+     "support": "18f987ecb6f7afab304be1676baac1ca2652e105a6a9188a3658fd235d24e9b5"
+    },
+    {
+     "baseline_days": 1526.367,
+     "cycles": 3,
+     "offsets": 279,
+     "sector": 67,
+     "sha256": "4bf44d936cf42cd72a325716d8b6a2e7d4ee1b39162dcff516bfcf23ba4f1e4b",
+     "status": "covered",
+     "support": "b9e61b103701c6c1bade5a5c6cbabc92b72d092e44911e38f274c0fe54678617"
+    }
+   ]
+  },
+  {
+   "chosen": 78,
+   "latest": 78,
+   "tic": 383520892,
+   "visits": [
+    {
+     "baseline_days": 736.755,
+     "cycles": 0,
+     "offsets": 0,
+     "sector": 51,
+     "sha256": "1368236d6edf58464f1d1abd0b917bb04223dc03b13c860effc73192f76cca1c",
+     "status": "sparse",
+     "support": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "baseline_days": 1478.771,
+     "cycles": 1,
+     "offsets": 50,
+     "sector": 78,
+     "sha256": "0ad9c6410ddf0128cd7e61b7642b2f7a011dd8894b8ce868855e41513a9af896",
+     "status": "sparse",
+     "support": "2e631003ae5049411721bf2dc732010ac65ba8773c1da03f1b4b145a194c7f21"
+    }
+   ]
+  },
+  {
+   "chosen": 89,
+   "latest": 96,
+   "tic": 306736831,
+   "visits": [
+    {
+     "baseline_days": 1468.817,
+     "cycles": 3,
+     "offsets": 212,
+     "sector": 64,
+     "sha256": "3e6f385acaecf8db002402ee5b845e3c42af6d7253714b777c27655a5c9c3eb2",
+     "status": "covered",
+     "support": "ed087af2475a642c4e356474c4a36ce185bde18924ff6dee1c06a06200197176"
+    },
+    {
+     "baseline_days": 1496.442,
+     "cycles": 2,
+     "offsets": 137,
+     "sector": 65,
+     "sha256": "f616cb45cc5b9780be71fe0a72367cf1aaf767b641157f79c6cdea55ae48aaa6",
+     "status": "covered",
+     "support": "8e0d6e6599e367dbf8de5e5980574bf9bfc35120d5da475549bcf0a10bceecf2"
+    },
+    {
+     "baseline_days": 1582.659,
+     "cycles": 2,
+     "offsets": 140,
+     "sector": 68,
+     "sha256": "92d3aa3917b512103c1b27fb5c55db2deb4c4e2bcc5e810c8fbb181e59a15a1c",
+     "status": "covered",
+     "support": "47edc7e807a577b44d7d5097eec194197ddb1d2839b06652a66b6de6f61b7638"
+    },
+    {
+     "baseline_days": 1610.055,
+     "cycles": 1,
+     "offsets": 71,
+     "sector": 69,
+     "sha256": "79d8dc4eca9c7faefc69893457f2caad33dbef61583fab5b69e63d63201ffc10",
+     "status": "sparse",
+     "support": "9b1069728d54279c80110b17d04b965b5f9993b6e1135c5a66cc287b7516ddb2"
+    },
+    {
+     "baseline_days": 2093.472,
+     "cycles": 2,
+     "offsets": 140,
+     "sector": 87,
+     "sha256": "b973a741f00382af366074050791698973dadbb92bea3358fd4cfc50599726cc",
+     "status": "covered",
+     "support": "450b45ba39620be79be2ef0bc1c7e5160c37da6c4deebc9abe75382b5b8de30c"
+    },
+    {
+     "baseline_days": 2120.483,
+     "cycles": 3,
+     "offsets": 196,
+     "sector": 88,
+     "sha256": "cadab70a22a800aa109bbca015e2972bda9307490d3ebf263c5543ca7d642b0d",
+     "status": "covered",
+     "support": "015ffcad3d0fe16b00ad7c98b7b9fbf8c6c8631501cf515125d2d339efe17567"
+    },
+    {
+     "baseline_days": 2145.842,
+     "cycles": 4,
+     "offsets": 282,
+     "sector": 89,
+     "sha256": "6c7688f5f128b8cec1519cbd429012c5eded5f48d5ad206d9d18127acdc15e09",
+     "status": "covered",
+     "support": "40b5f4dfb4c7a56bdf66208246b00eeda99f3c36cd4be916737e5de25d915d99"
+    },
+    {
+     "baseline_days": 2174.863,
+     "cycles": 4,
+     "offsets": 280,
+     "sector": 90,
+     "sha256": "ee0b391f8f098523dcc26fec4e72e7a363448ee4d9755344961f75f657f0d56f",
+     "status": "covered",
+     "support": "40f8e1e9c17b0e1eeb93161a9fac141dd1f82b01be413a69f08a21a8d7f999f9"
+    },
+    {
+     "baseline_days": 2311.012,
+     "cycles": 2,
+     "offsets": 142,
+     "sector": 95,
+     "sha256": "5fa17a6544cb69ae93414e702dc210460d4568bc27755549092d11e28fab128b",
+     "status": "covered",
+     "support": "10496ea90ec44edd5e38a169c7269ceb320c29525aafb697a2e6f0446251426f"
+    },
+    {
+     "baseline_days": 2337.164,
+     "cycles": 1,
+     "offsets": 70,
+     "sector": 96,
+     "sha256": "fa5dad3f6468ce8fd5f18480a1a60749a0dea277a1d74b12fd260aabc1991b99",
+     "status": "sparse",
+     "support": "038e3a3ba68a1638fb96fb74c1ab3717c63f97934958137e1cbd026eb895cb7e"
+    }
+   ]
+  },
+  {
+   "chosen": 94,
+   "latest": 95,
+   "tic": 316853245,
+   "visits": [
+    {
+     "baseline_days": 1829.645,
+     "cycles": 26,
+     "offsets": 1062,
+     "sector": 68,
+     "sha256": "f5c7b452a46be95fe046374a37ac30994f06a98503b50243416194b87cc8543d",
+     "status": "covered",
+     "support": "0529568369ea92e81f1eb4ace16fa1043d1ad8b4c3fa709acac42e4678eedf3a"
+    },
+    {
+     "baseline_days": 2531.691,
+     "cycles": 26,
+     "offsets": 1065,
+     "sector": 94,
+     "sha256": "f58f29f379d1e74b3d62218378152853c6d12dddd0f345cb622e4225bef4dd74",
+     "status": "covered",
+     "support": "8968e32ffe559c693a1c3a4cf1c66533a8a9d661b292c902379101e80ab80504"
+    },
+    {
+     "baseline_days": 2558.17,
+     "cycles": 24,
+     "offsets": 982,
+     "sector": 95,
+     "sha256": "9a915e4c38d61bc6427598394f2b9dba47f42218673b264bedb602b4971febdd",
+     "status": "covered",
+     "support": "7c1cdef15a11902118788ad86d6ea8b3813a78947656e924644a1734d5f3eb7f"
+    }
+   ]
+  }
+ ]
+}
