@@ -127,6 +127,22 @@ def restore(root, key):
 def plan(root, cutoff):
     s = root / "station"
     pinned = set()
+    # Preserve one frozen validation sample. Do not consult changing selection queries.
+    for file, sha in [
+        ("stars", "cac0424dd343a0165190df4011d1ab4909b60f2889e68c10226783eb01c91a97"),
+        ("sky", "58dd4d66ccf3518937efa5d3a7e56332dca465fc06be634820525549b0f43e80"),
+    ]:
+        path = s / "dec23" / (file + ".json")
+        if path.exists():
+            data = path.read_bytes()
+            if digest(data) != sha:
+                raise ValueError("validation inputs changed")
+            if file == "stars":
+                pinned.update(json.loads(data))
+            else:
+                for h, _ in json.loads(data):
+                    job = checked(root / "runs" / (h + ".json"))
+                    pinned.update(x["sha256"] for x in job["inputs"].values())
     candidates = {}
     with closing(
         sqlite3.connect((s / "index.db").as_uri() + "?mode=ro", uri=True, timeout=5)

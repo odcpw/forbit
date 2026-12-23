@@ -21,9 +21,13 @@ uv pip install --only-binary :all: --python .stream/bin/python -r station/stream
 uv pip install --python .venv/bin/python pyarrow==26.0.1
 .science/bin/python station/survey.py init
 install -m 644 station/forbit*.service ~/.config/systemd/user/
-install -m 644 station/forbit-{public,cutouts}.timer ~/.config/systemd/user/
+minor="$HOME/.local/share/forbit/station/asteroids"
+mkdir -p -m700 "$minor"
+g++ -std=c++17 -O3 -fno-math-errno -shared -fPIC station/perturb.cpp -o "$minor/perturb.so.tmp"
+mv "$minor/perturb.so.tmp" "$minor/perturb.so"
+install -m 644 station/forbit-{public,cutouts,minor}.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now forbit-cutouts.timer
+systemctl --user enable --now forbit-cutouts.timer forbit-minor.timer
 .venv/bin/python station/worker.py sync
 .venv/bin/python station/programs.py
 .venv/bin/python station/lab_review.py init

@@ -1,0 +1,15 @@
+[Unit]
+Description=fOrbit local minor-planet catalogue screen (diagnostics only)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.science/bin/python -Bu station/local_match.py --refresh
+TimeoutStartSec=45min
+Nice=15
+CPUQuota=100%
+MemoryMax=4G
+UMask=0077
+NoNewPrivileges=true

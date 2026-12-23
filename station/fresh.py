@@ -29,6 +29,15 @@ def arrival_age(c, feed, now):
     )
 
 
+def local_screen(now):
+    try:
+        status = json.loads((DATA / "asteroids/status.json").read_bytes())
+        age = now - float(status["checked"])
+        return dict(status, stale=not 0 <= age < 7200)
+    except (KeyError, TypeError, ValueError, OSError):
+        return {"stale": True, "promoted": False}
+
+
 def recent(c):
     now = time.time()
     feeds = {}
@@ -100,6 +109,7 @@ def recent(c):
         tiles=tiles,
         alerts=alerts,
         ephemerides=ephemeris_check.recent(c),
+        minor=local_screen(now),
     )
 
 

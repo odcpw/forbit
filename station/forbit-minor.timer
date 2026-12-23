@@ -1,0 +1,8 @@
+[Unit]
+Description=Process new public alerts against the local minor-planet catalogue
+[Timer]
+OnStartupSec=5min
+OnUnitInactiveSec=30min
+AccuracySec=60s
+[Install]
+WantedBy=timers.target

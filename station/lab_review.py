@@ -142,6 +142,9 @@ def save(c, lane, target, state, summary, evidence, refs, unit=None):
             raise ValueError("Task mismatch")
         write_json(LAB / (task + ".task"), unit)
     key = fb.identity(doc)
+    # Serialize Kepler publication with historical revision compaction.
+    if lane == "Kepler" and not c.in_transaction:
+        c.execute("begin immediate")
     if not (LAB / (key + ".json")).is_file():
         write_json(LAB / (key + ".json"), doc)
     else:

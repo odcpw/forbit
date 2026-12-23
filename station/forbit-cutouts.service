@@ -7,6 +7,7 @@ WorkingDirectory=%h/.local/opt/forbit
 Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/cutouts.py --apply --workers 4
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/stitched.py --apply --workers 2
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/revisions.py --apply
 ExecStart=%h/.local/opt/forbit/.venv/bin/python -B station/retention.py --apply
 TimeoutStartSec=45min
 Nice=15
