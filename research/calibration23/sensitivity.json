@@ -1,0 +1,63 @@
+{
+  "stars": 163787,
+  "field_budget": 2.425982783735571e-08,
+  "examples": [
+    {
+      "slots": 2,
+      "minimum_visits": 27,
+      "perfect_drop_best": 1.4901161193847656e-08,
+      "one_second_drop_best": 4.023313522338867e-07,
+      "perfect_independent": 7.450580596923828e-09,
+      "perfect_shared": 0.5
+    },
+    {
+      "slots": 3,
+      "minimum_visits": 17,
+      "perfect_drop_best": 2.3230573125418773e-08,
+      "one_second_drop_best": 3.9491974313211915e-07,
+      "perfect_independent": 7.743524375139592e-09,
+      "perfect_shared": 0.3333333333333333
+    },
+    {
+      "slots": 4,
+      "minimum_visits": 14,
+      "perfect_drop_best": 1.4901161193847656e-08,
+      "one_second_drop_best": 2.086162567138672e-07,
+      "perfect_independent": 3.725290298461914e-09,
+      "perfect_shared": 0.25
+    },
+    {
+      "slots": 5,
+      "minimum_visits": 12,
+      "perfect_drop_best": 2.048e-08,
+      "one_second_drop_best": 2.4576e-07,
+      "perfect_independent": 4.096e-09,
+      "perfect_shared": 0.2
+    },
+    {
+      "slots": 6,
+      "minimum_visits": 11,
+      "perfect_drop_best": 1.65381716879202e-08,
+      "one_second_drop_best": 1.8191988856712222e-07,
+      "perfect_independent": 2.7563619479867003e-09,
+      "perfect_shared": 0.16666666666666666
+    },
+    {
+      "slots": 7,
+      "minimum_visits": 11,
+      "perfect_drop_best": 3.5401331746414354e-09,
+      "one_second_drop_best": 3.894146492105579e-08,
+      "perfect_independent": 5.057333106630622e-10,
+      "perfect_shared": 0.14285714285714285
+    },
+    {
+      "slots": 8,
+      "minimum_visits": 10,
+      "perfect_drop_best": 7.450580596923828e-09,
+      "one_second_drop_best": 7.450580596923828e-08,
+      "perfect_independent": 9.313225746154785e-10,
+      "perfect_shared": 0.125
+    }
+  ],
+  "promoted": false
+}
