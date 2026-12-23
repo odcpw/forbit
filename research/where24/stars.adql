@@ -1,0 +1,1 @@
+SELECT TOP 500000 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE source_id >= 5476377146882523136 AND source_id < 5485384346137264128 AND phot_g_mean_mag < 16.8

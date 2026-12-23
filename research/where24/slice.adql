@@ -1,0 +1,4 @@
+SELECT TOP 20000 g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,v.reference_time,v.frequency,v.frequency_error,v.global_ranking,v.derived_primary_ecl_phase,v.derived_primary_ecl_duration,v.derived_primary_ecl_depth
+FROM gaiadr3.vari_eclipsing_binary AS v JOIN gaiadr3.gaia_source AS g ON g.source_id=v.source_id
+WHERE v.source_id >= 5476377146882523136 AND v.source_id < 5485384346137264128
+AND g.phot_g_mean_mag BETWEEN 10 AND 15.3 AND v.frequency BETWEEN 0.22 AND 2.8 AND v.derived_primary_ecl_depth>=0.1 AND v.frequency_error IS NOT NULL

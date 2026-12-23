@@ -1,0 +1,18 @@
+{
+ "inputs": {
+  "Protocol.md": "9c88aac3179700b8d6e06dc2e7289712bf1e2d21eeb5f371fb913f0d5e1fb38a",
+  "capture.py": "aeae4a024c94caf6b564a003fcd1fbebf2d7c8e8c15583d08a24670d863295bb",
+  "fields.json": "e9a03e36ae64c204e7d2eefba279852dcc525faf1beb5d8c1809f55b3c369007",
+  "localize.py": "78e1ca3817a0779dde39d333b84736d23ae36366f6df16dda4cafd6b00f3a37f",
+  "report.py": "1f8c8fd40820cfe28bf904322fdb4ffe3e201b993e19546232f44bd911775c3e",
+  "select_fields.py": "14b3d109fd2f66e9e0736cf839aa57ef4eb905b2bb7d54c60edc6c4599ca21b3",
+  "slice.adql": "0f64920c2bad3dfd53909e3a16936e6851a7b3dd604f4c31305645445b292ed5",
+  "stars.adql": "17bd6c802923cdbb582b25ab24c38b980769c5ee5b26bfe5b5fd235a97e2232e"
+ },
+ "software": {
+  "astropy": "8.0.3",
+  "numpy": "2.5.5",
+  "python": "3.13.15",
+  "scipy": "1.18.1"
+ }
+}
