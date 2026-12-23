@@ -1,0 +1,94 @@
+.lab .sci {
+  margin: 0 0 22px;
+  font-size: 15px;
+}
+.sci h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.sci .sci-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 4%;
+  margin: 21px 0 24px;
+}
+.sci-counts span,
+.sci-counts small {
+  font-size: 14px;
+  color: var(--mut);
+  font-weight: 450;
+}
+.sci-counts strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 560;
+  margin: 5px 0 10px;
+}
+.sci-track {
+  background: #1b3443;
+  height: 3px;
+}
+.sci-track div {
+  height: 100%;
+  background: var(--a);
+}
+.sci details {
+  border-top: var(--lab-line);
+}
+.sci summary {
+  padding: 12px 0;
+}
+.sci details:last-child:not([open]) > summary {
+  padding-bottom: 0;
+}
+.sci summary:hover,
+.sci a {
+  color: var(--a);
+}
+.sci details p,
+.sci ul {
+  max-width: 88ch;
+  line-height: 1.6;
+  margin: 6px 0 15px;
+  color: var(--mut);
+}
+.sci details b {
+  color: #e3eff5;
+}
+.sci p[role="alert"] {
+  color: var(--gold);
+}
+.sci table {
+  max-width: 750px;
+  margin-bottom: 20px;
+}
+.sci-scroll {
+  overflow: auto;
+}
+.sci-scroll table {
+  table-layout: auto;
+  min-width: 770px;
+  max-width: 1120px;
+}
+.sci-scroll th:first-child {
+  width: auto;
+  white-space: nowrap;
+}
+.sci th[scope="row"] {
+  font-weight: 450;
+}
+.sci-groups details {
+  margin: 0 0 14px 14px;
+}
+@media (max-width: 760px) {
+  .sci .sci-counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sci-counts span {
+    display: block;
+    min-height: 2.5em;
+  }
+  .sci .lab-line {
+    align-items: baseline;
+  }
+}

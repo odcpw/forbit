@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Could we predict a transit on a later visit?**](research/reserve23/) We fixed 24 known systems before acquiring photometry and locked the forecasts before opening the return visits. Fourteen passed, eight lacked comparable coverage, one had no forecast and one missed. We also [checked for shared signals in Kepler](research/related23/), [measured mistaken asteroid matches](research/link23/) and [worked out how much independent evidence a follow-up would need](research/calibration23/). These are research results. The discovery criteria remain unchanged.
+
 [**Can we predict a distant object’s next position?**](research/dec23/) Using earlier observations of known objects, a gravity model placed 44 of 46 within 30 arcseconds after a median gap of 250 days. A straight-line model with parallax placed 36. Both received the correct links between observations. Two separate blind image experiments fell short of their targets.
 
 [**Where fOrbit gains and loses detections**](research/synthesis/) Across 1,920 Kepler stars the expanded period search recovered 834 simulated faint signals versus 449. At a fixed 1,400 reviews, changing both the search and ranking gained 20 correct slots. The review covers the other searches, missed signals and what to test next.

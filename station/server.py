@@ -485,6 +485,7 @@ class Handler(BaseHTTPRequestHandler):
                         out = bundle.read_bytes()
                     elif path == "/api/lab":
                         out = lab_review.summary(c)
+                        out["progress"] = readfile("science-progress") or None
                         out["sweep"] = readfile("sky/latest") or None
                         out["research"] = research_summary(c)
                     elif path == "/api/figure":

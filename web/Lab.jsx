@@ -12,6 +12,7 @@ import {
 import { fmt, get, stamp } from "./shared";
 import "./lab.css";
 import Sweep from "./Sweep";
+import ScienceProgress from "./ScienceProgress";
 import Research from "./Research";
 
 const lanes = {
@@ -1158,6 +1159,7 @@ export default function Lab({ tick, map }) {
           Last review {stamp(data.last_review) || "pending"} UTC
         </div>
       )}
+      <ScienceProgress data={data.progress} now={data.stamp} />
       <div className="lab-feeds">
         {[
           ["Companions", Orbit],
@@ -1182,7 +1184,7 @@ export default function Lab({ tick, map }) {
       {data.expert && (
         <div className="lab-review-line">
           <span>Specialist review</span>
-          <b>{data.expert.internal} awaiting internal review</b>
+          <b>{data.expert.internal} internal reviews across all searches</b>
           <span>{data.expert.approved} approvals logged</span>
           <span>{data.expert.contacted} contacts recorded</span>
         </div>

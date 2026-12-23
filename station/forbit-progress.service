@@ -1,0 +1,13 @@
+[Unit]
+Description=fOrbit scientific review and control counts
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/opt/forbit
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ExecStart=%h/.local/opt/forbit/.venv/bin/python -BI station/science_progress.py --publish
+Nice=15
+CPUQuota=60%
+MemoryMax=2G
+UMask=0077
+NoNewPrivileges=true

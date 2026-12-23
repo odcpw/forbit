@@ -1,0 +1,10 @@
+[Unit]
+Description=Recount fOrbit evidence and control groups for the private lab
+
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

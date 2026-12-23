@@ -47,10 +47,27 @@ def snapshot():
         sqlite3.connect((s / "index.db").as_uri() + "?mode=ro", uri=True, timeout=4)
     ) as c:
         warnings = []
+        import model_check
+        if not model_check.worker()["current"]:
+            faults.append("investigate (loaded release mismatch)")
+        try:
+            progress = json.loads((s / "science-progress.json").read_bytes())
+            age = time.time() - datetime.fromisoformat(progress["stamp"]).timestamp()
+            if not 0 <= age < 1200:
+                faults.append("progress (stale snapshot)")
+            elif progress["models"].get("stalled"):
+                faults.append("investigate (no delivery progress for 30 minutes)")
+            elif not model_check.ready(progress["models"]):
+                faults.append("investigate (delivery check)")
+        except (OSError, ValueError, KeyError, TypeError):
+            faults.append("progress (missing or invalid)")
+
         row = c.execute(
             "select error, unixepoch(success) from fresh_status where feed='SkyBoT'"
         ).fetchone()
-        if row and row[0] and time.time() - (row[1] or 0) > 7200:
+        if row and row[0] and "Satellite calculation failed" in row[0]:
+            warnings.append("SkyBoT limited to asteroid and comet matches")
+        elif row and row[0] and time.time() - (row[1] or 0) > 7200:
             warnings.append("SkyBoT checks unavailable for over two hours")
         try:
             stamp = json.loads((s / "asteroids/status.json").read_bytes())["checked"]
