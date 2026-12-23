@@ -1,0 +1,1650 @@
+{
+ "registration": "c8d0e11f4dde0fb33e23fdde4ae527ff4e8be73fa4fbe4077312456e5aaaf47d",
+ "rows": [
+  {
+   "field": "0319a54bbb53",
+   "rotation": 69.96755682783817,
+   "visits": [
+    {
+     "angle": -135.19125151856767,
+     "archive": "72f3f8c581ca12797e0227f83a161975e4442a5a3b61d73f6a96c98565105fff",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.5951111112921605,
+       4.713487936627814
+      ],
+      [
+       4.350172279187326,
+       3.476832618882515
+      ]
+     ],
+     "product": "af1f06922d49fb5f8a809d297ecba66082d0cfb12868755fdebf4a7ab1d39e71",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.6291955&dec=-59.4795532&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 154.84119165359414,
+     "archive": "929f53d1e8dc8cd35da3233a71db2882827757c650d8c322496fa59b1bf3bc16",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.800154563254515,
+       4.42367368332595
+      ],
+      [
+       3.2122511228215407,
+       5.169490420912084
+      ]
+     ],
+     "product": "e221e015005752303ee65d14c6ff081e3df3d5313434083b14813577e9af4250",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.6291955&dec=-59.4795532&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "0d7ee28c9b70",
+   "rotation": 69.96473106010103,
+   "visits": [
+    {
+     "angle": -152.48738707250752,
+     "archive": "0dc58845d00b71d6257a74749dfab4f01c099808e2454dbd18fd5e698553bdbe",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.548103292317324,
+       4.671740285079777
+      ],
+      [
+       3.6970793255759444,
+       3.7076402369998256
+      ]
+     ],
+     "product": "22cecfd29918d941e664ee21335b75e243b435eb14c372223f349e00595f2717",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.3917629&dec=-59.6574369&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 137.54788186739142,
+     "archive": "c23bb551510dd719dead77aa6794c683eab8d71af3aac7ab407031fe200c0647",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.484468619010416,
+       3.860643358627634
+      ],
+      [
+       3.944859968116175,
+       5.269069578615464
+      ]
+     ],
+     "product": "e8526378be5f8da5621110d442736262bdab6e5f8586d0528fdfba3ce948aa13",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.3917629&dec=-59.6574369&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "2519f597ad73",
+   "rotation": 69.97009337480684,
+   "visits": [
+    {
+     "angle": 172.5522504125649,
+     "archive": "9acacff155bc88dd4ca22904c97147e8e2ce0bdfebee0f08d9ac418d721496d5",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.695742643586985,
+       4.099588912121498
+      ],
+      [
+       4.171550772146543,
+       4.298838682418432
+      ]
+     ],
+     "product": "e46bd89753548a34e6a314ef827c9ed49dc88252129c84a616ba37f3269d094e",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=91.3888743&dec=-60.7458672&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 102.58215703775805,
+     "archive": "a43bff6caf0c5d373695076cad8a77c37b5625bca15573ae6f63c524cdec89bd",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.608302890224935,
+       3.7119558265231314
+      ],
+      [
+       4.273455770162086,
+       5.212170113986972
+      ]
+     ],
+     "product": "182a3e53144eea4d0e99a46f280ebb8ab3e615927b7038191a40759a0306e4c6",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=91.3888743&dec=-60.7458672&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "2b2ab390c0a5",
+   "rotation": 69.96196101994622,
+   "visits": [
+    {
+     "angle": -158.7254388390349,
+     "archive": "576ab23d415c604e899894cf0b664094e76fedc886f170867c8628012a6bbcac",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.529367227643017,
+       4.421501668859048
+      ],
+      [
+       4.301290836092375,
+       3.943322722389465
+      ]
+     ],
+     "product": "98abf7fb3fcf6fa4562d2d0d9fd33e5cf3262853863a0f19a5fbaaae1e141060",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.5046472&dec=-56.8057032&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 131.31260014101892,
+     "archive": "af39968c72a35be9151965fe93069aa3b597e5a2b26da304229bf147aeb49961",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.821803783805924,
+       4.297379753107433
+      ],
+      [
+       3.951813020572968,
+       5.287230352576193
+      ]
+     ],
+     "product": "48d4300fea0db7e938ce864540c15ff89580fd64f14477471b9c7d64c2682939",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.5046472&dec=-56.8057032&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "2ce723aa43b8",
+   "rotation": 69.95169496168666,
+   "visits": [
+    {
+     "angle": -62.518776012574385,
+     "archive": "74ebe8dc3e1628e2b6df7a8d0d87907dda58754caa5fe5a7ab1c4b47bce305f0",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       3.9237908663795045,
+       4.791047669615889
+      ],
+      [
+       4.680041062946648,
+       3.337141481321515
+      ]
+     ],
+     "product": "05531f8f143eee4abb4ebfc32d8fbde4d2509410b8ca76eba521671aac3748b0",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.1103040&dec=-57.2528877&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -132.47047097426105,
+     "archive": "5cd3ebe20c3b3f2fcb9f191d6b455a0e0b3eab4aa206b9a406f15b8542cdf98a",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.375317699139818,
+       5.251807882933156
+      ],
+      [
+       4.269225876779748,
+       4.04347080422322
+      ]
+     ],
+     "product": "9ee0c68baab353f639e93e58875a4869931e397287238e37385f8d36954d98e5",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.1103040&dec=-57.2528877&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "3550d2b4bfc9",
+   "rotation": 69.9609906483434,
+   "visits": [
+    {
+     "angle": -139.2335217123581,
+     "archive": "f5de96bea47caebee1069eed398f84460cffbc18a90328dd7db9b7065324e92e",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.207300732304107,
+       5.021058291867
+      ],
+      [
+       3.9553640295978667,
+       3.941693076409641
+      ]
+     ],
+     "product": "5effca98d700fa3836b891d74e918dbb153b9f260084be11a919f6e7eb30fb09",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.0635367&dec=-61.5529908&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 150.8054876392985,
+     "archive": "209333b427d975a343a0be85ee8bf7ee0d4fef1142985dfe0209f1eddde67b83",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.708585827147661,
+       4.425684380467609
+      ],
+      [
+       4.265889128468715,
+       5.231798984704027
+      ]
+     ],
+     "product": "f894f7e3e43eee6f896b947349d6e267fb6af265813cfbc882e1d0f2b4b73d1b",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.0635367&dec=-61.5529908&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "36399075db77",
+   "rotation": 69.95417550869996,
+   "visits": [
+    {
+     "angle": 134.68237418541844,
+     "archive": "6084bcad272d46beddfac4589a3b9c56c9d3fdeb6d120b11c46c0816246d62df",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.818766609967934,
+       3.68398830824854
+      ],
+      [
+       4.032086596023081,
+       4.479439138303284
+      ]
+     ],
+     "product": "cb641729912f3a1532bf561bcae4dc6a031c124a477b8ead4a9349426bf1e0d6",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=98.5768008&dec=-58.8783173&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 64.72819867671848,
+     "archive": "7eb865ceb192052ebbde06a711ea12169c5ebfa79ed61fe8291c54ded4e67ab8",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       3.8439918069022223,
+       3.754850405412977
+      ],
+      [
+       4.321416309989689,
+       4.766137643420125
+      ]
+     ],
+     "product": "8860d42e2d2d0f39eb4048e28d025ab0eaff3902fd37f5262c276f4b4a636b56",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=98.5768008&dec=-58.8783173&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "396b82c12e52",
+   "rotation": 69.96460751005574,
+   "visits": [
+    {
+     "angle": -61.80830549842569,
+     "archive": "0e09452fa8b446f41dbeb8f5332235ad949242d178e86659dc3bd99dbf26d758",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.308417534182608,
+       5.256449410010199
+      ],
+      [
+       4.636671638561603,
+       4.644044948184051
+      ]
+     ],
+     "product": "2134d5f6875f2f06a9d60184e73690cb8d909cce676d518cd436c11cba643a03",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.8262698&dec=-58.2062692&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -131.77291300848142,
+     "archive": "61aa6ca7c9a870ba1094d5893eb371345ff1351f1071731041da9ded8bf6ce38",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.0081496264815755,
+       5.15459548385967
+      ],
+      [
+       4.545349701199199,
+       4.636489194805056
+      ]
+     ],
+     "product": "cb3a58326c32c5fbc7ca350c89c70859984faaa21c9374d07b700c11b3a2a198",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.8262698&dec=-58.2062692&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "3a2657a7634b",
+   "rotation": 69.91196237162382,
+   "visits": [
+    {
+     "angle": 177.37132780362202,
+     "archive": "fd91f09b881b70f93daa605a243251c34f40bf583b9139ec734f31ef9cfff273",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.505989693439923,
+       4.29595299832324
+      ],
+      [
+       3.925832297435794,
+       4.368499923479846
+      ]
+     ],
+     "product": "46a5cbd8eb1a87600f1b866254a43ae03e33f426ed109c662a68d05ff98ea266",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=93.5448933&dec=-65.3277015&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 107.45936543199821,
+     "archive": "db71bfa0afb662b106481805e19ca7470595bf69ff529de8422db47fd56ceb0c",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.762309183122582,
+       4.021607870576033
+      ],
+      [
+       4.287745965068514,
+       5.530460558896859
+      ]
+     ],
+     "product": "4da540f63a5c5eab4db87e422da2c9783b98f33165a17a5713491492d4452c45",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=93.5448933&dec=-65.3277015&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "3c8f4efd1a87",
+   "rotation": 69.94563755679434,
+   "visits": [
+    {
+     "angle": 153.61182104701246,
+     "archive": "01950039af243479100c75384fecb4688a5df687690f709b3be4d333188232e7",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.202055301755757,
+       3.8076816577673522
+      ],
+      [
+       3.845725931970491,
+       4.480620651446647
+      ]
+     ],
+     "product": "be0ab534b98d876b71504f4ca77d050eb638d4381a0e174bfae45c1c7afeed67",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=101.3010755&dec=-58.5207758&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 83.66618349021812,
+     "archive": "f87863ee0c519d4f098c32b78fdd5e0a736f6ce73163c2a6281460cde6093d60",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.19382355772808,
+       3.9871785521050587
+      ],
+      [
+       4.360808886106274,
+       5.491571616707903
+      ]
+     ],
+     "product": "303fe3b222506ac7f0d6b1c5bfc390eb07502e4ba83f9292692812f194a90de0",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=101.3010755&dec=-58.5207758&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "3cf2cd9f6d2b",
+   "rotation": 69.96115930757611,
+   "visits": [
+    {
+     "angle": -80.74384396418364,
+     "archive": "58d2fd5698cb66d380ef1e375b378e14bf4ffab892f3f8a58431739f5905888a",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       4.785099446906113,
+       5.208819537192895
+      ],
+      [
+       5.152757692889054,
+       2.952841075690805
+      ]
+     ],
+     "product": "91c3fb3ac313ce241ef0367b3d2a65b1993bc7816119d6f135dec154828a8c56",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.0040738&dec=-61.1590831&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -150.70500327175975,
+     "archive": "f99f267a5920bf151bd896179a3365c11d7701fd0dea970a7497011f391fc984",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.808693351518197,
+       5.3615229444931405
+      ],
+      [
+       3.816017630009081,
+       4.243514276328607
+      ]
+     ],
+     "product": "4d757f071b3ba04cceb662d2f9bfb314b70dfb2bba5975029794f9fb5fe5d34d",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.0040738&dec=-61.1590831&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "3dec10c9121f",
+   "rotation": 70.42932791609472,
+   "visits": [
+    {
+     "angle": 167.22021278583102,
+     "archive": "eb504ea61ecc801ca3267c509a794a6d2c956c71aa88556a0b7c4bdf7faefe05",
+     "cadences": 1196,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.244681509923948,
+       4.594918934279725
+      ],
+      [
+       3.046427247606882,
+       5.093534585901522
+      ]
+     ],
+     "product": "94e953755d5c5d9e3754356a6f75074041535722469e36ee3aa4843d2987964c",
+     "rows": "eb76443c27d054f0df8d94ed6e015fd9ed76c4cd827fe818f28997539b5496bc",
+     "sector": 2,
+     "state": "ready",
+     "times": "95b6bc43f41ec35c73594213aae45c13314694c1edd707256bf1428d6e0b6b13",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.2254543&dec=-55.4279705&x=9&y=9&units=px&sector=2"
+    },
+    {
+     "angle": 96.7908848697363,
+     "archive": "6368a038ddfe4fa3321e1bc6285466cd0e3afbbfbae5b3c12f29934a553b0d1f",
+     "cadences": 981,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.044679908040524,
+       3.204942180741652
+      ],
+      [
+       4.778233982770535,
+       5.442452423565696
+      ]
+     ],
+     "product": "3d8914773e82d9456f9dbf3f65c279973a06bf39af5f486253abbb82f3a32839",
+     "rows": "b034f9d97aa995d006074d9bde11e3b32bc2d449a8d9bb727fd30ab70c0319c3",
+     "sector": 6,
+     "state": "ready",
+     "times": "3a6290279ba5eac7674e00b702f512782faa69c643045083408306d66b1c3835",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.2254543&dec=-55.4279705&x=9&y=9&units=px&sector=6"
+    }
+   ]
+  },
+  {
+   "field": "563182b4436b",
+   "rotation": 69.95589632351884,
+   "visits": [
+    {
+     "angle": 173.97368641120858,
+     "archive": "c3366d369f340bbdb4e80be8123b5985d0353b1f3c5b975b61804ee5c8b7913d",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.67312897139151,
+       4.8815265967661405
+      ],
+      [
+       3.816469001180729,
+       4.971962981811584
+      ]
+     ],
+     "product": "e32ad96bd5b1a3f48935ac7f038fae4f4914db0008f4bd36587195ad57de94db",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.4365389&dec=-59.3014676&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 104.01779008768973,
+     "archive": "a3d30c8e9ed88d36e8d22c7964f2461aac4a16420b94b3a16780a2cb8fa97c0e",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.6210686302502495,
+       4.215317567982842
+      ],
+      [
+       4.412397754029691,
+       5.05114506735262
+      ]
+     ],
+     "product": "d0da7d1e7411d6b9e8aa4e6913081e1605183c6b66315530675e3823f88d8d6d",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.4365389&dec=-59.3014676&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "582de89d5fa9",
+   "rotation": 69.94766856511129,
+   "visits": [
+    {
+     "angle": 127.39141330463566,
+     "archive": "e1b13b5525a6b9f74034e18aacd2ca600a044c34e86580f475c612b16676122e",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.633786894357723,
+       3.9505011235864025
+      ],
+      [
+       4.32803831384407,
+       5.658879928808925
+      ]
+     ],
+     "product": "db68c17a4675279319396c3dcdf984a19df153067fa5ee9275261d23a0a5f30f",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.7888781&dec=-56.9319134&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 57.44374473952437,
+     "archive": "c81fd75c1001672cb40c9d3672430d2ef3866525b2340f369ad9b761bec84c8e",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.145566985565656,
+       4.045336526595669
+      ],
+      [
+       5.302149746858738,
+       5.8568803119835104
+      ]
+     ],
+     "product": "e5fec6f83cd5664c7638f89d9b62c23c0a2df69d08e35907b3cf163d0931ee6d",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.7888781&dec=-56.9319134&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "5f2fd43053dc",
+   "rotation": 69.94872663908663,
+   "visits": [
+    {
+     "angle": 164.00139159749253,
+     "archive": "1bd228845c10e4b101f6f054e245d48fc454dac0c7280c6f1475dd4743c7f585",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.375349290054843,
+       4.51844100271932
+      ],
+      [
+       3.1982013414552277,
+       5.1426709051922
+      ]
+     ],
+     "product": "79be1dbcb50b4599a0dbeb6487782e0c083db41d7486f4991e393eca697349bf",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.5459567&dec=-58.2258660&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 94.0526649584059,
+     "archive": "2bb8d16fab0a27c210b3587b694fd757323a775956c50541f21303806b8ef392",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.514513798539237,
+       3.6122775389048973
+      ],
+      [
+       4.354507699286007,
+       5.87063848229736
+      ]
+     ],
+     "product": "772e61f025e0c21c6716481462c1e660b8b38750ccff17e3e99da9ff00add973",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.5459567&dec=-58.2258660&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "75d0945c71bf",
+   "rotation": 69.97605443091285,
+   "visits": [
+    {
+     "angle": -88.20244576841421,
+     "archive": "cdc716aab29701b595d343b707c742c3c449ca8275eea6d8da154fc40e36b74b",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       4.85098556285635,
+       4.661140602570103
+      ],
+      [
+       4.881766771685951,
+       3.6803330982153337
+      ]
+     ],
+     "product": "be52001393d5c675a893e029285dedb54d5c37a87958fb3a343aeeccecb3ff09",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=106.3411277&dec=-59.7289958&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -158.17850019932706,
+     "archive": "5b7e10eeb6a2cbdf4af57d6794f73d3ddcd93368dda767ced1bd2b9a3e2f9845",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.213341041092726,
+       4.858151263479062
+      ],
+      [
+       4.303049011341894,
+       4.4936641430083935
+      ]
+     ],
+     "product": "52b3d8cc50d32a77a8086a44f48fa04ae8b7c7f0acfe292cb16c483122077da0",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=106.3411277&dec=-59.7289958&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "7bdac8b3a568",
+   "rotation": 69.97742244821939,
+   "visits": [
+    {
+     "angle": -141.6946503118105,
+     "archive": "0d3b8d375a6920a56f3485389635c5ede1bbb331af306429d0da44bb5078c088",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.219130177278874,
+       4.910671531354723
+      ],
+      [
+       4.472663858138019,
+       4.321034778568125
+      ]
+     ],
+     "product": "dc8fcc2958c94dad1cdc63d30a719f0b76c0a21f4045a958d329a6f2b2d4e13f",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.4344485&dec=-58.9869621&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 148.3279272399701,
+     "archive": "3444e8eea43f713e3f55dae390a207f5a25558d2b141461ab8aad63312263abd",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.4302717490930155,
+       3.8915069891660306
+      ],
+      [
+       3.6210177368596472,
+       4.390767708893708
+      ]
+     ],
+     "product": "0bc5a5a951159a34b8a90015f94da504969a22f87ef6fedcbe6119a0126d4cfb",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.4344485&dec=-58.9869621&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "7e13ed2220e1",
+   "rotation": 69.9639374920767,
+   "visits": [
+    {
+     "angle": 147.41985929692723,
+     "archive": "ce9a87a0469bd05083181a49f2db1e856671a8049e8893d1ecff5805f109b369",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       4.8445088569472805,
+       4.307001782699
+      ],
+      [
+       3.9159976653833457,
+       4.900356104803895
+      ]
+     ],
+     "product": "13a59863b6e5fc10659ac3ab7402e4da0f8c6f8ece2912c1e77f02852c9eafe5",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.3515806&dec=-58.2600076&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 77.45592180485053,
+     "archive": "bc5de7c3bbfa9685bb7fb6386cc399596c5e81027714b28564e520545c71b367",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.591265502098741,
+       3.8932406036397635
+      ],
+      [
+       4.83054811346717,
+       4.96865878780347
+      ]
+     ],
+     "product": "23e7f8631366643137bd8d472238f17414f6a019070760e08208d42395ca69a2",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.3515806&dec=-58.2600076&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "878fb9ccfc89",
+   "rotation": 69.95924969848122,
+   "visits": [
+    {
+     "angle": -91.2074858560085,
+     "archive": "041a093fa4f04fc213b2287dac2c09dedf35020af0edd9dadc99a5517f24e829",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       4.245045236633769,
+       5.090026453410709
+      ],
+      [
+       4.206721942256671,
+       3.2718370893837223
+      ]
+     ],
+     "product": "26a743ebe15418efec3cd3a9d3e8001d8c67ec89f98684069326268750f5e98a",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.6115732&dec=-62.0604971&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -161.16673555448972,
+     "archive": "9b22491bef5635092c40caf9f0d9118ccef0ab36c2853d246f8a1344dfb06f82",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.192485007537401,
+       4.572871914787568
+      ],
+      [
+       3.4713687758518734,
+       3.9858408980817828
+      ]
+     ],
+     "product": "f09c03e0508fad5b4304c6b11565b374aeb14dc8accb0d56434bfd5811c8ff03",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.6115732&dec=-62.0604971&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "9802a1a199b8",
+   "rotation": 69.97987313060673,
+   "visits": [
+    {
+     "angle": -132.19021780373635,
+     "archive": "83591203417fb10ffb2e690710c8e355cd2ae2f82f9d871f5d43dfe043614397",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.263035856644342,
+       4.784454286827838
+      ],
+      [
+       4.079290479701458,
+       3.4785170269147994
+      ]
+     ],
+     "product": "412d295977e75f41f79f3e4dbf1195b5834482638a1d1d9c4ff2ed7a27234d68",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.4465246&dec=-58.5230724&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 157.82990906565695,
+     "archive": "dc0a46259a666de9bbc6ee0b51417727afc340ba5770c94e91c01249603bf497",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.033744055396859,
+       4.047069532926082
+      ],
+      [
+       3.401905280383726,
+       4.712017109504236
+      ]
+     ],
+     "product": "71ae27e7974c9014506b9b731b2258da5c855f98a9d61ff90237bca4c922a38d",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=105.4465246&dec=-58.5230724&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "9ea4c3631d5c",
+   "rotation": 69.94891331857919,
+   "visits": [
+    {
+     "angle": 172.8641004951827,
+     "archive": "1ccc30b46e3fd1233c49b1f667456a951dbb0ef0587ae821d64fd34e0e087564",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.310463301547998,
+       4.30640503183777
+      ],
+      [
+       3.1008207434662456,
+       4.5830366345299325
+      ]
+     ],
+     "product": "c7c6a9390fb5550483378d21ff51b6d554df1c7c47ce3b96a99636e3de410f5f",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=101.9862257&dec=-57.7542653&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 102.91518717660351,
+     "archive": "791cc7c07362c9ea384faaf99e35d548460966b117f171b915082ec96bafcc7b",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.096674980861565,
+       3.3243423132773966
+      ],
+      [
+       4.599069378751052,
+       5.494359119440547
+      ]
+     ],
+     "product": "2e52ffa2c8fb3293ef6c6daeb50df4272491dd3ef3721480da7c24b3dc042c48",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=101.9862257&dec=-57.7542653&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "a0da150107a9",
+   "rotation": 69.96063021386169,
+   "visits": [
+    {
+     "angle": -175.16648015980454,
+     "archive": "79686c28313710551accfbc6619a97c789d42e2aa67ae4ad51efef6e350b93fe",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 3,
+     "positions": [
+      [
+       5.44982464512119,
+       4.761019905141024
+      ],
+      [
+       3.940493623371049,
+       4.633388561612354
+      ]
+     ],
+     "product": "f0141e09448da69f6e977ebd4b6bd5ee695ed947ce6f58541c4202d5bd74e5d3",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "a7b6a202dc59e01b331fad8481e97b18534a7b7f9319b8d85315ceb44fdfd3c5",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=106.5732537&dec=-60.7532251&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 114.87288962633376,
+     "archive": "e731e22228557049537ae3d3d8a060c4b651c568df84d1cc3cdfd58f41a08289",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.673664624667404,
+       3.4248847648367455
+      ],
+      [
+       4.0366425817890965,
+       4.798933328951847
+      ]
+     ],
+     "product": "050d6bb58a7a3c216adc98294fbe5c2fc485e8434afaccb72652841a6dabac54",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=106.5732537&dec=-60.7532251&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "aac8ef48e6cf",
+   "rotation": 69.96338492983013,
+   "visits": [
+    {
+     "angle": -69.51203947260196,
+     "archive": "1ef5d0ac3a9c9021daef1eed6c3a5ecc0b0896d2d10db8ae6b25104832ebb53c",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       3.7355877991126443,
+       5.763141196622003
+      ],
+      [
+       4.498024451028228,
+       3.7226047198720966
+      ]
+     ],
+     "product": "badfda1e2518f45d41f7cb60cbb56b7ab453dd91bea268260e3ff7b37cd88b05",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.0675029&dec=-60.3474664&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -139.47542440243208,
+     "archive": "8f467cb21b69bf0c969be408f78bd4f7a3d13247eead4a3b6a1f58e2e7589f1b",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.553996085303115,
+       5.564747805916868
+      ],
+      [
+       3.8988561116335836,
+       4.14989647964682
+      ]
+     ],
+     "product": "5d014f4c7fe798aaed605056368df1583d64af5bfb165905a869c72bbb9137a4",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=99.0675029&dec=-60.3474664&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "b544102df04b",
+   "rotation": 69.96518796085968,
+   "visits": [
+    {
+     "angle": -124.45608001742248,
+     "archive": "5fcf16a55ee47c7630d333854f73054ab1e6a3525362f7780a4e1dd081f8b5f8",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.527186222012524,
+       5.453828249806724
+      ],
+      [
+       3.848416580169438,
+       4.464588649245455
+      ]
+     ],
+     "product": "985c66956061b313822b9cc85968ae6a898814e38ef30e59bd3cf776ca024228",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.6067430&dec=-59.8421149&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 165.57873202171783,
+     "archive": "8ca8d1306e00b946d6df2497c8a83805416e861651e06db10f55282ae411ed66",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.618146459743306,
+       4.426123377932604
+      ],
+      [
+       3.4565554234066003,
+       4.724828911639145
+      ]
+     ],
+     "product": "667dae2964b5eda113415d5b750e29b3680cf4c625a681b71cad81ee1e4b5ecb",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.6067430&dec=-59.8421149&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "bc7f2ec8fec1",
+   "rotation": 69.91175142394431,
+   "visits": [
+    {
+     "angle": -52.81727658600892,
+     "archive": "dbd89019b539c00b2dc469703acc67b78a4c5fdfa2580713eb656bb719d784d5",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       3.6278103755056392,
+       4.8129775883671915
+      ],
+      [
+       4.641371538199195,
+       3.4768236527932546
+      ]
+     ],
+     "product": "f6835a3a7fd59dcc7639f193aee7c50ac4ef32946347b3e05cf721e6df893578",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=90.6433895&dec=-65.9042858&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -122.72902800995323,
+     "archive": "a5d48411b648860e48e7437e38a278ac1947c60329aa0e8c972c0e316125b72d",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.928107465899222,
+       4.927562850755018
+      ],
+      [
+       4.021502646337577,
+       3.516953232839459
+      ]
+     ],
+     "product": "aaa002b344cdfd744b2ae269b107c6d29947dce1b77f8dd2a485369835d2ea38",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=90.6433895&dec=-65.9042858&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "bfe21d667f24",
+   "visits": [
+    {
+     "sector": 1,
+     "state": "unavailable",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.0776512&dec=-55.9255842&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -164.2198663035028,
+     "archive": "92fb6912b43b942ff926b852976190a04621b5142b108d0b3bce585af1c9dd88",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.497583062593204,
+       4.850072659066472
+      ],
+      [
+       3.1936029068863654,
+       4.198974738249935
+      ]
+     ],
+     "product": "2443b84ac0a097b088ad59877f49f2995deb771bd0d15776b518e48cf477f10b",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.0776512&dec=-55.9255842&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "c1857713d685",
+   "rotation": 69.9431656285293,
+   "visits": [
+    {
+     "angle": 166.26448023202522,
+     "archive": "5ed3e6fbd21faee169f48cfdcc42163514e2efe4b3bf5fd82fea8a5d02b4a403",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.501904556681813,
+       3.8104760681792778
+      ],
+      [
+       3.8996595841241852,
+       4.2021137672089806
+      ]
+     ],
+     "product": "0aa92904cea4fddd5445f42d936642c5404fd58577bb0ec31c0fb8ef0d6f88ef",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=90.4424406&dec=-65.4429511&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 96.32131460349592,
+     "archive": "94cc7ffa4000a141bd0858d94066dab9acb67f2a8469cf55cc13792c77d587af",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.676868455115645,
+       3.317308032063073
+      ],
+      [
+       4.4952348063236665,
+       4.956932552456901
+      ]
+     ],
+     "product": "bb8cf9253e15b99bb0a06dcc3b4901547dec562bf365a0df14d689d035e8cea0",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=90.4424406&dec=-65.4429511&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "c86a88d8f067",
+   "rotation": 69.95213776756528,
+   "visits": [
+    {
+     "angle": 139.32847769959494,
+     "archive": "60c591b0e5f76fdb044a360109f66c8a6565ac23ee82e8b6fe2f9bd242a5a7f7",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.966554968493052,
+       4.033319685340443
+      ],
+      [
+       3.74293574865169,
+       5.084740581767338
+      ]
+     ],
+     "product": "1e548b2f763562fde47b548392c7f5822af0aac6854a2baea9de7bed8425b223",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.5707738&dec=-58.0565002&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 69.37633993202967,
+     "archive": "6ed7cf562d0811a162277f898e419ea2cb2b92963f968583e0e4b2ea14f282f2",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.242562610571266,
+       3.8385693755888317
+      ],
+      [
+       4.810601617114089,
+       5.347919881003348
+      ]
+     ],
+     "product": "eaad92d80bc8c216a4ea22eed663619fbbb35120ba23a586a2114fb27c2da21b",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=104.5707738&dec=-58.0565002&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "d3f8ffef9bff",
+   "rotation": 69.9549617877756,
+   "visits": [
+    {
+     "angle": -70.6471683615614,
+     "archive": "8718e0e79376f4cd5846ca731562071132e3a0cd4a64dfd2a891b0c8d25246f6",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.5138483741516335,
+       5.124440542847025
+      ],
+      [
+       4.732036036341732,
+       4.503231255244781
+      ]
+     ],
+     "product": "5a2a550d9b4b3b2fe4e5b2bf1f8cd488f98b3c7283c15595d762b4875c1b7edf",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.1101773&dec=-57.7315659&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -140.602130149337,
+     "archive": "4cc2345cd530bd28c0db1c9e6df914f2570996ed8f2fa51c45a134c940b3e538",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       4.763006692374821,
+       4.98283655024923
+      ],
+      [
+       4.254329968017568,
+       4.565036448852368
+      ]
+     ],
+     "product": "efbf867e59fa0586165a9085caaa5e71ed1bd8e0fe81a43d2588725b42c33b4d",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=103.1101773&dec=-57.7315659&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "d550b0ba48d6",
+   "rotation": 69.97462812019255,
+   "visits": [
+    {
+     "angle": -73.0735758787532,
+     "archive": "59722bf744039379b6e7d50784ab0315df517200bcc8f2773a5722edc281c745",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.137330344082201,
+       5.879293761671642
+      ],
+      [
+       4.698330143240253,
+       4.035882929475883
+      ]
+     ],
+     "product": "3a11fcac6c1c519fde0f4c79da6a0bb94f8a62b1ac4ad1a1b0491dda37db413a",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=94.5987505&dec=-59.8998238&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": -143.04820399894575,
+     "archive": "9f6d83f14781c69363bd62a5a4d9f34d8c79c8fb079f87613bd7f04e187d40db",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.037986885735463,
+       4.781867543222463
+      ],
+      [
+       3.4989245286160244,
+       3.6241296941938934
+      ]
+     ],
+     "product": "4012654c864c66d1e372bad653b387a8e34487433fd06f6d45e15c0cf54237ee",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=94.5987505&dec=-59.8998238&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "d93fd7d1b125",
+   "rotation": 69.96032269780403,
+   "visits": [
+    {
+     "angle": -113.68439504706043,
+     "archive": "86c3881b0260624e112ecf6edb9b730ffa7a6d4db76aadeb9a3683680eb566d6",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       4.4937663704810005,
+       5.1046535660826375
+      ],
+      [
+       3.568949019497511,
+       2.996300830055555
+      ]
+     ],
+     "product": "7b7c5214aaceca72c999cd7814966ad506db10a41a200aa7e1e69ff92af2ebf4",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=92.8296367&dec=-60.9329520&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 176.35528225513556,
+     "archive": "c03ede2dfaad0256f4bbc3baf37fec7e58e9432a71ae53aa538317f10405236a",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       5.76349204273184,
+       4.077823996010181
+      ],
+      [
+       3.4659106868746985,
+       4.22417594685111
+      ]
+     ],
+     "product": "9aaf34a3822f4e29ca028719ea3c42876932ea9ac7dd8aed0be5ae3bba58842c",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=92.8296367&dec=-60.9329520&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  },
+  {
+   "field": "eea53205f250",
+   "rotation": 69.9578692582806,
+   "visits": [
+    {
+     "angle": 128.237990436195,
+     "archive": "5b835c77b1cb96e2dd3cb00b9686f3f3766d9fd7c9ec1bee0e6aa75a8bacc112",
+     "cadences": 1267,
+     "camera": 4,
+     "ccd": 4,
+     "positions": [
+      [
+       5.66003596577033,
+       3.8808868001242685
+      ],
+      [
+       4.244009498902361,
+       5.677882411797716
+      ]
+     ],
+     "product": "6c356d2af7d327b4fbc7178ac48a3c920f1988b77034efc3b744d6069d2c0ea1",
+     "rows": "907906fc0590516095bb9332df378e3ec4799c1869eceb98bee220ca709804df",
+     "sector": 1,
+     "state": "ready",
+     "times": "2a6fd6695423a0f0021f914d19a6098d5180d8cffc3e07f8e699b94f35c425cf",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.1352424&dec=-60.8015963&x=9&y=9&units=px&sector=1"
+    },
+    {
+     "angle": 58.280121177914396,
+     "archive": "a2b2ad7426170c290882ee2766c8df4215803f88e2b9b02bf2c663a99b45b4e8",
+     "cadences": 1176,
+     "camera": 4,
+     "ccd": 1,
+     "positions": [
+      [
+       3.845474520720713,
+       3.561530773864397
+      ],
+      [
+       5.047988903031252,
+       5.507057350596902
+      ]
+     ],
+     "product": "52232c75d36f6043b1592749158a344b84f7cda4b592041d5457b315c918c908",
+     "rows": "837771e2cc7d9abfc85802d4465248d3cac1ecb52cbe3280a73171c51cc5b6d5",
+     "sector": 5,
+     "state": "ready",
+     "times": "1eb90736d7c45aaa4605089dd2f70c0ef1b4b2c683c97ab1afa302561c01638b",
+     "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=100.1352424&dec=-60.8015963&x=9&y=9&units=px&sector=5"
+    }
+   ]
+  }
+ ]
+}
