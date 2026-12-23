@@ -65,6 +65,17 @@ class ArchiveUnavailable(OSError):
     """The service returned an error document with a successful HTTP status."""
 
 
+def skybot_ok(data):
+    # LTE defines both 0 and -1 as errors. Even a successful ticket alone
+    # cannot establish an empty cone. Require the basic table header.
+    lines = data.splitlines()
+    return bool(
+        lines
+        and lines[0].strip() == b"# Flag: 1"
+        and any(re.match(rb"^#\s*Num\s*\|\s*Name\s*\|", l) for l in lines[1:4])
+    )
+
+
 def _validate_extra(path, kind, url=""):
     if kind == "zip":
         with zipfile.ZipFile(path) as z:
@@ -94,7 +105,7 @@ def _validate_extra(path, kind, url=""):
             if not first.startswith(b"in_row_id,"):
                 raise ArchiveUnavailable("IRSA did not return a ZTF table")
         if kind == "text" and url.startswith("https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?"):
-            if first not in (b"# Flag: 0", b"# Flag: 1"):
+            if not skybot_ok(head):
                 raise ArchiveUnavailable("SkyBoT cone unavailable")
         head = head.lower()
         if not head or head.startswith((b"<!doctype", b"<html")):

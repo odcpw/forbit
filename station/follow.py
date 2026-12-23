@@ -147,7 +147,7 @@ def tess(r, raw):
 
 def sky(r, raw):
     data = raw.decode()
-    if "# Flag: 1" not in data and "# Flag: 0" not in data:
+    if not skybot_ok(raw):
         raise ValueError("SkyBoT unavailable")
     found = []
     for row in data.splitlines():

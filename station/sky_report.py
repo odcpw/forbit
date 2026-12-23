@@ -14,7 +14,7 @@ import sqlite3
 import statistics
 from astropy.io import fits
 
-from common import DATA, DB, HERE, sha, utc, write_json
+from common import DATA, DB, HERE, sha, skybot_ok, utc, write_json
 from benchmark import tess_reserve
 import eclipse_review
 import field_check
@@ -79,9 +79,10 @@ def motion(folder):
             path = folder / key
             if not path.is_file():
                 continue
-            lines = path.read_text().splitlines()
-            if not lines or lines[0].strip() not in ("# Flag: 0", "# Flag: 1"):
+            raw = path.read_bytes()
+            if not skybot_ok(raw):
                 continue
+            lines = raw.decode().splitlines()
             # Match the station SkyBoT criterion. An empty result cannot clear a track.
             for line in lines:
                 if line.startswith("#") or not line.strip():

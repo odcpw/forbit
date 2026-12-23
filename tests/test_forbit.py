@@ -340,6 +340,8 @@ class TestArchiveValidation(unittest.TestCase):
             self.assertEqual(read(), good)
             self.assertEqual((archive.RAW / old["sha256"]).read_bytes(), bad)
 
+        self.assertFalse(common.skybot_ok(b"# Flag: 0\n# Ticket: 2\n# Num | Name | RA(h)\n"))
+        self.assertFalse(common.skybot_ok(b"# Flag: 1\n# Ticket: 2\n"))
         # These services also return outages with HTTP 200. A retry must
         # bypass the bad pointer without deleting any raw evidence.
         for url, kind, bad, good in (
@@ -347,7 +349,7 @@ class TestArchiveValidation(unittest.TestCase):
              "table", b'<VOTABLE><INFO name="QUERY_STATUS" value="ERROR"/></VOTABLE>',
              b"in_row_id,obsjd,obsdate\n"),
             ("https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-mime=text",
-             "text", b"# Flag: -1\nservice unavailable", b"# Flag: 0\n# Ticket: 2\n"),
+             "text", b"# Flag: -1\nservice unavailable", b"# Flag: 1\n# Ticket: 2\n# Num | Name | RA(h)\n"),
         ):
             blob.write_bytes(bad)
             old = archive.ingest(blob, url, kind)
@@ -360,6 +362,31 @@ class TestArchiveValidation(unittest.TestCase):
                 self.assertEqual(common.get(url, kind), new)
                 self.assertEqual((archive.RAW / new["sha256"]).read_bytes(), good)
                 self.assertEqual((archive.RAW / old["sha256"]).read_bytes(), bad)
+
+    def test_limited_skybot_can_identify_but_never_clear_an_alert(self):
+        import alerts
+        from contextlib import closing
+        from unittest.mock import patch
+
+        header = b"# Flag: 1\n# Ticket: 2\n# Num | Name | RA(h) | DE(deg) | Class | Mv | Err(arcsec) | d(arcsec)\n"
+        with closing(sqlite3.connect(":memory:")) as c:
+            c.row_factory = sqlite3.Row
+            alerts.init(c)
+            c.execute("""insert into fresh_alerts(feed,id,ra,dec,score,observed)
+                         values ('ZTF','candidate',12,33,1,?)""", (common.utc(),))
+            for distance in [30, 1]:
+                body = header + f"123 | Object | 0 | 0 | MBA | 16 | 0.5 | {distance}\n".encode()
+                c.execute("update fresh_alerts set retry=0")
+                with patch.object(alerts, "request", return_value=(body, {})):
+                    alerts.check(c, small_bodies=True)
+                receipt, = c.execute("select check_doc from fresh_alerts").fetchone()
+                if distance == 30:
+                    self.assertIsNone(receipt)
+                else:
+                    doc = json.loads(receipt)
+                    self.assertTrue(doc["partial"])
+                    self.assertIn("-objFilter=101", doc["url"])
+                    self.assertEqual(doc["matches"][0]["arcsec"], 1)
 
     def test_validate_rejects_html_and_bad_zip_and_bad_tpf(self):
         with tempfile.TemporaryDirectory() as d:

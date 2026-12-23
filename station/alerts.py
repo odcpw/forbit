@@ -14,7 +14,7 @@ import ephemeris_check
 import numpy as np
 from archive_space import archive_has_room
 from astropy.time import Time
-from common import DATA, ROOT, connect, utc
+from common import DATA, ROOT, connect, skybot_ok, utc
 from scipy.spatial import cKDTree
 from tica import request, setup, status
 
@@ -225,7 +225,7 @@ def poll(c, feed):
     return result
 
 
-def check(c):
+def check(c, *, small_bodies=False):
     # Avoid a flood of catalogue calls. Prefer corroborated motion and short
     # follow-up windows. Reserve a turn for each source when both have work.
     pref = "Rubin" if int(time.time() / 60) % 3 == 0 else "ZTF"
@@ -248,6 +248,8 @@ def check(c):
         "-mime": "text",
         "-output": "basic",
     }
+    if small_bodies:
+        params["-objFilter"] = "101"  # Asteroids and comets only
     url = SKYBOT + urlencode(params)
     with c:
         c.execute(
@@ -256,18 +258,37 @@ def check(c):
         )
     data, _ = request(url)
     lines = data.decode().splitlines()
-    if not lines or lines[0].strip() not in ("# Flag: 0", "# Flag: 1"):
+    if not skybot_ok(data):
+        if (
+            not small_bodies
+            and lines
+            and lines[0].strip() == "# Flag: -1"
+            and b"planetary_ephem: satellite: calceph_compute_unit error" in data
+        ):
+            return dict(phase="Satellite error", partial=True)
         raise ValueError("SkyBoT unavailable or unexpected response")
     matches = []
     for line in lines:
         if line.startswith("#") or not line.strip():
             continue
         col = [x.strip() for x in line.split("|")]
-        if float(col[7]) <= max(5, 3 * float(col[6])):
-            matches.append(dict(name=" ".join(col[:2]), arcsec=float(col[7])))
+        sigma, distance = float(col[6]), float(col[7])
+        if not (
+            math.isfinite(sigma)
+            and math.isfinite(distance)
+            and min(sigma, distance) >= 0
+        ):
+            raise ValueError("Invalid SkyBoT separation or error")
+        if distance <= max(5, 3 * sigma):
+            matches.append(dict(name=" ".join(col[:2]), arcsec=distance))
+    if small_bodies and not matches:
+        # Only save positive associations from a limited query. Leave the
+        # full check pending, ineligible for empty-field/Horizons handling.
+        return dict(phase="Limited search pending", partial=True)
     doc = dict(
         url=url,
         checked=utc(),
+        partial=small_bodies,
         matches=matches,
         sha256=hashlib.sha256(data).hexdigest(),
         response=data.decode(),
@@ -277,12 +298,15 @@ def check(c):
             "update fresh_alerts set check_doc=? where feed=? and id=?",
             (json.dumps(doc), r["feed"], r["id"]),
         )
-    return dict(phase="Checking", id=r["id"], matches=len(matches))
+    return dict(
+        phase="Checking", id=r["id"], matches=len(matches), partial=small_bodies
+    )
 
 
 def loop(feed):
     c = connect()
     delay = FEEDS[feed]
+    limited_until = 0.0
     while True:
         try:
             if not archive_has_room(ROOT):
@@ -290,10 +314,24 @@ def loop(feed):
             if feed == "Horizons":
                 result = ephemeris_check.live(c)
             elif feed == "SkyBoT":
-                result = check(c)
+                result = check(c, small_bodies=time.monotonic() < limited_until)
+                if result["phase"] == "Satellite error":
+                    # Keep the same one-request-per-turn budget. Probe all
+                    # classes again in 15 minutes, sooner after a restart.
+                    limited_until = time.monotonic() + 900
             else:
                 result = poll(c, feed)
-            status(c, feed, result)
+            if feed == "SkyBoT" and (
+                result.get("partial") or time.monotonic() < limited_until
+            ):
+                status(
+                    c,
+                    feed,
+                    result,
+                    error="Satellite calculation failed. Asteroid and comet matches only.",
+                )
+            else:
+                status(c, feed, result)
             delay = FEEDS[feed]
         except Exception as e:
             traceback.print_exc()
