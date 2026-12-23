@@ -19,7 +19,7 @@ def data(prior, folder):
     for name in cohort(prior):
         p = folder / ("mpc-" + name + ".json")
         if not p.exists():
-            continue
+            raise ValueError("missing observation file")
         raw = p.read_bytes()
         records = json.loads(raw)[0]["ADES_DF"]
         if not all(str(r["permid"]) == name for r in records):
@@ -125,7 +125,7 @@ def main():
         print(score(doc["rows"]))
         return
     prior, folder = map(Path, sys.argv[2:4])
-    dest = folder / "predictions.json"
+    dest = folder / "complete-predictions.json"
     cases = data(prior, folder)
     if action == "predict":
         out = [(key, forecast(anchor, test[0])) for key, anchor, test in cases]
