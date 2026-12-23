@@ -100,6 +100,8 @@ def acquire(folder):
 def geometry(f, r):
     s = r["sector"]
     detector = check_header(f[1].header)
+    for axis in ("columns", "rows"):
+        detector[axis] = list(detector[axis])
     require(detector["full_imaging"], "detector edge")
     pair = dict(coords=[dict(star, pmra=None, pmdec=None) for star in r["coords"]])
     geo, t, idx = coordinates(f, pair, s)
@@ -108,7 +110,7 @@ def geometry(f, r):
     require(
         f[1].header["TTYPE5"] == "FLUX" and f[1].header["TUNIT5"] == "e-/s", "units"
     )
-    return dict(**geo, **detector), t, idx
+    return dict(geo, detector=detector), t, idx
 
 
 def visit(folder, r):
