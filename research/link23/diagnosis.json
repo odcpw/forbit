@@ -1,0 +1,31 @@
+{
+  "failed_rows": [
+    2,
+    5,
+    34
+  ],
+  "gap_days": [
+    180.67,
+    242.36,
+    363.01
+  ],
+  "gravity_false_links": [
+    {
+      "row": 17,
+      "star_arcsec": 1.879933,
+      "true_arcsec": 1.875834,
+      "margin_arcsec": 0.0041,
+      "same_night": [
+        {
+          "minutes": 0.0,
+          "star_distance_arcsec": 0.1013
+        }
+      ],
+      "next_night": {
+        "days_later": 43.8797,
+        "displacement_arcsec": 516.1822,
+        "forecast_error_arcsec": 0.298
+      }
+    }
+  ]
+}
