@@ -14,9 +14,9 @@ from holdout import visits
 from forecast import direction, axes, projected, orbit
 
 
-def data(prior, folder):
+def data(prior, folder, *, start=160):
     selected = []
-    for name in cohort(prior):
+    for name in cohort(prior, start=start):
         p = folder / ("mpc-" + name + ".json")
         if not p.exists():
             raise ValueError("missing observation file")

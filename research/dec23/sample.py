@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "roadmap/precovery"
 import collect as c
 
 
-def cohort(source):
+def cohort(source, *, start=160):
     path = source / "tno.json"
     if (
         c.digest(path.read_bytes())
@@ -17,19 +17,21 @@ def cohort(source):
     ):
         raise ValueError("list")
     previous = c.roster(path)
-    c.COUNT = 224
+    if start not in (160, 224):
+        raise ValueError("unknown cohort")
+    c.COUNT = start + 64
     try:
         order = c.roster(path)
     finally:
         c.COUNT = 160
     if order[:160] != previous or set(previous) & set(order[160:]):
         raise ValueError("sample")
-    return order[160:]
+    return order[start:]
 
 
-def fetch(source, out):
+def fetch(source, out, *, start=160):
     out.mkdir(exist_ok=True, mode=0o700)
-    for i, k in enumerate(cohort(source)):
+    for i, k in enumerate(cohort(source, start=start)):
         p = out / ("mpc-" + k + ".json")
         if p.exists():
             continue
