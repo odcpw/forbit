@@ -10,6 +10,8 @@ The MIT license in `station/benchmark` applies to that benchmark. The wider repo
 
 ## Research decisions
 
+[**Can we predict a distant object’s next position?**](research/dec23/) Using earlier observations of known objects, a gravity model placed 44 of 46 within 30 arcseconds after a median gap of 250 days. A straight-line model with parallax placed 36. Both received the correct links between observations. Two separate blind image experiments fell short of their targets.
+
 [**Where fOrbit gains and loses detections**](research/synthesis/) Across 1,920 Kepler stars the expanded period search recovered 834 simulated faint signals versus 449. At a fixed 1,400 reviews, changing both the search and ranking gained 20 correct slots. The review covers the other searches, missed signals and what to test next.
 
 [**Can a second dip be distinguished from an unequal eclipse?**](research/roadmap/geometry/) A blind shape test found 263 of 384 planted displaced dips versus 21 before. It passed eight research checks. Whether it can distinguish independent sources on real stars remains open.

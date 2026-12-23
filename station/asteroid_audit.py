@@ -2,24 +2,26 @@
 
 from contextlib import closing
 from pathlib import Path
-import json, sqlite3, time, sys
+import json
+import sqlite3
+import time
+import sys
 from local_match import DB, DIR, S, observations
 import ephemeris_check as ep
 
 
+DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+
 def number(s):
-    if s.isdigit() and len(s) == 5:
-        return str(int(s))
-    if len(s) == 5 and s[0].isalpha() and s[1:].isdigit():
+    if len(s) != 5:
+        return None
+    if s[0] == "~" and all(k in DIGITS for k in s[1:]):
         return str(
-            (
-                "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".index(
-                    s[0]
-                )
-            )
-            * 10000
-            + int(s[1:])
+            620000 + sum(DIGITS.index(k) * 62**i for i, k in enumerate(reversed(s[1:])))
         )
+    if s[0] in DIGITS and s[1:].isdigit():
+        return str(DIGITS.index(s[0]) * 10000 + int(s[1:]))
     return None
 
 

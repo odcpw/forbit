@@ -4,7 +4,12 @@ from contextlib import closing
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
-import argparse, fcntl, json, os, sqlite3, time
+import argparse
+import fcntl
+import json
+import os
+import sqlite3
+import time
 import numpy as np
 from astropy.time import Time
 from scipy.interpolate import CubicSpline
@@ -18,7 +23,6 @@ URL = "https://www.minorplanetcenter.net/iau/MPCORB/MPCORB.DAT.gz"
 DB = DIR / "matches.sqlite"
 CAT = DIR / "MPCORB.DAT.gz"
 LIB = DIR / "perturb.so"
-MONTH = 30 * 86400
 
 
 def refresh():
@@ -132,7 +136,9 @@ def initialize(c):
 def run():
     started = time.time()
     ensure(0 <= started - CAT.stat().st_mtime < 7 * 86400, "stale orbit file")
-    ids, state, center, source, total = m.prepare(CAT, LIB, int(Time.now().tdb.jd) - 3)
+    ids, state, center, source, total, counts = m.prepare(
+        CAT, LIB, int(Time.now().tdb.jd) - 3
+    )
     version = digest(
         (source + m.sha(Path(__file__)) + m.sha(Path(m.__file__)) + m.sha(LIB)).encode()
     )
@@ -142,6 +148,7 @@ def run():
         used=len(ids),
         total=total,
         epoch=center,
+        orbit_bins=counts.tolist(),
         catalogue=CAT.stat().st_mtime,
     )
     with closing(sqlite3.connect(DB.as_uri(), uri=True, timeout=10)) as c:
@@ -164,8 +171,10 @@ def run():
         ).fetchall()
         epoch = center
         count = 0
+        complete = True
         for feed, hr, n in groups:
             if not archive_has_room(m.HOME):
+                complete = False
                 break
             rows = c.execute(
                 """select a.*,unixepoch(a.observed) as stamp from survey.fresh_alerts a left join hits b
@@ -178,7 +187,7 @@ def run():
                 continue
             obs, vec = observations(feed, rows)
             target = float(Time(hr * 3600 + 1800, format="unix").tdb.jd)
-            m.integrate(state, epoch, target, 1.0, LIB)
+            m.advance(state, epoch, target, LIB, counts, 1.0)
             epoch = target
             found = list(
                 cones(
@@ -203,6 +212,7 @@ def run():
         summary = dict(
             meta,
             processed=count,
+            complete=complete,
             seconds=round(time.time() - started, 2),
             counts=[
                 list(r)

@@ -96,6 +96,40 @@ class TestArchiveValidation(unittest.TestCase):
         self.assertFalse(permits_download(97 * GIB, 150 * GIB))
         self.assertFalse(permits_download(80 * GIB, 121 * GIB))
 
+    def test_compaction_protects_held_packets_and_checks_exact_bytes(self):
+        from contextlib import closing
+        import revisions
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lab = root / "lab"
+            lab.mkdir()
+            files = []
+            for i in range(4):
+                doc = dict(program="Kepler", target="KIC 1", revision=i,
+                           disposition="review" if i == 3 else "incomplete",
+                           review=dict(transmission="disabled", holds=["Ineligible for submission"]))
+                p = lab / (common.fb.identity(doc) + ".json")
+                p.write_text(json.dumps(doc, indent=3) + "\n")
+                files.append(p)
+            current, expert, retired, ready = files
+            original = retired.read_bytes()
+            with closing(sqlite3.connect(root / "index.db")) as db, db:
+                db.executescript("create table lab_result(lane,target,digest); create table expert_log(digest)")
+                db.execute("insert into lab_result values('Kepler','KIC 1',?)", (current.stem,))
+                db.execute("insert into expert_log values(?)", (expert.stem,))
+            revisions.rotate(root, True, age=0)
+            self.assertTrue(all(p.exists() for p in (current, expert, ready)))
+            self.assertFalse(retired.exists())
+            with closing(sqlite3.connect(root / "revisions.sqlite")) as db:
+                self.assertEqual(revisions.read(db, retired.stem), original)
+                with db:
+                    db.execute("update entries set sha=zeroblob(32)")
+            retired.write_bytes(original)
+            with self.assertRaises(ValueError):
+                revisions.rotate(root, True, age=0)
+            self.assertEqual(retired.read_bytes(), original)
+
     def test_stitched_preserves_tail_and_holds_corrupt_cold_copy(self):
         import stitched
 

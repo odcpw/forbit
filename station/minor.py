@@ -1,6 +1,10 @@
 """Compute local candidate associations from MPCORB. Never overwrite a catalogue check."""
 
-import ctypes, gzip, hashlib, math, os
+import ctypes
+import gzip
+import hashlib
+import math
+import os
 from pathlib import Path
 import numpy as np
 from astropy.coordinates import get_body_barycentric as position, EarthLocation
@@ -129,7 +133,7 @@ def elements(path):
         np.isfinite(arr).all(axis=0)
         & (arr[4] >= 0)
         & (arr[4] < 1)
-        & (arr[5] * (1 - arr[4]) > 0.28)
+        & (arr[5] * (1 - arr[4]) > 0.05)
     )
     ids = np.char.strip(x["id"][good])
     m, w, node, inc, e, a = arr[:, good]
@@ -156,7 +160,26 @@ def elements(path):
         rotate(a * (np.cos(E) - e), a * k * np.sin(E)),
         rotate(-g * np.sin(E), g * k * np.cos(E)),
     ]
-    return ids, state, epoch, total
+    # Resolve short dynamical timescales near perihelion, where two-day
+    # steps can distort a perfectly usable orbit. Group once for contiguous
+    # integration. The slowest step applies to most of the catalogue.
+    band = np.searchsorted([0.125, 0.32, 0.8], a * (1 - e))
+    order = np.argsort(band, kind="stable")
+    return ids[order], state[order], epoch, total, np.bincount(band, minlength=4)
+
+
+def advance(state, start, stop, lib, counts, ceiling):
+    ensure(
+        len(counts) == 4 and sum(counts) == len(state) and min(counts) >= 0,
+        "bad orbit bins",
+    )
+    offset = 0
+    for size, step in zip(counts, (1 / 32, 1 / 8, 1 / 2, 2), strict=True):
+        if size:
+            integrate(
+                state[offset : offset + size], start, stop, min(step, ceiling), lib
+            )
+        offset += size
 
 
 def prepare(path, lib, center):
@@ -168,12 +191,27 @@ def prepare(path, lib, center):
     if out.exists():
         with np.load(out, allow_pickle=False) as z:
             if str(z["recipe"]) == recipe and abs(float(z["center"]) - center) < 3:
-                return z["ids"], z["state"], float(z["center"]), source, int(z["total"])
-    ids, state, epoch, total = elements(path)
+                return (
+                    z["ids"],
+                    z["state"],
+                    float(z["center"]),
+                    source,
+                    int(z["total"]),
+                    z["counts"],
+                )
+    ids, state, epoch, total, counts = elements(path)
     ensure(abs(center - epoch) < 400, "orbital epoch stale")
     print("Common epoch", epoch, "using", len(ids), "of", total, flush=True)
-    integrate(state, epoch, center, 2.0, lib)
+    advance(state, epoch, center, lib, counts, 2.0)
     with (DIR / "state.tmp").open("wb") as f:
-        np.savez(f, state=state, ids=ids, center=center, recipe=recipe, total=total)
+        np.savez(
+            f,
+            state=state,
+            ids=ids,
+            center=center,
+            recipe=recipe,
+            total=total,
+            counts=counts,
+        )
     os.replace(DIR / "state.tmp", out)
-    return ids, state, center, source, total
+    return ids, state, center, source, total, counts

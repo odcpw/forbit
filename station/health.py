@@ -46,6 +46,19 @@ def snapshot():
     with closing(
         sqlite3.connect((s / "index.db").as_uri() + "?mode=ro", uri=True, timeout=4)
     ) as c:
+        warnings = []
+        row = c.execute(
+            "select error, unixepoch(success) from fresh_status where feed='SkyBoT'"
+        ).fetchone()
+        if row and row[0] and time.time() - (row[1] or 0) > 7200:
+            warnings.append("SkyBoT checks unavailable for over two hours")
+        try:
+            stamp = json.loads((s / "asteroids/status.json").read_bytes())["checked"]
+            stale = not 0 <= time.time() - float(stamp) < 7200
+        except (OSError, KeyError, TypeError, ValueError):
+            stale = True
+        if stale:
+            warnings.append("No recent local asteroid check")
         queued = (
             c.execute(
                 "select 1 from jobs where lane='kepler' and finished is null limit 1"
@@ -60,6 +73,7 @@ def snapshot():
         or free <= 140 * GIB
         or any("storage" in x["state"].lower() for x in states.values()),
         "faults": faults,
+        "warnings": warnings,
         "queued": queued,
         "progress": [states["kepler"]["since"], states["kepler"]["done"]],
         "last": states["kepler"].get("last"),
@@ -96,6 +110,12 @@ def assess(old, sample, now):
                 "Kepler has pending work and no completed screens for 30 minutes. "
                 + sizes
             )
+        elif sample["used"] >= sample["limit"] - 8:
+            status = "capacity"
+            message = "Approaching the archive intake threshold. " + sizes
+        elif sample.get("warnings"):
+            status = "catalogue-" + " / ".join(sample["warnings"])
+            message = ". ".join(sample["warnings"]) + ". Unmatched alerts remain unresolved."
         elif not sample["queued"]:
             status = "complete"
             message = "Kepler has exhausted its current queue."
@@ -131,7 +151,8 @@ def watch(host):
         sample = None
     state, message = assess(old, sample, time.time())
     if message:
-        urgency = "normal" if state["status"] in ("healthy", "complete") else "critical"
+        urgent = state["status"] in ("workers", "unreachable", "stalled", "storage")
+        urgency = "critical" if urgent else "normal"
         subprocess.run(
             [
                 "notify-send",
