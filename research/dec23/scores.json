@@ -1,0 +1,86 @@
+{
+  "binary": {
+    "resolved": {
+      "errors_removed": {
+        "losses": 0,
+        "p": 0.0001220703125,
+        "wins": 13
+      },
+      "guard": {
+        "alias": 21,
+        "correct": 31,
+        "faint": 8,
+        "neighbor": 2,
+        "null": 7,
+        "random": 10,
+        "silent": 117,
+        "wrong_phase": 3
+      },
+      "joint": {
+        "alias": 23,
+        "correct": 41,
+        "faint": 12,
+        "neighbor": 9,
+        "null": 11,
+        "random": 18,
+        "silent": 94,
+        "wrong_phase": 5
+      },
+      "passed": false
+    },
+    "split": {
+      "errors_removed": {
+        "losses": 0,
+        "p": 0.001953125,
+        "wins": 9
+      },
+      "guard": {
+        "alias": 2,
+        "correct": 5,
+        "faint": 1,
+        "neighbor": 1,
+        "random": 3,
+        "silent": 154
+      },
+      "joint": {
+        "alias": 4,
+        "correct": 10,
+        "faint": 2,
+        "neighbor": 3,
+        "null": 2,
+        "random": 6,
+        "silent": 140,
+        "wrong_phase": 5
+      },
+      "passed": false
+    }
+  },
+  "binary_pass": false,
+  "fields": 160,
+  "motion": {
+    "gaia": {
+      "candidate": 12,
+      "control_candidate": 8,
+      "control_survived": 0,
+      "trajectory": 9,
+      "verified": 7,
+      "wrong": 0
+    },
+    "gain": {
+      "losses": 0,
+      "p": 0.015625,
+      "wins": 6
+    },
+    "mask": {
+      "candidate": 3,
+      "control_candidate": 2,
+      "control_survived": 0,
+      "trajectory": 2,
+      "verified": 1,
+      "wrong": 0
+    },
+    "passed": false
+  },
+  "promoted": false,
+  "sky": 18
+}
