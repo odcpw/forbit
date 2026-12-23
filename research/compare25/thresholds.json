@@ -1,0 +1,22 @@
+{
+ "cuts": {
+  "forbit": {
+   "cut": 1.3734094407075206,
+   "errors": 2,
+   "failures": {},
+   "n": 64,
+   "rank": 62
+  },
+  "tess_localize": {
+   "cut": 0.41635785920914054,
+   "errors": 2,
+   "failures": {
+    "empty/ValueError": 1,
+    "other_rate/ValueError": 1
+   },
+   "n": 64,
+   "rank": 62
+  }
+ },
+ "predictions": "7d5450408b85c83d8942f3e3cf15559e21ce33de80298b331eb86921da3c2e62"
+}
