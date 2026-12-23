@@ -1,0 +1,26 @@
+{
+ "protocol": {
+  "astropy": "8.0.3",
+  "inputs": {
+   "../../station/archive_space.py": "357e003a90e5f2209ef4697ee3c29e658e8fa9d5484bc8a9bfd8513897c82a87",
+   "../../station/calibration_plan.py": "ec1fdb41254da2ecf4698c8e866c6d66d1c7d689f4646bf1b0a81b19d49c7952",
+   "../calibration23/ranks.py": "e475f897f4a67583b6bc3257880e58f61c0406666a3604c695df36eb9d79b8f0",
+   "../round-eight/transfer/spoc.py": "1dffb412d1aaa774873021067e895fb20b0cdbf5d55e0f461cece99422971a8c",
+   "Protocol.md": "bfa00a0961f0da2128f90018de9d3aa54ece6b014c00ba7b178165fc7756771f",
+   "enroll.py": "484efdae1ae5c6ea400fe5668bfb1ed3feebad9a056e61e5fc08893cb224d732",
+   "experiment.py": "d97c393eebed01982c6468bf2e273349988dd67d5b777ba26c721a23b8077467",
+   "roster.json": "71d29a25fb70e1cec91f50ca25aa23a9e31f56eb83f7645a27505dd4e21e7444",
+   "timing.py": "2a327ade6edbae0bfbba9fa5b832156130e426736f752e43cf49e5ac7a75a447"
+  },
+  "numpy": "2.5.5",
+  "python": "3.13.15",
+  "scipy": "1.18.1"
+ },
+ "series": {
+  "229710150": "181383a641e403212a3059fed2f114d8ac23faf396701733a5f42fb2d82d2810",
+  "229740848": "66fe61dc6f51791152065106d51e0b6b5c79c80b9aa73bd7c17ebb105e849fe3",
+  "260192157": "31ee2a353857b1369b49978d352f954db95e0577ec810838a968259187604731",
+  "306736831": "4db8d5f5628160574686ec5ff4a96e0d5cf3c0a9a254a702d9eeb43bf35c93ef",
+  "306900161": "777236601ff1c523c644180046616c9f51dc524301272ecd8e2a9e1fdba6e1b8"
+ }
+}
